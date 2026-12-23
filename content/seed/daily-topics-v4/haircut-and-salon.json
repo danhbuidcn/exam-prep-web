@@ -1,0 +1,992 @@
+{
+  "title": "Haircut and salon",
+  "title_vi": "Cắt tóc, làm đẹp",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "services",
+  "goals": [
+    "Nói kiểu tóc muốn cắt",
+    "Hỏi giá trước khi làm",
+    "Nhận xét và nhờ sửa nhẹ",
+    "Khen thợ và hẹn lần sau"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for the hair salon",
+      "title_vi": "Mẫu câu ở tiệm tóc",
+      "kind": "phrases",
+      "speakers": [
+        "Stylist",
+        "Thu"
+      ],
+      "phrases": [
+        {
+          "text": "I'd like a haircut, please.",
+          "vi": "Tôi muốn cắt tóc.",
+          "use_vi": "Nói điều bạn cần.",
+          "register": "polite"
+        },
+        {
+          "text": "Just a trim, please.",
+          "vi": "Chỉ tỉa nhẹ thôi.",
+          "use_vi": "Chỉ muốn cắt ít.",
+          "register": "polite"
+        },
+        {
+          "text": "Can you cut it a little shorter?",
+          "vi": "Bạn cắt ngắn hơn một chút được không?",
+          "use_vi": "Nhờ cắt ngắn hơn.",
+          "register": "polite"
+        },
+        {
+          "text": "I want to keep the length.",
+          "vi": "Tôi muốn giữ độ dài.",
+          "use_vi": "Không cắt nhiều.",
+          "register": "neutral"
+        },
+        {
+          "text": "Please don't cut the front too short.",
+          "vi": "Đừng cắt phần mái quá ngắn.",
+          "use_vi": "Dặn giữ mái dài.",
+          "register": "polite"
+        },
+        {
+          "text": "How much is a haircut and a wash?",
+          "vi": "Cắt và gội bao nhiêu tiền?",
+          "use_vi": "Hỏi giá trọn gói.",
+          "register": "neutral"
+        },
+        {
+          "text": "How long will it take?",
+          "vi": "Mất bao lâu?",
+          "use_vi": "Hỏi thời gian.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I see it from the back?",
+          "vi": "Cho tôi xem phía sau được không?",
+          "use_vi": "Xem kết quả cuối.",
+          "register": "polite"
+        },
+        {
+          "text": "It looks great. I love it!",
+          "vi": "Đẹp quá. Tôi thích lắm!",
+          "use_vi": "Khen kiểu tóc mới.",
+          "register": "casual"
+        },
+        {
+          "text": "Can I make an appointment for next month?",
+          "vi": "Tôi đặt lịch tháng sau được không?",
+          "use_vi": "Hẹn lần sau.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello! Do you have an appointment today?",
+          "vi": "Chào bạn! Hôm nay bạn có hẹn trước không?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "No, I don't. Is it okay if I wait for a few minutes?",
+          "vi": "Không. Tôi chờ vài phút có được không?",
+          "speaker": "Thu"
+        },
+        {
+          "text": "Of course. Please sit down. What would you like today?",
+          "vi": "Tất nhiên. Mời bạn ngồi. Hôm nay bạn muốn làm gì?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "I'd like a haircut, please. Just a trim, nothing big.",
+          "vi": "Tôi muốn cắt tóc. Chỉ tỉa nhẹ thôi, không nhiều.",
+          "speaker": "Thu"
+        },
+        {
+          "text": "Sure. How many centimeters do you want to cut?",
+          "vi": "Được. Bạn muốn cắt bao nhiêu phân?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "About three centimeters. I want to keep the length.",
+          "vi": "Khoảng ba phân. Tôi muốn giữ độ dài.",
+          "speaker": "Thu"
+        },
+        {
+          "text": "Do you want to cut the front too?",
+          "vi": "Bạn có muốn cắt cả phần mái không?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Please don't cut the front too short. I like it long.",
+          "vi": "Đừng cắt mái quá ngắn. Tôi thích mái dài.",
+          "speaker": "Thu"
+        },
+        {
+          "text": "No problem. I'll wash your hair first, then cut.",
+          "vi": "Không sao. Tôi sẽ gội trước rồi cắt.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "How much is a haircut and a wash?",
+          "vi": "Cắt và gội bao nhiêu tiền?",
+          "speaker": "Thu"
+        },
+        {
+          "text": "It's one hundred and fifty thousand dong for both.",
+          "vi": "Cả hai là một trăm năm mươi nghìn đồng.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "That's fine. How long will it take, about?",
+          "vi": "Vậy được. Khoảng bao lâu thì xong?",
+          "speaker": "Thu"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want only a small cut. What do you say?",
+          "options": [
+            "Cut everything, please.",
+            "A trim is a hat.",
+            "Hair is a trim.",
+            "Just a trim, please."
+          ],
+          "answer": 3,
+          "evidence": "Just a trim, please.",
+          "explain_vi": "\"Trim\" = tỉa nhẹ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How many centimeters does she want to cut?",
+          "options": [
+            "About three",
+            "About thirty",
+            "About one",
+            "Zero"
+          ],
+          "answer": 0,
+          "evidence": "About three centimeters.",
+          "explain_vi": "Nghe số: three centimeters."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You like your bangs long. What do you tell the stylist?",
+          "options": [
+            "Cut the front now.",
+            "Please don't cut the front too short.",
+            "Front is my head.",
+            "Long is a shirt."
+          ],
+          "answer": 1,
+          "evidence": "Please don't cut the front too short.",
+          "explain_vi": "Dặn bằng \"Please don't …\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does the stylist do first?",
+          "options": [
+            "Cut the hair",
+            "Dry the hair",
+            "Wash the hair",
+            "Color the hair"
+          ],
+          "answer": 2,
+          "evidence": "I'll wash your hair first",
+          "explain_vi": "\"First\" = trước tiên."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the price. What do you ask?",
+          "options": [
+            "How hair is wash?",
+            "Who is the price?",
+            "Hair is expensive, no?",
+            "How much is a haircut and a wash?"
+          ],
+          "answer": 3,
+          "evidence": "How much is a haircut and a wash?",
+          "explain_vi": "Hỏi giá bằng \"How much is …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much are the haircut and wash together?",
+          "options": [
+            "One hundred and fifty thousand dong",
+            "Fifteen thousand dong",
+            "Fifty thousand dong",
+            "One thousand dong"
+          ],
+          "answer": 0,
+          "evidence": "one hundred and fifty thousand dong for both",
+          "explain_vi": "Nghe số: 150.000 đồng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "haircut",
+          "vi": "cắt tóc"
+        },
+        {
+          "word": "trim",
+          "vi": "tỉa nhẹ"
+        },
+        {
+          "word": "front",
+          "vi": "phần mái"
+        },
+        {
+          "word": "length",
+          "vi": "độ dài"
+        },
+        {
+          "word": "appointment",
+          "vi": "cuộc hẹn"
+        },
+        {
+          "word": "wash",
+          "vi": "gội"
+        },
+        {
+          "word": "sit",
+          "vi": "ngồi"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "Not what I wanted",
+      "title_vi": "Kiểu tóc chưa đúng ý",
+      "kind": "dialogue",
+      "speakers": [
+        "Barber",
+        "Khoa"
+      ],
+      "sentences": [
+        {
+          "text": "So, how would you like your hair today?",
+          "vi": "Hôm nay bạn muốn kiểu tóc nào?",
+          "speaker": "Barber"
+        },
+        {
+          "text": "I have a photo here. I want a short style on the sides.",
+          "vi": "Tôi có ảnh đây. Tôi muốn hai bên ngắn.",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Oh, I like it. Do you want it short on the top too?",
+          "vi": "Tôi thích kiểu này. Phía trên cũng ngắn không?",
+          "speaker": "Barber"
+        },
+        {
+          "text": "No, only the sides. Leave the top a bit longer.",
+          "vi": "Không, chỉ hai bên. Để phía trên dài hơn một chút.",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Okay, I understand. Let's begin. It will take thirty minutes.",
+          "vi": "Được, tôi hiểu. Bắt đầu nhé. Mất ba mươi phút.",
+          "speaker": "Barber"
+        },
+        {
+          "text": "Thank you. Please tell me before you use the machine.",
+          "vi": "Cảm ơn. Làm ơn báo tôi trước khi dùng máy.",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Sure. All done. How does it look?",
+          "vi": "Chắc chắn. Xong rồi. Bạn thấy sao?",
+          "speaker": "Barber"
+        },
+        {
+          "text": "Hmm, the sides are a bit too short for me.",
+          "vi": "Ừm, hai bên hơi ngắn quá với tôi.",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "I'm sorry. The hair will grow in two weeks, though.",
+          "vi": "Xin lỗi bạn. Nhưng hai tuần nữa tóc sẽ mọc lại.",
+          "speaker": "Barber"
+        },
+        {
+          "text": "I know. Could I see it from the back?",
+          "vi": "Tôi biết. Cho tôi xem phía sau được không?",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Sure. Here is a small mirror. What do you think?",
+          "vi": "Được. Đây là gương nhỏ. Bạn thấy sao?",
+          "speaker": "Barber"
+        },
+        {
+          "text": "The back looks good. Can you fix the left side a little?",
+          "vi": "Phía sau đẹp. Bạn sửa bên trái một chút được không?",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Yes, I see it. It is not equal. Let me fix it.",
+          "vi": "Vâng, tôi thấy rồi. Hai bên chưa đều. Để tôi sửa.",
+          "speaker": "Barber"
+        },
+        {
+          "text": "Much better now. It looks great. I love it!",
+          "vi": "Giờ tốt hơn nhiều. Đẹp quá. Tôi thích lắm!",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Thank you. That's one hundred thousand dong, please.",
+          "vi": "Cảm ơn bạn. Một trăm nghìn đồng nhé.",
+          "speaker": "Barber"
+        },
+        {
+          "text": "Here you are. Can I make an appointment for next month?",
+          "vi": "Của bạn đây. Tôi đặt lịch tháng sau được không?",
+          "speaker": "Khoa"
+        },
+        {
+          "text": "Yes, how about the second Saturday at ten?",
+          "vi": "Được, thứ bảy tuần thứ hai lúc mười giờ nhé?",
+          "speaker": "Barber"
+        },
+        {
+          "text": "Perfect. See you then, and thank you again.",
+          "vi": "Tuyệt. Hẹn gặp lúc đó, và cảm ơn bạn lần nữa.",
+          "speaker": "Khoa"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How does Khoa want the top?",
+          "options": [
+            "Very short",
+            "A bit longer",
+            "Colored",
+            "No hair"
+          ],
+          "answer": 1,
+          "evidence": "Leave the top a bit longer.",
+          "explain_vi": "\"A bit longer\" = dài hơn một chút."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The sides are too short. What do you say?",
+          "options": [
+            "The sides are my friends.",
+            "Short is a pizza.",
+            "The sides are a bit too short for me.",
+            "I hate your hands."
+          ],
+          "answer": 2,
+          "evidence": "the sides are a bit too short",
+          "explain_vi": "Nói nhẹ nhàng: \"a bit too short\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When will the hair grow again?",
+          "options": [
+            "In two years",
+            "Tomorrow",
+            "Never",
+            "In two weeks"
+          ],
+          "answer": 3,
+          "evidence": "The hair will grow in two weeks",
+          "explain_vi": "\"In two weeks\" = hai tuần nữa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to see the back. What do you ask?",
+          "options": [
+            "Could I see it from the back?",
+            "Could the back see me?",
+            "Back is my phone.",
+            "Mirror is a person."
+          ],
+          "answer": 0,
+          "evidence": "Could I see it from the back?",
+          "explain_vi": "Nhờ \"Could I see …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks for a small fix politely?",
+          "options": [
+            "Fix the left side, it's ugly.",
+            "Can you fix the left side a little?",
+            "Left is bad.",
+            "Your fix is slow."
+          ],
+          "answer": 1,
+          "evidence": "Can you fix the left side a little?",
+          "explain_vi": "Nhờ nhẹ nhàng với \"a little\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to come back next month. What do you ask?",
+          "options": [
+            "Can I make a month?",
+            "Appointment is an apple.",
+            "Can I make an appointment for next month?",
+            "I will come never."
+          ],
+          "answer": 2,
+          "evidence": "Can I make an appointment for next month?",
+          "explain_vi": "Đặt lịch = make an appointment."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "photo",
+          "vi": "ảnh"
+        },
+        {
+          "word": "sides",
+          "vi": "hai bên"
+        },
+        {
+          "word": "top",
+          "vi": "phía trên"
+        },
+        {
+          "word": "machine",
+          "vi": "tông đơ, máy"
+        },
+        {
+          "word": "mirror",
+          "vi": "gương"
+        },
+        {
+          "word": "equal",
+          "vi": "đều nhau"
+        },
+        {
+          "word": "grow",
+          "vi": "mọc"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Colour and a new style",
+      "title_vi": "Nhập vai: nhuộm tóc và nhận xét",
+      "kind": "roleplay",
+      "speakers": [
+        "Stylist",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Stylist",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you want to change the colour.",
+            "hint_vi": "Nói muốn đổi màu. Gợi ý: I'd like to change …"
+          },
+          {
+            "line": 3,
+            "hint": "Say the colour you want.",
+            "hint_vi": "Nói màu muốn. Gợi ý: Dark brown. Not …"
+          },
+          {
+            "line": 5,
+            "hint": "Ask for advice.",
+            "hint_vi": "Hỏi ý kiến. Gợi ý: What do you think …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask the total price.",
+            "hint_vi": "Hỏi tổng giá. Gợi ý: How much will it be …?"
+          },
+          {
+            "line": 9,
+            "hint": "Repeat the total and ask the time.",
+            "hint_vi": "Nhắc lại tổng, hỏi thời gian. Gợi ý: How long …?"
+          },
+          {
+            "line": 11,
+            "hint": "Say your skin is sensitive.",
+            "hint_vi": "Nói da nhạy cảm. Gợi ý: I have sensitive …"
+          },
+          {
+            "line": 13,
+            "hint": "Ask to see it in the mirror.",
+            "hint_vi": "Nhờ cho xem gương. Gợi ý: Please show me …"
+          },
+          {
+            "line": 15,
+            "hint": "Give a compliment.",
+            "hint_vi": "Khen thợ. Gợi ý: You did a …"
+          },
+          {
+            "line": 17,
+            "hint": "Ask to book the next time.",
+            "hint_vi": "Hỏi đặt lịch. Gợi ý: Can I book …?"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Welcome! What can I do for you today?",
+          "vi": "Chào bạn! Hôm nay tôi giúp gì được bạn?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Hi! I'd like to change my hair colour a little.",
+          "vi": "Chào bạn! Tôi muốn đổi màu tóc một chút.",
+          "speaker": "You"
+        },
+        {
+          "text": "Great. What colour do you have in mind?",
+          "vi": "Hay quá. Bạn nghĩ đến màu nào?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Dark brown. Not too red, please.",
+          "vi": "Nâu đậm. Đừng quá đỏ nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "Okay. Brown looks good with your skin. Do you want a new cut too?",
+          "vi": "Được. Màu nâu hợp với da bạn. Bạn muốn cắt kiểu mới không?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Maybe. What do you think would suit me?",
+          "vi": "Có lẽ. Bạn nghĩ kiểu nào hợp với tôi?",
+          "speaker": "You"
+        },
+        {
+          "text": "A layered cut would look great, and it is easy to take care of.",
+          "vi": "Kiểu tóc tầng sẽ rất đẹp và dễ chăm sóc.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "That sounds nice. How much will it be with the colour?",
+          "vi": "Nghe hay đấy. Cả nhuộm sẽ hết bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "The colour is four hundred thousand, and the cut is one hundred.",
+          "vi": "Nhuộm là bốn trăm nghìn, cắt là một trăm nghìn.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Five hundred in total. Okay. How long will it take?",
+          "vi": "Tổng năm trăm nghìn. Được. Mất bao lâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "About two hours. You can read a magazine or drink tea.",
+          "vi": "Khoảng hai tiếng. Bạn đọc tạp chí hoặc uống trà nhé.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Tea sounds lovely, thank you. Is the dye strong? I have sensitive skin.",
+          "vi": "Trà nghe tuyệt, cảm ơn. Thuốc nhuộm có mạnh không? Da tôi nhạy cảm.",
+          "speaker": "You"
+        },
+        {
+          "text": "It's a soft dye, but I will test it behind your ear first.",
+          "vi": "Là thuốc nhẹ, nhưng tôi sẽ thử sau tai bạn trước.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "Thank you for being careful. Please show me the mirror when it's done.",
+          "vi": "Cảm ơn bạn đã cẩn thận. Xong thì cho tôi xem gương nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. All done. Here is the mirror. What do you think?",
+          "vi": "Tất nhiên. Xong rồi. Đây là gương. Bạn thấy sao?",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "I love the colour! You did a wonderful job.",
+          "vi": "Tôi thích màu này! Bạn làm rất tuyệt.",
+          "speaker": "You"
+        },
+        {
+          "text": "I'm so happy you like it. Please come again soon.",
+          "vi": "Tôi rất vui vì bạn thích. Hẹn bạn sớm quay lại.",
+          "speaker": "Stylist"
+        },
+        {
+          "text": "I will! Can I book my next time now?",
+          "vi": "Tôi sẽ đến! Tôi đặt lịch lần sau luôn được không?",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a different hair colour. What do you say?",
+          "options": [
+            "I'd like a new head.",
+            "Colour is a haircut.",
+            "Change is a salon.",
+            "I'd like to change my hair colour a little."
+          ],
+          "answer": 3,
+          "evidence": "I'd like to change my hair colour a little.",
+          "explain_vi": "Nói mong muốn với \"I'd like to …\""
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You don't know what style suits you. What do you ask?",
+          "options": [
+            "What do you think would suit me?",
+            "What is your hair?",
+            "Suit is a bed.",
+            "Who is me?"
+          ],
+          "answer": 0,
+          "evidence": "What do you think would suit me?",
+          "explain_vi": "Hỏi ý kiến thợ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much is the colour and cut in total?",
+          "options": [
+            "Four hundred thousand dong",
+            "Five hundred thousand dong",
+            "One hundred thousand dong",
+            "Nine hundred thousand dong"
+          ],
+          "answer": 1,
+          "evidence": "The colour is four hundred thousand, and the cut is one hundred.",
+          "explain_vi": "400.000 + 100.000 = 500.000."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why does the stylist test the dye behind the ear?",
+          "options": [
+            "To make you taller",
+            "To save money",
+            "To check your sensitive skin",
+            "To clean your ear"
+          ],
+          "answer": 2,
+          "evidence": "I will test it behind your ear first",
+          "explain_vi": "Thử trước để tránh dị ứng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You tell her about your skin. What do you say?",
+          "options": [
+            "I have a sensitive shop.",
+            "Skin is my hair.",
+            "I am a dye.",
+            "I have sensitive skin."
+          ],
+          "answer": 3,
+          "evidence": "I have sensitive skin",
+          "explain_vi": "\"Sensitive skin\" = da nhạy cảm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence compliments the stylist?",
+          "options": [
+            "I love the colour! You did a wonderful job.",
+            "The colour is not bad.",
+            "You are slow but okay.",
+            "Hair is hair."
+          ],
+          "answer": 0,
+          "evidence": "I love the colour! You did a wonderful job.",
+          "explain_vi": "Khen cụ thể và chân thành."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "colour",
+          "vi": "màu"
+        },
+        {
+          "word": "dye",
+          "vi": "thuốc nhuộm"
+        },
+        {
+          "word": "layered",
+          "vi": "tóc tầng"
+        },
+        {
+          "word": "sensitive",
+          "vi": "nhạy cảm"
+        },
+        {
+          "word": "suit",
+          "vi": "hợp với"
+        },
+        {
+          "word": "magazine",
+          "vi": "tạp chí"
+        },
+        {
+          "word": "skin",
+          "vi": "da"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about your favorite hairstyle.",
+        "q_vi": "Kể cho bạn nghe kiểu tóc bạn thích nhất.",
+        "sample": "I like short hair because it is easy to wash. I go to the salon every two months. I usually ask for a small trim and keep the length. My stylist always asks me how I feel about it.",
+        "sample_vi": "Tôi thích tóc ngắn vì dễ gội. Hai tháng tôi đến tiệm một lần. Tôi thường xin tỉa nhẹ và giữ độ dài. Thợ luôn hỏi tôi thấy sao."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'd like a haircut, please.",
+      "vi": "Tôi muốn cắt tóc."
+    },
+    {
+      "text": "Just a trim, please.",
+      "vi": "Chỉ tỉa nhẹ thôi."
+    },
+    {
+      "text": "Can you cut it a little shorter?",
+      "vi": "Bạn cắt ngắn hơn một chút được không?"
+    },
+    {
+      "text": "I want to keep the length.",
+      "vi": "Tôi muốn giữ độ dài."
+    },
+    {
+      "text": "Please don't cut the front too short.",
+      "vi": "Đừng cắt phần mái quá ngắn."
+    },
+    {
+      "text": "How much is a haircut and a wash?",
+      "vi": "Cắt và gội bao nhiêu tiền?"
+    },
+    {
+      "text": "How long will it take?",
+      "vi": "Mất bao lâu?"
+    },
+    {
+      "text": "Could I see it from the back?",
+      "vi": "Cho tôi xem phía sau được không?"
+    },
+    {
+      "text": "It looks great. I love it!",
+      "vi": "Đẹp quá. Tôi thích lắm!"
+    },
+    {
+      "text": "Can I make an appointment for next month?",
+      "vi": "Tôi đặt lịch tháng sau được không?"
+    },
+    {
+      "text": "Hello! Do you have an appointment today?",
+      "vi": "Chào bạn! Hôm nay bạn có hẹn trước không?"
+    },
+    {
+      "text": "No, I don't. Is it okay if I wait for a few minutes?",
+      "vi": "Không. Tôi chờ vài phút có được không?"
+    },
+    {
+      "text": "Of course. Please sit down. What would you like today?",
+      "vi": "Tất nhiên. Mời bạn ngồi. Hôm nay bạn muốn làm gì?"
+    },
+    {
+      "text": "I'd like a haircut, please. Just a trim, nothing big.",
+      "vi": "Tôi muốn cắt tóc. Chỉ tỉa nhẹ thôi, không nhiều."
+    },
+    {
+      "text": "Sure. How many centimeters do you want to cut?",
+      "vi": "Được. Bạn muốn cắt bao nhiêu phân?"
+    },
+    {
+      "text": "About three centimeters. I want to keep the length.",
+      "vi": "Khoảng ba phân. Tôi muốn giữ độ dài."
+    },
+    {
+      "text": "Do you want to cut the front too?",
+      "vi": "Bạn có muốn cắt cả phần mái không?"
+    },
+    {
+      "text": "Please don't cut the front too short. I like it long.",
+      "vi": "Đừng cắt mái quá ngắn. Tôi thích mái dài."
+    },
+    {
+      "text": "No problem. I'll wash your hair first, then cut.",
+      "vi": "Không sao. Tôi sẽ gội trước rồi cắt."
+    },
+    {
+      "text": "How much is a haircut and a wash?",
+      "vi": "Cắt và gội bao nhiêu tiền?"
+    },
+    {
+      "text": "It's one hundred and fifty thousand dong for both.",
+      "vi": "Cả hai là một trăm năm mươi nghìn đồng."
+    },
+    {
+      "text": "That's fine. How long will it take, about?",
+      "vi": "Vậy được. Khoảng bao lâu thì xong?"
+    },
+    {
+      "text": "So, how would you like your hair today?",
+      "vi": "Hôm nay bạn muốn kiểu tóc nào?"
+    },
+    {
+      "text": "I have a photo here. I want a short style on the sides.",
+      "vi": "Tôi có ảnh đây. Tôi muốn hai bên ngắn."
+    },
+    {
+      "text": "Oh, I like it. Do you want it short on the top too?",
+      "vi": "Tôi thích kiểu này. Phía trên cũng ngắn không?"
+    },
+    {
+      "text": "No, only the sides. Leave the top a bit longer.",
+      "vi": "Không, chỉ hai bên. Để phía trên dài hơn một chút."
+    },
+    {
+      "text": "Okay, I understand. Let's begin. It will take thirty minutes.",
+      "vi": "Được, tôi hiểu. Bắt đầu nhé. Mất ba mươi phút."
+    },
+    {
+      "text": "Thank you. Please tell me before you use the machine.",
+      "vi": "Cảm ơn. Làm ơn báo tôi trước khi dùng máy."
+    },
+    {
+      "text": "Sure. All done. How does it look?",
+      "vi": "Chắc chắn. Xong rồi. Bạn thấy sao?"
+    },
+    {
+      "text": "Hmm, the sides are a bit too short for me.",
+      "vi": "Ừm, hai bên hơi ngắn quá với tôi."
+    },
+    {
+      "text": "I'm sorry. The hair will grow in two weeks, though.",
+      "vi": "Xin lỗi bạn. Nhưng hai tuần nữa tóc sẽ mọc lại."
+    },
+    {
+      "text": "I know. Could I see it from the back?",
+      "vi": "Tôi biết. Cho tôi xem phía sau được không?"
+    },
+    {
+      "text": "Sure. Here is a small mirror. What do you think?",
+      "vi": "Được. Đây là gương nhỏ. Bạn thấy sao?"
+    },
+    {
+      "text": "The back looks good. Can you fix the left side a little?",
+      "vi": "Phía sau đẹp. Bạn sửa bên trái một chút được không?"
+    },
+    {
+      "text": "Yes, I see it. It is not equal. Let me fix it.",
+      "vi": "Vâng, tôi thấy rồi. Hai bên chưa đều. Để tôi sửa."
+    },
+    {
+      "text": "Much better now. It looks great. I love it!",
+      "vi": "Giờ tốt hơn nhiều. Đẹp quá. Tôi thích lắm!"
+    },
+    {
+      "text": "Thank you. That's one hundred thousand dong, please.",
+      "vi": "Cảm ơn bạn. Một trăm nghìn đồng nhé."
+    },
+    {
+      "text": "Here you are. Can I make an appointment for next month?",
+      "vi": "Của bạn đây. Tôi đặt lịch tháng sau được không?"
+    },
+    {
+      "text": "Yes, how about the second Saturday at ten?",
+      "vi": "Được, thứ bảy tuần thứ hai lúc mười giờ nhé?"
+    },
+    {
+      "text": "Perfect. See you then, and thank you again.",
+      "vi": "Tuyệt. Hẹn gặp lúc đó, và cảm ơn bạn lần nữa."
+    },
+    {
+      "text": "Welcome! What can I do for you today?",
+      "vi": "Chào bạn! Hôm nay tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Hi! I'd like to change my hair colour a little.",
+      "vi": "Chào bạn! Tôi muốn đổi màu tóc một chút."
+    },
+    {
+      "text": "Great. What colour do you have in mind?",
+      "vi": "Hay quá. Bạn nghĩ đến màu nào?"
+    },
+    {
+      "text": "Dark brown. Not too red, please.",
+      "vi": "Nâu đậm. Đừng quá đỏ nhé."
+    },
+    {
+      "text": "Okay. Brown looks good with your skin. Do you want a new cut too?",
+      "vi": "Được. Màu nâu hợp với da bạn. Bạn muốn cắt kiểu mới không?"
+    },
+    {
+      "text": "Maybe. What do you think would suit me?",
+      "vi": "Có lẽ. Bạn nghĩ kiểu nào hợp với tôi?"
+    },
+    {
+      "text": "A layered cut would look great, and it is easy to take care of.",
+      "vi": "Kiểu tóc tầng sẽ rất đẹp và dễ chăm sóc."
+    },
+    {
+      "text": "That sounds nice. How much will it be with the colour?",
+      "vi": "Nghe hay đấy. Cả nhuộm sẽ hết bao nhiêu?"
+    },
+    {
+      "text": "The colour is four hundred thousand, and the cut is one hundred.",
+      "vi": "Nhuộm là bốn trăm nghìn, cắt là một trăm nghìn."
+    },
+    {
+      "text": "Five hundred in total. Okay. How long will it take?",
+      "vi": "Tổng năm trăm nghìn. Được. Mất bao lâu?"
+    },
+    {
+      "text": "About two hours. You can read a magazine or drink tea.",
+      "vi": "Khoảng hai tiếng. Bạn đọc tạp chí hoặc uống trà nhé."
+    },
+    {
+      "text": "Tea sounds lovely, thank you. Is the dye strong? I have sensitive skin.",
+      "vi": "Trà nghe tuyệt, cảm ơn. Thuốc nhuộm có mạnh không? Da tôi nhạy cảm."
+    },
+    {
+      "text": "It's a soft dye, but I will test it behind your ear first.",
+      "vi": "Là thuốc nhẹ, nhưng tôi sẽ thử sau tai bạn trước."
+    },
+    {
+      "text": "Thank you for being careful. Please show me the mirror when it's done.",
+      "vi": "Cảm ơn bạn đã cẩn thận. Xong thì cho tôi xem gương nhé."
+    },
+    {
+      "text": "Of course. All done. Here is the mirror. What do you think?",
+      "vi": "Tất nhiên. Xong rồi. Đây là gương. Bạn thấy sao?"
+    },
+    {
+      "text": "I love the colour! You did a wonderful job.",
+      "vi": "Tôi thích màu này! Bạn làm rất tuyệt."
+    },
+    {
+      "text": "I'm so happy you like it. Please come again soon.",
+      "vi": "Tôi rất vui vì bạn thích. Hẹn bạn sớm quay lại."
+    },
+    {
+      "text": "I will! Can I book my next time now?",
+      "vi": "Tôi sẽ đến! Tôi đặt lịch lần sau luôn được không?"
+    }
+  ]
+}

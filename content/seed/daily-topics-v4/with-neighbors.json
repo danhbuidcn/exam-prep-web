@@ -1,0 +1,983 @@
+{
+  "title": "Talking to neighbors",
+  "title_vi": "Nói chuyện với hàng xóm",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "neighbors",
+  "goals": [
+    "Chào và giới thiệu mình với hàng xóm",
+    "Nhờ hàng xóm giữ giúp đồ",
+    "Góp ý chuyện ồn ào cho lịch sự",
+    "Cảm ơn và đáp lại lời xin lỗi"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for neighbors",
+      "title_vi": "Mẫu câu với hàng xóm",
+      "kind": "phrases",
+      "speakers": [
+        "Mrs. Lee",
+        "Anh"
+      ],
+      "phrases": [
+        {
+          "text": "Hi, I'm your new neighbor.",
+          "vi": "Chào, tôi là hàng xóm mới.",
+          "use_vi": "Tự giới thiệu.",
+          "register": "casual"
+        },
+        {
+          "text": "I live in the apartment next door.",
+          "vi": "Tôi sống ở căn hộ bên cạnh.",
+          "use_vi": "Nói nhà mình ở đâu.",
+          "register": "neutral"
+        },
+        {
+          "text": "Nice to meet you!",
+          "vi": "Rất vui được gặp bạn!",
+          "use_vi": "Chào lần đầu.",
+          "register": "casual"
+        },
+        {
+          "text": "Could you keep a package for me?",
+          "vi": "Bạn giữ giúp tôi một gói hàng được không?",
+          "use_vi": "Nhờ nhận đồ giúp.",
+          "register": "polite"
+        },
+        {
+          "text": "I'll pick it up this evening.",
+          "vi": "Tối nay tôi sẽ qua lấy.",
+          "use_vi": "Hẹn giờ lấy đồ.",
+          "register": "neutral"
+        },
+        {
+          "text": "Sorry to bother you.",
+          "vi": "Xin lỗi đã làm phiền bạn.",
+          "use_vi": "Mở lời nhờ vả.",
+          "register": "polite"
+        },
+        {
+          "text": "The music is a little loud.",
+          "vi": "Nhạc hơi to một chút.",
+          "use_vi": "Góp ý ồn nhẹ nhàng.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you turn it down, please?",
+          "vi": "Bạn vặn nhỏ xuống giúp tôi được không?",
+          "use_vi": "Nhờ giảm tiếng ồn.",
+          "register": "polite"
+        },
+        {
+          "text": "No problem at all.",
+          "vi": "Không sao đâu.",
+          "use_vi": "Đáp lời xin lỗi.",
+          "register": "casual"
+        },
+        {
+          "text": "Thanks for being so kind.",
+          "vi": "Cảm ơn bạn đã tốt bụng.",
+          "use_vi": "Cảm ơn hàng xóm.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello! Are you moving in today?",
+          "vi": "Chào bạn! Hôm nay bạn dọn đến à?",
+          "speaker": "Mrs. Lee"
+        },
+        {
+          "text": "Hi, I'm your new neighbor. My name is Anh.",
+          "vi": "Chào, tôi là hàng xóm mới. Tên tôi là Anh.",
+          "speaker": "Anh"
+        },
+        {
+          "text": "Nice to meet you, Anh. I'm Mrs. Lee, from number twelve.",
+          "vi": "Rất vui được gặp bạn, Anh. Tôi là bà Lee, ở số mười hai.",
+          "speaker": "Mrs. Lee"
+        },
+        {
+          "text": "I live in the apartment next door. It's very quiet here.",
+          "vi": "Tôi sống ở căn hộ bên cạnh. Ở đây rất yên tĩnh.",
+          "speaker": "Anh"
+        },
+        {
+          "text": "Yes, it is. Everyone here is friendly. Do you need any help?",
+          "vi": "Vâng. Ai ở đây cũng thân thiện. Bạn cần giúp gì không?",
+          "speaker": "Mrs. Lee"
+        },
+        {
+          "text": "Sorry to bother you, but I will be out all day tomorrow.",
+          "vi": "Xin lỗi làm phiền, nhưng ngày mai tôi đi cả ngày.",
+          "speaker": "Anh"
+        },
+        {
+          "text": "No problem at all. What can I do for you?",
+          "vi": "Không sao đâu. Tôi giúp gì được bạn?",
+          "speaker": "Mrs. Lee"
+        },
+        {
+          "text": "Could you keep a package for me? It will come in the afternoon.",
+          "vi": "Bạn giữ giúp tôi một gói hàng được không? Nó sẽ đến buổi chiều.",
+          "speaker": "Anh"
+        },
+        {
+          "text": "Of course. I'm at home every afternoon, so it's easy.",
+          "vi": "Tất nhiên. Chiều nào tôi cũng ở nhà, nên dễ thôi.",
+          "speaker": "Mrs. Lee"
+        },
+        {
+          "text": "Thank you so much. I'll pick it up this evening.",
+          "vi": "Cảm ơn bà nhiều. Tối nay tôi sẽ qua lấy.",
+          "speaker": "Anh"
+        },
+        {
+          "text": "Come any time before nine. I go to bed early.",
+          "vi": "Bạn qua lúc nào trước chín giờ cũng được. Tôi ngủ sớm.",
+          "speaker": "Mrs. Lee"
+        },
+        {
+          "text": "Thanks for being so kind. Here is a little gift for you.",
+          "vi": "Cảm ơn bà tốt bụng. Đây là món quà nhỏ cho bà.",
+          "speaker": "Anh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You just moved in. How do you greet your neighbor?",
+          "options": [
+            "Hi, I'm your new neighbor.",
+            "Hi, I am a neighbor shop.",
+            "Move is my name.",
+            "Neighbor, go away."
+          ],
+          "answer": 0,
+          "evidence": "Hi, I'm your new neighbor.",
+          "explain_vi": "Chào bằng \"I'm your new neighbor\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where does Mrs. Lee live?",
+          "options": [
+            "In number two",
+            "In number twelve",
+            "Next to the school",
+            "In another city"
+          ],
+          "answer": 1,
+          "evidence": "from number twelve",
+          "explain_vi": "Nghe số nhà: twelve."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want your neighbor to take a package. What do you say?",
+          "options": [
+            "Could you buy a package?",
+            "Package is my friend.",
+            "Could you keep a package for me?",
+            "Keep me in a box."
+          ],
+          "answer": 2,
+          "evidence": "Could you keep a package for me?",
+          "explain_vi": "Nhờ giữ hộ bằng \"Could you keep …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which phrase starts a request politely?",
+          "options": [
+            "Hey, listen to me.",
+            "I need something now.",
+            "You must help me.",
+            "Sorry to bother you, but …"
+          ],
+          "answer": 3,
+          "evidence": "Sorry to bother you",
+          "explain_vi": "\"Sorry to bother you\" mở lời nhờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When is Mrs. Lee at home?",
+          "options": [
+            "Every afternoon",
+            "Only in the morning",
+            "Never",
+            "Only on Sunday"
+          ],
+          "answer": 0,
+          "evidence": "I'm at home every afternoon",
+          "explain_vi": "Nghe giờ: every afternoon."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your neighbor helps you. What do you say?",
+          "options": [
+            "You are lucky.",
+            "Thanks for being so kind.",
+            "Kind is a house.",
+            "Help is a gift."
+          ],
+          "answer": 1,
+          "evidence": "Thanks for being so kind.",
+          "explain_vi": "Cảm ơn bằng \"Thanks for being so kind.\""
+        }
+      ],
+      "vocab": [
+        {
+          "word": "neighbor",
+          "vi": "hàng xóm"
+        },
+        {
+          "word": "apartment",
+          "vi": "căn hộ"
+        },
+        {
+          "word": "package",
+          "vi": "gói hàng"
+        },
+        {
+          "word": "quiet",
+          "vi": "yên tĩnh"
+        },
+        {
+          "word": "friendly",
+          "vi": "thân thiện"
+        },
+        {
+          "word": "gift",
+          "vi": "quà"
+        },
+        {
+          "word": "afternoon",
+          "vi": "buổi chiều"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A noisy night",
+      "title_vi": "Ồn ào buổi tối và lời xin lỗi",
+      "kind": "dialogue",
+      "speakers": [
+        "Mr. Park",
+        "Lan"
+      ],
+      "sentences": [
+        {
+          "text": "Hello, Mr. Park. I'm sorry to come at this hour.",
+          "vi": "Chào ông Park. Xin lỗi vì đến vào giờ này.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Oh, hello, Lan. Is something wrong?",
+          "vi": "Ồ, chào Lan. Có chuyện gì sao?",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "Well, I can hear a little music from your room.",
+          "vi": "À, tôi nghe có tiếng nhạc từ phòng ông.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Oh no, is it too loud for you at this late hour? I'm really sorry.",
+          "vi": "Ôi không, có to quá không? Tôi thật sự xin lỗi.",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "The music is a little loud. I have to get up early tomorrow.",
+          "vi": "Nhạc hơi to một chút. Mai tôi phải dậy sớm.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "I didn't know. I had a small party with some friends from work tonight.",
+          "vi": "Tôi không biết. Tối nay tôi có tiệc nhỏ với bạn.",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "I understand. Could you turn it down, please?",
+          "vi": "Tôi hiểu. Ông vặn nhỏ xuống giúp tôi được không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. We will finish the party and go home in thirty minutes.",
+          "vi": "Tất nhiên. Chúng tôi sẽ xong trong ba mươi phút.",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "Thank you. That's very kind of you.",
+          "vi": "Cảm ơn ông. Ông thật tốt.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "No, it's my fault. I should have told you about the party.",
+          "vi": "Không, là lỗi của tôi. Lẽ ra tôi phải báo bạn về buổi tiệc.",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "No problem at all. Everyone makes small mistakes, even me, sometimes.",
+          "vi": "Không sao đâu. Ai cũng có lỗi nhỏ.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Next time I'll tell you before. Would you like to join us?",
+          "vi": "Lần sau tôi sẽ báo trước. Bạn có muốn tham gia không?",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "Thank you, but I'm very tired tonight. Maybe next time!",
+          "vi": "Cảm ơn ông, nhưng tối nay tôi rất mệt. Có lẽ lần sau!",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Sure. Sleep well, Lan, and sorry again for the noise tonight.",
+          "vi": "Chắc chắn. Ngủ ngon nhé Lan, và xin lỗi lần nữa.",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "Good night, Mr. Park. See you in the morning.",
+          "vi": "Chúc ông ngủ ngon. Sáng mai gặp ông.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Good night. I'll bring you some cake tomorrow.",
+          "vi": "Chúc ngủ ngon. Mai tôi mang cho bạn ít bánh.",
+          "speaker": "Mr. Park"
+        },
+        {
+          "text": "That would be lovely. Thank you for understanding.",
+          "vi": "Vậy thì tuyệt. Cảm ơn ông đã thông cảm.",
+          "speaker": "Lan"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why is Lan at Mr. Park's door?",
+          "options": [
+            "She wants cake",
+            "She lost her key",
+            "The music is too loud",
+            "She wants to move"
+          ],
+          "answer": 2,
+          "evidence": "I can hear a little music from your room",
+          "explain_vi": "Lan đến để góp ý nhạc to."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a neighbor to lower the music. What do you say?",
+          "options": [
+            "Turn it off or I will leave.",
+            "Down is a song.",
+            "Music is my head.",
+            "Could you turn it down, please?"
+          ],
+          "answer": 3,
+          "evidence": "Could you turn it down, please?",
+          "explain_vi": "Nhờ \"turn it down\" = vặn nhỏ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why was the music loud?",
+          "options": [
+            "He had a party with friends",
+            "He was alone",
+            "He lost his phone",
+            "His room was broken"
+          ],
+          "answer": 0,
+          "evidence": "a small party with some friends",
+          "explain_vi": "Ông Park có tiệc nhỏ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Mr. Park says sorry. What is a good answer?",
+          "options": [
+            "Yes, it's your fault.",
+            "No problem at all. Everyone makes small mistakes.",
+            "I don't care.",
+            "Never do it again."
+          ],
+          "answer": 1,
+          "evidence": "No problem at all.",
+          "explain_vi": "Đáp nhẹ nhàng để giữ quan hệ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Mr. Park invites you, but you are tired. What do you say?",
+          "options": [
+            "No, party is bad.",
+            "Tired is a party.",
+            "Thank you, but I'm very tired tonight. Maybe next time!",
+            "I hate music."
+          ],
+          "answer": 2,
+          "evidence": "Thank you, but I'm very tired tonight.",
+          "explain_vi": "Từ chối lịch sự + hẹn lần sau."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What will Mr. Park bring tomorrow?",
+          "options": [
+            "A new radio",
+            "Flowers",
+            "A package",
+            "Some cake"
+          ],
+          "answer": 3,
+          "evidence": "I'll bring you some cake tomorrow.",
+          "explain_vi": "Nghe: some cake."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "music",
+          "vi": "nhạc"
+        },
+        {
+          "word": "loud",
+          "vi": "to, ồn"
+        },
+        {
+          "word": "turn it down",
+          "vi": "vặn nhỏ"
+        },
+        {
+          "word": "party",
+          "vi": "tiệc"
+        },
+        {
+          "word": "fault",
+          "vi": "lỗi"
+        },
+        {
+          "word": "mistake",
+          "vi": "lỗi nhỏ"
+        },
+        {
+          "word": "tired",
+          "vi": "mệt"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Meeting a neighbor in the hall",
+      "title_vi": "Nhập vai: gặp hàng xóm ở hành lang",
+      "kind": "roleplay",
+      "speakers": [
+        "Neighbor",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Neighbor",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Introduce yourself and say where you live.",
+            "hint_vi": "Giới thiệu và nói nhà ở đâu. Gợi ý: I just moved in …"
+          },
+          {
+            "line": 3,
+            "hint": "Say your name and ask theirs.",
+            "hint_vi": "Nói tên và hỏi tên. Gợi ý: Nice to meet you …"
+          },
+          {
+            "line": 5,
+            "hint": "Say it is quiet and ask about the elevator.",
+            "hint_vi": "Nói yên tĩnh và hỏi thang máy. Gợi ý: Is the elevator …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask where to put the trash.",
+            "hint_vi": "Hỏi chỗ bỏ rác. Gợi ý: Where do I put …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask the neighbor to keep a package.",
+            "hint_vi": "Nhờ giữ gói hàng. Gợi ý: Could you keep …?"
+          },
+          {
+            "line": 11,
+            "hint": "Say when you will pick it up.",
+            "hint_vi": "Nói giờ lấy. Gợi ý: I'll pick it up …"
+          },
+          {
+            "line": 13,
+            "hint": "Promise to keep quiet and invite feedback.",
+            "hint_vi": "Hứa giữ yên tĩnh. Gợi ý: Please tell me if …"
+          },
+          {
+            "line": 15,
+            "hint": "Say you will be careful.",
+            "hint_vi": "Nói sẽ cẩn thận. Gợi ý: Everyone needs …"
+          },
+          {
+            "line": 17,
+            "hint": "Accept the invitation warmly.",
+            "hint_vi": "Nhận lời ấm áp. Gợi ý: I'd love to …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Oh, hello! I haven't seen you before.",
+          "vi": "Ồ, chào bạn! Tôi chưa gặp bạn bao giờ.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Hi! I just moved in. I live in apartment five.",
+          "vi": "Chào! Tôi vừa dọn đến. Tôi ở căn hộ số năm.",
+          "speaker": "You"
+        },
+        {
+          "text": "Welcome! I'm in apartment six, right next to you.",
+          "vi": "Chào mừng! Tôi ở căn hộ sáu, ngay cạnh bạn.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Nice to meet you! My name is Hung. What's your name?",
+          "vi": "Rất vui được gặp bạn! Tên tôi là Hùng. Còn bạn tên gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "I'm Sam. Do you like the building so far?",
+          "vi": "Tôi là Sam. Bạn thấy toà nhà này thế nào?",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Yes, it's very quiet. Is the elevator always so slow?",
+          "vi": "Vâng, rất yên tĩnh. Thang máy lúc nào cũng chậm vậy à?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sometimes, yes. Use the stairs if you are in a hurry.",
+          "vi": "Đôi khi vậy. Nếu vội thì đi cầu thang bộ.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Good tip, thanks. Sorry to bother you, but where do I put the trash?",
+          "vi": "Mẹo hay, cảm ơn. Xin lỗi làm phiền, nhưng tôi bỏ rác ở đâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "There is a big bin behind the building. Pick-up is on Monday.",
+          "vi": "Có thùng lớn phía sau toà nhà. Xe lấy rác vào thứ hai.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Thank you. Could you keep a package for me tomorrow?",
+          "vi": "Cảm ơn bạn. Ngày mai bạn giữ giúp tôi gói hàng được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure, I work from home. Just knock on my door.",
+          "vi": "Được, tôi làm việc ở nhà. Bạn gõ cửa nhà tôi là được.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Great. I'll pick it up after work, around seven.",
+          "vi": "Tốt. Tôi sẽ qua lấy sau giờ làm, khoảng bảy giờ.",
+          "speaker": "You"
+        },
+        {
+          "text": "Seven is fine. By the way, do you play music at night?",
+          "vi": "Bảy giờ được. À này, bạn có mở nhạc buổi tối không?",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Not really. I'll keep it quiet. Please tell me if it's loud.",
+          "vi": "Không hẳn. Tôi sẽ giữ yên tĩnh. Nếu ồn bạn cứ báo tôi.",
+          "speaker": "You"
+        },
+        {
+          "text": "That's very kind. Some people play music until midnight.",
+          "vi": "Bạn thật tốt. Có người mở nhạc đến nửa đêm.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "I understand. Everyone needs sleep, so I will be careful.",
+          "vi": "Tôi hiểu. Ai cũng cần ngủ, nên tôi sẽ cẩn thận.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thanks, Hung. Come for tea this weekend if you like.",
+          "vi": "Cảm ơn Hùng. Cuối tuần này sang uống trà nếu bạn thích.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "I'd love to! Thanks for being so kind, Sam.",
+          "vi": "Tôi rất muốn! Cảm ơn bạn đã tốt bụng, Sam.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You just moved to apartment five. What do you say to your neighbor?",
+          "options": [
+            "I just moved in. I live in apartment five.",
+            "I just moved out of five.",
+            "Five is my neighbor.",
+            "I am an apartment."
+          ],
+          "answer": 0,
+          "evidence": "I just moved in. I live in apartment five.",
+          "explain_vi": "Giới thiệu mình + số căn hộ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You don't know where to put trash. What do you ask?",
+          "options": [
+            "Why is trash a bin?",
+            "Where do I put the trash?",
+            "Trash is my name.",
+            "Who is the trash?"
+          ],
+          "answer": 1,
+          "evidence": "where do I put the trash",
+          "explain_vi": "Hỏi chỗ bằng \"Where do I put …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When does the trash truck come?",
+          "options": [
+            "Every day",
+            "On Friday",
+            "On Monday",
+            "Never"
+          ],
+          "answer": 2,
+          "evidence": "Pick-up is on Monday.",
+          "explain_vi": "Nghe ngày: Monday."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why can Sam keep your package?",
+          "options": [
+            "He is on holiday",
+            "He has no door",
+            "He is a mailman",
+            "He works from home"
+          ],
+          "answer": 3,
+          "evidence": "I work from home",
+          "explain_vi": "Sam làm việc ở nhà."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You play music sometimes. What polite promise do you make?",
+          "options": [
+            "Please tell me if it's loud.",
+            "Don't tell me anything.",
+            "Music is my life.",
+            "I never listen to you."
+          ],
+          "answer": 0,
+          "evidence": "Please tell me if it's loud.",
+          "explain_vi": "Mời hàng xóm góp ý thoải mái."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Sam invites you for tea. What do you say?",
+          "options": [
+            "No, thanks. Tea is bad.",
+            "I'd love to! Thanks for being so kind, Sam.",
+            "Tea is a friend.",
+            "Maybe never."
+          ],
+          "answer": 1,
+          "evidence": "I'd love to! Thanks for being so kind, Sam.",
+          "explain_vi": "Nhận lời ấm áp, kèm cảm ơn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "elevator",
+          "vi": "thang máy"
+        },
+        {
+          "word": "stairs",
+          "vi": "cầu thang bộ"
+        },
+        {
+          "word": "trash",
+          "vi": "rác"
+        },
+        {
+          "word": "bin",
+          "vi": "thùng rác"
+        },
+        {
+          "word": "knock",
+          "vi": "gõ cửa"
+        },
+        {
+          "word": "midnight",
+          "vi": "nửa đêm"
+        },
+        {
+          "word": "careful",
+          "vi": "cẩn thận"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about your neighbors.",
+        "q_vi": "Kể cho bạn nghe về hàng xóm của bạn.",
+        "sample": "My neighbors are very friendly. The old lady next door keeps my packages when I'm out. We say hello in the hall every morning. Once the music was loud, and I asked politely, so it was fine.",
+        "sample_vi": "Hàng xóm của tôi rất thân thiện. Bà cụ bên cạnh giữ giúp gói hàng khi tôi đi vắng. Sáng nào chúng tôi cũng chào nhau ở hành lang. Có lần nhạc to, tôi nhờ lịch sự thì ổn."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hi, I'm your new neighbor.",
+      "vi": "Chào, tôi là hàng xóm mới."
+    },
+    {
+      "text": "I live in the apartment next door.",
+      "vi": "Tôi sống ở căn hộ bên cạnh."
+    },
+    {
+      "text": "Nice to meet you!",
+      "vi": "Rất vui được gặp bạn!"
+    },
+    {
+      "text": "Could you keep a package for me?",
+      "vi": "Bạn giữ giúp tôi một gói hàng được không?"
+    },
+    {
+      "text": "I'll pick it up this evening.",
+      "vi": "Tối nay tôi sẽ qua lấy."
+    },
+    {
+      "text": "Sorry to bother you.",
+      "vi": "Xin lỗi đã làm phiền bạn."
+    },
+    {
+      "text": "The music is a little loud.",
+      "vi": "Nhạc hơi to một chút."
+    },
+    {
+      "text": "Could you turn it down, please?",
+      "vi": "Bạn vặn nhỏ xuống giúp tôi được không?"
+    },
+    {
+      "text": "No problem at all.",
+      "vi": "Không sao đâu."
+    },
+    {
+      "text": "Thanks for being so kind.",
+      "vi": "Cảm ơn bạn đã tốt bụng."
+    },
+    {
+      "text": "Hello! Are you moving in today?",
+      "vi": "Chào bạn! Hôm nay bạn dọn đến à?"
+    },
+    {
+      "text": "Hi, I'm your new neighbor. My name is Anh.",
+      "vi": "Chào, tôi là hàng xóm mới. Tên tôi là Anh."
+    },
+    {
+      "text": "Nice to meet you, Anh. I'm Mrs. Lee, from number twelve.",
+      "vi": "Rất vui được gặp bạn, Anh. Tôi là bà Lee, ở số mười hai."
+    },
+    {
+      "text": "I live in the apartment next door. It's very quiet here.",
+      "vi": "Tôi sống ở căn hộ bên cạnh. Ở đây rất yên tĩnh."
+    },
+    {
+      "text": "Yes, it is. Everyone here is friendly. Do you need any help?",
+      "vi": "Vâng. Ai ở đây cũng thân thiện. Bạn cần giúp gì không?"
+    },
+    {
+      "text": "Sorry to bother you, but I will be out all day tomorrow.",
+      "vi": "Xin lỗi làm phiền, nhưng ngày mai tôi đi cả ngày."
+    },
+    {
+      "text": "No problem at all. What can I do for you?",
+      "vi": "Không sao đâu. Tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Could you keep a package for me? It will come in the afternoon.",
+      "vi": "Bạn giữ giúp tôi một gói hàng được không? Nó sẽ đến buổi chiều."
+    },
+    {
+      "text": "Of course. I'm at home every afternoon, so it's easy.",
+      "vi": "Tất nhiên. Chiều nào tôi cũng ở nhà, nên dễ thôi."
+    },
+    {
+      "text": "Thank you so much. I'll pick it up this evening.",
+      "vi": "Cảm ơn bà nhiều. Tối nay tôi sẽ qua lấy."
+    },
+    {
+      "text": "Come any time before nine. I go to bed early.",
+      "vi": "Bạn qua lúc nào trước chín giờ cũng được. Tôi ngủ sớm."
+    },
+    {
+      "text": "Thanks for being so kind. Here is a little gift for you.",
+      "vi": "Cảm ơn bà tốt bụng. Đây là món quà nhỏ cho bà."
+    },
+    {
+      "text": "Hello, Mr. Park. I'm sorry to come at this hour.",
+      "vi": "Chào ông Park. Xin lỗi vì đến vào giờ này."
+    },
+    {
+      "text": "Oh, hello, Lan. Is something wrong?",
+      "vi": "Ồ, chào Lan. Có chuyện gì sao?"
+    },
+    {
+      "text": "Well, I can hear a little music from your room.",
+      "vi": "À, tôi nghe có tiếng nhạc từ phòng ông."
+    },
+    {
+      "text": "Oh no, is it too loud for you at this late hour? I'm really sorry.",
+      "vi": "Ôi không, có to quá không? Tôi thật sự xin lỗi."
+    },
+    {
+      "text": "The music is a little loud. I have to get up early tomorrow.",
+      "vi": "Nhạc hơi to một chút. Mai tôi phải dậy sớm."
+    },
+    {
+      "text": "I didn't know. I had a small party with some friends from work tonight.",
+      "vi": "Tôi không biết. Tối nay tôi có tiệc nhỏ với bạn."
+    },
+    {
+      "text": "I understand. Could you turn it down, please?",
+      "vi": "Tôi hiểu. Ông vặn nhỏ xuống giúp tôi được không?"
+    },
+    {
+      "text": "Of course. We will finish the party and go home in thirty minutes.",
+      "vi": "Tất nhiên. Chúng tôi sẽ xong trong ba mươi phút."
+    },
+    {
+      "text": "Thank you. That's very kind of you.",
+      "vi": "Cảm ơn ông. Ông thật tốt."
+    },
+    {
+      "text": "No, it's my fault. I should have told you about the party.",
+      "vi": "Không, là lỗi của tôi. Lẽ ra tôi phải báo bạn về buổi tiệc."
+    },
+    {
+      "text": "No problem at all. Everyone makes small mistakes, even me, sometimes.",
+      "vi": "Không sao đâu. Ai cũng có lỗi nhỏ."
+    },
+    {
+      "text": "Next time I'll tell you before. Would you like to join us?",
+      "vi": "Lần sau tôi sẽ báo trước. Bạn có muốn tham gia không?"
+    },
+    {
+      "text": "Thank you, but I'm very tired tonight. Maybe next time!",
+      "vi": "Cảm ơn ông, nhưng tối nay tôi rất mệt. Có lẽ lần sau!"
+    },
+    {
+      "text": "Sure. Sleep well, Lan, and sorry again for the noise tonight.",
+      "vi": "Chắc chắn. Ngủ ngon nhé Lan, và xin lỗi lần nữa."
+    },
+    {
+      "text": "Good night, Mr. Park. See you in the morning.",
+      "vi": "Chúc ông ngủ ngon. Sáng mai gặp ông."
+    },
+    {
+      "text": "Good night. I'll bring you some cake tomorrow.",
+      "vi": "Chúc ngủ ngon. Mai tôi mang cho bạn ít bánh."
+    },
+    {
+      "text": "That would be lovely. Thank you for understanding.",
+      "vi": "Vậy thì tuyệt. Cảm ơn ông đã thông cảm."
+    },
+    {
+      "text": "Oh, hello! I haven't seen you before.",
+      "vi": "Ồ, chào bạn! Tôi chưa gặp bạn bao giờ."
+    },
+    {
+      "text": "Hi! I just moved in. I live in apartment five.",
+      "vi": "Chào! Tôi vừa dọn đến. Tôi ở căn hộ số năm."
+    },
+    {
+      "text": "Welcome! I'm in apartment six, right next to you.",
+      "vi": "Chào mừng! Tôi ở căn hộ sáu, ngay cạnh bạn."
+    },
+    {
+      "text": "Nice to meet you! My name is Hung. What's your name?",
+      "vi": "Rất vui được gặp bạn! Tên tôi là Hùng. Còn bạn tên gì?"
+    },
+    {
+      "text": "I'm Sam. Do you like the building so far?",
+      "vi": "Tôi là Sam. Bạn thấy toà nhà này thế nào?"
+    },
+    {
+      "text": "Yes, it's very quiet. Is the elevator always so slow?",
+      "vi": "Vâng, rất yên tĩnh. Thang máy lúc nào cũng chậm vậy à?"
+    },
+    {
+      "text": "Sometimes, yes. Use the stairs if you are in a hurry.",
+      "vi": "Đôi khi vậy. Nếu vội thì đi cầu thang bộ."
+    },
+    {
+      "text": "Good tip, thanks. Sorry to bother you, but where do I put the trash?",
+      "vi": "Mẹo hay, cảm ơn. Xin lỗi làm phiền, nhưng tôi bỏ rác ở đâu?"
+    },
+    {
+      "text": "There is a big bin behind the building. Pick-up is on Monday.",
+      "vi": "Có thùng lớn phía sau toà nhà. Xe lấy rác vào thứ hai."
+    },
+    {
+      "text": "Thank you. Could you keep a package for me tomorrow?",
+      "vi": "Cảm ơn bạn. Ngày mai bạn giữ giúp tôi gói hàng được không?"
+    },
+    {
+      "text": "Sure, I work from home. Just knock on my door.",
+      "vi": "Được, tôi làm việc ở nhà. Bạn gõ cửa nhà tôi là được."
+    },
+    {
+      "text": "Great. I'll pick it up after work, around seven.",
+      "vi": "Tốt. Tôi sẽ qua lấy sau giờ làm, khoảng bảy giờ."
+    },
+    {
+      "text": "Seven is fine. By the way, do you play music at night?",
+      "vi": "Bảy giờ được. À này, bạn có mở nhạc buổi tối không?"
+    },
+    {
+      "text": "Not really. I'll keep it quiet. Please tell me if it's loud.",
+      "vi": "Không hẳn. Tôi sẽ giữ yên tĩnh. Nếu ồn bạn cứ báo tôi."
+    },
+    {
+      "text": "That's very kind. Some people play music until midnight.",
+      "vi": "Bạn thật tốt. Có người mở nhạc đến nửa đêm."
+    },
+    {
+      "text": "I understand. Everyone needs sleep, so I will be careful.",
+      "vi": "Tôi hiểu. Ai cũng cần ngủ, nên tôi sẽ cẩn thận."
+    },
+    {
+      "text": "Thanks, Hung. Come for tea this weekend if you like.",
+      "vi": "Cảm ơn Hùng. Cuối tuần này sang uống trà nếu bạn thích."
+    },
+    {
+      "text": "I'd love to! Thanks for being so kind, Sam.",
+      "vi": "Tôi rất muốn! Cảm ơn bạn đã tốt bụng, Sam."
+    }
+  ]
+}

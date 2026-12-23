@@ -1,0 +1,983 @@
+{
+  "title": "Apologizing and thanking",
+  "title_vi": "Xin lỗi và cảm ơn",
+  "group": "Quan hệ & xã giao",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Xin lỗi nhẹ và xin lỗi nặng",
+    "Đáp \"không sao\" tự nhiên",
+    "Cảm ơn bằng nhiều cách",
+    "Nhận và đáp lời cảm ơn"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for sorry and thanks",
+      "title_vi": "Mẫu câu xin lỗi và cảm ơn",
+      "kind": "phrases",
+      "speakers": [
+        "Ben",
+        "Mai"
+      ],
+      "phrases": [
+        {
+          "text": "Sorry about that!",
+          "vi": "Xin lỗi nhé!",
+          "use_vi": "Xin lỗi nhẹ khi lỡ va.",
+          "register": "casual"
+        },
+        {
+          "text": "Excuse me, I didn't see you.",
+          "vi": "Xin lỗi, tôi không thấy bạn.",
+          "use_vi": "Xin lỗi khi va người.",
+          "register": "polite"
+        },
+        {
+          "text": "I'm really sorry I'm late.",
+          "vi": "Tôi thật sự xin lỗi vì đến trễ.",
+          "use_vi": "Xin lỗi nặng hơn.",
+          "register": "polite"
+        },
+        {
+          "text": "It's my fault. I forgot.",
+          "vi": "Là lỗi của tôi. Tôi quên mất.",
+          "use_vi": "Nhận lỗi.",
+          "register": "neutral"
+        },
+        {
+          "text": "That's okay. Don't worry.",
+          "vi": "Không sao. Đừng lo.",
+          "use_vi": "Đáp lời xin lỗi.",
+          "register": "casual"
+        },
+        {
+          "text": "No worries at all.",
+          "vi": "Không sao hết.",
+          "use_vi": "Đáp thân mật.",
+          "register": "casual"
+        },
+        {
+          "text": "Thanks a lot!",
+          "vi": "Cảm ơn nhiều!",
+          "use_vi": "Cảm ơn thân mật.",
+          "register": "casual"
+        },
+        {
+          "text": "Thank you so much for your help.",
+          "vi": "Cảm ơn bạn rất nhiều vì đã giúp.",
+          "use_vi": "Cảm ơn trang trọng hơn.",
+          "register": "polite"
+        },
+        {
+          "text": "I really appreciate it.",
+          "vi": "Tôi rất biết ơn.",
+          "use_vi": "Cảm ơn chân thành.",
+          "register": "polite"
+        },
+        {
+          "text": "You're welcome. Anytime!",
+          "vi": "Không có gì. Lúc nào cũng được!",
+          "use_vi": "Đáp lời cảm ơn.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Oh, sorry about that! I didn't see you standing there at all.",
+          "vi": "Ồ, xin lỗi nhé! Tôi không thấy bạn đứng đó.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "That's okay. Don't worry. I'm fine.",
+          "vi": "Không sao. Đừng lo. Tôi ổn.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Are you sure? I think I stepped on your foot, and it looked painful.",
+          "vi": "Bạn chắc không? Hình như tôi giẫm lên chân bạn.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Yes, I'm sure. It didn't hurt at all.",
+          "vi": "Vâng, tôi chắc. Không đau chút nào.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Good. Let me carry your heavy bag for a while to make up for it.",
+          "vi": "Tốt. Để tôi xách túi giúp bạn để bù lại.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "No worries at all. But thank you, that is kind.",
+          "vi": "Không sao hết. Nhưng cảm ơn bạn, bạn thật tốt.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Where are you going? I can walk with you.",
+          "vi": "Bạn đi đâu? Tôi đi cùng được.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "To the bus stop. It's just around the corner.",
+          "vi": "Ra trạm xe buýt. Ngay góc đường thôi.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Okay. By the way, thanks for helping me last week.",
+          "vi": "Được. À này, cảm ơn bạn đã giúp tôi tuần trước.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Oh, that was nothing at all. You're welcome. Anytime!",
+          "vi": "Ồ, có gì đâu. Không có gì. Lúc nào cũng được!",
+          "speaker": "Mai"
+        },
+        {
+          "text": "No, I really appreciate it. You saved my day.",
+          "vi": "Không, tôi thật sự biết ơn. Bạn cứu tôi hôm đó.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Thank you so much for saying that. It makes me happy.",
+          "vi": "Cảm ơn bạn rất nhiều. Nghe vậy tôi vui lắm.",
+          "speaker": "Mai"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You bump into a person on the street. What do you say?",
+          "options": [
+            "Hey, you are in my way.",
+            "Excuse me, I didn't see you.",
+            "Bump is a person.",
+            "I see you. Go away."
+          ],
+          "answer": 1,
+          "evidence": "Excuse me, I didn't see you.",
+          "explain_vi": "Va nhẹ: xin lỗi ngắn gọn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend says sorry for a small mistake. What do you answer?",
+          "options": [
+            "I will never forgive you.",
+            "Sorry is a sound.",
+            "That's okay. Don't worry.",
+            "You must pay me."
+          ],
+          "answer": 2,
+          "evidence": "That's okay. Don't worry.",
+          "explain_vi": "Đáp nhẹ nhàng, ngắn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does Ben do to make up for it?",
+          "options": [
+            "He gives money",
+            "He goes home",
+            "He runs away",
+            "He offers to carry the bag"
+          ],
+          "answer": 3,
+          "evidence": "Let me carry your heavy bag",
+          "explain_vi": "\"Make up for\" = bù đắp."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where is Mai going?",
+          "options": [
+            "To the bus stop",
+            "To a party",
+            "To work",
+            "To the market"
+          ],
+          "answer": 0,
+          "evidence": "To the bus stop.",
+          "explain_vi": "Nghe nơi đến: bus stop."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence shows deep thanks?",
+          "options": [
+            "It's nothing, bye.",
+            "I really appreciate it.",
+            "Fine, thanks.",
+            "Whatever."
+          ],
+          "answer": 1,
+          "evidence": "I really appreciate it.",
+          "explain_vi": "\"Appreciate\" = biết ơn sâu."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Someone says thank you for your help. What do you say?",
+          "options": [
+            "You are a welcome.",
+            "Help is mine.",
+            "You're welcome. Anytime!",
+            "No, don't thank me."
+          ],
+          "answer": 2,
+          "evidence": "You're welcome. Anytime!",
+          "explain_vi": "Đáp lời cảm ơn thân thiện."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sorry",
+          "vi": "xin lỗi"
+        },
+        {
+          "word": "fault",
+          "vi": "lỗi"
+        },
+        {
+          "word": "worry",
+          "vi": "lo lắng"
+        },
+        {
+          "word": "appreciate",
+          "vi": "biết ơn"
+        },
+        {
+          "word": "foot",
+          "vi": "bàn chân"
+        },
+        {
+          "word": "anytime",
+          "vi": "bất cứ lúc nào"
+        },
+        {
+          "word": "kind",
+          "vi": "tốt bụng"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A serious apology",
+      "title_vi": "Xin lỗi nặng vì làm hỏng đồ",
+      "kind": "dialogue",
+      "speakers": [
+        "Tom",
+        "Linh"
+      ],
+      "sentences": [
+        {
+          "text": "Linh, I have something to tell you. Do you have a minute?",
+          "vi": "Linh, tôi có chuyện muốn nói. Bạn có rảnh một phút không?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Sure, Tom. What happened? You look a little worried today.",
+          "vi": "Được, Tom. Chuyện gì vậy? Trông bạn lo lắm.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "I'm really sorry. I broke your favorite cup this morning.",
+          "vi": "Tôi thật sự xin lỗi. Sáng nay tôi làm vỡ cái ly bạn thích.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Oh no. That was a gift from my grandmother.",
+          "vi": "Ôi không. Đó là quà của bà tôi.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "I know. It's my fault. I was in a hurry and I dropped it.",
+          "vi": "Tôi biết. Là lỗi của tôi. Tôi vội và làm rơi.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I'm a little sad about it, but accidents happen to everyone.",
+          "vi": "Tôi hơi buồn, nhưng ai cũng có lúc lỡ tay.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Please let me buy a new one. I feel terrible about it.",
+          "vi": "Để tôi mua cái mới nhé. Tôi thấy rất áy náy.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "You don't have to. It's not the cup, it's the memory.",
+          "vi": "Không cần đâu. Quan trọng là kỷ niệm, không phải cái ly.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "I understand. I promise to be more careful in the future.",
+          "vi": "Tôi hiểu. Tôi hứa sẽ cẩn thận hơn trong tương lai.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Thank you for telling me honestly. I appreciate that.",
+          "vi": "Cảm ơn bạn đã nói thật. Tôi trân trọng điều đó.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Can I make it up to you with dinner tonight?",
+          "vi": "Tôi mời bạn bữa tối nay để bù lại được không?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "That sounds nice. But I'll choose the restaurant!",
+          "vi": "Nghe hay đó. Nhưng tôi chọn nhà hàng nhé!",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Deal! And again, I'm so sorry about the cup.",
+          "vi": "Chốt! Và một lần nữa, tôi rất xin lỗi về cái ly.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "It's okay now. Let's forget about it and have fun.",
+          "vi": "Giờ ổn rồi. Quên chuyện đó đi và vui vẻ nhé.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Thank you for being so understanding, Linh.",
+          "vi": "Cảm ơn bạn đã thông cảm, Linh.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "That's what friends are for. See you at seven!",
+          "vi": "Bạn bè là để vậy mà. Bảy giờ gặp nhé!",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Seven it is. I'll bring a small gift for you too.",
+          "vi": "Bảy giờ nhé. Tôi cũng sẽ mang một món quà nhỏ.",
+          "speaker": "Tom"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did Tom do?",
+          "options": [
+            "He lost her phone",
+            "He forgot her birthday",
+            "He took her bag",
+            "He broke her cup"
+          ],
+          "answer": 3,
+          "evidence": "I broke your favorite cup this morning.",
+          "explain_vi": "Tom làm vỡ ly."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why is the cup special?",
+          "options": [
+            "It was a gift from her grandmother",
+            "It was very expensive",
+            "It was new",
+            "It was from a shop"
+          ],
+          "answer": 0,
+          "evidence": "a gift from my grandmother",
+          "explain_vi": "Ly là quà của bà."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You broke something of a friend. What do you say?",
+          "options": [
+            "It was already broken.",
+            "I'm really sorry. It's my fault.",
+            "Cups are weak.",
+            "Not my problem."
+          ],
+          "answer": 1,
+          "evidence": "I'm really sorry.",
+          "explain_vi": "Xin lỗi nặng và nhận lỗi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to fix the situation. What do you offer?",
+          "options": [
+            "Please forget your cup.",
+            "I will buy my own cup.",
+            "Please let me buy a new one.",
+            "Cups are free."
+          ],
+          "answer": 2,
+          "evidence": "Please let me buy a new one.",
+          "explain_vi": "Đề nghị bù đắp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Linh accepts the apology. Which sentence is kind?",
+          "options": [
+            "You are a careless person.",
+            "I'll never trust you.",
+            "Pay me now.",
+            "Thank you for telling me honestly."
+          ],
+          "answer": 3,
+          "evidence": "Thank you for telling me honestly.",
+          "explain_vi": "Cảm ơn sự trung thực."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Tom thanks Linh for understanding. What does she say?",
+          "options": [
+            "That's what friends are for.",
+            "I did it for money.",
+            "Understanding is my job.",
+            "Don't thank me, bad friend."
+          ],
+          "answer": 0,
+          "evidence": "That's what friends are for.",
+          "explain_vi": "Đáp ấm áp giữa bạn bè."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "broke",
+          "vi": "làm vỡ"
+        },
+        {
+          "word": "cup",
+          "vi": "cái ly"
+        },
+        {
+          "word": "accident",
+          "vi": "chuyện lỡ tay"
+        },
+        {
+          "word": "terrible",
+          "vi": "tệ, áy náy"
+        },
+        {
+          "word": "promise",
+          "vi": "hứa"
+        },
+        {
+          "word": "honestly",
+          "vi": "trung thực"
+        },
+        {
+          "word": "memory",
+          "vi": "kỷ niệm"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Late for a meeting",
+      "title_vi": "Nhập vai: trễ hẹn và cảm ơn",
+      "kind": "roleplay",
+      "speakers": [
+        "Friend",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Friend",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Apologize and give a reason.",
+            "hint_vi": "Xin lỗi và nêu lý do. Gợi ý: I'm really sorry …"
+          },
+          {
+            "line": 3,
+            "hint": "Admit your fault.",
+            "hint_vi": "Nhận lỗi. Gợi ý: I should have …"
+          },
+          {
+            "line": 5,
+            "hint": "Offer to pay to make up.",
+            "hint_vi": "Đề nghị trả tiền. Gợi ý: Let me pay …"
+          },
+          {
+            "line": 7,
+            "hint": "Thank your friend for last week.",
+            "hint_vi": "Cảm ơn chuyện tuần trước. Gợi ý: Thank you for helping …"
+          },
+          {
+            "line": 9,
+            "hint": "Say you really appreciate it.",
+            "hint_vi": "Nói biết ơn. Gợi ý: I really appreciate …"
+          },
+          {
+            "line": 11,
+            "hint": "Promise to help next time.",
+            "hint_vi": "Hứa giúp lần sau. Gợi ý: Anytime …"
+          },
+          {
+            "line": 13,
+            "hint": "Agree to help on the date.",
+            "hint_vi": "Nhận lời. Gợi ý: Just tell me …"
+          },
+          {
+            "line": 15,
+            "hint": "Thank the friend for understanding.",
+            "hint_vi": "Cảm ơn sự thông cảm. Gợi ý: Thanks for not …"
+          },
+          {
+            "line": 17,
+            "hint": "Start telling about your day.",
+            "hint_vi": "Bắt đầu kể. Gợi ý: Well, it was …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hi! I was waiting for you. It's already half past six.",
+          "vi": "Chào! Tôi đang đợi bạn. Đã sáu giờ rưỡi rồi.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I'm really sorry I'm late. The bus was very slow.",
+          "vi": "Tôi thật sự xin lỗi vì đến trễ. Xe buýt chạy rất chậm.",
+          "speaker": "You"
+        },
+        {
+          "text": "It's okay. I was just a little worried.",
+          "vi": "Không sao. Tôi chỉ hơi lo.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I should have called you. It's my fault.",
+          "vi": "Lẽ ra tôi nên gọi bạn. Là lỗi của tôi.",
+          "speaker": "You"
+        },
+        {
+          "text": "Don't worry about it. Let's order something to drink.",
+          "vi": "Đừng lo chuyện đó. Mình gọi gì uống đi.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Thanks for waiting. Let me pay for the drinks today.",
+          "vi": "Cảm ơn bạn đã chờ. Hôm nay để tôi trả tiền nước.",
+          "speaker": "You"
+        },
+        {
+          "text": "That's kind of you. I'd like an iced tea, please.",
+          "vi": "Bạn tốt quá. Cho tôi một ly trà đá nhé.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Sure. By the way, thank you for helping me move last week.",
+          "vi": "Được. À này, cảm ơn bạn đã giúp tôi dọn nhà tuần trước.",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh, that was nothing. I was happy to help.",
+          "vi": "Ồ, có gì đâu. Tôi vui khi được giúp.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "No, I really appreciate it. I couldn't carry the heavy boxes alone.",
+          "vi": "Không, tôi thật sự biết ơn. Một mình tôi không xách nổi hộp nặng.",
+          "speaker": "You"
+        },
+        {
+          "text": "You're welcome. You can help me next time!",
+          "vi": "Không có gì. Lần sau bạn giúp tôi nhé!",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Of course, anytime. Just tell me when.",
+          "vi": "Tất nhiên, lúc nào cũng được. Cứ báo tôi khi nào.",
+          "speaker": "You"
+        },
+        {
+          "text": "Actually, I move next month. Can you come?",
+          "vi": "Thật ra tháng sau tôi dọn nhà. Bạn đến được không?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Of course! Just tell me the date, and I will be there.",
+          "vi": "Tất nhiên! Cứ cho tôi biết ngày, tôi sẽ đến.",
+          "speaker": "You"
+        },
+        {
+          "text": "Great, thank you so much. You're a good friend.",
+          "vi": "Tuyệt, cảm ơn bạn nhiều. Bạn là người bạn tốt.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "So are you. Thanks for not being angry at me.",
+          "vi": "Bạn cũng vậy. Cảm ơn bạn không giận tôi.",
+          "speaker": "You"
+        },
+        {
+          "text": "Never. Now, tell me about your day!",
+          "vi": "Không bao giờ. Giờ kể tôi nghe ngày của bạn đi!",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Well, it was long, but now it's getting better!",
+          "vi": "À, hôm nay dài, nhưng giờ tốt hơn rồi!",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are late for a meeting. What do you say?",
+          "options": [
+            "The bus is my fault.",
+            "I'm really sorry I'm late. The bus was very slow.",
+            "Late is a bus.",
+            "I am early, sorry."
+          ],
+          "answer": 1,
+          "evidence": "I'm really sorry I'm late.",
+          "explain_vi": "Xin lỗi và nói lý do ngắn gọn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to admit you are wrong. What do you say?",
+          "options": [
+            "It's your fault.",
+            "It's a fault.",
+            "It's my fault.",
+            "It's nobody."
+          ],
+          "answer": 2,
+          "evidence": "It's my fault.",
+          "explain_vi": "Nhận lỗi bằng \"It's my fault.\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does Ben offer to pay for?",
+          "options": [
+            "The bus",
+            "Dinner",
+            "The tickets",
+            "The drinks"
+          ],
+          "answer": 3,
+          "evidence": "Let me pay for the drinks today.",
+          "explain_vi": "Nghe: pay for the drinks."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did the friend do last week?",
+          "options": [
+            "Helped you move",
+            "Cooked dinner",
+            "Gave you a gift",
+            "Lent you money"
+          ],
+          "answer": 0,
+          "evidence": "thank you for helping me move last week",
+          "explain_vi": "Bạn giúp dọn nhà tuần trước."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Your friend says it was nothing. How do you answer?",
+          "options": [
+            "Yes, it was nothing.",
+            "No, I really appreciate it.",
+            "Nothing is a thing.",
+            "Don't talk about it."
+          ],
+          "answer": 1,
+          "evidence": "No, I really appreciate it.",
+          "explain_vi": "Nhấn mạnh sự biết ơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the friend for not being angry?",
+          "options": [
+            "You should be angry.",
+            "Anger is a bus.",
+            "Thanks for not being angry at me.",
+            "I'm angry too."
+          ],
+          "answer": 2,
+          "evidence": "Thanks for not being angry at me.",
+          "explain_vi": "Cảm ơn sự thông cảm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "late",
+          "vi": "trễ"
+        },
+        {
+          "word": "bus",
+          "vi": "xe buýt"
+        },
+        {
+          "word": "worried",
+          "vi": "lo lắng"
+        },
+        {
+          "word": "order",
+          "vi": "gọi món"
+        },
+        {
+          "word": "heavy",
+          "vi": "nặng"
+        },
+        {
+          "word": "carry",
+          "vi": "xách, mang"
+        },
+        {
+          "word": "angry",
+          "vi": "giận"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about a time you said sorry or thank you.",
+        "q_vi": "Kể cho bạn nghe một lần bạn xin lỗi hoặc cảm ơn ai đó.",
+        "sample": "Last week I was late for lunch with my friend. I said I was really sorry and I paid for the drinks. She said it was okay. I also thanked her for helping me move, and she said anytime.",
+        "sample_vi": "Tuần trước tôi đến trễ bữa trưa với bạn. Tôi nói thật sự xin lỗi và trả tiền nước. Bạn nói không sao. Tôi cũng cảm ơn bạn đã giúp tôi dọn nhà, và bạn nói lúc nào cũng được."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Sorry about that!",
+      "vi": "Xin lỗi nhé!"
+    },
+    {
+      "text": "Excuse me, I didn't see you.",
+      "vi": "Xin lỗi, tôi không thấy bạn."
+    },
+    {
+      "text": "I'm really sorry I'm late.",
+      "vi": "Tôi thật sự xin lỗi vì đến trễ."
+    },
+    {
+      "text": "It's my fault. I forgot.",
+      "vi": "Là lỗi của tôi. Tôi quên mất."
+    },
+    {
+      "text": "That's okay. Don't worry.",
+      "vi": "Không sao. Đừng lo."
+    },
+    {
+      "text": "No worries at all.",
+      "vi": "Không sao hết."
+    },
+    {
+      "text": "Thanks a lot!",
+      "vi": "Cảm ơn nhiều!"
+    },
+    {
+      "text": "Thank you so much for your help.",
+      "vi": "Cảm ơn bạn rất nhiều vì đã giúp."
+    },
+    {
+      "text": "I really appreciate it.",
+      "vi": "Tôi rất biết ơn."
+    },
+    {
+      "text": "You're welcome. Anytime!",
+      "vi": "Không có gì. Lúc nào cũng được!"
+    },
+    {
+      "text": "Oh, sorry about that! I didn't see you standing there at all.",
+      "vi": "Ồ, xin lỗi nhé! Tôi không thấy bạn đứng đó."
+    },
+    {
+      "text": "That's okay. Don't worry. I'm fine.",
+      "vi": "Không sao. Đừng lo. Tôi ổn."
+    },
+    {
+      "text": "Are you sure? I think I stepped on your foot, and it looked painful.",
+      "vi": "Bạn chắc không? Hình như tôi giẫm lên chân bạn."
+    },
+    {
+      "text": "Yes, I'm sure. It didn't hurt at all.",
+      "vi": "Vâng, tôi chắc. Không đau chút nào."
+    },
+    {
+      "text": "Good. Let me carry your heavy bag for a while to make up for it.",
+      "vi": "Tốt. Để tôi xách túi giúp bạn để bù lại."
+    },
+    {
+      "text": "No worries at all. But thank you, that is kind.",
+      "vi": "Không sao hết. Nhưng cảm ơn bạn, bạn thật tốt."
+    },
+    {
+      "text": "Where are you going? I can walk with you.",
+      "vi": "Bạn đi đâu? Tôi đi cùng được."
+    },
+    {
+      "text": "To the bus stop. It's just around the corner.",
+      "vi": "Ra trạm xe buýt. Ngay góc đường thôi."
+    },
+    {
+      "text": "Okay. By the way, thanks for helping me last week.",
+      "vi": "Được. À này, cảm ơn bạn đã giúp tôi tuần trước."
+    },
+    {
+      "text": "Oh, that was nothing at all. You're welcome. Anytime!",
+      "vi": "Ồ, có gì đâu. Không có gì. Lúc nào cũng được!"
+    },
+    {
+      "text": "No, I really appreciate it. You saved my day.",
+      "vi": "Không, tôi thật sự biết ơn. Bạn cứu tôi hôm đó."
+    },
+    {
+      "text": "Thank you so much for saying that. It makes me happy.",
+      "vi": "Cảm ơn bạn rất nhiều. Nghe vậy tôi vui lắm."
+    },
+    {
+      "text": "Linh, I have something to tell you. Do you have a minute?",
+      "vi": "Linh, tôi có chuyện muốn nói. Bạn có rảnh một phút không?"
+    },
+    {
+      "text": "Sure, Tom. What happened? You look a little worried today.",
+      "vi": "Được, Tom. Chuyện gì vậy? Trông bạn lo lắm."
+    },
+    {
+      "text": "I'm really sorry. I broke your favorite cup this morning.",
+      "vi": "Tôi thật sự xin lỗi. Sáng nay tôi làm vỡ cái ly bạn thích."
+    },
+    {
+      "text": "Oh no. That was a gift from my grandmother.",
+      "vi": "Ôi không. Đó là quà của bà tôi."
+    },
+    {
+      "text": "I know. It's my fault. I was in a hurry and I dropped it.",
+      "vi": "Tôi biết. Là lỗi của tôi. Tôi vội và làm rơi."
+    },
+    {
+      "text": "I'm a little sad about it, but accidents happen to everyone.",
+      "vi": "Tôi hơi buồn, nhưng ai cũng có lúc lỡ tay."
+    },
+    {
+      "text": "Please let me buy a new one. I feel terrible about it.",
+      "vi": "Để tôi mua cái mới nhé. Tôi thấy rất áy náy."
+    },
+    {
+      "text": "You don't have to. It's not the cup, it's the memory.",
+      "vi": "Không cần đâu. Quan trọng là kỷ niệm, không phải cái ly."
+    },
+    {
+      "text": "I understand. I promise to be more careful in the future.",
+      "vi": "Tôi hiểu. Tôi hứa sẽ cẩn thận hơn trong tương lai."
+    },
+    {
+      "text": "Thank you for telling me honestly. I appreciate that.",
+      "vi": "Cảm ơn bạn đã nói thật. Tôi trân trọng điều đó."
+    },
+    {
+      "text": "Can I make it up to you with dinner tonight?",
+      "vi": "Tôi mời bạn bữa tối nay để bù lại được không?"
+    },
+    {
+      "text": "That sounds nice. But I'll choose the restaurant!",
+      "vi": "Nghe hay đó. Nhưng tôi chọn nhà hàng nhé!"
+    },
+    {
+      "text": "Deal! And again, I'm so sorry about the cup.",
+      "vi": "Chốt! Và một lần nữa, tôi rất xin lỗi về cái ly."
+    },
+    {
+      "text": "It's okay now. Let's forget about it and have fun.",
+      "vi": "Giờ ổn rồi. Quên chuyện đó đi và vui vẻ nhé."
+    },
+    {
+      "text": "Thank you for being so understanding, Linh.",
+      "vi": "Cảm ơn bạn đã thông cảm, Linh."
+    },
+    {
+      "text": "That's what friends are for. See you at seven!",
+      "vi": "Bạn bè là để vậy mà. Bảy giờ gặp nhé!"
+    },
+    {
+      "text": "Seven it is. I'll bring a small gift for you too.",
+      "vi": "Bảy giờ nhé. Tôi cũng sẽ mang một món quà nhỏ."
+    },
+    {
+      "text": "Hi! I was waiting for you. It's already half past six.",
+      "vi": "Chào! Tôi đang đợi bạn. Đã sáu giờ rưỡi rồi."
+    },
+    {
+      "text": "I'm really sorry I'm late. The bus was very slow.",
+      "vi": "Tôi thật sự xin lỗi vì đến trễ. Xe buýt chạy rất chậm."
+    },
+    {
+      "text": "It's okay. I was just a little worried.",
+      "vi": "Không sao. Tôi chỉ hơi lo."
+    },
+    {
+      "text": "I should have called you. It's my fault.",
+      "vi": "Lẽ ra tôi nên gọi bạn. Là lỗi của tôi."
+    },
+    {
+      "text": "Don't worry about it. Let's order something to drink.",
+      "vi": "Đừng lo chuyện đó. Mình gọi gì uống đi."
+    },
+    {
+      "text": "Thanks for waiting. Let me pay for the drinks today.",
+      "vi": "Cảm ơn bạn đã chờ. Hôm nay để tôi trả tiền nước."
+    },
+    {
+      "text": "That's kind of you. I'd like an iced tea, please.",
+      "vi": "Bạn tốt quá. Cho tôi một ly trà đá nhé."
+    },
+    {
+      "text": "Sure. By the way, thank you for helping me move last week.",
+      "vi": "Được. À này, cảm ơn bạn đã giúp tôi dọn nhà tuần trước."
+    },
+    {
+      "text": "Oh, that was nothing. I was happy to help.",
+      "vi": "Ồ, có gì đâu. Tôi vui khi được giúp."
+    },
+    {
+      "text": "No, I really appreciate it. I couldn't carry the heavy boxes alone.",
+      "vi": "Không, tôi thật sự biết ơn. Một mình tôi không xách nổi hộp nặng."
+    },
+    {
+      "text": "You're welcome. You can help me next time!",
+      "vi": "Không có gì. Lần sau bạn giúp tôi nhé!"
+    },
+    {
+      "text": "Of course, anytime. Just tell me when.",
+      "vi": "Tất nhiên, lúc nào cũng được. Cứ báo tôi khi nào."
+    },
+    {
+      "text": "Actually, I move next month. Can you come?",
+      "vi": "Thật ra tháng sau tôi dọn nhà. Bạn đến được không?"
+    },
+    {
+      "text": "Of course! Just tell me the date, and I will be there.",
+      "vi": "Tất nhiên! Cứ cho tôi biết ngày, tôi sẽ đến."
+    },
+    {
+      "text": "Great, thank you so much. You're a good friend.",
+      "vi": "Tuyệt, cảm ơn bạn nhiều. Bạn là người bạn tốt."
+    },
+    {
+      "text": "So are you. Thanks for not being angry at me.",
+      "vi": "Bạn cũng vậy. Cảm ơn bạn không giận tôi."
+    },
+    {
+      "text": "Never. Now, tell me about your day!",
+      "vi": "Không bao giờ. Giờ kể tôi nghe ngày của bạn đi!"
+    },
+    {
+      "text": "Well, it was long, but now it's getting better!",
+      "vi": "À, hôm nay dài, nhưng giờ tốt hơn rồi!"
+    }
+  ]
+}
