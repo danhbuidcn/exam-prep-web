@@ -1,0 +1,966 @@
+{
+ "title": "Returning an item",
+ "title_vi": "Đổi trả đồ",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Nói món đồ bị lỗi và lỗi ở đâu",
+  "Xin đổi món khác hoặc xin hoàn tiền",
+  "Đưa hoá đơn và hiểu quy định đổi trả"
+ ],
+ "lessons": [
+  {
+   "title": "Words for returning things",
+   "title_vi": "Mẫu câu nói đồ lỗi, xin đổi, xin hoàn tiền",
+   "kind": "phrases",
+   "speakers": [
+    "Clerk",
+    "You"
+   ],
+   "phrases": [
+    {
+     "text": "Hello, I bought this phone here last week, but it does not work.",
+     "vi": "Chào, tuần trước tôi mua điện thoại này ở đây nhưng nó không chạy.",
+     "use_vi": "Nói đồ bị lỗi.",
+     "register": "neutral"
+    },
+    {
+     "text": "The screen is broken, and the battery dies very fast.",
+     "vi": "Màn hình bị vỡ, và pin hết rất nhanh.",
+     "use_vi": "Tả lỗi cụ thể.",
+     "register": "neutral"
+    },
+    {
+     "text": "I would like to exchange it for a new one, please.",
+     "vi": "Tôi muốn đổi lấy cái mới, làm ơn.",
+     "use_vi": "Xin đổi hàng.",
+     "register": "polite"
+    },
+    {
+     "text": "Could I have a refund instead? I would prefer my money back.",
+     "vi": "Tôi xin hoàn tiền được không? Tôi muốn nhận lại tiền.",
+     "use_vi": "Xin hoàn tiền.",
+     "register": "polite"
+    },
+    {
+     "text": "Here is my receipt. I paid by card last Monday.",
+     "vi": "Đây là hoá đơn của tôi. Tôi trả bằng thẻ thứ Hai tuần trước.",
+     "use_vi": "Đưa hoá đơn.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'm sorry, but I lost the receipt. Can you check the system?",
+     "vi": "Xin lỗi, tôi làm mất hoá đơn. Bạn kiểm tra hệ thống được không?",
+     "use_vi": "Mất hoá đơn.",
+     "register": "polite"
+    },
+    {
+     "text": "You can return it within thirty days if it is not used.",
+     "vi": "Bạn có thể trả trong ba mươi ngày nếu chưa dùng.",
+     "use_vi": "Nghe quy định.",
+     "register": "neutral"
+    },
+    {
+     "text": "This shirt is the wrong size. Can I change it for a larger one?",
+     "vi": "Áo này sai cỡ. Tôi đổi lấy cỡ lớn hơn được không?",
+     "use_vi": "Đổi sai cỡ.",
+     "register": "neutral"
+    },
+    {
+     "text": "Thank you for understanding. I really appreciate your help.",
+     "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn sự giúp đỡ của bạn.",
+     "use_vi": "Cảm ơn.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hello, I bought this shirt last Friday, but it is the wrong size.",
+     "vi": "Chào, tôi mua áo này thứ Sáu tuần trước nhưng sai cỡ.",
+     "speaker": "You"
+    },
+    {
+     "text": "I'm sorry about that. Do you have your receipt?",
+     "vi": "Tôi rất tiếc. Bạn có hoá đơn không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, here it is. I would like to exchange it for a larger size.",
+     "vi": "Có, đây ạ. Tôi muốn đổi lấy cỡ lớn hơn.",
+     "speaker": "You"
+    },
+    {
+     "text": "No problem. You are within thirty days, and it is not used.",
+     "vi": "Không sao. Bạn còn trong ba mươi ngày và áo chưa dùng.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Great. If you have no large, could I have a refund instead?",
+     "vi": "Tuyệt. Nếu không có cỡ lớn, tôi xin hoàn tiền được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. I will check the size for you now.",
+     "vi": "Dĩ nhiên. Tôi sẽ kiểm tra cỡ cho bạn ngay.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Good news, we have one large. Here you are.",
+     "vi": "Tin tốt, còn một cái cỡ lớn. Đây ạ.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you for understanding. I really appreciate your help.",
+     "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn.",
+     "speaker": "You"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your phone does not work. What do you say first?",
+     "options": [
+      "I hate this shop.",
+      "Hello, I bought this phone here last week, but it does not work.",
+      "This is a gift.",
+      "Phone is nice."
+     ],
+     "answer": 1,
+     "evidence": "I bought this phone here last week, but it does not work.",
+     "explain_vi": "Nói mua khi nào và lỗi gì."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You prefer money to a new item. What do you ask?",
+     "options": [
+      "Give me a gift.",
+      "Pay me for free.",
+      "Could I have a refund instead?",
+      "I want another shop."
+     ],
+     "answer": 2,
+     "evidence": "Could I have a refund instead?",
+     "explain_vi": "'Refund' là hoàn tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You lost your receipt. What do you say?",
+     "options": [
+      "I have no receipt, so fix it.",
+      "You must know me.",
+      "No receipt, no problem.",
+      "I'm sorry, but I lost the receipt. Can you check the system?"
+     ],
+     "answer": 3,
+     "evidence": "I'm sorry, but I lost the receipt.",
+     "explain_vi": "Xin lỗi trước khi nhờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"You can return it within thirty days.\" When can you return it?",
+     "options": [
+      "Any time up to thirty days.",
+      "After thirty days only.",
+      "Only today.",
+      "Never."
+     ],
+     "answer": 0,
+     "evidence": "You can return it within thirty days if it is not used.",
+     "explain_vi": "'Within' là trong khoảng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "What does 'exchange' mean?",
+     "options": [
+      "Pay more.",
+      "Change it for another one.",
+      "Throw it away.",
+      "Repair it."
+     ],
+     "answer": 1,
+     "evidence": "I would like to exchange it for a new one, please.",
+     "explain_vi": "'Exchange' là đổi."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The clerk helps. What do you say?",
+     "options": [
+      "Finally.",
+      "It is your job.",
+      "Thank you for understanding. I really appreciate your help.",
+      "Okay."
+     ],
+     "answer": 2,
+     "evidence": "Thank you for understanding.",
+     "explain_vi": "Cảm ơn khi được thông cảm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "receipt",
+     "vi": "hoá đơn"
+    },
+    {
+     "word": "refund",
+     "vi": "hoàn tiền"
+    },
+    {
+     "word": "exchange",
+     "vi": "đổi"
+    },
+    {
+     "word": "broken",
+     "vi": "hỏng"
+    },
+    {
+     "word": "battery",
+     "vi": "pin"
+    },
+    {
+     "word": "screen",
+     "vi": "màn hình"
+    },
+    {
+     "word": "within",
+     "vi": "trong vòng"
+    },
+    {
+     "word": "wrong size",
+     "vi": "sai cỡ"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "A broken toaster",
+   "title_vi": "Đổi cái máy nướng bánh bị hỏng",
+   "kind": "dialogue",
+   "speakers": [
+    "Clerk",
+    "Customer"
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me, I bought this toaster two days ago, but it is not working.",
+     "vi": "Xin lỗi, hai ngày trước tôi mua máy nướng này nhưng nó không chạy.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "I'm sorry to hear that. What exactly is the problem?",
+     "vi": "Tôi rất tiếc. Chính xác là lỗi gì ạ?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "It does not turn on, and there is a strange smell.",
+     "vi": "Nó không bật, và có mùi lạ.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Do you have the receipt with you, please?",
+     "vi": "Bạn có mang hoá đơn không ạ?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, here you are. I paid by card on Tuesday.",
+     "vi": "Có, đây ạ. Tôi trả bằng thẻ hôm thứ Ba.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Thank you. It is under warranty for one year, so we can help.",
+     "vi": "Cảm ơn. Máy còn bảo hành một năm nên chúng tôi giúp được.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Could I exchange it for a new one, please?",
+     "vi": "Tôi đổi cái mới được không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "We are out of the same model today. Would you like a refund?",
+     "vi": "Hôm nay hết mẫu này. Bạn muốn hoàn tiền không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, I would prefer my money back, please.",
+     "vi": "Vâng, tôi muốn nhận lại tiền.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Okay. The refund goes back to your card in five days.",
+     "vi": "Được. Tiền sẽ về thẻ bạn trong năm ngày.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Sorry, did you say five or fifteen days?",
+     "vi": "Xin lỗi, bạn nói năm hay mười lăm ngày?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Five working days. If it takes longer, please call us.",
+     "vi": "Năm ngày làm việc. Nếu lâu hơn, hãy gọi cho chúng tôi.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Understood. Do I need to sign anything?",
+     "vi": "Tôi hiểu. Tôi có cần ký gì không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Yes, please sign here and write your phone number.",
+     "vi": "Có, xin ký ở đây và ghi số điện thoại.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Done. Can I keep this copy of the form?",
+     "vi": "Xong rồi. Tôi giữ bản này của đơn được không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Of course. That is your proof of return.",
+     "vi": "Dĩ nhiên. Đó là bằng chứng bạn đã trả hàng.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you for your help. You have been very kind.",
+     "vi": "Cảm ơn bạn đã giúp. Bạn rất tử tế.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "You are welcome. Sorry again for the trouble.",
+     "vi": "Không có gì. Một lần nữa xin lỗi vì sự bất tiện.",
+     "speaker": "Clerk"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The toaster does not turn on. What do you say?",
+     "options": [
+      "It is very hot.",
+      "It does not turn on, and there is a strange smell.",
+      "I like the smell.",
+      "Please sing."
+     ],
+     "answer": 1,
+     "evidence": "It does not turn on, and there is a strange smell.",
+     "explain_vi": "Tả lỗi cụ thể."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The same model is sold out. What do you say?",
+     "options": [
+      "No, I will fight you.",
+      "I do not care.",
+      "Yes, I would prefer my money back, please.",
+      "Give me yours."
+     ],
+     "answer": 2,
+     "evidence": "I would prefer my money back, please.",
+     "explain_vi": "Chọn hoàn tiền lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Five or fifteen days?\" The answer is...",
+     "options": [
+      "Fifteen days.",
+      "Five weeks.",
+      "Five hours.",
+      "Five working days."
+     ],
+     "answer": 3,
+     "evidence": "Five working days.",
+     "explain_vi": "Nghe kỹ số ngày."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"It is under warranty for one year.\" What does it mean?",
+     "options": [
+      "The shop will fix or replace it for one year.",
+      "It is free forever.",
+      "It costs more.",
+      "It cannot be returned."
+     ],
+     "answer": 0,
+     "evidence": "It is under warranty for one year, so we can help.",
+     "explain_vi": "'Warranty' là bảo hành."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "What should you keep after you sign the form?",
+     "options": [
+      "The toaster.",
+      "A copy of the form as proof.",
+      "The money.",
+      "The receipt only."
+     ],
+     "answer": 1,
+     "evidence": "That is your proof of return.",
+     "explain_vi": "Bản sao là bằng chứng trả hàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "At the end, what do you say?",
+     "options": [
+      "Finally done.",
+      "That took long.",
+      "Thank you for your help. You have been very kind.",
+      "Bye."
+     ],
+     "answer": 2,
+     "evidence": "Thank you for your help.",
+     "explain_vi": "Cảm ơn lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "toaster",
+     "vi": "máy nướng bánh"
+    },
+    {
+     "word": "warranty",
+     "vi": "bảo hành"
+    },
+    {
+     "word": "model",
+     "vi": "mẫu"
+    },
+    {
+     "word": "refund",
+     "vi": "hoàn tiền"
+    },
+    {
+     "word": "sign",
+     "vi": "ký"
+    },
+    {
+     "word": "proof",
+     "vi": "bằng chứng"
+    },
+    {
+     "word": "problem",
+     "vi": "lỗi"
+    },
+    {
+     "word": "strange smell",
+     "vi": "mùi lạ"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Return a pair of shoes",
+   "title_vi": "Nhập vai: trả đôi giày bị lỗi",
+   "kind": "roleplay",
+   "speakers": [
+    "Clerk",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hello! How can I help you today?",
+     "vi": "Xin chào! Hôm nay tôi giúp gì được bạn?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Hello, I bought these shoes here last week, but they have a problem.",
+     "vi": "Chào, tuần trước tôi mua đôi giày này ở đây nhưng nó có lỗi.",
+     "speaker": "You"
+    },
+    {
+     "text": "I'm sorry to hear that. What is wrong with them?",
+     "vi": "Tôi rất tiếc. Giày bị sao vậy ạ?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "The sole is coming off, and they are also too small.",
+     "vi": "Đế giày bị bong, và nó cũng nhỏ quá.",
+     "speaker": "You"
+    },
+    {
+     "text": "May I see your receipt, please?",
+     "vi": "Tôi xem hoá đơn của bạn được không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Here is my receipt. I paid by card last Saturday.",
+     "vi": "Đây là hoá đơn. Tôi trả bằng thẻ thứ Bảy tuần trước.",
+     "speaker": "You"
+    },
+    {
+     "text": "Thank you. You can return them within thirty days.",
+     "vi": "Cảm ơn. Bạn có thể trả trong ba mươi ngày.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "I would like to exchange them for a bigger size, please.",
+     "vi": "Tôi muốn đổi lấy cỡ lớn hơn, làm ơn.",
+     "speaker": "You"
+    },
+    {
+     "text": "I'm sorry, we do not have that size in black right now.",
+     "vi": "Xin lỗi, hiện không có cỡ đó màu đen.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "In that case, could I have a refund instead?",
+     "vi": "Vậy thì tôi xin hoàn tiền được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. The money will go back to your card.",
+     "vi": "Dĩ nhiên. Tiền sẽ về thẻ của bạn.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Sorry, how long will it take to arrive?",
+     "vi": "Xin lỗi, bao lâu thì tiền về?",
+     "speaker": "You"
+    },
+    {
+     "text": "About five working days. Please sign this form.",
+     "vi": "Khoảng năm ngày làm việc. Xin ký vào đơn này.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Sure. Can I keep a copy of the form, please?",
+     "vi": "Được. Tôi giữ một bản của đơn được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, of course. Here is your copy.",
+     "vi": "Được chứ. Đây là bản của bạn.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you for understanding. I really appreciate your help.",
+     "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn.",
+     "speaker": "You"
+    },
+    {
+     "text": "You are welcome. Have a nice day!",
+     "vi": "Không có gì. Chúc bạn một ngày vui!",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thanks. I will come back next week to look at other shoes.",
+     "vi": "Cảm ơn. Tuần sau tôi sẽ quay lại xem đôi giày khác.",
+     "speaker": "You"
+    },
+    {
+     "text": "We would be happy to see you again, and we have new styles.",
+     "vi": "Chúng tôi rất vui được gặp lại bạn, và có kiểu mới.",
+     "speaker": "Clerk"
+    }
+   ],
+   "roleplay": {
+    "partner": "Clerk",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say you bought the shoes last week and they have a problem.",
+      "hint_vi": "Nói mua giày tuần trước và có lỗi. Gợi ý: I bought these shoes here last …"
+     },
+     {
+      "line": 3,
+      "hint": "Say the sole is off and they are too small.",
+      "hint_vi": "Nói đế bong và quá nhỏ. Gợi ý: The sole is coming off, and they are also too …"
+     },
+     {
+      "line": 5,
+      "hint": "Give your receipt.",
+      "hint_vi": "Đưa hoá đơn. Gợi ý: Here is my receipt. I paid by … last …"
+     },
+     {
+      "line": 7,
+      "hint": "Ask to exchange for a bigger size.",
+      "hint_vi": "Xin đổi cỡ lớn. Gợi ý: I would like to exchange them for a …"
+     },
+     {
+      "line": 9,
+      "hint": "Ask for a refund instead.",
+      "hint_vi": "Xin hoàn tiền. Gợi ý: In that case, could I have a … instead?"
+     },
+     {
+      "line": 11,
+      "hint": "Ask how long it will take.",
+      "hint_vi": "Hỏi bao lâu. Gợi ý: Sorry, how long will it take to …?"
+     },
+     {
+      "line": 13,
+      "hint": "Ask to keep a copy.",
+      "hint_vi": "Xin giữ một bản. Gợi ý: Sure. Can I keep a … of the form, please?"
+     },
+     {
+      "line": 15,
+      "hint": "Thank the clerk.",
+      "hint_vi": "Cảm ơn nhân viên. Gợi ý: Thank you for understanding. I really appreciate your …"
+     },
+     {
+      "line": 17,
+      "hint": "Say you will come back next week.",
+      "hint_vi": "Nói tuần sau quay lại. Gợi ý: Thanks. I will come back next … to look at other …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your shoes are broken. What do you say?",
+     "options": [
+      "They are old.",
+      "The sole is coming off, and they are also too small.",
+      "They are hungry.",
+      "I like them."
+     ],
+     "answer": 1,
+     "evidence": "The sole is coming off, and they are also too small.",
+     "explain_vi": "Tả lỗi cụ thể."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "They do not have your size. What do you say?",
+     "options": [
+      "Then I will wait forever.",
+      "Why not?",
+      "In that case, could I have a refund instead?",
+      "Give them to me."
+     ],
+     "answer": 2,
+     "evidence": "In that case, could I have a refund instead?",
+     "explain_vi": "Nhờ hoàn tiền khi không có cỡ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want a copy of the form. What do you say?",
+     "options": [
+      "Give it now.",
+      "It is mine.",
+      "I take it.",
+      "Sure. Can I keep a copy of the form, please?"
+     ],
+     "answer": 3,
+     "evidence": "Can I keep a copy of the form, please?",
+     "explain_vi": "Xin lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"You can return them within thirty days.\" What does it mean?",
+     "options": [
+      "You have thirty days to return them.",
+      "You must return them today.",
+      "You cannot return them.",
+      "You pay thirty dollars."
+     ],
+     "answer": 0,
+     "evidence": "You can return them within thirty days.",
+     "explain_vi": "'Within' là trong vòng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "How long will the refund take?",
+     "options": [
+      "One hour.",
+      "About five working days.",
+      "One year.",
+      "Never."
+     ],
+     "answer": 1,
+     "evidence": "About five working days.",
+     "explain_vi": "Nghe thời gian hoàn tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The clerk helps. What do you say?",
+     "options": [
+      "Okay.",
+      "Done.",
+      "Thank you for understanding. I really appreciate your help.",
+      "Finally."
+     ],
+     "answer": 2,
+     "evidence": "Thank you for understanding.",
+     "explain_vi": "Cảm ơn lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "sole",
+     "vi": "đế giày"
+    },
+    {
+     "word": "shoes",
+     "vi": "giày"
+    },
+    {
+     "word": "receipt",
+     "vi": "hoá đơn"
+    },
+    {
+     "word": "refund",
+     "vi": "hoàn tiền"
+    },
+    {
+     "word": "exchange",
+     "vi": "đổi"
+    },
+    {
+     "word": "form",
+     "vi": "đơn"
+    },
+    {
+     "word": "copy",
+     "vi": "bản sao"
+    },
+    {
+     "word": "arrive",
+     "vi": "đến nơi"
+    }
+   ],
+   "speak": {
+    "q": "You bought something that is broken. Say what is wrong, show the receipt, and ask for an exchange or a refund.",
+    "q_vi": "Bạn mua món đồ bị hỏng. Nói lỗi gì, đưa hoá đơn và xin đổi hoặc hoàn tiền.",
+    "sample": "I bought this phone last week, but it does not work. Here is my receipt. Could I exchange it, or have a refund?",
+    "sample_vi": "Tuần trước tôi mua điện thoại này nhưng nó không chạy. Đây là hoá đơn. Tôi đổi được không, hoặc hoàn tiền?"
+   },
+   "est_minutes": 21
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Hello, I bought this phone here last week, but it does not work.",
+   "vi": "Chào, tuần trước tôi mua điện thoại này ở đây nhưng nó không chạy."
+  },
+  {
+   "text": "The screen is broken, and the battery dies very fast.",
+   "vi": "Màn hình bị vỡ, và pin hết rất nhanh."
+  },
+  {
+   "text": "I would like to exchange it for a new one, please.",
+   "vi": "Tôi muốn đổi lấy cái mới, làm ơn."
+  },
+  {
+   "text": "Could I have a refund instead? I would prefer my money back.",
+   "vi": "Tôi xin hoàn tiền được không? Tôi muốn nhận lại tiền."
+  },
+  {
+   "text": "Here is my receipt. I paid by card last Monday.",
+   "vi": "Đây là hoá đơn của tôi. Tôi trả bằng thẻ thứ Hai tuần trước."
+  },
+  {
+   "text": "I'm sorry, but I lost the receipt. Can you check the system?",
+   "vi": "Xin lỗi, tôi làm mất hoá đơn. Bạn kiểm tra hệ thống được không?"
+  },
+  {
+   "text": "You can return it within thirty days if it is not used.",
+   "vi": "Bạn có thể trả trong ba mươi ngày nếu chưa dùng."
+  },
+  {
+   "text": "This shirt is the wrong size. Can I change it for a larger one?",
+   "vi": "Áo này sai cỡ. Tôi đổi lấy cỡ lớn hơn được không?"
+  },
+  {
+   "text": "Thank you for understanding. I really appreciate your help.",
+   "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn sự giúp đỡ của bạn."
+  },
+  {
+   "text": "Hello, I bought this shirt last Friday, but it is the wrong size.",
+   "vi": "Chào, tôi mua áo này thứ Sáu tuần trước nhưng sai cỡ."
+  },
+  {
+   "text": "I'm sorry about that. Do you have your receipt?",
+   "vi": "Tôi rất tiếc. Bạn có hoá đơn không?"
+  },
+  {
+   "text": "Yes, here it is. I would like to exchange it for a larger size.",
+   "vi": "Có, đây ạ. Tôi muốn đổi lấy cỡ lớn hơn."
+  },
+  {
+   "text": "No problem. You are within thirty days, and it is not used.",
+   "vi": "Không sao. Bạn còn trong ba mươi ngày và áo chưa dùng."
+  },
+  {
+   "text": "Great. If you have no large, could I have a refund instead?",
+   "vi": "Tuyệt. Nếu không có cỡ lớn, tôi xin hoàn tiền được không?"
+  },
+  {
+   "text": "Of course. I will check the size for you now.",
+   "vi": "Dĩ nhiên. Tôi sẽ kiểm tra cỡ cho bạn ngay."
+  },
+  {
+   "text": "Good news, we have one large. Here you are.",
+   "vi": "Tin tốt, còn một cái cỡ lớn. Đây ạ."
+  },
+  {
+   "text": "Thank you for understanding. I really appreciate your help.",
+   "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn."
+  },
+  {
+   "text": "Excuse me, I bought this toaster two days ago, but it is not working.",
+   "vi": "Xin lỗi, hai ngày trước tôi mua máy nướng này nhưng nó không chạy."
+  },
+  {
+   "text": "I'm sorry to hear that. What exactly is the problem?",
+   "vi": "Tôi rất tiếc. Chính xác là lỗi gì ạ?"
+  },
+  {
+   "text": "It does not turn on, and there is a strange smell.",
+   "vi": "Nó không bật, và có mùi lạ."
+  },
+  {
+   "text": "Do you have the receipt with you, please?",
+   "vi": "Bạn có mang hoá đơn không ạ?"
+  },
+  {
+   "text": "Yes, here you are. I paid by card on Tuesday.",
+   "vi": "Có, đây ạ. Tôi trả bằng thẻ hôm thứ Ba."
+  },
+  {
+   "text": "Thank you. It is under warranty for one year, so we can help.",
+   "vi": "Cảm ơn. Máy còn bảo hành một năm nên chúng tôi giúp được."
+  },
+  {
+   "text": "Could I exchange it for a new one, please?",
+   "vi": "Tôi đổi cái mới được không?"
+  },
+  {
+   "text": "We are out of the same model today. Would you like a refund?",
+   "vi": "Hôm nay hết mẫu này. Bạn muốn hoàn tiền không?"
+  },
+  {
+   "text": "Yes, I would prefer my money back, please.",
+   "vi": "Vâng, tôi muốn nhận lại tiền."
+  },
+  {
+   "text": "Okay. The refund goes back to your card in five days.",
+   "vi": "Được. Tiền sẽ về thẻ bạn trong năm ngày."
+  },
+  {
+   "text": "Sorry, did you say five or fifteen days?",
+   "vi": "Xin lỗi, bạn nói năm hay mười lăm ngày?"
+  },
+  {
+   "text": "Five working days. If it takes longer, please call us.",
+   "vi": "Năm ngày làm việc. Nếu lâu hơn, hãy gọi cho chúng tôi."
+  },
+  {
+   "text": "Understood. Do I need to sign anything?",
+   "vi": "Tôi hiểu. Tôi có cần ký gì không?"
+  },
+  {
+   "text": "Yes, please sign here and write your phone number.",
+   "vi": "Có, xin ký ở đây và ghi số điện thoại."
+  },
+  {
+   "text": "Done. Can I keep this copy of the form?",
+   "vi": "Xong rồi. Tôi giữ bản này của đơn được không?"
+  },
+  {
+   "text": "Of course. That is your proof of return.",
+   "vi": "Dĩ nhiên. Đó là bằng chứng bạn đã trả hàng."
+  },
+  {
+   "text": "Thank you for your help. You have been very kind.",
+   "vi": "Cảm ơn bạn đã giúp. Bạn rất tử tế."
+  },
+  {
+   "text": "You are welcome. Sorry again for the trouble.",
+   "vi": "Không có gì. Một lần nữa xin lỗi vì sự bất tiện."
+  },
+  {
+   "text": "Hello! How can I help you today?",
+   "vi": "Xin chào! Hôm nay tôi giúp gì được bạn?"
+  },
+  {
+   "text": "Hello, I bought these shoes here last week, but they have a problem.",
+   "vi": "Chào, tuần trước tôi mua đôi giày này ở đây nhưng nó có lỗi."
+  },
+  {
+   "text": "I'm sorry to hear that. What is wrong with them?",
+   "vi": "Tôi rất tiếc. Giày bị sao vậy ạ?"
+  },
+  {
+   "text": "The sole is coming off, and they are also too small.",
+   "vi": "Đế giày bị bong, và nó cũng nhỏ quá."
+  },
+  {
+   "text": "May I see your receipt, please?",
+   "vi": "Tôi xem hoá đơn của bạn được không?"
+  },
+  {
+   "text": "Here is my receipt. I paid by card last Saturday.",
+   "vi": "Đây là hoá đơn. Tôi trả bằng thẻ thứ Bảy tuần trước."
+  },
+  {
+   "text": "Thank you. You can return them within thirty days.",
+   "vi": "Cảm ơn. Bạn có thể trả trong ba mươi ngày."
+  },
+  {
+   "text": "I would like to exchange them for a bigger size, please.",
+   "vi": "Tôi muốn đổi lấy cỡ lớn hơn, làm ơn."
+  },
+  {
+   "text": "I'm sorry, we do not have that size in black right now.",
+   "vi": "Xin lỗi, hiện không có cỡ đó màu đen."
+  },
+  {
+   "text": "In that case, could I have a refund instead?",
+   "vi": "Vậy thì tôi xin hoàn tiền được không?"
+  },
+  {
+   "text": "Of course. The money will go back to your card.",
+   "vi": "Dĩ nhiên. Tiền sẽ về thẻ của bạn."
+  },
+  {
+   "text": "Sorry, how long will it take to arrive?",
+   "vi": "Xin lỗi, bao lâu thì tiền về?"
+  },
+  {
+   "text": "About five working days. Please sign this form.",
+   "vi": "Khoảng năm ngày làm việc. Xin ký vào đơn này."
+  },
+  {
+   "text": "Sure. Can I keep a copy of the form, please?",
+   "vi": "Được. Tôi giữ một bản của đơn được không?"
+  },
+  {
+   "text": "Yes, of course. Here is your copy.",
+   "vi": "Được chứ. Đây là bản của bạn."
+  },
+  {
+   "text": "Thank you for understanding. I really appreciate your help.",
+   "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn."
+  },
+  {
+   "text": "You are welcome. Have a nice day!",
+   "vi": "Không có gì. Chúc bạn một ngày vui!"
+  },
+  {
+   "text": "Thanks. I will come back next week to look at other shoes.",
+   "vi": "Cảm ơn. Tuần sau tôi sẽ quay lại xem đôi giày khác."
+  },
+  {
+   "text": "We would be happy to see you again, and we have new styles.",
+   "vi": "Chúng tôi rất vui được gặp lại bạn, và có kiểu mới."
+  }
+ ]
+}
