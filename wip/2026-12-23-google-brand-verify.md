@@ -17,9 +17,44 @@ Lịch: ba → designer → (owner duyệt) → dev → devops → qa
 
 ## Mục: Chuẩn bị
 Vai: ba
-- [ ] Liệt kê yêu cầu brand verification hiện hành của Google (nguồn chính thức, ghi link): trang chủ công khai mô tả app, link chính sách trên trang chủ, chính sách nói rõ dùng dữ liệu Google, logo 120×120, authorized domain đã xác minh, scope dùng
-- [ ] So với app hiện tại (`/`, `/privacy`, `/terms`, scope đang xin): thiếu gì, sửa gì; ghi bảng vào `### Kết quả`
-- [ ] Viết đoạn chữ cho trang giới thiệu công khai (vi + en): Exam Prep là gì, dùng Google đăng nhập để làm gì, link chính sách/điều khoản
+- [x] Liệt kê yêu cầu brand verification hiện hành của Google (nguồn chính thức, ghi link): trang chủ công khai mô tả app, link chính sách trên trang chủ, chính sách nói rõ dùng dữ liệu Google, logo 120×120, authorized domain đã xác minh, scope dùng
+- [x] So với app hiện tại (`/`, `/privacy`, `/terms`, scope đang xin): thiếu gì, sửa gì; ghi bảng vào `### Kết quả`
+- [x] Viết đoạn chữ cho trang giới thiệu công khai (vi + en): Exam Prep là gì, dùng Google đăng nhập để làm gì, link chính sách/điều khoản
+
+### Kết quả
+Nguồn (đọc 2026-12-23): https://support.google.com/cloud/answer/13464321 · https://support.google.com/cloud/answer/15549049
+
+**Yêu cầu của Google → app hiện tại**
+
+| Yêu cầu Google | Hiện tại | Việc cần làm |
+| --- | --- | --- |
+| Trang chủ công khai, mô tả chức năng app, KHÔNG chỉ là trang đăng nhập | `/` → 307 sang `/login` | Dev: `/` công khai cho người chưa đăng nhập (đoạn chữ bên dưới) |
+| Trang chủ có link chính sách, trùng link trên consent screen | Chưa có | Dev: link `/privacy` + `/terms` trên `/`; devops điền cùng URL |
+| Chính sách cùng domain, nêu rõ cách dùng dữ liệu Google | `/privacy` 200, cùng domain; chỉ nhắc Google cho AI chấm bài (`packages/i18n/src/vi/legal/privacy.ts:46-57`), KHÔNG nhắc dữ liệu Google Sign-In | Dev: thêm mục "Đăng nhập bằng Google" (vi + en): chỉ lấy email, tên, ảnh đại diện; dùng để tạo/nhận ra tài khoản; không bán, không chia sẻ, không dùng quảng cáo; tuân thủ Limited Use |
+| Domain đã xác minh (Search Console) | Chưa | Devops: thẻ meta `google-site-verification` (đã có trong plan) |
+| Logo ≤ 1 MB, JPG/PNG/BMP, vuông, khuyên 120×120 | Có `public/icon-192.png`, `icon-512.png` | Designer: xuất PNG 120×120 |
+| Tên app "Exam Prep" khác thương hiệu Google | Đạt | — |
+| Scope | `signInWithOAuth` không truyền scope → mặc định Supabase = openid, email, profile (`auth-actions.ts:52`) | Không cần xác minh scope nhạy cảm. Không thêm scope |
+
+Google nói xét thương hiệu thường vài phút; sau khi "Ready to publish" phải bấm Publish branding trong 7 ngày, nếu không thành "Need to re-verify". Trang Google không liệt kê openid/email/profile là scope không nhạy cảm (chỉ nói cách làm cho scope nhạy cảm) → suy ra từ việc app không xin scope nào khác.
+
+**Giả định:** Supabase mặc định chỉ xin openid/email/profile (hoàn tác: devops đối chiếu ở Google Cloud › Data Access).
+
+**Đoạn chữ trang giới thiệu công khai**
+
+vi — Tiêu đề: "Exam Prep — luyện thi IELTS và TOEIC"
+"Exam Prep giúp bạn luyện thi IELTS và TOEIC: làm đề thử theo thời gian thật, luyện nghe – nói – đọc – viết, chấm điểm và nhận xét bằng AI, theo dõi tiến bộ mỗi ngày. Dùng được trên điện thoại và máy tính."
+"Đăng nhập bằng Google: bạn có thể dùng tài khoản Google để vào nhanh. Exam Prep chỉ nhận email, tên và ảnh đại diện của bạn, dùng để tạo và nhận ra tài khoản. Chúng tôi không bán hay chia sẻ dữ liệu này."
+Nút: "Đăng nhập". Chân trang: "Chính sách quyền riêng tư" (`/privacy`) · "Điều khoản sử dụng" (`/terms`).
+
+en — Title: "Exam Prep — IELTS and TOEIC practice"
+"Exam Prep helps you prepare for IELTS and TOEIC: take timed practice tests, train listening, speaking, reading and writing, get AI scoring and feedback, and track your progress every day. Works on phone and desktop."
+"Sign in with Google: you can use your Google account to get in quickly. Exam Prep only receives your email, name and profile picture, and uses them to create and recognize your account. We do not sell or share this data."
+Button: "Sign in". Footer: "Privacy Policy" (`/privacy`) · "Terms of Service" (`/terms`).
+
+**Quyết định tự chọn:** tên chỉ "Exam Prep" (theo owner); không thêm scope; câu Google Sign-In trên trang chủ lặp lại ý của chính sách (chính sách là nguồn chính).
+**Kinh nghiệm:** trang chủ chỉ có nút đăng nhập bị Google từ chối; cần mô tả chức năng + link chính sách trên cùng domain.
+**Đã dọn:** không có gì để dọn.
 
 ## Mục: Mockup
 Vai: designer
