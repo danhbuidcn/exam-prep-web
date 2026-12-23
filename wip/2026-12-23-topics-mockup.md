@@ -52,7 +52,9 @@ Vai: designer
 - Còn lại: owner duyệt ảnh → mới có plan DEV (code web + i18n vi/en).
 
 ## MR
-Title: docs(design): mockup v2 for the "Hằng ngày" topics section
+
+Title: docs(design): mockup v2 for the daily topics section
+
 
 ## Summary
 - Mockup only (`docs/specs/design/demo`): today's suggestion card, per-topic progress bar and Done badge, Status filter, practice modes Listen / Repeat / Speak (hidden text), "Listen to all", sentence jump dots.
