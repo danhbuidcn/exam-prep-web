@@ -4,17 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Code pop up "Thêm key" + ô chọn model + bỏ nút hiện key | 🔄 worker | [ai-keys-popup-code](2026-12-23-ai-keys-popup-code.md) |
-| 2026-12-23 | Gom code chung thành component, design pattern, sắp xếp lại | ✅ xong | [shared-components-refactor](2026-12-23-shared-components-refactor.md) |
-| 2026-12-23 | Mockup nút AI chat nổi góc phải (1 phần / toàn màn), chờ owner duyệt | 🔄 worker | [ai-chat-launcher-mockup](2026-12-23-ai-chat-launcher-mockup.md) |
-| 2026-12-23 | Chủ đề v4: học để giao tiếp thật (tình huống, mẫu câu, nhập vai), mẫu + mockup chờ owner duyệt | 🔄 worker | [topics-real-talk](2026-12-23-topics-real-talk.md) |
-| 2026-12-23 | Chủ đề v3: mỗi chủ đề 2–3 bài nhỏ (phương án C), mẫu + mockup chờ owner duyệt | ✅ xong | [topics-lessons-c](2026-12-23-topics-lessons-c.md) |
-| 2026-12-23 | Mockup "Thêm key" dạng pop up | ✅ owner duyệt | [add-key-popup-mockup](2026-12-23-add-key-popup-mockup.md) |
-| 2026-12-23 | Chủ đề v2: đoạn văn dài hơn, nghe nói + trắc nghiệm (mẫu + mockup, chờ owner duyệt) | 🔄 worker | [topics-content-v2](2026-12-23-topics-content-v2.md) |
-| 2026-12-23 | Mockup ô chọn model AI (danh sách / nhập tay), chờ owner duyệt ảnh | ✅ xong | [model-picker-mockup](2026-12-23-model-picker-mockup.md) |
-| 2026-12-23 | Cập nhật danh sách model AI (OpenAI, Claude, Gemini) | ✅ xong | [ai-model-list](2026-12-23-ai-model-list.md) |
-| 2026-12-23 | Mockup cải thiện mục "Hằng ngày" (web + mobile) | ✅ owner chọn A, gộp vào topics-content-v2 | [topics-mockup](2026-12-23-topics-mockup.md) |
-| 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | 🔄 worker | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |
+| 2026-12-23 | Shadowing trong app APK dùng bộ nhận giọng của máy | 🔄 worker | [shadowing-device-speech](2026-12-23-shadowing-device-speech.md) |
+| 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | ✅ xong | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |
 | 2026-12-23 | Rà việc đang làm / đang dở sau khi clone lại | ✅ xong | [status-review](2026-12-23-status-review.md) |
 | 2026-12-22 | API key của người dùng + Shadowing 50 chủ đề hằng ngày | ✅ xong · release v0.6.0 | [user-api-keys-shadowing-topics](2026-12-22-user-api-keys-shadowing-topics.md) |
 | 2026-12-10 | Lộ trình: bài Phát âm đã đạt thì bước tự tích xong | ✅ xong | [road-pron-done](2026-12-10-road-pron-done.md) |

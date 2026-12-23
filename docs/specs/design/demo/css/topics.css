@@ -134,3 +134,33 @@
 .tp-about { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .tp-about .tp-qt { margin: 0; }
 .tp-about .tp-vi { margin: 0; }
+
+/* v4: real-talk topics (goals, phrase cards, role play, "soon" cards) */
+.tp-goal { margin: 0; color: var(--muted-fg); font-size: 14px; line-height: 20px; }
+.tp-soon { opacity: .85; }
+.tp-soon .btn[aria-disabled="true"] { pointer-events: none; opacity: .6; }
+.tp-goals { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.tp-goals ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-goals li { display: flex; gap: 8px; align-items: flex-start; line-height: 22px; }
+.tp-goals li svg { flex: none; margin-top: 3px; color: var(--primary); }
+.tp-phf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.tp-phf .tp-h { margin: 0; }
+.tp-phl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-ph { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tp-phh { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tp-phe { font-size: 17px; line-height: 24px; }
+.tp-use { margin: 0; color: var(--muted-fg); font-size: 14px; line-height: 22px; }
+.tp-h2 { margin: 8px 0 0; }
+.reg-polite { background: var(--primary); color: var(--primary-fg, #fff); }
+.reg-casual { border-style: dashed; }
+.tp-rp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-rpb { display: flex; flex-direction: column; gap: 2px; max-width: 86%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card, transparent); }
+.tp-rpb small { color: var(--muted-fg); }
+.tp-rpb em { color: var(--muted-fg); font-style: normal; font-size: 14px; }
+.tp-rpb.me { align-self: flex-end; border-color: var(--primary); }
+.tp-turn { padding: 16px; display: flex; flex-direction: column; gap: 12px; border-color: var(--primary); }
+.tp-turn.ap { border-color: var(--border); }
+.tp-turn .tp-en { margin: 0; font-size: 18px; line-height: 26px; }
+.tp-hintbox { margin: 0; }
+@media (min-width: 768px) { .tp-rpb { max-width: 70%; } }
+.tp-phf .seg { max-width: 100%; overflow-x: auto; }

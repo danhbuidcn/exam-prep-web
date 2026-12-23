@@ -1,0 +1,1125 @@
+{
+  "title": "At the doctor",
+  "title_vi": "Đi khám bệnh",
+  "group": "Sức khoẻ",
+  "cefr": "A2",
+  "topic": "health",
+  "goals": [
+    "Đăng ký khám và nói lý do khám",
+    "Tả triệu chứng: đau ở đâu, từ bao giờ",
+    "Nói mình dị ứng thuốc",
+    "Hỏi lại khi bác sĩ nói nhanh và hiểu cách uống thuốc"
+  ],
+  "lessons": [
+    {
+      "title": "What is wrong?",
+      "title_vi": "Đăng ký và tả triệu chứng",
+      "kind": "phrases",
+      "speakers": [
+        "Receptionist",
+        "Nam"
+      ],
+      "phrases": [
+        {
+          "text": "I'd like to see a doctor, please.",
+          "vi": "Tôi muốn khám bác sĩ.",
+          "use_vi": "Nói với lễ tân khi đến.",
+          "register": "polite"
+        },
+        {
+          "text": "I have an appointment at ten.",
+          "vi": "Tôi có hẹn lúc mười giờ.",
+          "use_vi": "Khi đã đặt lịch.",
+          "register": "neutral"
+        },
+        {
+          "text": "I have a headache and a sore throat.",
+          "vi": "Tôi bị đau đầu và đau họng.",
+          "use_vi": "Tả triệu chứng chính.",
+          "register": "neutral"
+        },
+        {
+          "text": "I've had a fever since yesterday.",
+          "vi": "Tôi bị sốt từ hôm qua.",
+          "use_vi": "Nói triệu chứng bắt đầu từ bao giờ.",
+          "register": "neutral"
+        },
+        {
+          "text": "It hurts here.",
+          "vi": "Đau ở đây.",
+          "use_vi": "Chỉ vào chỗ đau.",
+          "register": "casual"
+        },
+        {
+          "text": "I'm allergic to penicillin.",
+          "vi": "Tôi dị ứng penicillin.",
+          "use_vi": "Luôn nói cho bác sĩ biết.",
+          "register": "neutral"
+        },
+        {
+          "text": "How long have you had this?",
+          "vi": "Bạn bị bao lâu rồi?",
+          "use_vi": "Bác sĩ hỏi.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you speak more slowly, please?",
+          "vi": "Bác sĩ nói chậm hơn được không?",
+          "use_vi": "Khi nghe không kịp.",
+          "register": "polite"
+        },
+        {
+          "text": "What does that mean?",
+          "vi": "Điều đó nghĩa là gì?",
+          "use_vi": "Khi gặp từ khó.",
+          "register": "neutral"
+        },
+        {
+          "text": "Do I need to come back?",
+          "vi": "Tôi có cần tái khám không?",
+          "use_vi": "Hỏi cuối buổi khám.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning. How can I help you?",
+          "vi": "Chào buổi sáng. Tôi giúp gì được cho bạn?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Good morning. I'd like to see a doctor, please.",
+          "vi": "Chào buổi sáng. Tôi muốn khám bác sĩ.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Do you have an appointment?",
+          "vi": "Bạn có hẹn trước không?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "No, I don't. I feel sick today.",
+          "vi": "Không. Hôm nay tôi thấy không khoẻ.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "That's fine. What is your name, please?",
+          "vi": "Không sao. Xin cho biết tên bạn?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "My name is Nam Nguyen.",
+          "vi": "Tên tôi là Nam Nguyễn.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "What is the problem? Please tell me briefly.",
+          "vi": "Bạn bị sao? Xin nói ngắn gọn.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "I have a headache and a sore throat since yesterday.",
+          "vi": "Tôi bị đau đầu và đau họng từ hôm qua.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "OK. Please fill in this form and wait ten minutes.",
+          "vi": "Được. Xin điền mẫu này và chờ mười phút.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Thank you. Can I pay by card?",
+          "vi": "Cảm ơn. Tôi trả bằng thẻ được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes, you can pay after the visit.",
+          "vi": "Được, bạn trả sau khi khám.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Please take a seat. The doctor will call your name.",
+          "vi": "Xin mời ngồi. Bác sĩ sẽ gọi tên bạn.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Thank you. How long is the wait?",
+          "vi": "Cảm ơn. Phải chờ bao lâu?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "About ten minutes. Please wait over there.",
+          "vi": "Khoảng mười phút. Xin chờ ở đằng kia.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Great. I'll wait over there.",
+          "vi": "Tốt. Tôi sẽ ngồi chờ ở đằng kia.",
+          "speaker": "Nam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You arrive at a clinic without an appointment. What do you say to the receptionist?",
+          "options": [
+            "I'd like to see a doctor, please.",
+            "I want to buy a doctor.",
+            "Where is my house?",
+            "Doctor is not here."
+          ],
+          "answer": 0,
+          "evidence": "I'd like to see a doctor, please.",
+          "explain_vi": "\"I'd like to …\" là cách nói lịch sự khi muốn làm gì."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You have had a fever for one day. What do you tell the doctor?",
+          "options": [
+            "I've had a fever since yesterday.",
+            "I had a fever tomorrow.",
+            "My fever is tomorrow.",
+            "Fever is yesterday me."
+          ],
+          "answer": 0,
+          "evidence": "I've had a fever since yesterday.",
+          "explain_vi": "\"I've had … since + mốc thời gian\" để nói triệu chứng bắt đầu từ bao giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist asks, \"What is the problem?\" What does she want to know?",
+          "options": [
+            "Why you are here today",
+            "Where you live",
+            "How old you are",
+            "What you do for work"
+          ],
+          "answer": 0,
+          "evidence": "What is the problem?",
+          "explain_vi": "Ở phòng khám, \"What is the problem?\" = bạn bị gì, đến khám vì lý do gì."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are allergic to penicillin. When do you tell the doctor?",
+          "options": [
+            "Before you take any medicine",
+            "Never",
+            "After one year",
+            "Only when you are fine"
+          ],
+          "answer": 0,
+          "evidence": "I'm allergic to penicillin.",
+          "explain_vi": "Nói dị ứng ngay từ đầu vì liên quan đến an toàn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The doctor speaks very fast. What do you say?",
+          "options": [
+            "Could you speak more slowly, please?",
+            "Stop talking.",
+            "I am not a doctor.",
+            "Speak louder, now."
+          ],
+          "answer": 0,
+          "evidence": "Could you speak more slowly, please?",
+          "explain_vi": "Xin bác sĩ nói chậm hơn là bình thường và lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "At the end of the visit you want to know about a next visit. What do you ask?",
+          "options": [
+            "Do I need to come back?",
+            "Is this the end of the world?",
+            "Where is the exit?",
+            "Who are you?"
+          ],
+          "answer": 0,
+          "evidence": "Do I need to come back?",
+          "explain_vi": "Đây là câu hỏi đơn giản về tái khám."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "appointment",
+          "vi": "cuộc hẹn"
+        },
+        {
+          "word": "headache",
+          "vi": "đau đầu"
+        },
+        {
+          "word": "sore throat",
+          "vi": "đau họng"
+        },
+        {
+          "word": "allergic",
+          "vi": "dị ứng"
+        },
+        {
+          "word": "fever",
+          "vi": "sốt"
+        },
+        {
+          "word": "form",
+          "vi": "mẫu đơn"
+        },
+        {
+          "word": "briefly",
+          "vi": "ngắn gọn"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "The doctor speaks too fast",
+      "title_vi": "Khám bệnh và nghe không kịp",
+      "kind": "dialogue",
+      "speakers": [
+        "Doctor",
+        "Nam"
+      ],
+      "sentences": [
+        {
+          "text": "Hello, Nam. Please sit down. What seems to be the problem?",
+          "vi": "Chào Nam. Mời ngồi. Bạn bị sao?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "I have a sore throat and a bad headache.",
+          "vi": "Tôi bị đau họng và đau đầu nhiều.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "How long have you had this?",
+          "vi": "Bạn bị bao lâu rồi?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Since yesterday. I also have a little fever.",
+          "vi": "Từ hôm qua. Tôi cũng hơi sốt.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Open your mouth, please. Say ah.",
+          "vi": "Mở miệng ra nào. Nói \"a\".",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Ahhh. Is it serious, doctor?",
+          "vi": "Aaa. Có nghiêm trọng không bác sĩ?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "No, it is a cold. Take this medicine twice a day after meals.",
+          "vi": "Không, là cảm lạnh. Uống thuốc này hai lần một ngày sau bữa ăn.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Sorry, could you speak more slowly, please?",
+          "vi": "Xin lỗi, bác sĩ nói chậm hơn được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Of course. Take it two times a day, after you eat.",
+          "vi": "Dĩ nhiên. Uống hai lần một ngày, sau khi ăn.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "I see. Morning and evening, after meals?",
+          "vi": "Tôi hiểu. Sáng và tối, sau bữa ăn phải không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Exactly. Are you allergic to any medicine?",
+          "vi": "Chính xác. Bạn có dị ứng thuốc nào không?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Yes, I'm allergic to penicillin.",
+          "vi": "Có, tôi dị ứng penicillin.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Thank you for telling me. This one is safe for you.",
+          "vi": "Cảm ơn bạn đã nói. Thuốc này an toàn cho bạn.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Do I need to come back?",
+          "vi": "Tôi có cần tái khám không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Only if you still have a fever after three days.",
+          "vi": "Chỉ khi bạn còn sốt sau ba ngày.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Understood. Should I drink a lot of water?",
+          "vi": "Tôi hiểu. Tôi có nên uống nhiều nước không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes, and rest at home. You will feel better soon.",
+          "vi": "Có, và nghỉ ở nhà. Bạn sẽ sớm khoẻ.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Here is your prescription. You can buy the medicine at the pharmacy downstairs.",
+          "vi": "Đây là toa thuốc của bạn. Bạn mua thuốc ở nhà thuốc dưới lầu.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Thank you. How much do I pay today?",
+          "vi": "Cảm ơn. Hôm nay tôi trả bao nhiêu?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Please pay at the front desk. It is two hundred thousand dong.",
+          "vi": "Xin trả ở quầy lễ tân. Hai trăm nghìn đồng.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Thank you, doctor. Have a good day.",
+          "vi": "Cảm ơn bác sĩ. Chúc bác một ngày tốt lành.",
+          "speaker": "Nam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The doctor says, \"Take this medicine twice a day after meals.\" How do you take it?",
+          "options": [
+            "Two times a day, after eating",
+            "Once a week",
+            "Before sleeping only",
+            "Twice a day, before meals"
+          ],
+          "answer": 0,
+          "evidence": "Take this medicine twice a day after meals.",
+          "explain_vi": "\"Twice a day\" = hai lần một ngày; \"after meals\" = sau bữa ăn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You did not understand the doctor. What is the best sentence?",
+          "options": [
+            "Sorry, could you speak more slowly, please?",
+            "What?!",
+            "Do not talk to me.",
+            "I understand everything."
+          ],
+          "answer": 0,
+          "evidence": "Sorry, could you speak more slowly, please?",
+          "explain_vi": "Nhờ nói chậm lại sớm hơn là giả vờ hiểu rồi uống sai thuốc."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to check you understood. What do you say?",
+          "options": [
+            "Morning and evening, after meals?",
+            "I am a morning.",
+            "Evening is a meal?",
+            "Please eat me."
+          ],
+          "answer": 0,
+          "evidence": "Morning and evening, after meals?",
+          "explain_vi": "Nhắc lại bằng lời của mình rồi hỏi \"đúng không?\" để chắc chắn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The doctor says, \"Only if you still have a fever after three days.\" When do you come back?",
+          "options": [
+            "If the fever stays after 3 days",
+            "Tomorrow",
+            "After a month",
+            "Never"
+          ],
+          "answer": 0,
+          "evidence": "Only if you still have a fever after three days.",
+          "explain_vi": "\"Only if …\" = chỉ khi …"
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The doctor asks if you are allergic to any medicine. You are allergic to penicillin. What do you say?",
+          "options": [
+            "Yes, I'm allergic to penicillin.",
+            "No, I love penicillin.",
+            "I do not know the word.",
+            "Doctor, you are allergic."
+          ],
+          "answer": 0,
+          "evidence": "Yes, I'm allergic to penicillin.",
+          "explain_vi": "Nói rõ tên thuốc dị ứng để bác sĩ tránh kê thuốc đó."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "At the end of the visit, what is a polite thing to say?",
+          "options": [
+            "Thank you, doctor. Have a good day.",
+            "Bye.",
+            "Where is my medicine?",
+            "You are slow."
+          ],
+          "answer": 0,
+          "evidence": "Thank you, doctor. Have a good day.",
+          "explain_vi": "Cảm ơn và chúc một câu ngắn là lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "serious",
+          "vi": "nghiêm trọng"
+        },
+        {
+          "word": "twice a day",
+          "vi": "hai lần mỗi ngày"
+        },
+        {
+          "word": "meal",
+          "vi": "bữa ăn"
+        },
+        {
+          "word": "safe",
+          "vi": "an toàn"
+        },
+        {
+          "word": "cold",
+          "vi": "cảm lạnh"
+        },
+        {
+          "word": "rest",
+          "vi": "nghỉ ngơi"
+        },
+        {
+          "word": "understood",
+          "vi": "đã hiểu"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A stomachache",
+      "title_vi": "Nhập vai: bị đau bụng",
+      "kind": "roleplay",
+      "speakers": [
+        "Doctor",
+        "You"
+      ],
+      "sentences": [
+        {
+          "text": "Good afternoon. Please sit down. What seems to be the problem today?",
+          "vi": "Chào buổi chiều. Mời ngồi. Hôm nay bạn bị sao?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "I have a stomachache. It hurts here.",
+          "vi": "Tôi bị đau bụng. Đau ở đây.",
+          "speaker": "You"
+        },
+        {
+          "text": "I see. How long have you had it?",
+          "vi": "Tôi hiểu. Bạn bị bao lâu rồi?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Since last night. I also feel sick.",
+          "vi": "Từ tối qua. Tôi cũng thấy buồn nôn.",
+          "speaker": "You"
+        },
+        {
+          "text": "What did you eat yesterday? Was the food fresh?",
+          "vi": "Hôm qua bạn ăn gì? Đồ ăn có tươi không?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "I ate seafood at a small restaurant.",
+          "vi": "Tôi ăn hải sản ở một quán nhỏ.",
+          "speaker": "You"
+        },
+        {
+          "text": "That may be the reason. Do you have a fever?",
+          "vi": "Có thể đó là nguyên nhân. Bạn có sốt không?",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "No, I don't. Is it serious?",
+          "vi": "Không. Có nghiêm trọng không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No. Drink water and take this medicine three times a day.",
+          "vi": "Không. Uống nước và dùng thuốc này ba lần một ngày.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Sorry, could you say that again, please?",
+          "vi": "Xin lỗi, bác sĩ nói lại được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Take this medicine three times a day, after meals.",
+          "vi": "Uống thuốc này ba lần một ngày, sau bữa ăn.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Can I eat normally?",
+          "vi": "Tôi ăn uống bình thường được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Eat light food today. Rice soup is good.",
+          "vi": "Hôm nay ăn đồ nhẹ. Cháo là tốt.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Do I need to come back?",
+          "vi": "Tôi có cần tái khám không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Come back if it still hurts after two days.",
+          "vi": "Hãy quay lại nếu còn đau sau hai ngày.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Thank you, doctor. I'll do that.",
+          "vi": "Cảm ơn bác sĩ. Tôi sẽ làm vậy.",
+          "speaker": "You"
+        },
+        {
+          "text": "Good. Here is your prescription. You can buy the medicine at the pharmacy next door, on the right.",
+          "vi": "Tốt. Đây là toa thuốc. Bạn mua thuốc ở nhà thuốc bên cạnh, phía bên phải.",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Thank you. How much do I pay today?",
+          "vi": "Cảm ơn. Hôm nay tôi trả bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "Please pay at the front desk, near the door. Get well soon!",
+          "vi": "Xin trả ở quầy lễ tân gần cửa. Mau khoẻ nhé!",
+          "speaker": "Doctor"
+        },
+        {
+          "text": "Thanks, goodbye!",
+          "vi": "Cảm ơn, tạm biệt!",
+          "speaker": "You"
+        }
+      ],
+      "roleplay": {
+        "partner": "Doctor",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you have a stomachache and show where.",
+            "hint_vi": "Nói bạn đau bụng, chỉ chỗ đau. Gợi ý: I have a stomachache."
+          },
+          {
+            "line": 3,
+            "hint": "Say since when, and add another symptom.",
+            "hint_vi": "Nói từ bao giờ và thêm triệu chứng. Gợi ý: Since last night."
+          },
+          {
+            "line": 5,
+            "hint": "Say what you ate.",
+            "hint_vi": "Nói bạn đã ăn gì. Gợi ý: I ate …"
+          },
+          {
+            "line": 7,
+            "hint": "Say no fever and ask if it is serious.",
+            "hint_vi": "Nói không sốt, hỏi có nghiêm trọng không. Gợi ý: Is it serious?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask the doctor to say it again.",
+            "hint_vi": "Nhờ bác sĩ nói lại. Gợi ý: Could you say that again, please?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask if you can eat normally.",
+            "hint_vi": "Hỏi ăn uống bình thường được không. Gợi ý: Can I eat …?"
+          },
+          {
+            "line": 13,
+            "hint": "Ask if you need to come back.",
+            "hint_vi": "Hỏi có cần tái khám không. Gợi ý: Do I need to come back?"
+          },
+          {
+            "line": 15,
+            "hint": "Thank the doctor.",
+            "hint_vi": "Cảm ơn bác sĩ. Gợi ý: Thank you, doctor."
+          },
+          {
+            "line": 17,
+            "hint": "Ask how much you pay.",
+            "hint_vi": "Hỏi phải trả bao nhiêu. Gợi ý: How much do I pay?"
+          },
+          {
+            "line": 19,
+            "hint": "Say thanks and goodbye.",
+            "hint_vi": "Cảm ơn, tạm biệt. Gợi ý: Thanks, goodbye!"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The doctor asks, \"What is the problem?\" You have a stomachache. What do you say?",
+          "options": [
+            "I have a stomachache. It hurts here.",
+            "I have a stomach party.",
+            "My stomach is a problem for you.",
+            "I do not have a stomach."
+          ],
+          "answer": 0,
+          "evidence": "I have a stomachache. It hurts here.",
+          "explain_vi": "Nói triệu chứng + chỉ chỗ đau là đủ cho bác sĩ hiểu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The doctor says, \"Take this medicine three times a day.\" How often?",
+          "options": [
+            "3 times every day",
+            "Once a week",
+            "Three days only",
+            "Every three hours"
+          ],
+          "answer": 0,
+          "evidence": "Take this medicine three times a day, after meals.",
+          "explain_vi": "\"Three times a day\" = ba lần mỗi ngày."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You did not hear the dose clearly. What do you say?",
+          "options": [
+            "Sorry, could you say that again, please?",
+            "Louder!",
+            "Yes, whatever.",
+            "I do not need it."
+          ],
+          "answer": 0,
+          "evidence": "Sorry, could you say that again, please?",
+          "explain_vi": "Hỏi lại về liều thuốc là việc cần làm, không bất lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The doctor says, \"Eat light food.\" What should you eat?",
+          "options": [
+            "Soft and simple food like rice soup",
+            "Spicy food",
+            "Fried food",
+            "Nothing for a week"
+          ],
+          "answer": 0,
+          "evidence": "Eat light food today.",
+          "explain_vi": "\"Light food\" = đồ ăn nhẹ, dễ tiêu."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know if you need another visit. Which sentence fits?",
+          "options": [
+            "Do I need to come back?",
+            "Is the doctor back?",
+            "Where is back?",
+            "Come back me?"
+          ],
+          "answer": 0,
+          "evidence": "Do I need to come back?",
+          "explain_vi": "Câu hỏi tái khám ngắn và rõ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The doctor said, \"Come back if it still hurts after two days.\" What do you say?",
+          "options": [
+            "Thank you, doctor. I'll do that.",
+            "No, I will not.",
+            "You are wrong.",
+            "Maybe never."
+          ],
+          "answer": 0,
+          "evidence": "Come back if it still hurts after two days.",
+          "explain_vi": "Xác nhận sẽ làm theo lời bác sĩ và cảm ơn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "stomachache",
+          "vi": "đau bụng"
+        },
+        {
+          "word": "seafood",
+          "vi": "hải sản"
+        },
+        {
+          "word": "reason",
+          "vi": "nguyên nhân"
+        },
+        {
+          "word": "light food",
+          "vi": "đồ ăn nhẹ"
+        },
+        {
+          "word": "rice soup",
+          "vi": "cháo"
+        },
+        {
+          "word": "serious",
+          "vi": "nghiêm trọng"
+        },
+        {
+          "word": "normally",
+          "vi": "bình thường"
+        }
+      ],
+      "speak": {
+        "q": "Think of the last time you felt sick. Tell a doctor what the problem was, since when, and what you did.",
+        "q_vi": "Nhớ lần gần nhất bạn thấy không khoẻ. Kể cho bác sĩ: bị gì, từ bao giờ, bạn đã làm gì.",
+        "sample": "I had a headache and a sore throat since Monday. I also had a little fever. I drank warm water and rested at home. I feel better now.",
+        "sample_vi": "Tôi bị đau đầu và đau họng từ thứ Hai. Tôi cũng hơi sốt. Tôi uống nước ấm và nghỉ ở nhà. Giờ tôi thấy đỡ hơn."
+      },
+      "est_minutes": 21
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'd like to see a doctor, please.",
+      "vi": "Tôi muốn khám bác sĩ."
+    },
+    {
+      "text": "I have an appointment at ten.",
+      "vi": "Tôi có hẹn lúc mười giờ."
+    },
+    {
+      "text": "I have a headache and a sore throat.",
+      "vi": "Tôi bị đau đầu và đau họng."
+    },
+    {
+      "text": "I've had a fever since yesterday.",
+      "vi": "Tôi bị sốt từ hôm qua."
+    },
+    {
+      "text": "It hurts here.",
+      "vi": "Đau ở đây."
+    },
+    {
+      "text": "I'm allergic to penicillin.",
+      "vi": "Tôi dị ứng penicillin."
+    },
+    {
+      "text": "How long have you had this?",
+      "vi": "Bạn bị bao lâu rồi?"
+    },
+    {
+      "text": "Could you speak more slowly, please?",
+      "vi": "Bác sĩ nói chậm hơn được không?"
+    },
+    {
+      "text": "What does that mean?",
+      "vi": "Điều đó nghĩa là gì?"
+    },
+    {
+      "text": "Do I need to come back?",
+      "vi": "Tôi có cần tái khám không?"
+    },
+    {
+      "text": "Good morning. How can I help you?",
+      "vi": "Chào buổi sáng. Tôi giúp gì được cho bạn?",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "Good morning. I'd like to see a doctor, please.",
+      "vi": "Chào buổi sáng. Tôi muốn khám bác sĩ.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Do you have an appointment?",
+      "vi": "Bạn có hẹn trước không?",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "No, I don't. I feel sick today.",
+      "vi": "Không. Hôm nay tôi thấy không khoẻ.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "That's fine. What is your name, please?",
+      "vi": "Không sao. Xin cho biết tên bạn?",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "My name is Nam Nguyen.",
+      "vi": "Tên tôi là Nam Nguyễn.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "What is the problem? Please tell me briefly.",
+      "vi": "Bạn bị sao? Xin nói ngắn gọn.",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "I have a headache and a sore throat since yesterday.",
+      "vi": "Tôi bị đau đầu và đau họng từ hôm qua.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "OK. Please fill in this form and wait ten minutes.",
+      "vi": "Được. Xin điền mẫu này và chờ mười phút.",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "Thank you. Can I pay by card?",
+      "vi": "Cảm ơn. Tôi trả bằng thẻ được không?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Yes, you can pay after the visit.",
+      "vi": "Được, bạn trả sau khi khám.",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "Please take a seat. The doctor will call your name.",
+      "vi": "Xin mời ngồi. Bác sĩ sẽ gọi tên bạn.",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "Thank you. How long is the wait?",
+      "vi": "Cảm ơn. Phải chờ bao lâu?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "About ten minutes. Please wait over there.",
+      "vi": "Khoảng mười phút. Xin chờ ở đằng kia.",
+      "speaker": "Receptionist"
+    },
+    {
+      "text": "Great. I'll wait over there.",
+      "vi": "Tốt. Tôi sẽ ngồi chờ ở đằng kia.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Hello, Nam. Please sit down. What seems to be the problem?",
+      "vi": "Chào Nam. Mời ngồi. Bạn bị sao?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "I have a sore throat and a bad headache.",
+      "vi": "Tôi bị đau họng và đau đầu nhiều.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "How long have you had this?",
+      "vi": "Bạn bị bao lâu rồi?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Since yesterday. I also have a little fever.",
+      "vi": "Từ hôm qua. Tôi cũng hơi sốt.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Open your mouth, please. Say ah.",
+      "vi": "Mở miệng ra nào. Nói \"a\".",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Ahhh. Is it serious, doctor?",
+      "vi": "Aaa. Có nghiêm trọng không bác sĩ?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "No, it is a cold. Take this medicine twice a day after meals.",
+      "vi": "Không, là cảm lạnh. Uống thuốc này hai lần một ngày sau bữa ăn.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Sorry, could you speak more slowly, please?",
+      "vi": "Xin lỗi, bác sĩ nói chậm hơn được không?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Of course. Take it two times a day, after you eat.",
+      "vi": "Dĩ nhiên. Uống hai lần một ngày, sau khi ăn.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "I see. Morning and evening, after meals?",
+      "vi": "Tôi hiểu. Sáng và tối, sau bữa ăn phải không?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Exactly. Are you allergic to any medicine?",
+      "vi": "Chính xác. Bạn có dị ứng thuốc nào không?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Yes, I'm allergic to penicillin.",
+      "vi": "Có, tôi dị ứng penicillin.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Thank you for telling me. This one is safe for you.",
+      "vi": "Cảm ơn bạn đã nói. Thuốc này an toàn cho bạn.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Do I need to come back?",
+      "vi": "Tôi có cần tái khám không?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Only if you still have a fever after three days.",
+      "vi": "Chỉ khi bạn còn sốt sau ba ngày.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Understood. Should I drink a lot of water?",
+      "vi": "Tôi hiểu. Tôi có nên uống nhiều nước không?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Yes, and rest at home. You will feel better soon.",
+      "vi": "Có, và nghỉ ở nhà. Bạn sẽ sớm khoẻ.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Here is your prescription. You can buy the medicine at the pharmacy downstairs.",
+      "vi": "Đây là toa thuốc của bạn. Bạn mua thuốc ở nhà thuốc dưới lầu.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Thank you. How much do I pay today?",
+      "vi": "Cảm ơn. Hôm nay tôi trả bao nhiêu?",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Please pay at the front desk. It is two hundred thousand dong.",
+      "vi": "Xin trả ở quầy lễ tân. Hai trăm nghìn đồng.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Thank you, doctor. Have a good day.",
+      "vi": "Cảm ơn bác sĩ. Chúc bác một ngày tốt lành.",
+      "speaker": "Nam"
+    },
+    {
+      "text": "Good afternoon. Please sit down. What seems to be the problem today?",
+      "vi": "Chào buổi chiều. Mời ngồi. Hôm nay bạn bị sao?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "I have a stomachache. It hurts here.",
+      "vi": "Tôi bị đau bụng. Đau ở đây.",
+      "speaker": "You"
+    },
+    {
+      "text": "I see. How long have you had it?",
+      "vi": "Tôi hiểu. Bạn bị bao lâu rồi?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Since last night. I also feel sick.",
+      "vi": "Từ tối qua. Tôi cũng thấy buồn nôn.",
+      "speaker": "You"
+    },
+    {
+      "text": "What did you eat yesterday? Was the food fresh?",
+      "vi": "Hôm qua bạn ăn gì? Đồ ăn có tươi không?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "I ate seafood at a small restaurant.",
+      "vi": "Tôi ăn hải sản ở một quán nhỏ.",
+      "speaker": "You"
+    },
+    {
+      "text": "That may be the reason. Do you have a fever?",
+      "vi": "Có thể đó là nguyên nhân. Bạn có sốt không?",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "No, I don't. Is it serious?",
+      "vi": "Không. Có nghiêm trọng không?",
+      "speaker": "You"
+    },
+    {
+      "text": "No. Drink water and take this medicine three times a day.",
+      "vi": "Không. Uống nước và dùng thuốc này ba lần một ngày.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Sorry, could you say that again, please?",
+      "vi": "Xin lỗi, bác sĩ nói lại được không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Take this medicine three times a day, after meals.",
+      "vi": "Uống thuốc này ba lần một ngày, sau bữa ăn.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Can I eat normally?",
+      "vi": "Tôi ăn uống bình thường được không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Eat light food today. Rice soup is good.",
+      "vi": "Hôm nay ăn đồ nhẹ. Cháo là tốt.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Do I need to come back?",
+      "vi": "Tôi có cần tái khám không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Come back if it still hurts after two days.",
+      "vi": "Hãy quay lại nếu còn đau sau hai ngày.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Thank you, doctor. I'll do that.",
+      "vi": "Cảm ơn bác sĩ. Tôi sẽ làm vậy.",
+      "speaker": "You"
+    },
+    {
+      "text": "Good. Here is your prescription. You can buy the medicine at the pharmacy next door, on the right.",
+      "vi": "Tốt. Đây là toa thuốc. Bạn mua thuốc ở nhà thuốc bên cạnh, phía bên phải.",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Thank you. How much do I pay today?",
+      "vi": "Cảm ơn. Hôm nay tôi trả bao nhiêu?",
+      "speaker": "You"
+    },
+    {
+      "text": "Please pay at the front desk, near the door. Get well soon!",
+      "vi": "Xin trả ở quầy lễ tân gần cửa. Mau khoẻ nhé!",
+      "speaker": "Doctor"
+    },
+    {
+      "text": "Thanks, goodbye!",
+      "vi": "Cảm ơn, tạm biệt!",
+      "speaker": "You"
+    }
+  ]
+}
