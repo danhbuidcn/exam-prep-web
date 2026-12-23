@@ -1,0 +1,943 @@
+{
+ "title": "Shopping for clothes",
+ "title_vi": "Mua quần áo, thử đồ",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Hỏi cỡ và màu của món đồ",
+  "Xin thử đồ và hỏi phòng thử ở đâu",
+  "Nói \"hơi chật\", \"hơi rộng\" và xin cỡ khác"
+ ],
+ "lessons": [
+  {
+   "title": "Words for buying clothes",
+   "title_vi": "Mẫu câu hỏi cỡ, màu, thử đồ",
+   "kind": "phrases",
+   "speakers": [
+    "Clerk",
+    "You"
+   ],
+   "phrases": [
+    {
+     "text": "Excuse me, do you have this shirt in a bigger size?",
+     "vi": "Xin lỗi, áo này có cỡ lớn hơn không?",
+     "use_vi": "Hỏi cỡ khác.",
+     "register": "polite"
+    },
+    {
+     "text": "What size are you? I think you are a medium.",
+     "vi": "Bạn mặc cỡ nào? Tôi nghĩ bạn mặc cỡ vừa.",
+     "use_vi": "Nghe hỏi cỡ.",
+     "register": "neutral"
+    },
+    {
+     "text": "Do you have it in blue or black, please?",
+     "vi": "Có màu xanh hoặc đen không ạ?",
+     "use_vi": "Hỏi màu.",
+     "register": "polite"
+    },
+    {
+     "text": "Can I try this jacket on, please?",
+     "vi": "Tôi thử áo khoác này được không?",
+     "use_vi": "Xin thử đồ.",
+     "register": "polite"
+    },
+    {
+     "text": "The fitting room is at the back, on the left.",
+     "vi": "Phòng thử đồ ở phía sau, bên trái.",
+     "use_vi": "Nghe chỉ phòng thử.",
+     "register": "neutral"
+    },
+    {
+     "text": "It is a little too tight around the shoulders.",
+     "vi": "Nó hơi chật ở vai.",
+     "use_vi": "Nói quá chật.",
+     "register": "neutral"
+    },
+    {
+     "text": "This one is too loose. Do you have a smaller size?",
+     "vi": "Cái này rộng quá. Có cỡ nhỏ hơn không?",
+     "use_vi": "Nói quá rộng.",
+     "register": "neutral"
+    },
+    {
+     "text": "How much is it? Is it on sale this week?",
+     "vi": "Giá bao nhiêu? Tuần này có giảm giá không?",
+     "use_vi": "Hỏi giá.",
+     "register": "neutral"
+    },
+    {
+     "text": "It fits well. I will take it, thank you.",
+     "vi": "Vừa quá. Tôi lấy cái này, cảm ơn.",
+     "use_vi": "Quyết định mua.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me, can I try this blue shirt on, please?",
+     "vi": "Xin lỗi, tôi thử áo sơ mi xanh này được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. What size are you? Medium?",
+     "vi": "Dĩ nhiên. Bạn mặc cỡ nào? Cỡ vừa?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, medium. Where is the fitting room?",
+     "vi": "Vâng, cỡ vừa. Phòng thử đồ ở đâu ạ?",
+     "speaker": "You"
+    },
+    {
+     "text": "It is at the back, on the left. Take your time.",
+     "vi": "Ở phía sau, bên trái. Cứ thong thả.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "It is a little too tight. Do you have a bigger size?",
+     "vi": "Hơi chật. Bạn có cỡ lớn hơn không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, here is a large. It also comes in black.",
+     "vi": "Có, đây là cỡ lớn. Còn có màu đen nữa.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "It fits well now. I will take it, thank you.",
+     "vi": "Giờ thì vừa. Tôi lấy cái này, cảm ơn.",
+     "speaker": "You"
+    },
+    {
+     "text": "Great choice. You can pay at the counter over there.",
+     "vi": "Lựa chọn tốt. Bạn trả tiền ở quầy đằng kia.",
+     "speaker": "Clerk"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want a bigger size. What do you ask?",
+     "options": [
+      "Do you have this shirt in a bigger size?",
+      "Is this shirt big?",
+      "Make this shirt bigger.",
+      "Why is it small?"
+     ],
+     "answer": 0,
+     "evidence": "do you have this shirt in a bigger size?",
+     "explain_vi": "'Do you have ... in a bigger size?' là câu hỏi cỡ."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to try a jacket on. What do you say?",
+     "options": [
+      "I wear the jacket now.",
+      "Can I try this jacket on, please?",
+      "Give me jackets.",
+      "Is this mine?"
+     ],
+     "answer": 1,
+     "evidence": "Can I try this jacket on, please?",
+     "explain_vi": "'Try on' là thử đồ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You do not like the colour. What is polite?",
+     "options": [
+      "This colour is ugly.",
+      "Change it now.",
+      "Do you have it in blue or black, please?",
+      "No."
+     ],
+     "answer": 2,
+     "evidence": "Do you have it in blue or black, please?",
+     "explain_vi": "Hỏi màu khác mà không chê."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"It is a little too tight.\" What does it mean?",
+     "options": [
+      "It is too long.",
+      "It is too cheap.",
+      "It is very big.",
+      "It is a bit small for you."
+     ],
+     "answer": 3,
+     "evidence": "It is a little too tight around the shoulders.",
+     "explain_vi": "'Tight' là chật."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"The fitting room is at the back.\" Where is it?",
+     "options": [
+      "At the rear of the shop.",
+      "At the door.",
+      "On the street.",
+      "At the counter."
+     ],
+     "answer": 0,
+     "evidence": "The fitting room is at the back, on the left.",
+     "explain_vi": "'At the back' là phía sau."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You decide to buy it. What do you say?",
+     "options": [
+      "Fine, fine.",
+      "It fits well. I will take it, thank you.",
+      "Whatever.",
+      "Too expensive."
+     ],
+     "answer": 1,
+     "evidence": "It fits well. I will take it, thank you.",
+     "explain_vi": "Lịch sự khi chốt mua."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "size",
+     "vi": "cỡ"
+    },
+    {
+     "word": "medium",
+     "vi": "cỡ vừa"
+    },
+    {
+     "word": "fitting room",
+     "vi": "phòng thử đồ"
+    },
+    {
+     "word": "tight",
+     "vi": "chật"
+    },
+    {
+     "word": "loose",
+     "vi": "rộng"
+    },
+    {
+     "word": "shirt",
+     "vi": "áo sơ mi"
+    },
+    {
+     "word": "jacket",
+     "vi": "áo khoác"
+    },
+    {
+     "word": "shoulders",
+     "vi": "vai"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Too small, too big",
+   "title_vi": "Áo chật, quần rộng, đổi cỡ",
+   "kind": "dialogue",
+   "speakers": [
+    "Clerk",
+    "Customer"
+   ],
+   "sentences": [
+    {
+     "text": "Hi, I like this jacket. Can I try it on, please?",
+     "vi": "Chào, tôi thích áo khoác này. Tôi thử được không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Sure. What size do you usually wear?",
+     "vi": "Được. Bạn thường mặc cỡ nào?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "I think I am a medium, but I am not sure.",
+     "vi": "Tôi nghĩ mình cỡ vừa, nhưng không chắc.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Here you are. The fitting rooms are behind the shoes.",
+     "vi": "Đây ạ. Phòng thử đồ ở sau khu giày.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Excuse me, it is too tight around the shoulders.",
+     "vi": "Xin lỗi, nó chật ở vai.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Let me bring a large size. Please wait a moment.",
+     "vi": "Để tôi lấy cỡ lớn. Xin chờ một chút.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you. Also, do you have it in grey?",
+     "vi": "Cảm ơn. Còn nữa, có màu xám không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Yes, we have grey and dark blue. Which one do you like?",
+     "vi": "Có, bên tôi có xám và xanh đậm. Bạn thích cái nào?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Dark blue, please. This large one is a little too loose.",
+     "vi": "Xanh đậm nhé. Cái cỡ lớn này hơi rộng.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Then maybe try the medium in dark blue. It is cut larger.",
+     "vi": "Vậy thử cỡ vừa màu xanh đậm. Kiểu này cắt rộng hơn.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Good idea. Sorry, how much is this jacket?",
+     "vi": "Ý hay. Xin lỗi, áo khoác này giá bao nhiêu?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "It is eighty dollars, but today it is twenty percent off.",
+     "vi": "Tám mươi đô, nhưng hôm nay giảm hai mươi phần trăm.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Sorry, did you say eighty or eighteen dollars?",
+     "vi": "Xin lỗi, bạn nói tám mươi hay mười tám đô?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Eighty dollars. Sixty-four after the discount.",
+     "vi": "Tám mươi đô. Sáu mươi bốn sau khi giảm.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "That is a fair price. The medium fits well now.",
+     "vi": "Giá hợp lý. Cỡ vừa giờ thì vừa.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Wonderful. You look great in it! Shall I wrap it?",
+     "vi": "Tuyệt. Bạn mặc đẹp lắm! Tôi gói lại nhé?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, please. I will take it. Thank you for your help.",
+     "vi": "Vâng. Tôi lấy cái này. Cảm ơn bạn đã giúp.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "My pleasure. You can pay at the counter, please.",
+     "vi": "Rất vui. Bạn trả tiền ở quầy nhé.",
+     "speaker": "Clerk"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The jacket is tight on your shoulders. What do you say?",
+     "options": [
+      "Excuse me, it is too tight around the shoulders.",
+      "It is a bad jacket.",
+      "My shoulders are wrong.",
+      "I do not like you."
+     ],
+     "answer": 0,
+     "evidence": "it is too tight around the shoulders",
+     "explain_vi": "Nói rõ chỗ chật."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want another colour. What do you say?",
+     "options": [
+      "Grey is ugly.",
+      "Also, do you have it in grey?",
+      "I am grey.",
+      "Where is grey?"
+     ],
+     "answer": 1,
+     "evidence": "do you have it in grey?",
+     "explain_vi": "Hỏi màu khác."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Eighty or eighteen dollars?\" What is the answer?",
+     "options": [
+      "Eighteen dollars.",
+      "Free.",
+      "Eighty dollars.",
+      "Twenty dollars."
+     ],
+     "answer": 2,
+     "evidence": "Eighty dollars. Sixty-four after the discount.",
+     "explain_vi": "Giá gốc 80, sau giảm 64."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The large size is \"a little too loose.\" What do you do?",
+     "options": [
+      "Leave the shop.",
+      "Wash it.",
+      "Buy two.",
+      "Try the medium in dark blue."
+     ],
+     "answer": 3,
+     "evidence": "Then maybe try the medium in dark blue.",
+     "explain_vi": "Chuyển sang cỡ vừa."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You ask the price politely. What is better?",
+     "options": [
+      "Sorry, how much is this jacket?",
+      "Price?",
+      "Is this free?",
+      "Too expensive."
+     ],
+     "answer": 0,
+     "evidence": "Sorry, how much is this jacket?",
+     "explain_vi": "Dùng 'Sorry' mở đầu cho nhẹ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You finish shopping. What do you say?",
+     "options": [
+      "Okay, bye.",
+      "Yes, please. I will take it. Thank you for your help.",
+      "Do not wrap it.",
+      "Give me change."
+     ],
+     "answer": 1,
+     "evidence": "Thank you for your help.",
+     "explain_vi": "Cảm ơn khi mua xong."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "jacket",
+     "vi": "áo khoác"
+    },
+    {
+     "word": "grey",
+     "vi": "xám"
+    },
+    {
+     "word": "dark blue",
+     "vi": "xanh đậm"
+    },
+    {
+     "word": "loose",
+     "vi": "rộng"
+    },
+    {
+     "word": "tight",
+     "vi": "chật"
+    },
+    {
+     "word": "discount",
+     "vi": "giảm giá"
+    },
+    {
+     "word": "wrap",
+     "vi": "gói"
+    },
+    {
+     "word": "counter",
+     "vi": "quầy"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "At the clothes shop",
+   "title_vi": "Nhập vai: thử đồ, nói hơi chật",
+   "kind": "roleplay",
+   "speakers": [
+    "Clerk",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hello! Are you looking for something special today?",
+     "vi": "Xin chào! Hôm nay bạn tìm món gì đặc biệt không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, I'm looking for a shirt. Do you have this one in blue?",
+     "vi": "Có, tôi tìm áo sơ mi. Cái này có màu xanh không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, we do. What size are you?",
+     "vi": "Có. Bạn mặc cỡ nào?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "I think I am a medium. Can I try it on, please?",
+     "vi": "Tôi nghĩ mình cỡ vừa. Tôi thử được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. The fitting room is at the back, on the left.",
+     "vi": "Dĩ nhiên. Phòng thử đồ ở phía sau, bên trái.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Excuse me, it is a little too tight. Do you have a large?",
+     "vi": "Xin lỗi, hơi chật. Bạn có cỡ lớn không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, here is a large. Please try this one.",
+     "vi": "Có, đây là cỡ lớn. Bạn thử cái này.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "The large one is too loose. Do you have anything in between?",
+     "vi": "Cỡ lớn rộng quá. Bạn có cỡ nào ở giữa không?",
+     "speaker": "You"
+    },
+    {
+     "text": "We have a medium in a different style. It is cut larger.",
+     "vi": "Có cỡ vừa kiểu khác. Nó cắt rộng hơn.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you. That one fits well. How much is it?",
+     "vi": "Cảm ơn. Cái đó vừa. Giá bao nhiêu?",
+     "speaker": "You"
+    },
+    {
+     "text": "It is thirty-five dollars. It is on sale this week.",
+     "vi": "Ba mươi lăm đô. Tuần này đang giảm giá.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Sorry, did you say thirty-five or fifty-three?",
+     "vi": "Xin lỗi, bạn nói ba mươi lăm hay năm mươi ba?",
+     "speaker": "You"
+    },
+    {
+     "text": "Thirty-five dollars. Three, five. It is a good price.",
+     "vi": "Ba mươi lăm đô. Ba, năm. Giá tốt đấy.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Good. I will take it, thank you. Where do I pay?",
+     "vi": "Tốt. Tôi lấy cái này, cảm ơn. Tôi trả tiền ở đâu?",
+     "speaker": "You"
+    },
+    {
+     "text": "You can pay at the counter near the door.",
+     "vi": "Bạn trả ở quầy gần cửa.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you so much for your help today.",
+     "vi": "Cảm ơn bạn rất nhiều vì đã giúp hôm nay.",
+     "speaker": "You"
+    },
+    {
+     "text": "You are welcome. Come again soon!",
+     "vi": "Không có gì. Hẹn gặp lại!",
+     "speaker": "Clerk"
+    }
+   ],
+   "roleplay": {
+    "partner": "Clerk",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Ask for the shirt in blue.",
+      "hint_vi": "Hỏi màu xanh. Gợi ý: Do you have this one in …?"
+     },
+     {
+      "line": 3,
+      "hint": "Say your size and ask to try it on.",
+      "hint_vi": "Nói cỡ và xin thử. Gợi ý: I think I am a … Can I try it …, please?"
+     },
+     {
+      "line": 5,
+      "hint": "Say it is a little too tight.",
+      "hint_vi": "Nói hơi chật. Gợi ý: Excuse me, it is a little too …"
+     },
+     {
+      "line": 7,
+      "hint": "Say the large is too loose.",
+      "hint_vi": "Nói cỡ lớn rộng. Gợi ý: The large one is too …"
+     },
+     {
+      "line": 9,
+      "hint": "Say it fits and ask the price.",
+      "hint_vi": "Nói vừa và hỏi giá. Gợi ý: That one fits well. How much …?"
+     },
+     {
+      "line": 11,
+      "hint": "Ask thirty-five or fifty-three.",
+      "hint_vi": "Hỏi lại số. Gợi ý: Sorry, did you say … or …?"
+     },
+     {
+      "line": 13,
+      "hint": "Say you will take it and ask where to pay.",
+      "hint_vi": "Nói lấy và hỏi trả ở đâu. Gợi ý: Good. I will take it. Where do I …?"
+     },
+     {
+      "line": 15,
+      "hint": "Thank the clerk.",
+      "hint_vi": "Cảm ơn nhân viên. Gợi ý: Thank you so much for your …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your shirt is too small. What do you say?",
+     "options": [
+      "Excuse me, it is a little too tight. Do you have a large?",
+      "It is bad.",
+      "I am too big.",
+      "Make it bigger now."
+     ],
+     "answer": 0,
+     "evidence": "it is a little too tight",
+     "explain_vi": "Nói chật và xin cỡ khác."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The large shirt is too big. What do you say?",
+     "options": [
+      "I do not like large.",
+      "The large one is too loose. Do you have anything in between?",
+      "Large is wrong.",
+      "Give me nothing."
+     ],
+     "answer": 1,
+     "evidence": "The large one is too loose.",
+     "explain_vi": "'In between' là cỡ ở giữa."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to buy the shirt. What do you say?",
+     "options": [
+      "I take.",
+      "Pay now?",
+      "Good. I will take it, thank you. Where do I pay?",
+      "Give me it."
+     ],
+     "answer": 2,
+     "evidence": "I will take it, thank you.",
+     "explain_vi": "Chốt mua lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Thirty-five or fifty-three?\" What is the answer?",
+     "options": [
+      "Fifty-three dollars.",
+      "Free.",
+      "Five dollars.",
+      "Thirty-five dollars."
+     ],
+     "answer": 3,
+     "evidence": "Thirty-five dollars. Three, five.",
+     "explain_vi": "Đọc từng chữ số."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Where is the fitting room?",
+     "options": [
+      "At the back, on the left.",
+      "Near the door.",
+      "On the street.",
+      "Behind the counter."
+     ],
+     "answer": 0,
+     "evidence": "The fitting room is at the back, on the left.",
+     "explain_vi": "Chỉ đường trong cửa hàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The clerk helps a lot. What do you say?",
+     "options": [
+      "Okay.",
+      "Thank you so much for your help today.",
+      "Fine.",
+      "Hurry up."
+     ],
+     "answer": 1,
+     "evidence": "Thank you so much for your help today.",
+     "explain_vi": "Cảm ơn lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "special",
+     "vi": "đặc biệt"
+    },
+    {
+     "word": "style",
+     "vi": "kiểu"
+    },
+    {
+     "word": "in between",
+     "vi": "ở giữa"
+    },
+    {
+     "word": "large",
+     "vi": "cỡ lớn"
+    },
+    {
+     "word": "sale",
+     "vi": "giảm giá"
+    },
+    {
+     "word": "pay",
+     "vi": "trả tiền"
+    },
+    {
+     "word": "counter",
+     "vi": "quầy"
+    },
+    {
+     "word": "fitting room",
+     "vi": "phòng thử đồ"
+    }
+   ],
+   "speak": {
+    "q": "You are in a clothes shop. Ask for a size and colour, try something on, and say if it fits.",
+    "q_vi": "Bạn ở cửa hàng quần áo. Hỏi cỡ và màu, thử đồ, rồi nói vừa hay không.",
+    "sample": "Excuse me, do you have this shirt in blue? Can I try a medium on? It is a little too tight. Do you have a large?",
+    "sample_vi": "Xin lỗi, áo này có màu xanh không? Tôi thử cỡ vừa được không? Hơi chật. Có cỡ lớn không?"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Excuse me, do you have this shirt in a bigger size?",
+   "vi": "Xin lỗi, áo này có cỡ lớn hơn không?"
+  },
+  {
+   "text": "What size are you? I think you are a medium.",
+   "vi": "Bạn mặc cỡ nào? Tôi nghĩ bạn mặc cỡ vừa."
+  },
+  {
+   "text": "Do you have it in blue or black, please?",
+   "vi": "Có màu xanh hoặc đen không ạ?"
+  },
+  {
+   "text": "Can I try this jacket on, please?",
+   "vi": "Tôi thử áo khoác này được không?"
+  },
+  {
+   "text": "The fitting room is at the back, on the left.",
+   "vi": "Phòng thử đồ ở phía sau, bên trái."
+  },
+  {
+   "text": "It is a little too tight around the shoulders.",
+   "vi": "Nó hơi chật ở vai."
+  },
+  {
+   "text": "This one is too loose. Do you have a smaller size?",
+   "vi": "Cái này rộng quá. Có cỡ nhỏ hơn không?"
+  },
+  {
+   "text": "How much is it? Is it on sale this week?",
+   "vi": "Giá bao nhiêu? Tuần này có giảm giá không?"
+  },
+  {
+   "text": "It fits well. I will take it, thank you.",
+   "vi": "Vừa quá. Tôi lấy cái này, cảm ơn."
+  },
+  {
+   "text": "Excuse me, can I try this blue shirt on, please?",
+   "vi": "Xin lỗi, tôi thử áo sơ mi xanh này được không?"
+  },
+  {
+   "text": "Of course. What size are you? Medium?",
+   "vi": "Dĩ nhiên. Bạn mặc cỡ nào? Cỡ vừa?"
+  },
+  {
+   "text": "Yes, medium. Where is the fitting room?",
+   "vi": "Vâng, cỡ vừa. Phòng thử đồ ở đâu ạ?"
+  },
+  {
+   "text": "It is at the back, on the left. Take your time.",
+   "vi": "Ở phía sau, bên trái. Cứ thong thả."
+  },
+  {
+   "text": "It is a little too tight. Do you have a bigger size?",
+   "vi": "Hơi chật. Bạn có cỡ lớn hơn không?"
+  },
+  {
+   "text": "Yes, here is a large. It also comes in black.",
+   "vi": "Có, đây là cỡ lớn. Còn có màu đen nữa."
+  },
+  {
+   "text": "It fits well now. I will take it, thank you.",
+   "vi": "Giờ thì vừa. Tôi lấy cái này, cảm ơn."
+  },
+  {
+   "text": "Great choice. You can pay at the counter over there.",
+   "vi": "Lựa chọn tốt. Bạn trả tiền ở quầy đằng kia."
+  },
+  {
+   "text": "Hi, I like this jacket. Can I try it on, please?",
+   "vi": "Chào, tôi thích áo khoác này. Tôi thử được không?"
+  },
+  {
+   "text": "Sure. What size do you usually wear?",
+   "vi": "Được. Bạn thường mặc cỡ nào?"
+  },
+  {
+   "text": "I think I am a medium, but I am not sure.",
+   "vi": "Tôi nghĩ mình cỡ vừa, nhưng không chắc."
+  },
+  {
+   "text": "Here you are. The fitting rooms are behind the shoes.",
+   "vi": "Đây ạ. Phòng thử đồ ở sau khu giày."
+  },
+  {
+   "text": "Excuse me, it is too tight around the shoulders.",
+   "vi": "Xin lỗi, nó chật ở vai."
+  },
+  {
+   "text": "Let me bring a large size. Please wait a moment.",
+   "vi": "Để tôi lấy cỡ lớn. Xin chờ một chút."
+  },
+  {
+   "text": "Thank you. Also, do you have it in grey?",
+   "vi": "Cảm ơn. Còn nữa, có màu xám không?"
+  },
+  {
+   "text": "Yes, we have grey and dark blue. Which one do you like?",
+   "vi": "Có, bên tôi có xám và xanh đậm. Bạn thích cái nào?"
+  },
+  {
+   "text": "Dark blue, please. This large one is a little too loose.",
+   "vi": "Xanh đậm nhé. Cái cỡ lớn này hơi rộng."
+  },
+  {
+   "text": "Then maybe try the medium in dark blue. It is cut larger.",
+   "vi": "Vậy thử cỡ vừa màu xanh đậm. Kiểu này cắt rộng hơn."
+  },
+  {
+   "text": "Good idea. Sorry, how much is this jacket?",
+   "vi": "Ý hay. Xin lỗi, áo khoác này giá bao nhiêu?"
+  },
+  {
+   "text": "It is eighty dollars, but today it is twenty percent off.",
+   "vi": "Tám mươi đô, nhưng hôm nay giảm hai mươi phần trăm."
+  },
+  {
+   "text": "Sorry, did you say eighty or eighteen dollars?",
+   "vi": "Xin lỗi, bạn nói tám mươi hay mười tám đô?"
+  },
+  {
+   "text": "Eighty dollars. Sixty-four after the discount.",
+   "vi": "Tám mươi đô. Sáu mươi bốn sau khi giảm."
+  },
+  {
+   "text": "That is a fair price. The medium fits well now.",
+   "vi": "Giá hợp lý. Cỡ vừa giờ thì vừa."
+  },
+  {
+   "text": "Wonderful. You look great in it! Shall I wrap it?",
+   "vi": "Tuyệt. Bạn mặc đẹp lắm! Tôi gói lại nhé?"
+  },
+  {
+   "text": "Yes, please. I will take it. Thank you for your help.",
+   "vi": "Vâng. Tôi lấy cái này. Cảm ơn bạn đã giúp."
+  },
+  {
+   "text": "My pleasure. You can pay at the counter, please.",
+   "vi": "Rất vui. Bạn trả tiền ở quầy nhé."
+  },
+  {
+   "text": "Hello! Are you looking for something special today?",
+   "vi": "Xin chào! Hôm nay bạn tìm món gì đặc biệt không?"
+  },
+  {
+   "text": "Yes, I'm looking for a shirt. Do you have this one in blue?",
+   "vi": "Có, tôi tìm áo sơ mi. Cái này có màu xanh không?"
+  },
+  {
+   "text": "Yes, we do. What size are you?",
+   "vi": "Có. Bạn mặc cỡ nào?"
+  },
+  {
+   "text": "I think I am a medium. Can I try it on, please?",
+   "vi": "Tôi nghĩ mình cỡ vừa. Tôi thử được không?"
+  },
+  {
+   "text": "Of course. The fitting room is at the back, on the left.",
+   "vi": "Dĩ nhiên. Phòng thử đồ ở phía sau, bên trái."
+  },
+  {
+   "text": "Excuse me, it is a little too tight. Do you have a large?",
+   "vi": "Xin lỗi, hơi chật. Bạn có cỡ lớn không?"
+  },
+  {
+   "text": "Yes, here is a large. Please try this one.",
+   "vi": "Có, đây là cỡ lớn. Bạn thử cái này."
+  },
+  {
+   "text": "The large one is too loose. Do you have anything in between?",
+   "vi": "Cỡ lớn rộng quá. Bạn có cỡ nào ở giữa không?"
+  },
+  {
+   "text": "We have a medium in a different style. It is cut larger.",
+   "vi": "Có cỡ vừa kiểu khác. Nó cắt rộng hơn."
+  },
+  {
+   "text": "Thank you. That one fits well. How much is it?",
+   "vi": "Cảm ơn. Cái đó vừa. Giá bao nhiêu?"
+  },
+  {
+   "text": "It is thirty-five dollars. It is on sale this week.",
+   "vi": "Ba mươi lăm đô. Tuần này đang giảm giá."
+  },
+  {
+   "text": "Sorry, did you say thirty-five or fifty-three?",
+   "vi": "Xin lỗi, bạn nói ba mươi lăm hay năm mươi ba?"
+  },
+  {
+   "text": "Thirty-five dollars. Three, five. It is a good price.",
+   "vi": "Ba mươi lăm đô. Ba, năm. Giá tốt đấy."
+  },
+  {
+   "text": "Good. I will take it, thank you. Where do I pay?",
+   "vi": "Tốt. Tôi lấy cái này, cảm ơn. Tôi trả tiền ở đâu?"
+  },
+  {
+   "text": "You can pay at the counter near the door.",
+   "vi": "Bạn trả ở quầy gần cửa."
+  },
+  {
+   "text": "Thank you so much for your help today.",
+   "vi": "Cảm ơn bạn rất nhiều vì đã giúp hôm nay."
+  },
+  {
+   "text": "You are welcome. Come again soon!",
+   "vi": "Không có gì. Hẹn gặp lại!"
+  }
+ ]
+}
