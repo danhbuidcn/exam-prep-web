@@ -4,7 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Chủ đề v2: đoạn văn dài hơn, nghe nói + trắc nghiệm (mẫu + mockup, chờ owner duyệt) | ✅ xong | [topics-content-v2](2026-12-23-topics-content-v2.md) |
+| 2026-12-23 | Mockup "Thêm key" dạng pop up, chờ owner duyệt ảnh | 🔄 worker | [add-key-popup-mockup](2026-12-23-add-key-popup-mockup.md) |
+| 2026-12-23 | Chủ đề v2: đoạn văn dài hơn, nghe nói + trắc nghiệm (mẫu + mockup, chờ owner duyệt) | 🔄 worker | [topics-content-v2](2026-12-23-topics-content-v2.md) |
 | 2026-12-23 | Mockup ô chọn model AI (danh sách / nhập tay), chờ owner duyệt ảnh | ✅ xong | [model-picker-mockup](2026-12-23-model-picker-mockup.md) |
 | 2026-12-23 | Cập nhật danh sách model AI (OpenAI, Claude, Gemini) | ✅ xong | [ai-model-list](2026-12-23-ai-model-list.md) |
 | 2026-12-23 | Mockup cải thiện mục "Hằng ngày" (web + mobile) | ✅ owner chọn A, gộp vào topics-content-v2 | [topics-mockup](2026-12-23-topics-mockup.md) |
