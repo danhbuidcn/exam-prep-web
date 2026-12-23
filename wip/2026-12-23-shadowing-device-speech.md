@@ -19,8 +19,15 @@ Lịch: architect → dev → tech-lead → qa
 
 ## Mục: Thiết kế
 Vai: architect
-- [ ] Đọc vỏ mobile + luồng shadowing web; chốt cách nối (message format, ai bật/tắt mic, timeout, fallback), quyền `RECORD_AUDIO` + cấu hình plugin Expo
-- [ ] Ghi thiết kế ngắn vào `docs/specs/` + quyết định vào `docs/decisions.md`; chia ô việc DEV cụ thể ở mục dưới (sửa nếu cần)
+- [x] Đọc vỏ mobile + luồng shadowing web; chốt cách nối (message format, ai bật/tắt mic, timeout, fallback), quyền `RECORD_AUDIO` + cấu hình plugin Expo
+- [x] Ghi thiết kế ngắn vào `docs/specs/` + quyết định vào `docs/decisions.md`; chia ô việc DEV cụ thể ở mục dưới (sửa nếu cần)
+
+### Kết quả
+- Spec: [shadowing-device-speech.md](../docs/specs/shadowing-device-speech.md); quyết định ghi ở `docs/decisions.md` (2026-12-23).
+- Phát hiện: Hằng ngày dùng lại bài shadowing → chỉ sửa 1 hook web `use-shadow-recording.ts` (thay bước ghi+Whisper bằng chữ từ vỏ, giữ `scoreShadowAction`). `RECORD_AUDIO` đã có trong manifest. Vỏ giả UA Chrome → vỏ phải chèn cờ `window.__EXAM_APP__`.
+- Quyết định tự chọn: phương án A (vỏ nhận giọng + cầu postMessage) thay B (Web Speech API trong WebView, không chắc chạy) và C (giữ Whisper). Không cần màn mới, không cần `Cần PO`.
+- Ô việc DEV (giữ nguyên 4 mục): thêm `speech-bridge.ts` + `app-speech.ts` (file mới, test được), sửa `WebShell.tsx`, `app.config.ts`, `use-shadow-recording.ts`.
+- Còn lại: độ chính xác thật chỉ kiểm trên máy thật (QA ghi bước). Kinh nghiệm: không có gì mới.
 
 ## Mục: Làm
 Vai: dev
