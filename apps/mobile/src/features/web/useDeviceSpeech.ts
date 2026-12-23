@@ -3,7 +3,8 @@ import { useCallback, useMemo, useRef, type ComponentRef, type RefObject } from 
 import type { WebView, WebViewMessageEvent } from "react-native-webview";
 
 import { config } from "@/lib/config";
-import { APP_FLAG_SCRIPT, parseSpeechCommand, reasonOf, speechEventScript, type SpeechEvent } from "@/features/web/speech-bridge";
+import { appVersion, buildCode } from "@/features/version/build";
+import { appFlagScript, parseSpeechCommand, reasonOf, speechEventScript, type SpeechEvent } from "@/features/web/speech-bridge";
 
 function available() {
   try {
@@ -18,7 +19,7 @@ export function useDeviceSpeech(webView: RefObject<ComponentRef<typeof WebView> 
   const session = useRef<number | null>(null);
   const lastText = useRef("");
   const wanted = useRef<number | null>(null); // id of a start still waiting for the mic permission
-  const flagScript = useMemo(() => (available() ? APP_FLAG_SCRIPT : "true;"), []);
+  const flagScript = useMemo(() => appFlagScript(available(), appVersion, buildCode), []);
 
   const send = (event: SpeechEvent) => webView.current?.injectJavaScript(speechEventScript(event));
 

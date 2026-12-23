@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import { APP_FLAG_SCRIPT, parseSpeechCommand, reasonOf, speechEventScript } from "@/features/web/speech-bridge";
+import { appFlagScript, parseSpeechCommand, reasonOf, speechEventScript } from "@/features/web/speech-bridge";
 
 const APP = "https://exam.example.com";
 const msg = (m: object) => JSON.stringify(m);
@@ -33,6 +33,6 @@ describe("helpers", () => {
   });
   it("builds scripts", () => {
     expect(speechEventScript({ id: 2, type: "final", text: "hi" })).toContain('"examapp:speech"');
-    expect(APP_FLAG_SCRIPT).toContain("__EXAM_APP__");
+    expect(appFlagScript(true, "0.7.1", 11)).toBe('window.__EXAM_APP__={"speech":true,"version":"0.7.1","build":11};true;');
   });
 });

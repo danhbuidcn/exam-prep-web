@@ -14,6 +14,7 @@ export const settingsVi = {
   settingsAi: "AI",
   settingsRetake: "Làm lại kiểm tra đầu vào",
   settingsProgram: "Chương trình học",
+  appVersion: "Phiên bản",
   themeSystemShort: "Hệ thống",
   tz: {
     "Asia/Ho_Chi_Minh": "(GMT+7) Hà Nội",

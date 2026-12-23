@@ -17,6 +17,7 @@ export const settingsEn = {
   settingsAi: "AI",
   settingsRetake: "Retake the placement test",
   settingsProgram: "Study program",
+  appVersion: "Version",
   themeSystemShort: "System",
   tz: {
     "Asia/Ho_Chi_Minh": "(GMT+7) Hanoi",
