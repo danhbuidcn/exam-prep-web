@@ -16,8 +16,14 @@ Lịch: dev → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Điện thoại: mở toàn màn ngay, ẩn ⇄; máy tính giữ nguyên; cập nhật test `tutor-panel.test.tsx` (điện thoại mở toàn màn, máy tính mở 1 phần) + tsc + lint xanh
-- [ ] Deploy web PROD sau khi merge; ghi link deploy vào `### Kết quả`
+- [x] Điện thoại: mở toàn màn ngay, ẩn ⇄; máy tính giữ nguyên; cập nhật test `tutor-panel.test.tsx` (điện thoại mở toàn màn, máy tính mở 1 phần) + tsc + lint xanh
+- [x] Deploy web PROD sau khi merge; ghi link deploy vào `### Kết quả`
+
+### Kết quả
+- `tutor-panel.tsx`: khung mặc định `inset-0` (toàn màn) trên điện thoại; từ `md` (≥768 px) giữ khung 1 phần + ⇄ (`hidden md:inline-flex`). Thêm 1 test; vitest 5/5, tsc, eslint, prettier xanh.
+- Commit 178d047b đã push `main`. Deploy PROD: https://exam-prep-one-phi.vercel.app (exam-prep-pi0esdxbz-exam-prep11.vercel.app). Không build APK, không tag.
+- Quyết định: dùng CSS (mốc `md`, như cũ) thay vì JS đo màn hình; chưa kiểm bằng trình duyệt thật, việc của mục Kiểm thử.
+- Kinh nghiệm: không có gì mới. Đã dọn: không còn tiến trình nền.
 
 ## Mục: Kiểm thử
 Vai: qa
