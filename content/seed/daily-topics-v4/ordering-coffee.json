@@ -1,0 +1,1001 @@
+{
+ "title": "Ordering coffee",
+ "title_vi": "Gọi cà phê",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Gọi đồ uống và chọn cỡ ly",
+  "Nói ít đường, không đá, mang đi",
+  "Nhờ đổi khi quán đưa nhầm ly",
+  "Hỏi giá và cách trả tiền"
+ ],
+ "lessons": [
+  {
+   "title": "Phrases for ordering coffee",
+   "title_vi": "Mẫu câu gọi cà phê",
+   "kind": "phrases",
+   "speakers": [
+    "Barista",
+    "Nam"
+   ],
+   "phrases": [
+    {
+     "text": "Hi. Can I have a latte, please?",
+     "vi": "Chào bạn. Cho tôi một ly latte nhé?",
+     "use_vi": "Gọi đồ lịch sự ở quầy.",
+     "register": "polite"
+    },
+    {
+     "text": "What sizes do you have?",
+     "vi": "Quán có những cỡ nào?",
+     "use_vi": "Hỏi cỡ ly.",
+     "register": "neutral"
+    },
+    {
+     "text": "Medium, please. For here or to go?",
+     "vi": "Cỡ vừa. Uống tại đây hay mang đi?",
+     "use_vi": "Chọn cỡ và nghe câu hỏi của quán.",
+     "register": "neutral"
+    },
+    {
+     "text": "Could I have it with less sugar?",
+     "vi": "Cho tôi ít đường hơn được không?",
+     "use_vi": "Xin chỉnh độ ngọt.",
+     "register": "polite"
+    },
+    {
+     "text": "No ice, please. I like it hot.",
+     "vi": "Không đá nhé. Tôi thích uống nóng.",
+     "use_vi": "Nói không muốn đá.",
+     "register": "neutral"
+    },
+    {
+     "text": "Can I get that to go, please?",
+     "vi": "Cho tôi mang đi nhé?",
+     "use_vi": "Xin mang đi.",
+     "register": "polite"
+    },
+    {
+     "text": "Do you have any oat milk?",
+     "vi": "Quán có sữa yến mạch không?",
+     "use_vi": "Hỏi loại sữa khác.",
+     "register": "neutral"
+    },
+    {
+     "text": "How much is that altogether?",
+     "vi": "Tổng cộng là bao nhiêu?",
+     "use_vi": "Hỏi tổng tiền.",
+     "register": "neutral"
+    },
+    {
+     "text": "Can I pay by card or by phone?",
+     "vi": "Tôi trả bằng thẻ hay bằng điện thoại được không?",
+     "use_vi": "Hỏi cách trả tiền.",
+     "register": "neutral"
+    },
+    {
+     "text": "Sorry, I did not order this one.",
+     "vi": "Xin lỗi, tôi không gọi ly này.",
+     "use_vi": "Nhẹ nhàng nói nhầm đồ.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hi there. What can I get for you today?",
+     "vi": "Chào bạn. Hôm nay tôi lấy gì cho bạn?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Hi. Can I have a latte, please? What sizes do you have?",
+     "vi": "Chào. Cho tôi một ly latte. Quán có cỡ nào?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "We have small, medium and large. Which size would you like?",
+     "vi": "Có cỡ nhỏ, vừa và lớn. Bạn muốn cỡ nào?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Medium, please. Could I have it with less sugar?",
+     "vi": "Cỡ vừa. Cho tôi ít đường được không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Of course. Is that for here or to go?",
+     "vi": "Được ạ. Uống tại đây hay mang đi?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "To go, please. How much is that altogether?",
+     "vi": "Mang đi. Tổng cộng bao nhiêu?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "That is forty-five thousand dong. Would you like ice in it?",
+     "vi": "Bốn mươi lăm nghìn đồng. Bạn có muốn thêm đá không?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "No ice, please. I like it hot in the morning.",
+     "vi": "Không đá. Buổi sáng tôi thích uống nóng.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "No problem. Can I have your name for the cup?",
+     "vi": "Được ạ. Cho tôi tên bạn để ghi lên ly nhé?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "It is Nam. Do you have any oat milk if I come again?",
+     "vi": "Tên Nam. Lần sau quán có sữa yến mạch không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Yes, we do. It costs a little more.",
+     "vi": "Có ạ. Giá cao hơn một chút.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Good to know. Can I pay by card or by phone?",
+     "vi": "Biết rồi. Tôi trả bằng thẻ hay điện thoại được không?",
+     "speaker": "Nam"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You walk up to the counter. You want a latte. What do you say?",
+     "options": [
+      "Hi. Can I have a latte, please?",
+      "Give me coffee now.",
+      "Latte is my friend.",
+      "I am a latte."
+     ],
+     "answer": 0,
+     "evidence": "Can I have a latte, please?",
+     "explain_vi": "Dùng 'Can I have …, please?' để gọi đồ lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The barista asks: 'Is that for here or to go?' What does she want to know?",
+     "options": [
+      "Where you will drink it",
+      "How old you are",
+      "Which city you live in",
+      "What time it is"
+     ],
+     "answer": 0,
+     "evidence": "for here or to go",
+     "explain_vi": "'For here or to go?' hỏi bạn uống tại quán hay mang đi."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want less sugar. Which sentence is more polite?",
+     "options": [
+      "Could I have it with less sugar?",
+      "Less sugar. Now.",
+      "Sugar is bad.",
+      "Why so sweet?"
+     ],
+     "answer": 0,
+     "evidence": "Could I have it with less sugar?",
+     "explain_vi": "'Could I have …?' nghe lịch sự hơn ra lệnh."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know the prices of the cup sizes first. What do you ask?",
+     "options": [
+      "What sizes do you have?",
+      "Where is the sun?",
+      "Do you like me?",
+      "Is it Monday?"
+     ],
+     "answer": 0,
+     "evidence": "What sizes do you have?",
+     "explain_vi": "Hỏi cỡ ly trước khi chọn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "You hear 'We have small, medium and large.' What is the barista telling you?",
+     "options": [
+      "The cup sizes",
+      "The opening hours",
+      "The price of tea",
+      "The name of the shop"
+     ],
+     "answer": 0,
+     "evidence": "small, medium and large",
+     "explain_vi": "Nghe ba cỡ ly: nhỏ, vừa, lớn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to pay. Which line is more natural at the counter?",
+     "options": [
+      "How much is that altogether?",
+      "Money. Tell me.",
+      "Is it free, boy?",
+      "I give nothing."
+     ],
+     "answer": 0,
+     "evidence": "How much is that altogether?",
+     "explain_vi": "Hỏi tổng tiền gọn và tự nhiên."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "latte",
+     "vi": "cà phê sữa latte"
+    },
+    {
+     "word": "sizes",
+     "vi": "các cỡ"
+    },
+    {
+     "word": "sugar",
+     "vi": "đường"
+    },
+    {
+     "word": "ice",
+     "vi": "đá"
+    },
+    {
+     "word": "altogether",
+     "vi": "tổng cộng"
+    },
+    {
+     "word": "to go",
+     "vi": "mang đi"
+    }
+   ],
+   "est_minutes": 22
+  },
+  {
+   "title": "Wrong drink at the counter",
+   "title_vi": "Quán đưa nhầm ly",
+   "kind": "dialogue",
+   "speakers": [
+    "Barista",
+    "Nam"
+   ],
+   "sentences": [
+    {
+     "text": "Hello. I would like an iced coffee with milk, please.",
+     "vi": "Chào bạn. Cho tôi một ly cà phê sữa đá.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Sure. Do you want sugar in it?",
+     "vi": "Vâng. Bạn có muốn thêm đường không?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Just a little sugar, please. Is it ready soon?",
+     "vi": "Chỉ một chút đường. Có xong sớm không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Yes, just two minutes. Please take a seat.",
+     "vi": "Vâng, chỉ hai phút. Mời bạn ngồi.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Here is your hot black coffee, sir.",
+     "vi": "Cà phê đen nóng của bạn đây.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Sorry, I did not order this one. I asked for iced coffee with milk.",
+     "vi": "Xin lỗi, tôi không gọi ly này. Tôi gọi cà phê sữa đá.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Oh, I am so sorry. I will make a new one now.",
+     "vi": "Ôi, tôi xin lỗi. Tôi làm ly mới ngay.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Thank you. I do not mind waiting a few minutes.",
+     "vi": "Cảm ơn bạn. Tôi không ngại chờ vài phút.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Here is your iced coffee with milk. It is on the house.",
+     "vi": "Cà phê sữa đá của bạn đây. Quán mời ly này.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "That is very kind of you. Thank you so much.",
+     "vi": "Bạn tốt quá. Cảm ơn rất nhiều.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "No problem. Please come again, and have a nice day.",
+     "vi": "Không có gì. Mời bạn quay lại, chúc một ngày vui.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "I will. I really like your coffee shop.",
+     "vi": "Tôi sẽ quay lại. Tôi rất thích quán của bạn.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Thank you. That makes my day.",
+     "vi": "Cảm ơn bạn. Tôi rất vui khi nghe vậy.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "See you next week. Bye for now.",
+     "vi": "Hẹn gặp tuần sau. Tạm biệt nhé.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Bye. Take care on your way home.",
+     "vi": "Tạm biệt. Đi đường cẩn thận nhé.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "I will tell my friends about this coffee shop too.",
+     "vi": "Tôi cũng sẽ kể với bạn bè về quán này.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "That would be wonderful. We always have a seat for them.",
+     "vi": "Tuyệt quá. Quán luôn có chỗ cho họ.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Great. Have a lovely afternoon, and thank you again.",
+     "vi": "Tốt quá. Chúc buổi chiều vui, cảm ơn lần nữa.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "You too. Goodbye, and thanks for your patience.",
+     "vi": "Bạn cũng vậy. Tạm biệt và cảm ơn vì đã kiên nhẫn.",
+     "speaker": "Barista"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The barista gives you a hot black coffee. What went wrong?",
+     "options": [
+      "It is not the drink you ordered",
+      "The cup is too big",
+      "The coffee is free",
+      "The shop is closed"
+     ],
+     "answer": 0,
+     "evidence": "I did not order this one",
+     "explain_vi": "Ly đưa ra không đúng món bạn gọi."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The drink is wrong. How do you tell the barista politely?",
+     "options": [
+      "Sorry, I did not order this one.",
+      "You are a bad worker.",
+      "I hate your shop.",
+      "This is my cup."
+     ],
+     "answer": 0,
+     "evidence": "Sorry, I did not order this one.",
+     "explain_vi": "Mở đầu bằng 'Sorry' rồi nói nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The barista says sorry. Which answer is kind and natural?",
+     "options": [
+      "Thank you. I do not mind waiting a few minutes.",
+      "You are too slow.",
+      "Give me my money.",
+      "I will never come back."
+     ],
+     "answer": 0,
+     "evidence": "I do not mind waiting",
+     "explain_vi": "Cho họ thời gian sửa lỗi, đừng gay gắt."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'It is on the house.' What does it mean?",
+     "options": [
+      "The coffee is free",
+      "The coffee is cold",
+      "The house is big",
+      "The shop is far"
+     ],
+     "answer": 0,
+     "evidence": "on the house",
+     "explain_vi": "'On the house' nghĩa là quán mời, không tính tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to thank the barista for the free coffee. What do you say?",
+     "options": [
+      "That is very kind of you. Thank you so much.",
+      "Free is bad.",
+      "I want more.",
+      "No thanks, boy."
+     ],
+     "answer": 0,
+     "evidence": "That is very kind of you",
+     "explain_vi": "Cảm ơn ấm áp khi được tặng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You are leaving the shop. Which goodbye is best?",
+     "options": [
+      "See you next week. Bye for now.",
+      "I am gone.",
+      "Do not talk to me.",
+      "Coffee is over."
+     ],
+     "answer": 0,
+     "evidence": "See you next week",
+     "explain_vi": "Chào tạm biệt thân thiện, hẹn lần sau."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "iced coffee",
+     "vi": "cà phê đá"
+    },
+    {
+     "word": "sugar",
+     "vi": "đường"
+    },
+    {
+     "word": "take a seat",
+     "vi": "ngồi xuống"
+    },
+    {
+     "word": "order",
+     "vi": "gọi món"
+    },
+    {
+     "word": "on the house",
+     "vi": "quán mời"
+    },
+    {
+     "word": "mind",
+     "vi": "phiền"
+    },
+    {
+     "word": "kind",
+     "vi": "tốt bụng"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "Order your own coffee",
+   "title_vi": "Nhập vai: tự gọi cà phê",
+   "kind": "roleplay",
+   "speakers": [
+    "Barista",
+    "Nam"
+   ],
+   "sentences": [
+    {
+     "text": "Good morning. Welcome to our coffee shop. What would you like?",
+     "vi": "Chào buổi sáng. Chào mừng đến quán. Bạn muốn dùng gì?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Good morning. Can I have a cappuccino, please?",
+     "vi": "Chào buổi sáng. Cho tôi một ly cappuccino.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Sure. What size would you like?",
+     "vi": "Vâng. Bạn muốn cỡ nào?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Large, please. Could I have it with oat milk?",
+     "vi": "Cỡ lớn. Cho tôi sữa yến mạch được không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Yes, we have oat milk. Would you like any sugar?",
+     "vi": "Có sữa yến mạch. Bạn muốn thêm đường không?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "No sugar, please. I like it plain.",
+     "vi": "Không đường. Tôi thích uống nguyên chất.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Okay. Would you like anything to eat with it?",
+     "vi": "Vâng. Bạn có muốn ăn kèm gì không?",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Yes, one banana cake, please. How much is that?",
+     "vi": "Có, một bánh chuối. Bao nhiêu tiền?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "That is sixty thousand dong in total.",
+     "vi": "Tổng cộng sáu mươi nghìn đồng.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Can I pay by phone?",
+     "vi": "Tôi trả bằng điện thoại được không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Of course. Please scan the code here.",
+     "vi": "Được ạ. Mời bạn quét mã ở đây.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Done. Is it for here? I will sit by the window.",
+     "vi": "Xong rồi. Tôi ngồi tại đây, cạnh cửa sổ.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Great. I will bring it to your table in five minutes.",
+     "vi": "Tốt. Tôi mang đến bàn bạn sau năm phút.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Thank you very much. Have a nice day.",
+     "vi": "Cảm ơn bạn nhiều. Chúc một ngày vui.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "You too. Enjoy your coffee!",
+     "vi": "Bạn cũng vậy. Chúc uống ngon!",
+     "speaker": "Barista"
+    },
+    {
+     "text": "Excuse me, could I have a glass of water too?",
+     "vi": "Xin lỗi, cho tôi thêm một ly nước được không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Of course. I will bring it with your cake.",
+     "vi": "Được ạ. Tôi mang cùng bánh của bạn.",
+     "speaker": "Barista"
+    },
+    {
+     "text": "That is perfect. Thank you for your help today.",
+     "vi": "Tuyệt quá. Cảm ơn bạn đã giúp hôm nay.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "My pleasure. Come back soon and try our new cake.",
+     "vi": "Rất vui. Quay lại sớm và thử bánh mới nhé.",
+     "speaker": "Barista"
+    }
+   ],
+   "roleplay": {
+    "partner": "Barista",
+    "you": "Nam",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Order a cappuccino politely.",
+      "hint_vi": "Gọi cappuccino lịch sự. Gợi ý: Can I have a … , please?"
+     },
+     {
+      "line": 3,
+      "hint": "Choose the size and ask for oat milk.",
+      "hint_vi": "Chọn cỡ và xin sữa yến mạch. Gợi ý: Large, please. Could I have it with …?"
+     },
+     {
+      "line": 5,
+      "hint": "Say you want no sugar.",
+      "hint_vi": "Nói không đường. Gợi ý: No sugar, please."
+     },
+     {
+      "line": 7,
+      "hint": "Order a cake and ask the price.",
+      "hint_vi": "Gọi bánh và hỏi giá. Gợi ý: One … , please. How much is that?"
+     },
+     {
+      "line": 9,
+      "hint": "Ask to pay by phone.",
+      "hint_vi": "Hỏi trả bằng điện thoại. Gợi ý: Can I pay by …?"
+     },
+     {
+      "line": 11,
+      "hint": "Say you will sit by the window.",
+      "hint_vi": "Nói bạn ngồi cạnh cửa sổ. Gợi ý: I will sit by the …"
+     },
+     {
+      "line": 13,
+      "hint": "Say thanks and goodbye.",
+      "hint_vi": "Cảm ơn và chào. Gợi ý: Thank you very much. Have a …"
+     },
+     {
+      "line": 15,
+      "hint": "Ask for a glass of water.",
+      "hint_vi": "Xin một ly nước. Gợi ý: Could I have a glass of … too?"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want a cappuccino with oat milk. What do you say?",
+     "options": [
+      "Can I have a cappuccino with oat milk, please?",
+      "Milk is oat.",
+      "I am a cappuccino.",
+      "Give oat to me."
+     ],
+     "answer": 0,
+     "evidence": "Could I have it with oat milk?",
+     "explain_vi": "Gọi món rồi nói loại sữa bằng 'with'."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'Would you like anything to eat with it?' What is the barista offering?",
+     "options": [
+      "Some food with your drink",
+      "A free ticket",
+      "A bigger cup only",
+      "A new table"
+     ],
+     "answer": 0,
+     "evidence": "anything to eat with it",
+     "explain_vi": "Quán hỏi bạn có muốn đồ ăn kèm không."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You do not want sugar. Which sentence is better?",
+     "options": [
+      "No sugar, please. I like it plain.",
+      "Sugar is awful.",
+      "Do not touch it.",
+      "Never sweet."
+     ],
+     "answer": 0,
+     "evidence": "No sugar, please.",
+     "explain_vi": "Thêm 'please' giúp câu nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to pay with your phone. What do you ask?",
+     "options": [
+      "Can I pay by phone?",
+      "Can I eat your phone?",
+      "Phone is free?",
+      "Where is my cup?"
+     ],
+     "answer": 0,
+     "evidence": "Can I pay by phone?",
+     "explain_vi": "Hỏi cách trả tiền trước khi trả."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The barista says 'sixty thousand dong in total'. What is it?",
+     "options": [
+      "The full price",
+      "The phone number",
+      "The size",
+      "The time"
+     ],
+     "answer": 0,
+     "evidence": "sixty thousand dong in total",
+     "explain_vi": "'In total' là tổng cộng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Your drink is coming. How do you thank the barista?",
+     "options": [
+      "Thank you very much. Have a nice day.",
+      "Okay, go away.",
+      "That took long.",
+      "Bye, boy."
+     ],
+     "answer": 0,
+     "evidence": "Thank you very much. Have a nice day.",
+     "explain_vi": "Cảm ơn và chúc nhẹ nhàng khi kết thúc."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "cappuccino",
+     "vi": "cà phê cappuccino"
+    },
+    {
+     "word": "oat milk",
+     "vi": "sữa yến mạch"
+    },
+    {
+     "word": "plain",
+     "vi": "nguyên chất"
+    },
+    {
+     "word": "banana cake",
+     "vi": "bánh chuối"
+    },
+    {
+     "word": "in total",
+     "vi": "tổng cộng"
+    },
+    {
+     "word": "scan",
+     "vi": "quét"
+    },
+    {
+     "word": "table",
+     "vi": "bàn"
+    }
+   ],
+   "speak": {
+    "q": "Tell a friend how you like your coffee or tea.",
+    "q_vi": "Kể cho bạn nghe bạn thích uống cà phê hay trà thế nào.",
+    "sample": "I like my coffee hot with milk and a little sugar. I drink it every morning before work. At the shop I always ask for a medium size. On weekends I try a new drink with my friends.",
+    "sample_vi": "Tôi thích cà phê nóng với sữa và một chút đường. Tôi uống mỗi sáng trước khi đi làm. Ở quán tôi luôn chọn cỡ vừa. Cuối tuần tôi thử món mới cùng bạn bè."
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Hi. Can I have a latte, please?",
+   "vi": "Chào bạn. Cho tôi một ly latte nhé?"
+  },
+  {
+   "text": "What sizes do you have?",
+   "vi": "Quán có những cỡ nào?"
+  },
+  {
+   "text": "Medium, please. For here or to go?",
+   "vi": "Cỡ vừa. Uống tại đây hay mang đi?"
+  },
+  {
+   "text": "Could I have it with less sugar?",
+   "vi": "Cho tôi ít đường hơn được không?"
+  },
+  {
+   "text": "No ice, please. I like it hot.",
+   "vi": "Không đá nhé. Tôi thích uống nóng."
+  },
+  {
+   "text": "Can I get that to go, please?",
+   "vi": "Cho tôi mang đi nhé?"
+  },
+  {
+   "text": "Do you have any oat milk?",
+   "vi": "Quán có sữa yến mạch không?"
+  },
+  {
+   "text": "How much is that altogether?",
+   "vi": "Tổng cộng là bao nhiêu?"
+  },
+  {
+   "text": "Can I pay by card or by phone?",
+   "vi": "Tôi trả bằng thẻ hay bằng điện thoại được không?"
+  },
+  {
+   "text": "Sorry, I did not order this one.",
+   "vi": "Xin lỗi, tôi không gọi ly này."
+  },
+  {
+   "text": "Hi there. What can I get for you today?",
+   "vi": "Chào bạn. Hôm nay tôi lấy gì cho bạn?"
+  },
+  {
+   "text": "Hi. Can I have a latte, please? What sizes do you have?",
+   "vi": "Chào. Cho tôi một ly latte. Quán có cỡ nào?"
+  },
+  {
+   "text": "We have small, medium and large. Which size would you like?",
+   "vi": "Có cỡ nhỏ, vừa và lớn. Bạn muốn cỡ nào?"
+  },
+  {
+   "text": "Medium, please. Could I have it with less sugar?",
+   "vi": "Cỡ vừa. Cho tôi ít đường được không?"
+  },
+  {
+   "text": "Of course. Is that for here or to go?",
+   "vi": "Được ạ. Uống tại đây hay mang đi?"
+  },
+  {
+   "text": "To go, please. How much is that altogether?",
+   "vi": "Mang đi. Tổng cộng bao nhiêu?"
+  },
+  {
+   "text": "That is forty-five thousand dong. Would you like ice in it?",
+   "vi": "Bốn mươi lăm nghìn đồng. Bạn có muốn thêm đá không?"
+  },
+  {
+   "text": "No ice, please. I like it hot in the morning.",
+   "vi": "Không đá. Buổi sáng tôi thích uống nóng."
+  },
+  {
+   "text": "No problem. Can I have your name for the cup?",
+   "vi": "Được ạ. Cho tôi tên bạn để ghi lên ly nhé?"
+  },
+  {
+   "text": "It is Nam. Do you have any oat milk if I come again?",
+   "vi": "Tên Nam. Lần sau quán có sữa yến mạch không?"
+  },
+  {
+   "text": "Yes, we do. It costs a little more.",
+   "vi": "Có ạ. Giá cao hơn một chút."
+  },
+  {
+   "text": "Good to know. Can I pay by card or by phone?",
+   "vi": "Biết rồi. Tôi trả bằng thẻ hay điện thoại được không?"
+  },
+  {
+   "text": "Hello. I would like an iced coffee with milk, please.",
+   "vi": "Chào bạn. Cho tôi một ly cà phê sữa đá."
+  },
+  {
+   "text": "Sure. Do you want sugar in it?",
+   "vi": "Vâng. Bạn có muốn thêm đường không?"
+  },
+  {
+   "text": "Just a little sugar, please. Is it ready soon?",
+   "vi": "Chỉ một chút đường. Có xong sớm không?"
+  },
+  {
+   "text": "Yes, just two minutes. Please take a seat.",
+   "vi": "Vâng, chỉ hai phút. Mời bạn ngồi."
+  },
+  {
+   "text": "Here is your hot black coffee, sir.",
+   "vi": "Cà phê đen nóng của bạn đây."
+  },
+  {
+   "text": "Sorry, I did not order this one. I asked for iced coffee with milk.",
+   "vi": "Xin lỗi, tôi không gọi ly này. Tôi gọi cà phê sữa đá."
+  },
+  {
+   "text": "Oh, I am so sorry. I will make a new one now.",
+   "vi": "Ôi, tôi xin lỗi. Tôi làm ly mới ngay."
+  },
+  {
+   "text": "Thank you. I do not mind waiting a few minutes.",
+   "vi": "Cảm ơn bạn. Tôi không ngại chờ vài phút."
+  },
+  {
+   "text": "Here is your iced coffee with milk. It is on the house.",
+   "vi": "Cà phê sữa đá của bạn đây. Quán mời ly này."
+  },
+  {
+   "text": "That is very kind of you. Thank you so much.",
+   "vi": "Bạn tốt quá. Cảm ơn rất nhiều."
+  },
+  {
+   "text": "No problem. Please come again, and have a nice day.",
+   "vi": "Không có gì. Mời bạn quay lại, chúc một ngày vui."
+  },
+  {
+   "text": "I will. I really like your coffee shop.",
+   "vi": "Tôi sẽ quay lại. Tôi rất thích quán của bạn."
+  },
+  {
+   "text": "Thank you. That makes my day.",
+   "vi": "Cảm ơn bạn. Tôi rất vui khi nghe vậy."
+  },
+  {
+   "text": "See you next week. Bye for now.",
+   "vi": "Hẹn gặp tuần sau. Tạm biệt nhé."
+  },
+  {
+   "text": "Bye. Take care on your way home.",
+   "vi": "Tạm biệt. Đi đường cẩn thận nhé."
+  },
+  {
+   "text": "I will tell my friends about this coffee shop too.",
+   "vi": "Tôi cũng sẽ kể với bạn bè về quán này."
+  },
+  {
+   "text": "That would be wonderful. We always have a seat for them.",
+   "vi": "Tuyệt quá. Quán luôn có chỗ cho họ."
+  },
+  {
+   "text": "Great. Have a lovely afternoon, and thank you again.",
+   "vi": "Tốt quá. Chúc buổi chiều vui, cảm ơn lần nữa."
+  },
+  {
+   "text": "You too. Goodbye, and thanks for your patience.",
+   "vi": "Bạn cũng vậy. Tạm biệt và cảm ơn vì đã kiên nhẫn."
+  },
+  {
+   "text": "Good morning. Welcome to our coffee shop. What would you like?",
+   "vi": "Chào buổi sáng. Chào mừng đến quán. Bạn muốn dùng gì?"
+  },
+  {
+   "text": "Good morning. Can I have a cappuccino, please?",
+   "vi": "Chào buổi sáng. Cho tôi một ly cappuccino."
+  },
+  {
+   "text": "Sure. What size would you like?",
+   "vi": "Vâng. Bạn muốn cỡ nào?"
+  },
+  {
+   "text": "Large, please. Could I have it with oat milk?",
+   "vi": "Cỡ lớn. Cho tôi sữa yến mạch được không?"
+  },
+  {
+   "text": "Yes, we have oat milk. Would you like any sugar?",
+   "vi": "Có sữa yến mạch. Bạn muốn thêm đường không?"
+  },
+  {
+   "text": "No sugar, please. I like it plain.",
+   "vi": "Không đường. Tôi thích uống nguyên chất."
+  },
+  {
+   "text": "Okay. Would you like anything to eat with it?",
+   "vi": "Vâng. Bạn có muốn ăn kèm gì không?"
+  },
+  {
+   "text": "Yes, one banana cake, please. How much is that?",
+   "vi": "Có, một bánh chuối. Bao nhiêu tiền?"
+  },
+  {
+   "text": "That is sixty thousand dong in total.",
+   "vi": "Tổng cộng sáu mươi nghìn đồng."
+  },
+  {
+   "text": "Can I pay by phone?",
+   "vi": "Tôi trả bằng điện thoại được không?"
+  },
+  {
+   "text": "Of course. Please scan the code here.",
+   "vi": "Được ạ. Mời bạn quét mã ở đây."
+  },
+  {
+   "text": "Done. Is it for here? I will sit by the window.",
+   "vi": "Xong rồi. Tôi ngồi tại đây, cạnh cửa sổ."
+  },
+  {
+   "text": "Great. I will bring it to your table in five minutes.",
+   "vi": "Tốt. Tôi mang đến bàn bạn sau năm phút."
+  },
+  {
+   "text": "Thank you very much. Have a nice day.",
+   "vi": "Cảm ơn bạn nhiều. Chúc một ngày vui."
+  },
+  {
+   "text": "You too. Enjoy your coffee!",
+   "vi": "Bạn cũng vậy. Chúc uống ngon!"
+  },
+  {
+   "text": "Excuse me, could I have a glass of water too?",
+   "vi": "Xin lỗi, cho tôi thêm một ly nước được không?"
+  },
+  {
+   "text": "Of course. I will bring it with your cake.",
+   "vi": "Được ạ. Tôi mang cùng bánh của bạn."
+  },
+  {
+   "text": "That is perfect. Thank you for your help today.",
+   "vi": "Tuyệt quá. Cảm ơn bạn đã giúp hôm nay."
+  },
+  {
+   "text": "My pleasure. Come back soon and try our new cake.",
+   "vi": "Rất vui. Quay lại sớm và thử bánh mới nhé."
+  }
+ ]
+}
