@@ -18,9 +18,29 @@ Lịch: ba → designer
 
 ## Mục: Nội dung mẫu
 Vai: ba
-- [ ] Viết định dạng JSON mới (giữ tương thích cũ: `sentences` vẫn có), ghi vào `docs/specs/` + ví dụ
-- [ ] Viết đủ 3 chủ đề mẫu khác loại (1 đoạn văn, 1 hội thoại, 1 tình huống công việc/du lịch), có số từ, số câu, số câu hỏi, phút ước tính
-- [ ] Ghi bảng cũ/mới (số từ, câu, bài tập, phút) vào `### Kết quả`
+- [x] Viết định dạng JSON mới (giữ tương thích cũ: `sentences` vẫn có), ghi vào `docs/specs/` + ví dụ
+- [x] Viết đủ 3 chủ đề mẫu khác loại (1 đoạn văn, 1 hội thoại, 1 tình huống công việc/du lịch), có số từ, số câu, số câu hỏi, phút ước tính
+- [x] Ghi bảng cũ/mới (số từ, câu, bài tập, phút) vào `### Kết quả`
+
+### Kết quả
+- Spec: [daily-topics-v2.md](../docs/specs/daily-topics-v2.md). Mẫu: `content/seed/daily-topics-v2-samples/` (01 đoạn văn A2, 06 hội thoại A2, 18 tình huống công việc B1). Đã chạy node đo số từ/câu/câu hỏi, mọi `answer`/`evidence` hợp lệ.
+- Bảng cũ/mới (mỗi chủ đề):
+
+| | Cũ | Mới (01 / 06 / 18) |
+| --- | --- | --- |
+| Số từ cả bài | ~40 | 151 / 142 / 165 |
+| Số câu nghe–nói | 6 (≤ 12 từ) | 14 / 16 / 15 (≤ 16 từ) |
+| Trắc nghiệm | 0 | 7 / 7 / 7 |
+| Từ vựng | 0 | 8 / 9 / 10 |
+| Phút | ~3 | 19 / 20 / 20 |
+| CEFR | A1–A2 | A2 / A2 / B1 |
+
+- Quyết định tự chọn (BA): 120–180 từ, 12–16 câu, 7 câu hỏi, 8–10 từ vựng; 1 nguồn `sentences` cho cả bài và từng câu (tương thích app cũ); mẫu để ngoài `daily-topics/` để checker cũ không đổi; chưa sửa checker (chưa viết hàng loạt).
+- Sổ lời khách "nội dung ngắn": đáp ứng bằng đoạn/hội thoại, đủ nghe + nói + trắc nghiệm, 3 bài mẫu cho owner duyệt trước khi viết 51 bài còn lại.
+- Chưa làm: mp3 cho mẫu (mockup chưa cần), checker v2. Cả hai thuộc plan viết hàng loạt sau khi owner ok.
+- Kinh nghiệm: ước phút học bằng công thức (nghe × 2 + 30 giây/câu + 1 phút/câu hỏi) thay vì đoán.
+- Git: plan chỉ định nhánh `wip/topics-content-v2` và cấm push, nên commit trên nhánh này, không push.
+- Đã dọn: không có tiến trình hay file tạm.
 
 ## Mục: Mockup
 Vai: designer

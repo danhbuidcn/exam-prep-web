@@ -1,0 +1,47 @@
+{
+  "title": "Moving a meeting",
+  "title_vi": "Dời lịch họp",
+  "cefr": "B1",
+  "topic": "work",
+  "kind": "scenario",
+  "speakers": ["Mai", "Tom"],
+  "est_minutes": 20,
+  "sentences": [
+    { "speaker": "Mai", "text": "Hi Tom, do you have a minute? I need to talk about Thursday's meeting.", "vi": "Chào Tom, bạn có rảnh một phút không? Tôi cần nói về cuộc họp thứ Năm." },
+    { "speaker": "Tom", "text": "Sure, Mai. Is there a problem?", "vi": "Được, Mai. Có vấn đề gì à?" },
+    { "speaker": "Mai", "text": "Yes. The client just called and asked to move the meeting to Friday morning.", "vi": "Có. Khách hàng vừa gọi và xin dời cuộc họp sang sáng thứ Sáu." },
+    { "speaker": "Tom", "text": "Friday is difficult for me. I have a training session until noon.", "vi": "Thứ Sáu hơi khó với tôi. Tôi có buổi tập huấn đến trưa." },
+    { "speaker": "Mai", "text": "I understand. Could we start at one o'clock in the afternoon instead?", "vi": "Tôi hiểu. Hay là mình bắt đầu lúc một giờ chiều?" },
+    { "speaker": "Tom", "text": "That works for me, but I need to check the meeting room first.", "vi": "Giờ đó được với tôi, nhưng tôi cần kiểm tra phòng họp trước." },
+    { "speaker": "Mai", "text": "I already checked. Room B is free all afternoon.", "vi": "Tôi kiểm tra rồi. Phòng B trống cả buổi chiều." },
+    { "speaker": "Tom", "text": "Perfect. Have you told the rest of the team?", "vi": "Tuyệt. Bạn đã báo cho cả nhóm chưa?" },
+    { "speaker": "Mai", "text": "Not yet. I will send an email after we finish talking.", "vi": "Chưa. Tôi sẽ gửi email sau khi mình nói chuyện xong." },
+    { "speaker": "Tom", "text": "Please also remind everyone to bring their reports.", "vi": "Nhớ nhắc mọi người mang báo cáo nhé." },
+    { "speaker": "Mai", "text": "Good idea. Last time, two people forgot, and we lost twenty minutes.", "vi": "Ý hay. Lần trước hai người quên, và mình mất hai mươi phút." },
+    { "speaker": "Tom", "text": "Exactly. By the way, is the client coming to our office?", "vi": "Đúng vậy. À mà, khách hàng có đến văn phòng mình không?" },
+    { "speaker": "Mai", "text": "No, they prefer an online meeting, so I will send the link as well.", "vi": "Không, họ thích họp trực tuyến hơn, nên tôi cũng sẽ gửi đường dẫn." },
+    { "speaker": "Tom", "text": "Great. Thanks for handling this so quickly.", "vi": "Tốt quá. Cảm ơn bạn đã giải quyết việc này nhanh như vậy." },
+    { "speaker": "Mai", "text": "No problem. I will confirm everything with you by the end of today.", "vi": "Không có gì. Tôi sẽ xác nhận mọi thứ với bạn trước cuối ngày hôm nay." }
+  ],
+  "questions": [
+    { "type": "mcq", "skill": "detail", "q": "Why does Mai talk to Tom?", "options": ["She wants a day off", "The client wants to move the meeting", "The meeting room is broken", "Tom is late for work"], "answer": 1, "evidence": 2, "explain_vi": "Câu 3: khách hàng xin dời cuộc họp sang sáng thứ Sáu." },
+    { "type": "mcq", "skill": "detail", "q": "Why is Friday morning difficult for Tom?", "options": ["He has a training session", "He is on holiday", "He has another client", "He works from home"], "answer": 0, "evidence": 3, "explain_vi": "Câu 4: \"a training session until noon\" (đến 12 giờ trưa)." },
+    { "type": "mcq", "skill": "detail", "q": "What is the new time of the meeting?", "options": ["Thursday at one o'clock", "Friday at nine o'clock", "Friday at one o'clock", "Friday at noon"], "answer": 2, "evidence": 4, "explain_vi": "Câu 5–6: thứ Sáu, một giờ chiều; Tom đồng ý (\"That works for me\")." },
+    { "type": "mcq", "skill": "detail", "q": "What does Mai say about Room B?", "options": ["It is too small", "It is free all afternoon", "It is not available", "It is far from the office"], "answer": 1, "evidence": 6, "explain_vi": "Câu 7: \"Room B is free all afternoon\"; free = còn trống." },
+    { "type": "mcq", "skill": "vocab", "q": "\"Remind everyone to bring their reports\" means:", "options": ["tell everyone again so they do not forget", "write the reports for everyone", "stop everyone from coming", "ask everyone to read the reports"], "answer": 0, "evidence": 9, "explain_vi": "remind = nhắc ai đó nhớ làm việc gì." },
+    { "type": "mcq", "skill": "detail", "q": "How will the client join the meeting?", "options": ["At the office", "At the client's office", "Online", "By phone only"], "answer": 2, "evidence": 12, "explain_vi": "Câu 13: \"they prefer an online meeting\"." },
+    { "type": "mcq", "skill": "inference", "q": "What will Mai probably do next?", "options": ["Cancel the meeting", "Send an email to the team", "Book a training session", "Call the client again"], "answer": 1, "evidence": 8, "explain_vi": "Câu 9: \"I will send an email after we finish talking\"." }
+  ],
+  "vocab": [
+    { "word": "move the meeting", "vi": "dời cuộc họp" },
+    { "word": "client", "vi": "khách hàng" },
+    { "word": "training session", "vi": "buổi tập huấn" },
+    { "word": "That works for me.", "vi": "Được với tôi (về giờ giấc)." },
+    { "word": "free", "vi": "còn trống, không bận" },
+    { "word": "remind", "vi": "nhắc nhở" },
+    { "word": "by the way", "vi": "nhân tiện, à mà" },
+    { "word": "prefer", "vi": "thích hơn" },
+    { "word": "handle", "vi": "giải quyết, lo liệu" },
+    { "word": "confirm", "vi": "xác nhận" }
+  ]
+}
