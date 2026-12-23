@@ -1,0 +1,872 @@
+{
+  "title": "Taking the bus or train",
+  "title_vi": "Đi xe buýt, tàu",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Hỏi tuyến xe và trạm cần xuống",
+    "Mua vé và hỏi giá",
+    "Hỏi giờ xe và hiểu thông báo trễ",
+    "Nhờ giúp khi lỡ trạm hoặc đi nhầm xe"
+  ],
+  "lessons": [
+    {
+      "title": "Bus and train phrases",
+      "title_vi": "Mẫu câu đi xe buýt, tàu",
+      "kind": "phrases",
+      "speakers": [
+        "Clerk",
+        "Mai"
+      ],
+      "phrases": [
+        {
+          "text": "Excuse me, which bus goes to the city center from this stop?",
+          "vi": "Xin lỗi, xe buýt nào đi vào trung tâm thành phố?",
+          "use_vi": "Hỏi tuyến xe.",
+          "register": "polite"
+        },
+        {
+          "text": "Does this train stop at the central station?",
+          "vi": "Tàu này có dừng ở ga trung tâm không?",
+          "use_vi": "Hỏi tàu có dừng.",
+          "register": "neutral"
+        },
+        {
+          "text": "One ticket to the national museum, please. How much is it, in total?",
+          "vi": "Cho một vé đến bảo tàng. Giá bao nhiêu ạ?",
+          "use_vi": "Mua vé.",
+          "register": "polite"
+        },
+        {
+          "text": "What time is the next bus to the airport?",
+          "vi": "Mấy giờ có chuyến xe buýt tiếp theo đến sân bay?",
+          "use_vi": "Hỏi giờ xe.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you tell me when we arrive at the stop?",
+          "vi": "Anh báo tôi khi chúng ta đến trạm được không?",
+          "use_vi": "Nhờ báo trạm.",
+          "register": "polite"
+        },
+        {
+          "text": "Is this seat free, or is someone sitting here?",
+          "vi": "Ghế này còn trống không, hay có người ngồi?",
+          "use_vi": "Hỏi chỗ ngồi.",
+          "register": "neutral"
+        },
+        {
+          "text": "Sorry, I'm lost. Does this bus go back to the station?",
+          "vi": "Xin lỗi, tôi bị lạc. Xe này có quay lại ga không?",
+          "use_vi": "Hỏi khi nhầm xe.",
+          "register": "neutral"
+        },
+        {
+          "text": "Excuse me, I need to get off at the next stop.",
+          "vi": "Xin lỗi, tôi cần xuống ở trạm tiếp theo.",
+          "use_vi": "Xin qua để xuống.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello. I want to go to the old market in the city. Which bus is it, please?",
+          "vi": "Xin chào. Tôi muốn đến chợ cũ. Xe buýt nào ạ?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Take bus number twelve. It leaves from the stop across the street.",
+          "vi": "Đi xe số mười hai. Xe khởi hành từ trạm bên kia đường.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Thank you very much. How often does the bus come, and how much is a ticket?",
+          "vi": "Cảm ơn. Bao lâu có một chuyến, và vé bao nhiêu?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Every fifteen minutes. A ticket costs ten thousand dong.",
+          "vi": "Mười lăm phút một chuyến. Vé giá mười nghìn đồng.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Can I buy the ticket on the bus, or do I need a card?",
+          "vi": "Tôi mua vé trên xe được không, hay cần thẻ?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "You can buy it on the bus. Please have some small money ready for the driver.",
+          "vi": "Bạn mua trên xe được. Hãy chuẩn bị tiền lẻ nhé.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "I only have a big note. Is that a problem?",
+          "vi": "Tôi chỉ có tờ tiền lớn. Vậy có sao không?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "It's no problem. The driver can give you change.",
+          "vi": "Không sao. Tài xế có thể thối tiền cho bạn.",
+          "speaker": "Mai"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to find the bus to the city center. What do you say?",
+          "options": [
+            "The center is a bus.",
+            "I go a bus now.",
+            "City is which?",
+            "Excuse me, which bus goes to the city center?"
+          ],
+          "answer": 3,
+          "evidence": "which bus goes to the city center from this stop",
+          "explain_vi": "\"Which bus goes to …?\" hỏi tuyến xe."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"A ticket costs ten thousand dong.\" What does that mean?",
+          "options": [
+            "The ticket price is ten thousand dong.",
+            "You get ten thousand dong.",
+            "The bus has ten seats.",
+            "The ticket is free."
+          ],
+          "answer": 0,
+          "evidence": "A ticket costs ten thousand dong",
+          "explain_vi": "\"Costs\" là có giá."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You need to leave the bus soon. What do you say?",
+          "options": [
+            "Move now. I leave.",
+            "The stop is next. Go.",
+            "Let me out, please now.",
+            "Excuse me, I need to get off at the next stop."
+          ],
+          "answer": 3,
+          "evidence": "Excuse me, I need to get off at the next stop",
+          "explain_vi": "\"Excuse me\" khi xin đi qua người khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"Every fifteen minutes.\" What do you learn?",
+          "options": [
+            "The bus is fifteen minutes late.",
+            "The bus comes only once.",
+            "The bus is free.",
+            "A bus comes about four times in an hour."
+          ],
+          "answer": 3,
+          "evidence": "Every fifteen minutes",
+          "explain_vi": "\"Every fifteen minutes\" là cách nói tần suất."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are not sure where to get off. What do you say?",
+          "options": [
+            "Could you tell me when we arrive at the stop?",
+            "When is my stop a person?",
+            "Tell the stop now.",
+            "You stop, I arrive."
+          ],
+          "answer": 0,
+          "evidence": "Could you tell me when we arrive at the stop",
+          "explain_vi": "Nhờ người khác báo trạm khi chưa chắc."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to ask about the seat beside you. What do you say?",
+          "options": [
+            "The seat is mine.",
+            "You sit here? No.",
+            "Move your bag.",
+            "Is this seat free, or is someone sitting here?"
+          ],
+          "answer": 3,
+          "evidence": "Is this seat free, or is someone sitting here",
+          "explain_vi": "\"Is this seat free?\" hỏi lịch sự về chỗ ngồi."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "ticket",
+          "vi": "vé"
+        },
+        {
+          "word": "stop",
+          "vi": "trạm dừng"
+        },
+        {
+          "word": "station",
+          "vi": "ga"
+        },
+        {
+          "word": "seat",
+          "vi": "ghế"
+        },
+        {
+          "word": "get off",
+          "vi": "xuống xe"
+        },
+        {
+          "word": "leave",
+          "vi": "khởi hành"
+        },
+        {
+          "word": "arrive",
+          "vi": "đến nơi"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Missed stop",
+      "title_vi": "Lỡ trạm",
+      "kind": "dialogue",
+      "speakers": [
+        "Ben",
+        "Driver"
+      ],
+      "sentences": [
+        {
+          "text": "Excuse me, driver. I think I missed my stop. I'm sorry to bother you.",
+          "vi": "Xin lỗi, bác tài. Tôi nghĩ mình lỡ trạm rồi. Xin lỗi đã làm phiền.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Which stop did you want, sir?",
+          "vi": "Anh muốn xuống trạm nào, thưa anh?",
+          "speaker": "Driver"
+        },
+        {
+          "text": "The one near the hospital. I was looking at my phone.",
+          "vi": "Trạm gần bệnh viện. Tôi mải nhìn điện thoại.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "That was two stops ago. Don't worry, I can stop here for you.",
+          "vi": "Đó là hai trạm trước. Đừng lo, tôi có thể dừng ở đây cho anh.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Thank you. Is there a bus going back to the hospital?",
+          "vi": "Cảm ơn. Có xe nào quay lại bệnh viện không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Yes, bus number five. It comes here in about ten minutes.",
+          "vi": "Có, xe số năm. Khoảng mười phút nữa nó đến.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Do I need to buy a new ticket for that bus?",
+          "vi": "Tôi có cần mua vé mới cho xe đó không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "No. Show this ticket to the driver within one hour.",
+          "vi": "Không. Hãy đưa vé này cho tài xế trong vòng một giờ.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "That's great news. Where is the stop for bus number five?",
+          "vi": "Tin tốt quá. Trạm xe số năm ở đâu?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Cross the road and walk to the big sign near the bakery.",
+          "vi": "Hãy qua đường và đi đến biển lớn gần tiệm bánh.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "I see it now. Thank you for your help, driver.",
+          "vi": "Giờ tôi thấy rồi. Cảm ơn bác tài đã giúp.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "You're welcome. Next time, please listen for the announcement on the bus.",
+          "vi": "Không có chi. Lần sau, hãy nghe thông báo trên xe.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "I will. Is the announcement in English as well?",
+          "vi": "Tôi sẽ nghe. Thông báo có cả tiếng Anh không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Yes, it is. It says the name of every stop clearly.",
+          "vi": "Có. Nó đọc rõ tên từng trạm.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Good to know. Thank you again, and have a nice day.",
+          "vi": "Biết vậy thật tốt. Cảm ơn lần nữa, chúc bác ngày tốt lành.",
+          "speaker": "Ben"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"That was two stops ago.\" What does he mean?",
+          "options": [
+            "Ben's stop is two stops away.",
+            "Ben passed his stop two stops back.",
+            "Ben arrives in two stops.",
+            "The bus is two stops late."
+          ],
+          "answer": 1,
+          "evidence": "That was two stops ago",
+          "explain_vi": "\"Two stops ago\" là cách đây hai trạm."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You think you missed your stop. What do you say?",
+          "options": [
+            "Excuse me, driver. I think I missed my stop.",
+            "Driver, you missed me.",
+            "My stop is missing, hello.",
+            "I did not stop."
+          ],
+          "answer": 0,
+          "evidence": "I think I missed my stop",
+          "explain_vi": "Nói thẳng \"I missed my stop\" để được giúp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The driver helped you a lot. What do you say?",
+          "options": [
+            "You are a good bus.",
+            "Thank you for your help, driver.",
+            "Now go away.",
+            "Help me again."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for your help, driver",
+          "explain_vi": "Cảm ơn tài xế là phép lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"Show this ticket to the driver within one hour.\" What do you do?",
+          "options": [
+            "Use the same ticket again in one hour.",
+            "Buy another ticket now.",
+            "Throw the ticket away.",
+            "Wait for one hour."
+          ],
+          "answer": 0,
+          "evidence": "Show this ticket to the driver within one hour",
+          "explain_vi": "\"Within one hour\" nghĩa là trong vòng một giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to go back to the hospital. What do you say?",
+          "options": [
+            "The hospital is a bus.",
+            "Back is a bus here.",
+            "Hospital goes me?",
+            "Is there a bus going back to the hospital?"
+          ],
+          "answer": 3,
+          "evidence": "Is there a bus going back to the hospital",
+          "explain_vi": "\"Is there a bus going to …?\" hỏi xe đi nơi nào đó."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to know if the announcement has English. What do you say?",
+          "options": [
+            "English is a stop.",
+            "Say it in English.",
+            "Is the announcement in English as well?",
+            "The announcement is mine."
+          ],
+          "answer": 2,
+          "evidence": "Is the announcement in English as well",
+          "explain_vi": "Hỏi nhẹ nhàng, thêm \"as well\" cho tự nhiên."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "hospital",
+          "vi": "bệnh viện"
+        },
+        {
+          "word": "announcement",
+          "vi": "thông báo"
+        },
+        {
+          "word": "bakery",
+          "vi": "tiệm bánh"
+        },
+        {
+          "word": "sign",
+          "vi": "biển báo"
+        },
+        {
+          "word": "cross",
+          "vi": "băng qua"
+        },
+        {
+          "word": "missed",
+          "vi": "bỏ lỡ"
+        },
+        {
+          "word": "within",
+          "vi": "trong vòng"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Roleplay: a train ticket",
+      "title_vi": "Nhập vai: mua vé tàu",
+      "kind": "roleplay",
+      "speakers": [
+        "Clerk",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a trip you want to make by bus or train. Ask for a ticket, the time and the price.",
+        "q_vi": "Nghĩ về một chuyến bạn muốn đi bằng xe buýt hoặc tàu. Hỏi vé, giờ chạy và giá.",
+        "sample": "Hello. I want a ticket to Da Nang for Friday. What time is the next train? How much is the ticket? Which platform does it leave from?",
+        "sample_vi": "Xin chào. Tôi muốn một vé đi Đà Nẵng thứ Sáu. Mấy giờ có tàu tiếp theo? Vé giá bao nhiêu? Tàu chạy từ sân ga nào?"
+      },
+      "sentences": [
+        {
+          "text": "Good afternoon. Welcome to the station. What can I do for you today?",
+          "vi": "Chào buổi chiều. Chào mừng đến ga. Hôm nay tôi giúp gì được cho bạn?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Hello. I want a ticket to Hue for tomorrow morning.",
+          "vi": "Xin chào. Tôi muốn một vé đi Huế sáng mai.",
+          "speaker": "You"
+        },
+        {
+          "text": "There are two trains. One leaves at seven, the other at nine.",
+          "vi": "Có hai chuyến tàu. Một chuyến lúc bảy giờ, chuyến kia lúc chín giờ.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "The seven o'clock train, please. How much is the ticket?",
+          "vi": "Cho tôi chuyến bảy giờ. Vé giá bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "A soft seat is four hundred thousand dong. A hard seat is less.",
+          "vi": "Ghế mềm là bốn trăm nghìn đồng. Ghế cứng rẻ hơn.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "The soft seat, please. Is the train direct, or do I change?",
+          "vi": "Cho tôi ghế mềm. Tàu đi thẳng, hay tôi phải đổi tàu?",
+          "speaker": "You"
+        },
+        {
+          "text": "It's direct, so you don't change. The trip takes about eight hours.",
+          "vi": "Đi thẳng. Chuyến đi mất khoảng tám giờ.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Eight hours is fine for me. Which platform does the train leave from?",
+          "vi": "Tám giờ cũng được. Tàu khởi hành từ sân ga nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "Platform three. Please come to the station twenty minutes before the train leaves.",
+          "vi": "Sân ga ba. Hãy đến trước giờ tàu chạy hai mươi phút.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Sorry, could you repeat the platform number, please?",
+          "vi": "Xin lỗi, bạn nhắc lại số sân ga được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Platform three. I will write it on your ticket for you.",
+          "vi": "Sân ga ba. Tôi sẽ ghi nó lên vé cho bạn.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Thank you. Can I pay by card, or do you take only cash?",
+          "vi": "Cảm ơn. Tôi trả bằng thẻ được không, hay chỉ nhận tiền mặt?",
+          "speaker": "You"
+        },
+        {
+          "text": "A card is fine. Please put your card here, on the small machine.",
+          "vi": "Thẻ cũng được. Hãy đặt thẻ ở đây.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Here you are. Could I have a receipt, please?",
+          "vi": "Của bạn đây. Cho tôi xin biên lai nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. Have a safe trip to Hue!",
+          "vi": "Dĩ nhiên. Chúc bạn chuyến đi Huế an toàn!",
+          "speaker": "Clerk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to buy a ticket to Hue for tomorrow. What do you say?",
+          "options": [
+            "Hue is my ticket.",
+            "Morning comes to Hue.",
+            "I want a ticket to Hue for tomorrow morning.",
+            "Tomorrow I am a train."
+          ],
+          "answer": 2,
+          "evidence": "I want a ticket to Hue for tomorrow morning",
+          "explain_vi": "\"I want a ticket to …\" là cách mua vé rõ ràng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"Please come twenty minutes before the train leaves.\" What should you do?",
+          "options": [
+            "Arrive twenty minutes late.",
+            "Arrive at the station early.",
+            "Leave the station at once.",
+            "Buy a second ticket."
+          ],
+          "answer": 1,
+          "evidence": "come to the station twenty minutes before the train leaves",
+          "explain_vi": "\"Before\" là trước, nên phải đến sớm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not hear the platform number. What do you say?",
+          "options": [
+            "Platform what? Talk louder.",
+            "Number again, now.",
+            "Sorry, could you repeat the platform number, please?",
+            "I hear nothing."
+          ],
+          "answer": 2,
+          "evidence": "could you repeat the platform number, please",
+          "explain_vi": "Xin nhắc lại lịch sự bằng \"Sorry, could you …?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"It's direct.\" What does it mean?",
+          "options": [
+            "You change trains twice.",
+            "The train is slow.",
+            "You don't change trains.",
+            "The train is full."
+          ],
+          "answer": 2,
+          "evidence": "It's direct",
+          "explain_vi": "\"Direct\" là đi thẳng, không đổi tàu."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to pay with a card. What do you say?",
+          "options": [
+            "Card is a pay, ok?",
+            "I pay my card only.",
+            "Can I pay by card, or do you take only cash?",
+            "Cash is not mine."
+          ],
+          "answer": 2,
+          "evidence": "Can I pay by card, or do you take only cash",
+          "explain_vi": "Hỏi cách trả tiền trước khi đưa tiền."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The clerk gives you the ticket. What do you say?",
+          "options": [
+            "Where is my money?",
+            "Here you are. Could I have a receipt, please?",
+            "Receipt, give it.",
+            "You are fast, clerk."
+          ],
+          "answer": 1,
+          "evidence": "Could I have a receipt, please",
+          "explain_vi": "Xin biên lai lịch sự bằng \"Could I have …?\"."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "platform",
+          "vi": "sân ga"
+        },
+        {
+          "word": "direct",
+          "vi": "đi thẳng"
+        },
+        {
+          "word": "soft seat",
+          "vi": "ghế mềm"
+        },
+        {
+          "word": "hard seat",
+          "vi": "ghế cứng"
+        },
+        {
+          "word": "tomorrow",
+          "vi": "ngày mai"
+        },
+        {
+          "word": "receipt",
+          "vi": "biên lai"
+        },
+        {
+          "word": "trip",
+          "vi": "chuyến đi"
+        }
+      ],
+      "roleplay": {
+        "partner": "Clerk",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask for a ticket to Hue tomorrow morning.",
+            "hint_vi": "Xin một vé đi Huế sáng mai. Gợi ý: I want a ticket to Hue …"
+          },
+          {
+            "line": 3,
+            "hint": "Choose the seven o'clock train and ask about the price.",
+            "hint_vi": "Chọn tàu bảy giờ và hỏi giá. Gợi ý: How much is the ticket?"
+          },
+          {
+            "line": 5,
+            "hint": "Choose the soft seat and ask if it is direct.",
+            "hint_vi": "Chọn ghế mềm và hỏi có đi thẳng không. Gợi ý: Is the train direct?"
+          },
+          {
+            "line": 7,
+            "hint": "Say the trip is fine and ask about the platform.",
+            "hint_vi": "Nói thời gian ổn và hỏi sân ga. Gợi ý: Which platform …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask the clerk to repeat the platform.",
+            "hint_vi": "Nhờ nhân viên nhắc lại sân ga. Gợi ý: Could you repeat …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask if you can pay by card.",
+            "hint_vi": "Hỏi có trả bằng thẻ được không. Gợi ý: Can I pay by card?"
+          },
+          {
+            "line": 13,
+            "hint": "Give the card and ask for a receipt.",
+            "hint_vi": "Đưa thẻ và xin biên lai. Gợi ý: Could I have a receipt?"
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Excuse me, which bus goes to the city center from this stop?",
+      "vi": "Xin lỗi, xe buýt nào đi vào trung tâm thành phố?"
+    },
+    {
+      "text": "Does this train stop at the central station?",
+      "vi": "Tàu này có dừng ở ga trung tâm không?"
+    },
+    {
+      "text": "One ticket to the national museum, please. How much is it, in total?",
+      "vi": "Cho một vé đến bảo tàng. Giá bao nhiêu ạ?"
+    },
+    {
+      "text": "What time is the next bus to the airport?",
+      "vi": "Mấy giờ có chuyến xe buýt tiếp theo đến sân bay?"
+    },
+    {
+      "text": "Could you tell me when we arrive at the stop?",
+      "vi": "Anh báo tôi khi chúng ta đến trạm được không?"
+    },
+    {
+      "text": "Is this seat free, or is someone sitting here?",
+      "vi": "Ghế này còn trống không, hay có người ngồi?"
+    },
+    {
+      "text": "Sorry, I'm lost. Does this bus go back to the station?",
+      "vi": "Xin lỗi, tôi bị lạc. Xe này có quay lại ga không?"
+    },
+    {
+      "text": "Excuse me, I need to get off at the next stop.",
+      "vi": "Xin lỗi, tôi cần xuống ở trạm tiếp theo."
+    },
+    {
+      "text": "Hello. I want to go to the old market in the city. Which bus is it, please?",
+      "vi": "Xin chào. Tôi muốn đến chợ cũ. Xe buýt nào ạ?"
+    },
+    {
+      "text": "Take bus number twelve. It leaves from the stop across the street.",
+      "vi": "Đi xe số mười hai. Xe khởi hành từ trạm bên kia đường."
+    },
+    {
+      "text": "Thank you very much. How often does the bus come, and how much is a ticket?",
+      "vi": "Cảm ơn. Bao lâu có một chuyến, và vé bao nhiêu?"
+    },
+    {
+      "text": "Every fifteen minutes. A ticket costs ten thousand dong.",
+      "vi": "Mười lăm phút một chuyến. Vé giá mười nghìn đồng."
+    },
+    {
+      "text": "Can I buy the ticket on the bus, or do I need a card?",
+      "vi": "Tôi mua vé trên xe được không, hay cần thẻ?"
+    },
+    {
+      "text": "You can buy it on the bus. Please have some small money ready for the driver.",
+      "vi": "Bạn mua trên xe được. Hãy chuẩn bị tiền lẻ nhé."
+    },
+    {
+      "text": "I only have a big note. Is that a problem?",
+      "vi": "Tôi chỉ có tờ tiền lớn. Vậy có sao không?"
+    },
+    {
+      "text": "It's no problem. The driver can give you change.",
+      "vi": "Không sao. Tài xế có thể thối tiền cho bạn."
+    },
+    {
+      "text": "Excuse me, driver. I think I missed my stop. I'm sorry to bother you.",
+      "vi": "Xin lỗi, bác tài. Tôi nghĩ mình lỡ trạm rồi. Xin lỗi đã làm phiền."
+    },
+    {
+      "text": "Which stop did you want, sir?",
+      "vi": "Anh muốn xuống trạm nào, thưa anh?"
+    },
+    {
+      "text": "The one near the hospital. I was looking at my phone.",
+      "vi": "Trạm gần bệnh viện. Tôi mải nhìn điện thoại."
+    },
+    {
+      "text": "That was two stops ago. Don't worry, I can stop here for you.",
+      "vi": "Đó là hai trạm trước. Đừng lo, tôi có thể dừng ở đây cho anh."
+    },
+    {
+      "text": "Thank you. Is there a bus going back to the hospital?",
+      "vi": "Cảm ơn. Có xe nào quay lại bệnh viện không?"
+    },
+    {
+      "text": "Yes, bus number five. It comes here in about ten minutes.",
+      "vi": "Có, xe số năm. Khoảng mười phút nữa nó đến."
+    },
+    {
+      "text": "Do I need to buy a new ticket for that bus?",
+      "vi": "Tôi có cần mua vé mới cho xe đó không?"
+    },
+    {
+      "text": "No. Show this ticket to the driver within one hour.",
+      "vi": "Không. Hãy đưa vé này cho tài xế trong vòng một giờ."
+    },
+    {
+      "text": "That's great news. Where is the stop for bus number five?",
+      "vi": "Tin tốt quá. Trạm xe số năm ở đâu?"
+    },
+    {
+      "text": "Cross the road and walk to the big sign near the bakery.",
+      "vi": "Hãy qua đường và đi đến biển lớn gần tiệm bánh."
+    },
+    {
+      "text": "I see it now. Thank you for your help, driver.",
+      "vi": "Giờ tôi thấy rồi. Cảm ơn bác tài đã giúp."
+    },
+    {
+      "text": "You're welcome. Next time, please listen for the announcement on the bus.",
+      "vi": "Không có chi. Lần sau, hãy nghe thông báo trên xe."
+    },
+    {
+      "text": "I will. Is the announcement in English as well?",
+      "vi": "Tôi sẽ nghe. Thông báo có cả tiếng Anh không?"
+    },
+    {
+      "text": "Yes, it is. It says the name of every stop clearly.",
+      "vi": "Có. Nó đọc rõ tên từng trạm."
+    },
+    {
+      "text": "Good to know. Thank you again, and have a nice day.",
+      "vi": "Biết vậy thật tốt. Cảm ơn lần nữa, chúc bác ngày tốt lành."
+    },
+    {
+      "text": "Good afternoon. Welcome to the station. What can I do for you today?",
+      "vi": "Chào buổi chiều. Chào mừng đến ga. Hôm nay tôi giúp gì được cho bạn?"
+    },
+    {
+      "text": "Hello. I want a ticket to Hue for tomorrow morning.",
+      "vi": "Xin chào. Tôi muốn một vé đi Huế sáng mai."
+    },
+    {
+      "text": "There are two trains. One leaves at seven, the other at nine.",
+      "vi": "Có hai chuyến tàu. Một chuyến lúc bảy giờ, chuyến kia lúc chín giờ."
+    },
+    {
+      "text": "The seven o'clock train, please. How much is the ticket?",
+      "vi": "Cho tôi chuyến bảy giờ. Vé giá bao nhiêu?"
+    },
+    {
+      "text": "A soft seat is four hundred thousand dong. A hard seat is less.",
+      "vi": "Ghế mềm là bốn trăm nghìn đồng. Ghế cứng rẻ hơn."
+    },
+    {
+      "text": "The soft seat, please. Is the train direct, or do I change?",
+      "vi": "Cho tôi ghế mềm. Tàu đi thẳng, hay tôi phải đổi tàu?"
+    },
+    {
+      "text": "It's direct, so you don't change. The trip takes about eight hours.",
+      "vi": "Đi thẳng. Chuyến đi mất khoảng tám giờ."
+    },
+    {
+      "text": "Eight hours is fine for me. Which platform does the train leave from?",
+      "vi": "Tám giờ cũng được. Tàu khởi hành từ sân ga nào?"
+    },
+    {
+      "text": "Platform three. Please come to the station twenty minutes before the train leaves.",
+      "vi": "Sân ga ba. Hãy đến trước giờ tàu chạy hai mươi phút."
+    },
+    {
+      "text": "Sorry, could you repeat the platform number, please?",
+      "vi": "Xin lỗi, bạn nhắc lại số sân ga được không?"
+    },
+    {
+      "text": "Platform three. I will write it on your ticket for you.",
+      "vi": "Sân ga ba. Tôi sẽ ghi nó lên vé cho bạn."
+    },
+    {
+      "text": "Thank you. Can I pay by card, or do you take only cash?",
+      "vi": "Cảm ơn. Tôi trả bằng thẻ được không, hay chỉ nhận tiền mặt?"
+    },
+    {
+      "text": "A card is fine. Please put your card here, on the small machine.",
+      "vi": "Thẻ cũng được. Hãy đặt thẻ ở đây."
+    },
+    {
+      "text": "Here you are. Could I have a receipt, please?",
+      "vi": "Của bạn đây. Cho tôi xin biên lai nhé?"
+    },
+    {
+      "text": "Of course. Have a safe trip to Hue!",
+      "vi": "Dĩ nhiên. Chúc bạn chuyến đi Huế an toàn!"
+    }
+  ]
+}

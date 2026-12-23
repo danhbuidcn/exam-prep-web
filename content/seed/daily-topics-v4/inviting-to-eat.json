@@ -1,0 +1,935 @@
+{
+  "title": "Inviting someone to eat",
+  "title_vi": "Mời ăn, mời uống",
+  "group": "Ăn uống",
+  "cefr": "A2",
+  "topic": "food",
+  "goals": [
+    "Mời ai đó đi ăn hoặc uống và hẹn giờ",
+    "Nhận lời mời vui vẻ",
+    "Từ chối lịch sự và đề nghị hẹn lần khác",
+    "Mời thêm đồ ăn và hiểu khi người khác từ chối"
+  ],
+  "lessons": [
+    {
+      "title": "Invitations",
+      "title_vi": "Mời, nhận và từ chối",
+      "kind": "phrases",
+      "speakers": [
+        "Mark",
+        "Linh"
+      ],
+      "phrases": [
+        {
+          "text": "Would you like to have lunch with me?",
+          "vi": "Bạn muốn ăn trưa với mình không?",
+          "use_vi": "Mời ăn trưa.",
+          "register": "polite"
+        },
+        {
+          "text": "Do you want to get a coffee?",
+          "vi": "Bạn có muốn đi uống cà phê không?",
+          "use_vi": "Mời bạn bè.",
+          "register": "casual"
+        },
+        {
+          "text": "I'd love to! What time?",
+          "vi": "Mình rất muốn! Mấy giờ?",
+          "use_vi": "Nhận lời.",
+          "register": "neutral"
+        },
+        {
+          "text": "Let's meet at twelve at the front door.",
+          "vi": "Mình gặp lúc mười hai giờ ở cửa trước nhé.",
+          "use_vi": "Hẹn giờ và chỗ.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thank you, but I'm busy today.",
+          "vi": "Cảm ơn bạn, nhưng hôm nay mình bận.",
+          "use_vi": "Từ chối lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "Maybe next time?",
+          "vi": "Để lần sau nhé?",
+          "use_vi": "Hẹn lần khác.",
+          "register": "casual"
+        },
+        {
+          "text": "It's my treat, so please order anything you like.",
+          "vi": "Mình mời nhé, bạn cứ gọi món bạn thích.",
+          "use_vi": "Nói bạn trả tiền.",
+          "register": "casual"
+        },
+        {
+          "text": "Please help yourself to the snacks on the table.",
+          "vi": "Mời bạn cứ tự nhiên dùng.",
+          "use_vi": "Mời ăn tại nhà.",
+          "register": "polite"
+        },
+        {
+          "text": "Would you like some more tea?",
+          "vi": "Bạn dùng thêm trà nhé?",
+          "use_vi": "Mời thêm đồ uống.",
+          "register": "polite"
+        },
+        {
+          "text": "Let's have dinner together next week, if you are free.",
+          "vi": "Tuần sau mình ăn tối cùng nhau nếu bạn rảnh nhé.",
+          "use_vi": "Mời hẹn xa hơn.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thank you for inviting me. I had a lovely time.",
+          "vi": "Cảm ơn bạn đã mời mình. Mình đã rất vui.",
+          "use_vi": "Cảm ơn sau bữa ăn.",
+          "register": "polite"
+        },
+        {
+          "text": "No more, thanks. It was delicious.",
+          "vi": "Thôi, cảm ơn. Món rất ngon.",
+          "use_vi": "Từ chối thêm.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Linh. Are you free on Friday at noon?",
+          "vi": "Chào Linh. Trưa thứ Sáu bạn có rảnh không?",
+          "speaker": "Mark"
+        },
+        {
+          "text": "I think so. Why do you ask, Mark?",
+          "vi": "Mình nghĩ là có. Sao bạn hỏi vậy Mark?",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Would you like to have lunch with me? It's my treat.",
+          "vi": "Bạn muốn ăn trưa với mình không? Mình mời nhé.",
+          "speaker": "Mark"
+        },
+        {
+          "text": "Oh, thank you! I'd love to. Where do you want to go?",
+          "vi": "Ôi cảm ơn bạn! Mình rất muốn. Bạn muốn đi đâu?",
+          "speaker": "Linh"
+        },
+        {
+          "text": "There's a good noodle shop near the office.",
+          "vi": "Có một quán phở ngon gần văn phòng.",
+          "speaker": "Mark"
+        },
+        {
+          "text": "That sounds great. What time should we meet?",
+          "vi": "Nghe hay đó. Mình gặp lúc mấy giờ?",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Then let's meet at twelve by the front door of our office.",
+          "vi": "Vậy mình gặp lúc mười hai giờ ở cửa trước văn phòng nhé.",
+          "speaker": "Mark"
+        },
+        {
+          "text": "Perfect. I will bring my umbrella, just in case.",
+          "vi": "Hoàn hảo. Mình sẽ mang dù, phòng khi mưa.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Good idea. See you on Friday, Linh!",
+          "vi": "Ý hay. Hẹn thứ Sáu nhé Linh!",
+          "speaker": "Mark"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your friend invites you to lunch and you want to go. What do you say?",
+          "options": [
+            "I never eat lunch.",
+            "Lunch is a day.",
+            "Oh, thank you! I'd love to.",
+            "You are too kind."
+          ],
+          "answer": 2,
+          "evidence": "Oh, thank you! I'd love to",
+          "explain_vi": "Nhận lời nhiệt tình bằng \"I'd love to\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mark says, \"It's my treat.\" What does he mean?",
+          "options": [
+            "He will pay for the meal.",
+            "You must pay.",
+            "The meal is free for all.",
+            "He is cooking."
+          ],
+          "answer": 0,
+          "evidence": "It's my treat",
+          "explain_vi": "\"Treat\" là khi mình trả tiền mời bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to invite a colleague to lunch. Which is more polite?",
+          "options": [
+            "You eat with me.",
+            "Lunch, now.",
+            "Come and eat.",
+            "Would you like to have lunch with me?"
+          ],
+          "answer": 3,
+          "evidence": "Would you like to have lunch with me",
+          "explain_vi": "\"Would you like to …?\" lịch sự khi mời."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to fix a time and place. What do you say?",
+          "options": [
+            "Let's meet at twelve at the front door.",
+            "The door is open.",
+            "Twelve is a number.",
+            "Meet is a game."
+          ],
+          "answer": 0,
+          "evidence": "Let's meet at twelve at the front door",
+          "explain_vi": "Nêu giờ và chỗ rõ ràng để không nhầm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mark asks, \"Are you free on Friday at noon?\" What does he want to know?",
+          "options": [
+            "If you are cheap.",
+            "If you have no plans then.",
+            "If you have a coat.",
+            "If you like Fridays."
+          ],
+          "answer": 1,
+          "evidence": "Are you free on Friday at noon",
+          "explain_vi": "\"Free\" ở đây là rảnh."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You can't go because you are busy. What do you say?",
+          "options": [
+            "No.",
+            "I don't want to.",
+            "Thank you, but I'm busy today. Maybe next time?",
+            "Don't ask me."
+          ],
+          "answer": 2,
+          "evidence": "Thank you, but I'm busy today",
+          "explain_vi": "Cảm ơn trước rồi từ chối và hẹn lần sau."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "lunch",
+          "vi": "bữa trưa"
+        },
+        {
+          "word": "treat",
+          "vi": "mời (trả tiền)"
+        },
+        {
+          "word": "noon",
+          "vi": "giữa trưa"
+        },
+        {
+          "word": "free",
+          "vi": "rảnh"
+        },
+        {
+          "word": "meet",
+          "vi": "gặp"
+        },
+        {
+          "word": "office",
+          "vi": "văn phòng"
+        },
+        {
+          "word": "umbrella",
+          "vi": "cái dù"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "Saying no politely",
+      "title_vi": "Từ chối khéo và mời thêm",
+      "kind": "dialogue",
+      "speakers": [
+        "Hoa",
+        "Ben"
+      ],
+      "sentences": [
+        {
+          "text": "Welcome, Ben. Please sit down and help yourself to the snacks and the fruit.",
+          "vi": "Mời Ben ngồi. Anh cứ tự nhiên dùng đồ ăn nhẹ.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Thank you, Hoa. The fruit looks very fresh today.",
+          "vi": "Cảm ơn chị Hoa. Trái cây hôm nay tươi quá.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Would you like some tea or some coffee with it?",
+          "vi": "Anh muốn uống trà hay cà phê?",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Tea, please. Coffee makes it very hard for me to sleep at night.",
+          "vi": "Trà nhé. Cà phê làm tôi khó ngủ.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Of course. Here you are. Please try the cake as well, I made it myself.",
+          "vi": "Được. Của anh đây. Anh thử bánh nữa nhé.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "I'd love to, but I can't eat sweet food at night.",
+          "vi": "Tôi muốn lắm, nhưng buổi tối tôi không ăn đồ ngọt.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Oh, I understand. Maybe you can take a piece home.",
+          "vi": "À, tôi hiểu. Có lẽ anh mang một miếng về.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "That's very kind of you. I'll eat it tomorrow morning.",
+          "vi": "Chị tốt quá. Sáng mai tôi sẽ ăn.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Would you like some more tea, Ben?",
+          "vi": "Anh dùng thêm trà nhé, Ben?",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "No more, thanks. It was delicious, and I'm quite full.",
+          "vi": "Thôi, cảm ơn. Rất ngon, và tôi khá no rồi.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Then let's have dinner together next week at a nice restaurant downtown.",
+          "vi": "Vậy tuần sau mình ăn tối cùng nhau ở một nhà hàng đẹp trong trung tâm nhé.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Thank you, but next week I'm busy. Maybe the week after?",
+          "vi": "Cảm ơn chị, nhưng tuần sau tôi bận. Tuần sau nữa được không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Sure. The week after is fine. I'll send you a message.",
+          "vi": "Được. Tuần sau nữa cũng ổn. Tôi sẽ nhắn cho anh.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Great. Thank you for inviting me to your lovely home today.",
+          "vi": "Tuyệt. Cảm ơn chị đã mời tôi hôm nay.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "You're welcome. I was happy to invite you. Come again soon, Ben.",
+          "vi": "Không có chi. Anh nhớ ghé lại nhé, Ben.",
+          "speaker": "Hoa"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Hoa says, \"Help yourself to the snacks.\" What does she mean?",
+          "options": [
+            "Take the food you want.",
+            "Buy the snacks.",
+            "Hide the snacks.",
+            "Clean the snacks."
+          ],
+          "answer": 0,
+          "evidence": "help yourself to the snacks",
+          "explain_vi": "\"Help yourself\" nghĩa là cứ tự lấy, đừng ngại."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You can't eat sweet food at night, but you want to be kind. What do you say?",
+          "options": [
+            "Cake is bad.",
+            "I'd love to, but I can't eat sweet food at night.",
+            "Take it away.",
+            "I don't like you."
+          ],
+          "answer": 1,
+          "evidence": "I'd love to, but I can't eat sweet food at night",
+          "explain_vi": "\"I'd love to, but …\" từ chối mà vẫn ấm áp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You are full and your host offers more tea. What do you say?",
+          "options": [
+            "I hate tea.",
+            "Stop.",
+            "That's enough!",
+            "No more, thanks. It was delicious."
+          ],
+          "answer": 3,
+          "evidence": "No more, thanks. It was delicious",
+          "explain_vi": "Cảm ơn và khen khi từ chối thêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Ben says, \"Next week I'm busy. Maybe the week after?\" What does he want?",
+          "options": [
+            "To cancel forever.",
+            "To eat tonight.",
+            "Another day for dinner.",
+            "To cook for Hoa."
+          ],
+          "answer": 2,
+          "evidence": "Maybe the week after",
+          "explain_vi": "Anh ấy đề nghị lần khác thay vì từ chối hẳn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to thank your host. What do you say?",
+          "options": [
+            "Thanks for the money.",
+            "Good job, host.",
+            "Time to go home.",
+            "Thank you for inviting me today."
+          ],
+          "answer": 3,
+          "evidence": "Thank you for inviting me to your lovely home today",
+          "explain_vi": "Cảm ơn lời mời giúp chủ nhà vui."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to invite someone for next week. Which is more natural?",
+          "options": [
+            "You come next week.",
+            "Let's have dinner together next week.",
+            "I will force you.",
+            "Dinner is yours."
+          ],
+          "answer": 1,
+          "evidence": "let's have dinner together next week",
+          "explain_vi": "\"Let's …\" là cách mời nhẹ nhàng, thân thiện."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "snacks",
+          "vi": "đồ ăn nhẹ"
+        },
+        {
+          "word": "fresh",
+          "vi": "tươi"
+        },
+        {
+          "word": "sweet",
+          "vi": "ngọt"
+        },
+        {
+          "word": "full",
+          "vi": "no"
+        },
+        {
+          "word": "piece",
+          "vi": "miếng"
+        },
+        {
+          "word": "invite",
+          "vi": "mời"
+        },
+        {
+          "word": "message",
+          "vi": "tin nhắn"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Roleplay: a coffee invitation",
+      "title_vi": "Nhập vai: rủ đồng nghiệp đi cà phê",
+      "kind": "roleplay",
+      "speakers": [
+        "Sam",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a friend or colleague. Invite them to eat or drink something, and say when and where.",
+        "q_vi": "Nghĩ về một người bạn hoặc đồng nghiệp. Mời họ ăn hoặc uống, nói rõ khi nào và ở đâu.",
+        "sample": "Hi, do you want to have dinner on Saturday? There is a nice restaurant near my house. Let's meet at seven. It's my treat.",
+        "sample_vi": "Chào, bạn có muốn ăn tối thứ Bảy không? Có một nhà hàng ngon gần nhà mình. Mình gặp lúc bảy giờ. Mình mời nhé."
+      },
+      "sentences": [
+        {
+          "text": "Hi! You finished the long report today. Nice work, my friend.",
+          "vi": "Chào! Hôm nay bạn đã xong báo cáo. Làm tốt lắm.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Thank you, Sam. Do you want to get a coffee?",
+          "vi": "Cảm ơn Sam. Bạn có muốn đi uống cà phê không?",
+          "speaker": "You"
+        },
+        {
+          "text": "That sounds great. When do you want to go?",
+          "vi": "Nghe hay đó. Bạn muốn đi khi nào?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Let's go at three, after the meeting. It's my treat.",
+          "vi": "Mình đi lúc ba giờ, sau cuộc họp. Mình mời nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh, that's very kind of you. Which café do you like the most?",
+          "vi": "Ôi, bạn tốt quá. Bạn thích quán nào?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "There's a small café on the corner. Do you know it?",
+          "vi": "Có một quán nhỏ ở góc đường. Bạn biết không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, I know it. Their iced coffee is very good.",
+          "vi": "Có, mình biết. Cà phê đá ở đó rất ngon.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Great. Would you like to invite our manager to come with us too?",
+          "vi": "Tuyệt. Bạn muốn mời cả quản lý của mình không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Hmm, she is busy today. Maybe next time.",
+          "vi": "Hmm, cô ấy hôm nay bận. Có lẽ lần sau.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Okay, no problem. Let's meet at the front door at three.",
+          "vi": "Được, không sao. Mình gặp ở cửa trước lúc ba giờ.",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. See you then. Oh, wait, I forgot my wallet!",
+          "vi": "Được. Hẹn gặp. À khoan, mình quên ví rồi!",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Don't worry. I said it's my treat.",
+          "vi": "Đừng lo. Mình đã nói là mình mời mà.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you so much! I'll pay for the coffee next time, I promise.",
+          "vi": "Cảm ơn bạn nhiều! Lần sau mình trả.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Sounds good. Would you like some cake with your coffee?",
+          "vi": "Nghe được đó. Bạn muốn ăn bánh với cà phê không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No more food, thanks. I'm quite full from lunch.",
+          "vi": "Thôi, cảm ơn. Mình khá no từ bữa trưa.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Okay. Let's go. The café is not far.",
+          "vi": "Được. Đi thôi. Quán không xa đâu.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to invite a colleague for coffee after the meeting. What do you say?",
+          "options": [
+            "Coffee is a meeting.",
+            "I hate your coffee.",
+            "The meeting is cake.",
+            "Do you want to get a coffee after the meeting?"
+          ],
+          "answer": 3,
+          "evidence": "Do you want to get a coffee",
+          "explain_vi": "Mời bằng \"Do you want to …?\" rất tự nhiên với đồng nghiệp."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Sam says, \"Their iced coffee is very good.\" What does he mean?",
+          "options": [
+            "The café is a good choice.",
+            "The café is very cold.",
+            "The coffee is free.",
+            "The café is closed."
+          ],
+          "answer": 0,
+          "evidence": "Their iced coffee is very good",
+          "explain_vi": "Khen đồ uống nghĩa là đồng ý đến quán đó."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Sam forgot his wallet. You invited him. What do you say?",
+          "options": [
+            "Don't worry. I said it's my treat.",
+            "You forgot it again.",
+            "Go home and get it.",
+            "You never pay."
+          ],
+          "answer": 0,
+          "evidence": "Don't worry. I said it's my treat",
+          "explain_vi": "Trấn an bạn để bạn không ngại."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Sam says, \"She is busy today. Maybe next time.\" What happens?",
+          "options": [
+            "The manager is rich.",
+            "The café is closed.",
+            "You must wait.",
+            "The manager will not come today."
+          ],
+          "answer": 3,
+          "evidence": "Maybe next time",
+          "explain_vi": "\"Next time\" nghĩa là lần sau, hôm nay không đi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to offer cake with the coffee. What do you say?",
+          "options": [
+            "Cake is on my head.",
+            "Where is the cake from?",
+            "I hate cake.",
+            "Would you like some cake with your coffee?"
+          ],
+          "answer": 3,
+          "evidence": "Would you like some cake with your coffee",
+          "explain_vi": "Mời thêm bằng \"Would you like some …?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Sam says he is full. What do you say?",
+          "options": [
+            "Okay. Let's go.",
+            "You must eat.",
+            "Why not?",
+            "Eat more."
+          ],
+          "answer": 0,
+          "evidence": "Okay. Let's go",
+          "explain_vi": "Chấp nhận lời từ chối nhẹ nhàng, không ép."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "report",
+          "vi": "báo cáo"
+        },
+        {
+          "word": "café",
+          "vi": "quán cà phê"
+        },
+        {
+          "word": "corner",
+          "vi": "góc đường"
+        },
+        {
+          "word": "manager",
+          "vi": "quản lý"
+        },
+        {
+          "word": "wallet",
+          "vi": "ví"
+        },
+        {
+          "word": "iced coffee",
+          "vi": "cà phê đá"
+        },
+        {
+          "word": "meeting",
+          "vi": "cuộc họp"
+        }
+      ],
+      "roleplay": {
+        "partner": "Sam",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Invite your colleague to have a coffee.",
+            "hint_vi": "Mời đồng nghiệp đi cà phê. Gợi ý: Do you want to get a coffee?"
+          },
+          {
+            "line": 3,
+            "hint": "Suggest a time and say you will pay.",
+            "hint_vi": "Đề nghị giờ và nói bạn mời. Gợi ý: Let's go at … It's my treat."
+          },
+          {
+            "line": 5,
+            "hint": "Describe a café you know.",
+            "hint_vi": "Nói về một quán bạn biết. Gợi ý: There's a small café …"
+          },
+          {
+            "line": 7,
+            "hint": "Ask if she wants to invite the manager.",
+            "hint_vi": "Hỏi có mời quản lý không. Gợi ý: Would you like to invite …?"
+          },
+          {
+            "line": 9,
+            "hint": "Agree and set the meeting place.",
+            "hint_vi": "Đồng ý và hẹn chỗ gặp. Gợi ý: Let's meet at …"
+          },
+          {
+            "line": 11,
+            "hint": "Say you will pay because you invited.",
+            "hint_vi": "Nói bạn trả vì bạn mời. Gợi ý: I said it's my treat."
+          },
+          {
+            "line": 13,
+            "hint": "Offer cake with the coffee.",
+            "hint_vi": "Mời bánh cùng cà phê. Gợi ý: Would you like some cake …?"
+          },
+          {
+            "line": 15,
+            "hint": "Say you are ready to go.",
+            "hint_vi": "Nói đã sẵn sàng đi. Gợi ý: Okay. Let's go."
+          }
+        ]
+      },
+      "est_minutes": 19
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Would you like to have lunch with me?",
+      "vi": "Bạn muốn ăn trưa với mình không?"
+    },
+    {
+      "text": "Do you want to get a coffee?",
+      "vi": "Bạn có muốn đi uống cà phê không?"
+    },
+    {
+      "text": "I'd love to! What time?",
+      "vi": "Mình rất muốn! Mấy giờ?"
+    },
+    {
+      "text": "Let's meet at twelve at the front door.",
+      "vi": "Mình gặp lúc mười hai giờ ở cửa trước nhé."
+    },
+    {
+      "text": "Thank you, but I'm busy today.",
+      "vi": "Cảm ơn bạn, nhưng hôm nay mình bận."
+    },
+    {
+      "text": "Maybe next time?",
+      "vi": "Để lần sau nhé?"
+    },
+    {
+      "text": "It's my treat, so please order anything you like.",
+      "vi": "Mình mời nhé, bạn cứ gọi món bạn thích."
+    },
+    {
+      "text": "Please help yourself to the snacks on the table.",
+      "vi": "Mời bạn cứ tự nhiên dùng."
+    },
+    {
+      "text": "Would you like some more tea?",
+      "vi": "Bạn dùng thêm trà nhé?"
+    },
+    {
+      "text": "Let's have dinner together next week, if you are free.",
+      "vi": "Tuần sau mình ăn tối cùng nhau nếu bạn rảnh nhé."
+    },
+    {
+      "text": "Thank you for inviting me. I had a lovely time.",
+      "vi": "Cảm ơn bạn đã mời mình. Mình đã rất vui."
+    },
+    {
+      "text": "No more, thanks. It was delicious.",
+      "vi": "Thôi, cảm ơn. Món rất ngon."
+    },
+    {
+      "text": "Hi, Linh. Are you free on Friday at noon?",
+      "vi": "Chào Linh. Trưa thứ Sáu bạn có rảnh không?"
+    },
+    {
+      "text": "I think so. Why do you ask, Mark?",
+      "vi": "Mình nghĩ là có. Sao bạn hỏi vậy Mark?"
+    },
+    {
+      "text": "Would you like to have lunch with me? It's my treat.",
+      "vi": "Bạn muốn ăn trưa với mình không? Mình mời nhé."
+    },
+    {
+      "text": "Oh, thank you! I'd love to. Where do you want to go?",
+      "vi": "Ôi cảm ơn bạn! Mình rất muốn. Bạn muốn đi đâu?"
+    },
+    {
+      "text": "There's a good noodle shop near the office.",
+      "vi": "Có một quán phở ngon gần văn phòng."
+    },
+    {
+      "text": "That sounds great. What time should we meet?",
+      "vi": "Nghe hay đó. Mình gặp lúc mấy giờ?"
+    },
+    {
+      "text": "Then let's meet at twelve by the front door of our office.",
+      "vi": "Vậy mình gặp lúc mười hai giờ ở cửa trước văn phòng nhé."
+    },
+    {
+      "text": "Perfect. I will bring my umbrella, just in case.",
+      "vi": "Hoàn hảo. Mình sẽ mang dù, phòng khi mưa."
+    },
+    {
+      "text": "Good idea. See you on Friday, Linh!",
+      "vi": "Ý hay. Hẹn thứ Sáu nhé Linh!"
+    },
+    {
+      "text": "Welcome, Ben. Please sit down and help yourself to the snacks and the fruit.",
+      "vi": "Mời Ben ngồi. Anh cứ tự nhiên dùng đồ ăn nhẹ."
+    },
+    {
+      "text": "Thank you, Hoa. The fruit looks very fresh today.",
+      "vi": "Cảm ơn chị Hoa. Trái cây hôm nay tươi quá."
+    },
+    {
+      "text": "Would you like some tea or some coffee with it?",
+      "vi": "Anh muốn uống trà hay cà phê?"
+    },
+    {
+      "text": "Tea, please. Coffee makes it very hard for me to sleep at night.",
+      "vi": "Trà nhé. Cà phê làm tôi khó ngủ."
+    },
+    {
+      "text": "Of course. Here you are. Please try the cake as well, I made it myself.",
+      "vi": "Được. Của anh đây. Anh thử bánh nữa nhé."
+    },
+    {
+      "text": "I'd love to, but I can't eat sweet food at night.",
+      "vi": "Tôi muốn lắm, nhưng buổi tối tôi không ăn đồ ngọt."
+    },
+    {
+      "text": "Oh, I understand. Maybe you can take a piece home.",
+      "vi": "À, tôi hiểu. Có lẽ anh mang một miếng về."
+    },
+    {
+      "text": "That's very kind of you. I'll eat it tomorrow morning.",
+      "vi": "Chị tốt quá. Sáng mai tôi sẽ ăn."
+    },
+    {
+      "text": "Would you like some more tea, Ben?",
+      "vi": "Anh dùng thêm trà nhé, Ben?"
+    },
+    {
+      "text": "No more, thanks. It was delicious, and I'm quite full.",
+      "vi": "Thôi, cảm ơn. Rất ngon, và tôi khá no rồi."
+    },
+    {
+      "text": "Then let's have dinner together next week at a nice restaurant downtown.",
+      "vi": "Vậy tuần sau mình ăn tối cùng nhau ở một nhà hàng đẹp trong trung tâm nhé."
+    },
+    {
+      "text": "Thank you, but next week I'm busy. Maybe the week after?",
+      "vi": "Cảm ơn chị, nhưng tuần sau tôi bận. Tuần sau nữa được không?"
+    },
+    {
+      "text": "Sure. The week after is fine. I'll send you a message.",
+      "vi": "Được. Tuần sau nữa cũng ổn. Tôi sẽ nhắn cho anh."
+    },
+    {
+      "text": "Great. Thank you for inviting me to your lovely home today.",
+      "vi": "Tuyệt. Cảm ơn chị đã mời tôi hôm nay."
+    },
+    {
+      "text": "You're welcome. I was happy to invite you. Come again soon, Ben.",
+      "vi": "Không có chi. Anh nhớ ghé lại nhé, Ben."
+    },
+    {
+      "text": "Hi! You finished the long report today. Nice work, my friend.",
+      "vi": "Chào! Hôm nay bạn đã xong báo cáo. Làm tốt lắm."
+    },
+    {
+      "text": "Thank you, Sam. Do you want to get a coffee?",
+      "vi": "Cảm ơn Sam. Bạn có muốn đi uống cà phê không?"
+    },
+    {
+      "text": "That sounds great. When do you want to go?",
+      "vi": "Nghe hay đó. Bạn muốn đi khi nào?"
+    },
+    {
+      "text": "Let's go at three, after the meeting. It's my treat.",
+      "vi": "Mình đi lúc ba giờ, sau cuộc họp. Mình mời nhé."
+    },
+    {
+      "text": "Oh, that's very kind of you. Which café do you like the most?",
+      "vi": "Ôi, bạn tốt quá. Bạn thích quán nào?"
+    },
+    {
+      "text": "There's a small café on the corner. Do you know it?",
+      "vi": "Có một quán nhỏ ở góc đường. Bạn biết không?"
+    },
+    {
+      "text": "Yes, I know it. Their iced coffee is very good.",
+      "vi": "Có, mình biết. Cà phê đá ở đó rất ngon."
+    },
+    {
+      "text": "Great. Would you like to invite our manager to come with us too?",
+      "vi": "Tuyệt. Bạn muốn mời cả quản lý của mình không?"
+    },
+    {
+      "text": "Hmm, she is busy today. Maybe next time.",
+      "vi": "Hmm, cô ấy hôm nay bận. Có lẽ lần sau."
+    },
+    {
+      "text": "Okay, no problem. Let's meet at the front door at three.",
+      "vi": "Được, không sao. Mình gặp ở cửa trước lúc ba giờ."
+    },
+    {
+      "text": "Sure. See you then. Oh, wait, I forgot my wallet!",
+      "vi": "Được. Hẹn gặp. À khoan, mình quên ví rồi!"
+    },
+    {
+      "text": "Don't worry. I said it's my treat.",
+      "vi": "Đừng lo. Mình đã nói là mình mời mà."
+    },
+    {
+      "text": "Thank you so much! I'll pay for the coffee next time, I promise.",
+      "vi": "Cảm ơn bạn nhiều! Lần sau mình trả."
+    },
+    {
+      "text": "Sounds good. Would you like some cake with your coffee?",
+      "vi": "Nghe được đó. Bạn muốn ăn bánh với cà phê không?"
+    },
+    {
+      "text": "No more food, thanks. I'm quite full from lunch.",
+      "vi": "Thôi, cảm ơn. Mình khá no từ bữa trưa."
+    },
+    {
+      "text": "Okay. Let's go. The café is not far.",
+      "vi": "Được. Đi thôi. Quán không xa đâu."
+    }
+  ]
+}

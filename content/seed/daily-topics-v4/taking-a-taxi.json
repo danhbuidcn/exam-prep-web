@@ -1,0 +1,864 @@
+{
+  "title": "Taking a taxi",
+  "title_vi": "Đi taxi, Grab, xe ôm",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Nói điểm đến và hỏi giá trước khi đi",
+    "Nhờ tài xế dừng, rẽ hoặc chờ",
+    "Hỏi và trả tiền, xin biên lai",
+    "Báo khi tài xế đi nhầm đường hoặc tính giá lạ"
+  ],
+  "lessons": [
+    {
+      "title": "Taxi phrases",
+      "title_vi": "Mẫu câu đi taxi",
+      "kind": "phrases",
+      "speakers": [
+        "Driver",
+        "Lan"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, could you take me to the airport, please?",
+          "vi": "Xin chào, anh chở tôi đến sân bay được không?",
+          "use_vi": "Nói điểm đến.",
+          "register": "polite"
+        },
+        {
+          "text": "About how much will it cost to get there?",
+          "vi": "Đi đến đó khoảng bao nhiêu tiền?",
+          "use_vi": "Hỏi giá trước.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you turn on the meter, please?",
+          "vi": "Anh bật đồng hồ tính tiền giúp tôi nhé?",
+          "use_vi": "Nhờ bật đồng hồ.",
+          "register": "polite"
+        },
+        {
+          "text": "Please stop here, on the left side, in front of the blue gate.",
+          "vi": "Xin dừng ở đây, trước cổng xanh.",
+          "use_vi": "Báo dừng xe.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you wait for me here for about five minutes?",
+          "vi": "Anh chờ tôi ở đây khoảng năm phút được không?",
+          "use_vi": "Nhờ chờ.",
+          "register": "polite"
+        },
+        {
+          "text": "Can I pay by card, or do you take only cash?",
+          "vi": "Tôi trả bằng thẻ được không, hay chỉ tiền mặt?",
+          "use_vi": "Hỏi cách trả.",
+          "register": "neutral"
+        },
+        {
+          "text": "Keep the change. Could I have a receipt for the trip, please?",
+          "vi": "Anh giữ tiền thừa. Cho tôi xin biên lai chuyến đi nhé?",
+          "use_vi": "Trả tiền và xin biên lai.",
+          "register": "polite"
+        },
+        {
+          "text": "Excuse me, is this taxi free? I'm in a hurry.",
+          "vi": "Xin lỗi, xe này còn trống không? Tôi đang vội.",
+          "use_vi": "Hỏi xe còn trống.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm sorry, but this is not the road to my hotel.",
+          "vi": "Xin lỗi, nhưng đây không phải đường đến khách sạn tôi.",
+          "use_vi": "Báo sai đường.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning. Where are you going today, madam?",
+          "vi": "Chào buổi sáng. Hôm nay chị đi đâu ạ?",
+          "speaker": "Driver"
+        },
+        {
+          "text": "To the airport, please, terminal two. Is the road busy right now?",
+          "vi": "Đến sân bay ạ. Giờ đường có đông không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "A little busy this morning, but it should take about forty minutes.",
+          "vi": "Hơi đông, nhưng chắc mất khoảng bốn mươi phút.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "That's fine. Please drive carefully, because I have a heavy bag.",
+          "vi": "Được ạ. Anh lái cẩn thận nhé, vì tôi có túi nặng.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. I will put your heavy bag in the back of the car.",
+          "vi": "Dĩ nhiên. Tôi sẽ để túi của chị ở phía sau xe.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Thank you very much. We are here already? That was really quick!",
+          "vi": "Cảm ơn. Đến rồi sao? Nhanh quá!",
+          "speaker": "Lan"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You get into a taxi and want to go to the airport. What do you say?",
+          "options": [
+            "The airport is a taxi.",
+            "Hello, could you take me to the airport, please?",
+            "Fly me to a car.",
+            "I am an airport."
+          ],
+          "answer": 1,
+          "evidence": "could you take me to the airport, please",
+          "explain_vi": "\"Could you take me to …?\" là câu nói điểm đến lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"It should take about forty minutes.\" What does he mean?",
+          "options": [
+            "The trip will last around forty minutes.",
+            "The trip costs forty dollars.",
+            "He will arrive in forty minutes.",
+            "He is forty years old."
+          ],
+          "answer": 0,
+          "evidence": "it should take about forty minutes",
+          "explain_vi": "\"It takes … minutes\" nói thời gian của chuyến đi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want the driver to use the meter. What do you say?",
+          "options": [
+            "Meter is on, now.",
+            "Why no meter?",
+            "Could you turn on the meter, please?",
+            "Turn it, driver."
+          ],
+          "answer": 2,
+          "evidence": "Could you turn on the meter, please",
+          "explain_vi": "\"Could you …, please?\" lịch sự khi nhờ người khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver asks, \"Where are you going today, madam?\" What does he want to know?",
+          "options": [
+            "Your destination.",
+            "Your age.",
+            "Your name.",
+            "Your job."
+          ],
+          "answer": 0,
+          "evidence": "Where are you going today",
+          "explain_vi": "\"Where are you going?\" là hỏi điểm đến."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You see your gate and want to get out. What do you say?",
+          "options": [
+            "Please stop here, in front of the blue gate.",
+            "Stop my gate here.",
+            "Blue is stop.",
+            "The gate is mine."
+          ],
+          "answer": 0,
+          "evidence": "Please stop here, on the left side, in front of the blue gate",
+          "explain_vi": "Nói rõ chỗ dừng bằng vị trí dễ thấy."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to pay and keep the proof. What do you say?",
+          "options": [
+            "Give me money back.",
+            "The receipt is yours.",
+            "Keep the change. Could I have a receipt for the trip, please?",
+            "I will not pay."
+          ],
+          "answer": 2,
+          "evidence": "Could I have a receipt for the trip, please",
+          "explain_vi": "Xin biên lai bằng \"Could I have …?\"."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "airport",
+          "vi": "sân bay"
+        },
+        {
+          "word": "meter",
+          "vi": "đồng hồ tính tiền"
+        },
+        {
+          "word": "receipt",
+          "vi": "biên lai"
+        },
+        {
+          "word": "change",
+          "vi": "tiền thừa"
+        },
+        {
+          "word": "cost",
+          "vi": "tốn (tiền)"
+        },
+        {
+          "word": "busy",
+          "vi": "đông, bận"
+        },
+        {
+          "word": "gate",
+          "vi": "cổng"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Wrong turn",
+      "title_vi": "Tài xế đi nhầm đường",
+      "kind": "dialogue",
+      "speakers": [
+        "Nam",
+        "Driver"
+      ],
+      "sentences": [
+        {
+          "text": "Excuse me, this is not the way to my hotel. I think we are lost.",
+          "vi": "Xin lỗi, đây không phải đường đến khách sạn của tôi. Tôi nghĩ ta bị lạc.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Really? The map says this road is faster, sir.",
+          "vi": "Vậy sao? Bản đồ nói đường này nhanh hơn, thưa anh.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "But the meter is going up very fast. Please look at it.",
+          "vi": "Nhưng đồng hồ đang tăng rất nhanh. Anh nhìn nó đi.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "I see. Sorry, sir, there is a big traffic jam on the main road today.",
+          "vi": "Tôi thấy rồi. Xin lỗi, có kẹt xe lớn trên đường chính.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Then could you please go back and take the main road?",
+          "vi": "Vậy anh làm ơn quay lại và đi đường chính được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes, but we need to turn around at the next corner.",
+          "vi": "Được, nhưng ta phải quay đầu ở góc tiếp theo.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "That's okay. How long will it take to reach the hotel?",
+          "vi": "Không sao. Đến khách sạn mất bao lâu?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "About twenty minutes, if the traffic is not too bad.",
+          "vi": "Khoảng hai mươi phút, nếu xe cộ không quá tệ.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Thank you. And please don't charge me for the wrong road.",
+          "vi": "Cảm ơn. Và xin đừng tính tiền con đường sai cho tôi.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Don't worry, sir. I will lower the price for you.",
+          "vi": "Đừng lo, thưa anh. Tôi sẽ giảm giá cho anh.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "That's very fair. Here is my card. Can I pay with it?",
+          "vi": "Vậy công bằng quá. Thẻ của tôi đây. Tôi trả bằng thẻ được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "I'm sorry, the card machine is broken today. Only cash, please.",
+          "vi": "Xin lỗi, máy thẻ hôm nay hỏng. Chỉ nhận tiền mặt thôi ạ.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "No problem. I have cash. Please stop in front of the hotel.",
+          "vi": "Không sao. Tôi có tiền mặt. Xin dừng trước khách sạn.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Here we are. Thank you, and have a nice stay.",
+          "vi": "Đến nơi rồi. Cảm ơn anh, chúc anh ở vui vẻ.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Wait, may I have a receipt, please? I need it for work.",
+          "vi": "Khoan, cho tôi xin biên lai nhé? Tôi cần nó cho công việc.",
+          "speaker": "Nam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"There is a big traffic jam on the main road.\" Why did he use another road?",
+          "options": [
+            "The main road was blocked by many cars.",
+            "The main road was closed for a party.",
+            "The map was broken.",
+            "He did not know the road."
+          ],
+          "answer": 0,
+          "evidence": "there is a big traffic jam on the main road",
+          "explain_vi": "\"Traffic jam\" là kẹt xe."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The meter goes up fast and the road looks wrong. What do you say?",
+          "options": [
+            "The way is hotel wrong.",
+            "Meter, go down.",
+            "Excuse me, this is not the way to my hotel.",
+            "This is my road."
+          ],
+          "answer": 2,
+          "evidence": "this is not the way to my hotel",
+          "explain_vi": "Báo ngay khi thấy sai đường, nói rõ và nhẹ nhàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You think the extra road is not your fault. What do you say?",
+          "options": [
+            "You are a bad driver.",
+            "I pay nothing, ever.",
+            "The road is yours.",
+            "Please don't charge me for the wrong road."
+          ],
+          "answer": 3,
+          "evidence": "please don't charge me for the wrong road",
+          "explain_vi": "\"Please don't …\" là cách đề nghị lịch sự nhưng rõ ràng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"Only cash, please.\" What does he mean?",
+          "options": [
+            "You must pay twice.",
+            "You cannot use a card.",
+            "The cash is broken.",
+            "You can pay later."
+          ],
+          "answer": 1,
+          "evidence": "Only cash, please",
+          "explain_vi": "\"Only cash\" là chỉ nhận tiền mặt."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know how much time is left. What do you say?",
+          "options": [
+            "How long is my hotel?",
+            "How long will it take to reach the hotel?",
+            "When is a reach?",
+            "Hotel is long."
+          ],
+          "answer": 1,
+          "evidence": "How long will it take to reach the hotel",
+          "explain_vi": "\"How long will it take …?\" hỏi thời gian còn lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The driver offers a lower price. What do you say?",
+          "options": [
+            "You are cheap.",
+            "I want more.",
+            "That's very fair.",
+            "Why not free?"
+          ],
+          "answer": 2,
+          "evidence": "That's very fair",
+          "explain_vi": "Đồng ý nhẹ nhàng, không gay gắt."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "traffic jam",
+          "vi": "kẹt xe"
+        },
+        {
+          "word": "main road",
+          "vi": "đường chính"
+        },
+        {
+          "word": "turn around",
+          "vi": "quay đầu"
+        },
+        {
+          "word": "charge",
+          "vi": "tính tiền"
+        },
+        {
+          "word": "cash",
+          "vi": "tiền mặt"
+        },
+        {
+          "word": "price",
+          "vi": "giá"
+        },
+        {
+          "word": "hotel",
+          "vi": "khách sạn"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: a ride home",
+      "title_vi": "Nhập vai: về nhà bằng Grab",
+      "kind": "roleplay",
+      "speakers": [
+        "Driver",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about how you go home at night. Tell a taxi or Grab driver where to go and how you will pay.",
+        "q_vi": "Nghĩ về cách bạn về nhà buổi tối. Nói với tài xế taxi hoặc Grab nơi cần đến và cách trả tiền.",
+        "sample": "Hello. Could you take me to Nguyen Trai Street, please? Please stop in front of the pharmacy. I will pay by card. Thank you for the ride.",
+        "sample_vi": "Xin chào. Anh chở tôi đến phố Nguyễn Trãi được không? Xin dừng trước hiệu thuốc. Tôi sẽ trả bằng thẻ. Cảm ơn anh vì chuyến đi."
+      },
+      "sentences": [
+        {
+          "text": "Hi! Are you Linh? I'm your driver today.",
+          "vi": "Chào! Bạn là Linh phải không? Tôi là tài xế của bạn hôm nay.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Yes, I am. Could you take me to Hoa Binh Street?",
+          "vi": "Vâng. Anh chở tôi đến phố Hòa Bình được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. The app says the price is sixty thousand dong.",
+          "vi": "Được. Ứng dụng báo giá sáu mươi nghìn đồng.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "That's fine. Is there a lot of traffic at this time?",
+          "vi": "Được ạ. Giờ này có nhiều xe không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, a little. Do you mind if I open the window?",
+          "vi": "Có, hơi nhiều. Bạn có phiền nếu tôi mở cửa sổ không?",
+          "speaker": "Driver"
+        },
+        {
+          "text": "No problem. But could you turn off the loud music, please?",
+          "vi": "Không sao. Nhưng anh tắt nhạc to giúp tôi được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. Sorry about that, I didn't know. Is this quiet enough for you?",
+          "vi": "Dĩ nhiên. Xin lỗi nhé. Thế này ổn chưa?",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Yes, thank you very much. Is it far to Hoa Binh Street from here?",
+          "vi": "Ổn rồi, cảm ơn. Từ đây đến phố Hòa Bình có xa không?",
+          "speaker": "You"
+        },
+        {
+          "text": "About fifteen minutes. We will turn left after the bridge.",
+          "vi": "Khoảng mười lăm phút. Ta sẽ rẽ trái sau cây cầu.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Great. Please stop at the small shop on the right side.",
+          "vi": "Tuyệt. Xin dừng ở cửa hàng nhỏ bên phải.",
+          "speaker": "You"
+        },
+        {
+          "text": "Here you are. Do you want me to wait for you?",
+          "vi": "Đến rồi. Bạn có muốn tôi chờ bạn không?",
+          "speaker": "Driver"
+        },
+        {
+          "text": "No, thank you. Can I pay by card in the app?",
+          "vi": "Không cần, cảm ơn. Tôi trả bằng thẻ trong ứng dụng được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, you can. The app takes the money by itself.",
+          "vi": "Được. Ứng dụng tự trừ tiền.",
+          "speaker": "Driver"
+        },
+        {
+          "text": "Perfect. Thank you for the safe ride, I really enjoyed it. Have a good evening.",
+          "vi": "Tuyệt. Cảm ơn anh vì chuyến đi an toàn. Chúc anh buổi tối vui.",
+          "speaker": "You"
+        },
+        {
+          "text": "You're welcome. Please give me five stars if you can.",
+          "vi": "Không có chi. Bạn đánh giá năm sao giúp tôi nếu được nhé.",
+          "speaker": "Driver"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want the driver to turn down the loud music. What do you say?",
+          "options": [
+            "Could you turn off the loud music, please?",
+            "The music is a driver.",
+            "Stop all the music now.",
+            "Music loud, you quiet."
+          ],
+          "answer": 0,
+          "evidence": "could you turn off the loud music, please",
+          "explain_vi": "\"Could you …, please?\" lịch sự khi nhờ điều nhỏ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"The app takes the money by itself.\" What does he mean?",
+          "options": [
+            "You must find an app.",
+            "You don't need to give him money.",
+            "The app is lost.",
+            "He takes your phone."
+          ],
+          "answer": 1,
+          "evidence": "The app takes the money by itself",
+          "explain_vi": "Ứng dụng tự trừ tiền, bạn không đưa tiền mặt."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You get out of the car at your stop. What do you say?",
+          "options": [
+            "Fine. Bye now.",
+            "Thank you for the safe ride. Have a good evening.",
+            "You were slow.",
+            "Next time, drive faster."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for the safe ride",
+          "explain_vi": "Cảm ơn tài xế là phép lịch sự đơn giản."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The driver says, \"We will turn left after the bridge.\" What will he do?",
+          "options": [
+            "Turn left after he passes the bridge.",
+            "Cross the bridge twice.",
+            "Stop at the bridge.",
+            "Turn right at the bridge."
+          ],
+          "answer": 0,
+          "evidence": "We will turn left after the bridge",
+          "explain_vi": "\"After the bridge\" là sau cây cầu."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to stop at a small shop. What do you say?",
+          "options": [
+            "Please stop at the small shop on the right side.",
+            "The shop is small, stop.",
+            "Right is a shop side.",
+            "I stop the shop."
+          ],
+          "answer": 0,
+          "evidence": "Please stop at the small shop on the right side",
+          "explain_vi": "Nói rõ vị trí dừng: tên nơi và bên nào."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The driver asks if you want him to wait. You don't. What do you say?",
+          "options": [
+            "No, thank you.",
+            "Never wait here.",
+            "You wait? No.",
+            "Go away now."
+          ],
+          "answer": 0,
+          "evidence": "No, thank you",
+          "explain_vi": "\"No, thank you\" từ chối nhẹ nhàng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "ride",
+          "vi": "chuyến đi"
+        },
+        {
+          "word": "app",
+          "vi": "ứng dụng"
+        },
+        {
+          "word": "traffic",
+          "vi": "giao thông"
+        },
+        {
+          "word": "music",
+          "vi": "nhạc"
+        },
+        {
+          "word": "window",
+          "vi": "cửa sổ"
+        },
+        {
+          "word": "bridge",
+          "vi": "cây cầu"
+        },
+        {
+          "word": "stars",
+          "vi": "sao"
+        }
+      ],
+      "roleplay": {
+        "partner": "Driver",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say yes and ask the driver to take you to Hoa Binh Street.",
+            "hint_vi": "Nói vâng và nhờ chở đến phố Hòa Bình. Gợi ý: Could you take me to …?"
+          },
+          {
+            "line": 3,
+            "hint": "Say the price is fine and ask about traffic.",
+            "hint_vi": "Nói giá ổn và hỏi giao thông. Gợi ý: Is there a lot of traffic?"
+          },
+          {
+            "line": 5,
+            "hint": "Politely ask him to turn off the loud music.",
+            "hint_vi": "Nhờ anh tắt nhạc to một cách lịch sự. Gợi ý: Could you turn off …, please?"
+          },
+          {
+            "line": 7,
+            "hint": "Thank him and ask if the street is far.",
+            "hint_vi": "Cảm ơn và hỏi phố có xa không. Gợi ý: Is it far to …?"
+          },
+          {
+            "line": 9,
+            "hint": "Say where you want to stop.",
+            "hint_vi": "Nói bạn muốn dừng ở đâu. Gợi ý: Please stop at …"
+          },
+          {
+            "line": 11,
+            "hint": "Say you don't need him to wait, and ask about paying.",
+            "hint_vi": "Nói không cần chờ, hỏi cách trả. Gợi ý: Can I pay by card?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank him for the safe ride.",
+            "hint_vi": "Cảm ơn anh vì chuyến đi an toàn. Gợi ý: Thank you for the safe ride."
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, could you take me to the airport, please?",
+      "vi": "Xin chào, anh chở tôi đến sân bay được không?"
+    },
+    {
+      "text": "About how much will it cost to get there?",
+      "vi": "Đi đến đó khoảng bao nhiêu tiền?"
+    },
+    {
+      "text": "Could you turn on the meter, please?",
+      "vi": "Anh bật đồng hồ tính tiền giúp tôi nhé?"
+    },
+    {
+      "text": "Please stop here, on the left side, in front of the blue gate.",
+      "vi": "Xin dừng ở đây, trước cổng xanh."
+    },
+    {
+      "text": "Could you wait for me here for about five minutes?",
+      "vi": "Anh chờ tôi ở đây khoảng năm phút được không?"
+    },
+    {
+      "text": "Can I pay by card, or do you take only cash?",
+      "vi": "Tôi trả bằng thẻ được không, hay chỉ tiền mặt?"
+    },
+    {
+      "text": "Keep the change. Could I have a receipt for the trip, please?",
+      "vi": "Anh giữ tiền thừa. Cho tôi xin biên lai chuyến đi nhé?"
+    },
+    {
+      "text": "Excuse me, is this taxi free? I'm in a hurry.",
+      "vi": "Xin lỗi, xe này còn trống không? Tôi đang vội."
+    },
+    {
+      "text": "I'm sorry, but this is not the road to my hotel.",
+      "vi": "Xin lỗi, nhưng đây không phải đường đến khách sạn tôi."
+    },
+    {
+      "text": "Good morning. Where are you going today, madam?",
+      "vi": "Chào buổi sáng. Hôm nay chị đi đâu ạ?"
+    },
+    {
+      "text": "To the airport, please, terminal two. Is the road busy right now?",
+      "vi": "Đến sân bay ạ. Giờ đường có đông không?"
+    },
+    {
+      "text": "A little busy this morning, but it should take about forty minutes.",
+      "vi": "Hơi đông, nhưng chắc mất khoảng bốn mươi phút."
+    },
+    {
+      "text": "That's fine. Please drive carefully, because I have a heavy bag.",
+      "vi": "Được ạ. Anh lái cẩn thận nhé, vì tôi có túi nặng."
+    },
+    {
+      "text": "Of course. I will put your heavy bag in the back of the car.",
+      "vi": "Dĩ nhiên. Tôi sẽ để túi của chị ở phía sau xe."
+    },
+    {
+      "text": "Thank you very much. We are here already? That was really quick!",
+      "vi": "Cảm ơn. Đến rồi sao? Nhanh quá!"
+    },
+    {
+      "text": "Excuse me, this is not the way to my hotel. I think we are lost.",
+      "vi": "Xin lỗi, đây không phải đường đến khách sạn của tôi. Tôi nghĩ ta bị lạc."
+    },
+    {
+      "text": "Really? The map says this road is faster, sir.",
+      "vi": "Vậy sao? Bản đồ nói đường này nhanh hơn, thưa anh."
+    },
+    {
+      "text": "But the meter is going up very fast. Please look at it.",
+      "vi": "Nhưng đồng hồ đang tăng rất nhanh. Anh nhìn nó đi."
+    },
+    {
+      "text": "I see. Sorry, sir, there is a big traffic jam on the main road today.",
+      "vi": "Tôi thấy rồi. Xin lỗi, có kẹt xe lớn trên đường chính."
+    },
+    {
+      "text": "Then could you please go back and take the main road?",
+      "vi": "Vậy anh làm ơn quay lại và đi đường chính được không?"
+    },
+    {
+      "text": "Yes, but we need to turn around at the next corner.",
+      "vi": "Được, nhưng ta phải quay đầu ở góc tiếp theo."
+    },
+    {
+      "text": "That's okay. How long will it take to reach the hotel?",
+      "vi": "Không sao. Đến khách sạn mất bao lâu?"
+    },
+    {
+      "text": "About twenty minutes, if the traffic is not too bad.",
+      "vi": "Khoảng hai mươi phút, nếu xe cộ không quá tệ."
+    },
+    {
+      "text": "Thank you. And please don't charge me for the wrong road.",
+      "vi": "Cảm ơn. Và xin đừng tính tiền con đường sai cho tôi."
+    },
+    {
+      "text": "Don't worry, sir. I will lower the price for you.",
+      "vi": "Đừng lo, thưa anh. Tôi sẽ giảm giá cho anh."
+    },
+    {
+      "text": "That's very fair. Here is my card. Can I pay with it?",
+      "vi": "Vậy công bằng quá. Thẻ của tôi đây. Tôi trả bằng thẻ được không?"
+    },
+    {
+      "text": "I'm sorry, the card machine is broken today. Only cash, please.",
+      "vi": "Xin lỗi, máy thẻ hôm nay hỏng. Chỉ nhận tiền mặt thôi ạ."
+    },
+    {
+      "text": "No problem. I have cash. Please stop in front of the hotel.",
+      "vi": "Không sao. Tôi có tiền mặt. Xin dừng trước khách sạn."
+    },
+    {
+      "text": "Here we are. Thank you, and have a nice stay.",
+      "vi": "Đến nơi rồi. Cảm ơn anh, chúc anh ở vui vẻ."
+    },
+    {
+      "text": "Wait, may I have a receipt, please? I need it for work.",
+      "vi": "Khoan, cho tôi xin biên lai nhé? Tôi cần nó cho công việc."
+    },
+    {
+      "text": "Hi! Are you Linh? I'm your driver today.",
+      "vi": "Chào! Bạn là Linh phải không? Tôi là tài xế của bạn hôm nay."
+    },
+    {
+      "text": "Yes, I am. Could you take me to Hoa Binh Street?",
+      "vi": "Vâng. Anh chở tôi đến phố Hòa Bình được không?"
+    },
+    {
+      "text": "Sure. The app says the price is sixty thousand dong.",
+      "vi": "Được. Ứng dụng báo giá sáu mươi nghìn đồng."
+    },
+    {
+      "text": "That's fine. Is there a lot of traffic at this time?",
+      "vi": "Được ạ. Giờ này có nhiều xe không?"
+    },
+    {
+      "text": "Yes, a little. Do you mind if I open the window?",
+      "vi": "Có, hơi nhiều. Bạn có phiền nếu tôi mở cửa sổ không?"
+    },
+    {
+      "text": "No problem. But could you turn off the loud music, please?",
+      "vi": "Không sao. Nhưng anh tắt nhạc to giúp tôi được không?"
+    },
+    {
+      "text": "Of course. Sorry about that, I didn't know. Is this quiet enough for you?",
+      "vi": "Dĩ nhiên. Xin lỗi nhé. Thế này ổn chưa?"
+    },
+    {
+      "text": "Yes, thank you very much. Is it far to Hoa Binh Street from here?",
+      "vi": "Ổn rồi, cảm ơn. Từ đây đến phố Hòa Bình có xa không?"
+    },
+    {
+      "text": "About fifteen minutes. We will turn left after the bridge.",
+      "vi": "Khoảng mười lăm phút. Ta sẽ rẽ trái sau cây cầu."
+    },
+    {
+      "text": "Great. Please stop at the small shop on the right side.",
+      "vi": "Tuyệt. Xin dừng ở cửa hàng nhỏ bên phải."
+    },
+    {
+      "text": "Here you are. Do you want me to wait for you?",
+      "vi": "Đến rồi. Bạn có muốn tôi chờ bạn không?"
+    },
+    {
+      "text": "No, thank you. Can I pay by card in the app?",
+      "vi": "Không cần, cảm ơn. Tôi trả bằng thẻ trong ứng dụng được không?"
+    },
+    {
+      "text": "Yes, you can. The app takes the money by itself.",
+      "vi": "Được. Ứng dụng tự trừ tiền."
+    },
+    {
+      "text": "Perfect. Thank you for the safe ride, I really enjoyed it. Have a good evening.",
+      "vi": "Tuyệt. Cảm ơn anh vì chuyến đi an toàn. Chúc anh buổi tối vui."
+    },
+    {
+      "text": "You're welcome. Please give me five stars if you can.",
+      "vi": "Không có chi. Bạn đánh giá năm sao giúp tôi nếu được nhé."
+    }
+  ]
+}

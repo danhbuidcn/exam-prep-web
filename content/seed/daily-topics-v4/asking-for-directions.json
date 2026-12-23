@@ -1,0 +1,864 @@
+{
+  "title": "Asking for directions",
+  "title_vi": "Hỏi đường",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Hỏi đường đến một nơi và hỏi xa hay gần",
+    "Hiểu \"rẽ trái, rẽ phải, đi thẳng\"",
+    "Xác nhận lại đường khi chưa chắc",
+    "Cảm ơn và xin chỉ lại khi đi lạc"
+  ],
+  "lessons": [
+    {
+      "title": "Asking the way",
+      "title_vi": "Hỏi đường",
+      "kind": "phrases",
+      "speakers": [
+        "Tom",
+        "Passer-by"
+      ],
+      "phrases": [
+        {
+          "text": "Excuse me, how do I get to the train station?",
+          "vi": "Xin lỗi, đi đến ga tàu thế nào ạ?",
+          "use_vi": "Mở lời hỏi đường.",
+          "register": "polite"
+        },
+        {
+          "text": "Excuse me, is it far from here, or can I walk there?",
+          "vi": "Từ đây có xa không, hay tôi đi bộ được?",
+          "use_vi": "Hỏi xa hay gần.",
+          "register": "neutral"
+        },
+        {
+          "text": "Go straight for two blocks, then turn left.",
+          "vi": "Đi thẳng hai dãy phố rồi rẽ trái.",
+          "use_vi": "Nghe chỉ đường.",
+          "register": "neutral"
+        },
+        {
+          "text": "Turn right at the traffic light by the bank.",
+          "vi": "Rẽ phải ở đèn giao thông cạnh ngân hàng.",
+          "use_vi": "Nghe chỉ đường.",
+          "register": "neutral"
+        },
+        {
+          "text": "It's on your left, next to the big pharmacy.",
+          "vi": "Nó ở bên trái bạn, cạnh hiệu thuốc lớn.",
+          "use_vi": "Nghe vị trí.",
+          "register": "neutral"
+        },
+        {
+          "text": "Sorry, could you repeat that a little more slowly?",
+          "vi": "Xin lỗi, bạn nhắc lại chậm hơn một chút được không?",
+          "use_vi": "Nhờ nhắc lại.",
+          "register": "polite"
+        },
+        {
+          "text": "So I go straight, then turn left. Is that right?",
+          "vi": "Vậy tôi đi thẳng rồi rẽ trái. Đúng không ạ?",
+          "use_vi": "Xác nhận lại.",
+          "register": "neutral"
+        },
+        {
+          "text": "Which bus can I take if the walk is too long?",
+          "vi": "Tôi đi xe buýt nào nếu đường đi bộ quá dài?",
+          "use_vi": "Hỏi phương tiện khác.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thank you so much, you have saved my afternoon.",
+          "vi": "Cảm ơn bạn rất nhiều, bạn đã cứu buổi chiều của tôi.",
+          "use_vi": "Cảm ơn.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Excuse me, I'm a little lost. Where is the post office, please?",
+          "vi": "Xin lỗi, tôi hơi bị lạc. Bưu điện ở đâu ạ?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "It's near the big park. Walk down this long street for ten minutes.",
+          "vi": "Nó gần công viên. Đi dọc con đường này mười phút.",
+          "speaker": "Passer-by"
+        },
+        {
+          "text": "Ten minutes is fine, thank you. Do I turn at the corner?",
+          "vi": "Mười phút thì được. Tôi rẽ ở góc đường phải không?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Yes, turn right at the corner and you will see it on your left.",
+          "vi": "Đúng, rẽ phải ở góc đường là bạn sẽ thấy nó.",
+          "speaker": "Passer-by"
+        },
+        {
+          "text": "Great, thank you. I really appreciate your time.",
+          "vi": "Tuyệt, cảm ơn bạn. Tôi rất biết ơn bạn đã dành thời gian.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "You're welcome, any time. Have a nice day in our beautiful city, and be careful.",
+          "vi": "Không có chi. Chúc bạn một ngày vui ở thành phố đẹp của chúng tôi, và cẩn thận nhé.",
+          "speaker": "Passer-by"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are lost and want to ask the way to the train station. What do you say?",
+          "options": [
+            "The train is a big station.",
+            "Where is my lost day?",
+            "You are the station.",
+            "Excuse me, how do I get to the train station?"
+          ],
+          "answer": 3,
+          "evidence": "how do I get to the train station",
+          "explain_vi": "Mở đầu bằng \"Excuse me\" rồi hỏi \"how do I get to …?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "A man says, \"Go straight for two blocks, then turn left.\" What do you do?",
+          "options": [
+            "Turn left at once.",
+            "Walk two blocks, then go left.",
+            "Stay where you are.",
+            "Walk back two blocks."
+          ],
+          "answer": 1,
+          "evidence": "Go straight for two blocks, then turn left",
+          "explain_vi": "\"Straight\" là thẳng, \"turn left\" là rẽ trái."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not hear the directions well. What do you say?",
+          "options": [
+            "Sorry, could you repeat that a little more slowly?",
+            "What? Again!",
+            "I don't hear you.",
+            "Speak more."
+          ],
+          "answer": 0,
+          "evidence": "could you repeat that a little more slowly",
+          "explain_vi": "\"Could you …?\" lịch sự khi nhờ nhắc lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "A woman says, \"It's on your left, next to the big pharmacy.\" Where is the place?",
+          "options": [
+            "Inside the pharmacy.",
+            "On your left beside the pharmacy.",
+            "On your right far away.",
+            "Behind the pharmacy only."
+          ],
+          "answer": 1,
+          "evidence": "It's on your left, next to the big pharmacy",
+          "explain_vi": "\"Next to\" là bên cạnh."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to check you understood. What do you say?",
+          "options": [
+            "I go to the left right.",
+            "Straight is a left.",
+            "So I go straight, then turn left. Is that right?",
+            "You are right, then."
+          ],
+          "answer": 2,
+          "evidence": "So I go straight, then turn left. Is that right",
+          "explain_vi": "Nhắc lại đường rồi hỏi \"Is that right?\" để chắc chắn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "A stranger helped you find the way. What do you say?",
+          "options": [
+            "You are slow.",
+            "Thank you so much, you have saved my afternoon.",
+            "I know it already.",
+            "Goodbye, stranger."
+          ],
+          "answer": 1,
+          "evidence": "Thank you so much, you have saved my afternoon",
+          "explain_vi": "Cảm ơn người chỉ đường là phép lịch sự cơ bản."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "station",
+          "vi": "nhà ga"
+        },
+        {
+          "word": "straight",
+          "vi": "thẳng"
+        },
+        {
+          "word": "corner",
+          "vi": "góc đường"
+        },
+        {
+          "word": "block",
+          "vi": "dãy phố"
+        },
+        {
+          "word": "traffic light",
+          "vi": "đèn giao thông"
+        },
+        {
+          "word": "post office",
+          "vi": "bưu điện"
+        },
+        {
+          "word": "pharmacy",
+          "vi": "hiệu thuốc"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Wrong way",
+      "title_vi": "Đi nhầm đường",
+      "kind": "dialogue",
+      "speakers": [
+        "Anna",
+        "Local"
+      ],
+      "sentences": [
+        {
+          "text": "Excuse me, I think I took the wrong way. Where am I?",
+          "vi": "Xin lỗi, tôi nghĩ mình đi nhầm đường. Tôi đang ở đâu?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "You are on Green Street. What place do you want to find?",
+          "vi": "Bạn đang ở phố Green. Bạn muốn tìm nơi nào?",
+          "speaker": "Local"
+        },
+        {
+          "text": "I'm looking for the museum. A taxi driver said it was close.",
+          "vi": "Tôi đang tìm bảo tàng. Một tài xế taxi nói nó gần đây.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "It is close, but you went the wrong way. Go back to the bridge.",
+          "vi": "Nó gần, nhưng bạn đi nhầm hướng. Hãy quay lại cây cầu.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Back to the bridge? Is it that way, past the market?",
+          "vi": "Quay lại cây cầu? Có phải hướng đó, qua chợ không?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "No, no. The bridge is behind you. Turn around and cross the street.",
+          "vi": "Không, không. Cây cầu ở sau lưng bạn. Quay lại và qua đường.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Oh, I see now. Then do I walk along the river?",
+          "vi": "À, giờ tôi hiểu. Rồi tôi đi dọc bờ sông phải không?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Yes, walk along the river until you see a white building.",
+          "vi": "Đúng, đi dọc bờ sông đến khi bạn thấy một toà nhà màu trắng.",
+          "speaker": "Local"
+        },
+        {
+          "text": "A white building. Is the museum inside that building?",
+          "vi": "Một toà nhà trắng. Bảo tàng ở trong toà nhà đó à?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "It's across from it. You can't miss the big blue sign.",
+          "vi": "Nó ở đối diện. Bạn không thể bỏ lỡ tấm biển xanh lớn.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Across from it, with a blue sign. Thank you, that's clear now.",
+          "vi": "Đối diện, có biển xanh. Cảm ơn bạn, giờ rõ rồi.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Be careful when you cross the road. The cars come very fast.",
+          "vi": "Cẩn thận khi qua đường. Xe chạy rất nhanh.",
+          "speaker": "Local"
+        },
+        {
+          "text": "I will. Is it far to walk, or should I take a bus?",
+          "vi": "Tôi sẽ cẩn thận. Đi bộ có xa không, hay nên đi xe buýt?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "It's only fifteen minutes on foot. Walking is easier.",
+          "vi": "Chỉ mười lăm phút đi bộ. Đi bộ dễ hơn.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Thanks for your patience. I'm sorry I asked so many questions.",
+          "vi": "Cảm ơn sự kiên nhẫn của bạn. Xin lỗi tôi hỏi nhiều quá.",
+          "speaker": "Anna"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The local says, \"The bridge is behind you.\" What should Anna do?",
+          "options": [
+            "Turn around and go to the bridge.",
+            "Cross the bridge now.",
+            "Stay in front of the bridge.",
+            "Take a taxi away."
+          ],
+          "answer": 0,
+          "evidence": "The bridge is behind you",
+          "explain_vi": "\"Behind you\" là ở phía sau bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You think you took the wrong way. What do you say?",
+          "options": [
+            "The way is wrong, hello.",
+            "I am a way.",
+            "Excuse me, I think I took the wrong way.",
+            "Where is my wrong?"
+          ],
+          "answer": 2,
+          "evidence": "I think I took the wrong way",
+          "explain_vi": "Nói thẳng mình đi nhầm để người ta chỉ lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You asked many questions and the local was kind. What do you say?",
+          "options": [
+            "Thanks for your patience. I'm sorry I asked so many questions.",
+            "You talk too much.",
+            "Ask me again.",
+            "I do not need you."
+          ],
+          "answer": 0,
+          "evidence": "Thanks for your patience",
+          "explain_vi": "Cảm ơn và xin lỗi vì làm phiền nghe rất lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The local says, \"It's across from it.\" Where is the museum?",
+          "options": [
+            "Inside the white building.",
+            "On the other side of the street from the building.",
+            "Behind the bridge.",
+            "Next to the market."
+          ],
+          "answer": 1,
+          "evidence": "It's across from it",
+          "explain_vi": "\"Across from\" là đối diện."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know if you should walk or take a bus. What do you say?",
+          "options": [
+            "Is it far to walk, or should I take a bus?",
+            "Is the bus a walk?",
+            "Far is a bus.",
+            "I walk the bus."
+          ],
+          "answer": 0,
+          "evidence": "Is it far to walk, or should I take a bus",
+          "explain_vi": "Hỏi \"Is it far …?\" để biết nên đi bộ hay đi xe."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to check one direction again. What do you say?",
+          "options": [
+            "White is a building.",
+            "Tell me everything.",
+            "You are not clear.",
+            "A white building. Is the museum inside that building?"
+          ],
+          "answer": 3,
+          "evidence": "Is the museum inside that building",
+          "explain_vi": "Hỏi lại từng ý giúp tránh đi sai."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "museum",
+          "vi": "bảo tàng"
+        },
+        {
+          "word": "bridge",
+          "vi": "cây cầu"
+        },
+        {
+          "word": "wrong way",
+          "vi": "sai đường"
+        },
+        {
+          "word": "river",
+          "vi": "dòng sông"
+        },
+        {
+          "word": "sign",
+          "vi": "biển báo"
+        },
+        {
+          "word": "across from",
+          "vi": "đối diện"
+        },
+        {
+          "word": "on foot",
+          "vi": "đi bộ"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: finding the hotel",
+      "title_vi": "Nhập vai: tìm khách sạn",
+      "kind": "roleplay",
+      "speakers": [
+        "Local",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a place near your home. Tell a visitor how to walk there from a train station or bus stop.",
+        "q_vi": "Nghĩ về một nơi gần nhà bạn. Chỉ cho khách cách đi bộ đến đó từ ga hoặc trạm xe.",
+        "sample": "From the bus stop, go straight for two blocks. Turn right at the bank. My house is next to the small shop. It takes five minutes on foot.",
+        "sample_vi": "Từ trạm xe buýt, đi thẳng hai dãy phố. Rẽ phải ở ngân hàng. Nhà mình cạnh cửa hàng nhỏ. Đi bộ mất năm phút."
+      },
+      "sentences": [
+        {
+          "text": "Hello! You look lost. Can I help you?",
+          "vi": "Xin chào! Trông bạn bị lạc. Tôi giúp được gì không?",
+          "speaker": "Local"
+        },
+        {
+          "text": "Yes, please. How do I get to the Sun Hotel from here?",
+          "vi": "Vâng, làm ơn. Từ đây đi đến khách sạn Sun thế nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "The Sun Hotel is near the central market. Is it your first day here?",
+          "vi": "Khách sạn Sun gần chợ trung tâm. Hôm nay là ngày đầu bạn ở đây à?",
+          "speaker": "Local"
+        },
+        {
+          "text": "Yes, I arrived this morning. Is the hotel far from here?",
+          "vi": "Vâng, tôi mới đến sáng nay. Khách sạn có xa từ đây không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Not really. Go straight and turn left at the second corner.",
+          "vi": "Không xa lắm. Đi thẳng và rẽ trái ở góc thứ hai.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Sorry, could you say that again? Straight, then left at the second corner?",
+          "vi": "Xin lỗi, bạn nói lại được không? Thẳng, rồi trái ở góc thứ hai?",
+          "speaker": "You"
+        },
+        {
+          "text": "That's right. After that, you will see a small coffee shop.",
+          "vi": "Đúng rồi. Sau đó bạn sẽ thấy một quán cà phê nhỏ.",
+          "speaker": "Local"
+        },
+        {
+          "text": "And the hotel is next to the coffee shop?",
+          "vi": "Và khách sạn nằm cạnh quán cà phê phải không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, it's right next to it. It has a red door.",
+          "vi": "Đúng, nó ngay bên cạnh. Nó có cánh cửa màu đỏ.",
+          "speaker": "Local"
+        },
+        {
+          "text": "A red door, next to the coffee shop. How long does it take?",
+          "vi": "Cửa đỏ, cạnh quán cà phê. Mất bao lâu ạ?",
+          "speaker": "You"
+        },
+        {
+          "text": "About ten minutes on foot. You don't need a taxi.",
+          "vi": "Khoảng mười phút đi bộ. Bạn không cần taxi.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Great. Is it safe to walk there in the evening?",
+          "vi": "Tuyệt. Buổi tối đi bộ ở đó có an toàn không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, the street is bright, and there are many people around.",
+          "vi": "Có, con phố sáng đèn và có nhiều người xung quanh.",
+          "speaker": "Local"
+        },
+        {
+          "text": "Thank you very much. You have been very kind to me.",
+          "vi": "Cảm ơn bạn rất nhiều. Bạn đã rất tốt với tôi.",
+          "speaker": "You"
+        },
+        {
+          "text": "My pleasure. Enjoy your stay in our city!",
+          "vi": "Rất vui được giúp. Chúc bạn ở thành phố này vui vẻ!",
+          "speaker": "Local"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask how to get to a hotel. What do you say?",
+          "options": [
+            "Where is my hotel hello?",
+            "How do I get to the Sun Hotel from here?",
+            "The hotel gets me.",
+            "Sun is a hotel."
+          ],
+          "answer": 1,
+          "evidence": "How do I get to the Sun Hotel from here",
+          "explain_vi": "\"How do I get to …?\" là câu hỏi đường phổ biến."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The local says, \"Turn left at the second corner.\" What do you do?",
+          "options": [
+            "Turn left at the first corner.",
+            "Turn right at the second corner.",
+            "Stop at the corner.",
+            "Pass one corner, then turn left at the next."
+          ],
+          "answer": 3,
+          "evidence": "turn left at the second corner",
+          "explain_vi": "\"Second corner\" là góc thứ hai."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not catch the directions. What do you say?",
+          "options": [
+            "Sorry, could you say that again?",
+            "Say it never.",
+            "I know that.",
+            "Why so fast?"
+          ],
+          "answer": 0,
+          "evidence": "Sorry, could you say that again",
+          "explain_vi": "\"Sorry, could you …?\" nhẹ nhàng, không làm người kia khó chịu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The local describes the hotel. What does she say about it?",
+          "options": [
+            "It has no door.",
+            "It is a taxi.",
+            "It is closed.",
+            "It has a red door."
+          ],
+          "answer": 3,
+          "evidence": "It has a red door",
+          "explain_vi": "Đặc điểm \"red door\" giúp nhận ra khách sạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know how long the walk takes. What do you say?",
+          "options": [
+            "Take me long.",
+            "How long does it take?",
+            "How is long?",
+            "Where is time?"
+          ],
+          "answer": 1,
+          "evidence": "How long does it take",
+          "explain_vi": "\"How long does it take?\" hỏi thời gian đi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The stranger gave you a lot of help. What do you say?",
+          "options": [
+            "You helped me too late.",
+            "Thank you very much. You have been very kind to me.",
+            "I did not need that.",
+            "Bye."
+          ],
+          "answer": 1,
+          "evidence": "You have been very kind to me",
+          "explain_vi": "Cảm ơn kèm lời khen làm người giúp vui."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "arrive",
+          "vi": "đến nơi"
+        },
+        {
+          "word": "second",
+          "vi": "thứ hai"
+        },
+        {
+          "word": "coffee shop",
+          "vi": "quán cà phê"
+        },
+        {
+          "word": "red",
+          "vi": "màu đỏ"
+        },
+        {
+          "word": "safe",
+          "vi": "an toàn"
+        },
+        {
+          "word": "evening",
+          "vi": "buổi tối"
+        },
+        {
+          "word": "kind",
+          "vi": "tốt bụng"
+        }
+      ],
+      "roleplay": {
+        "partner": "Local",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask how to get to the Sun Hotel.",
+            "hint_vi": "Hỏi đường đến khách sạn Sun. Gợi ý: How do I get to the Sun Hotel?"
+          },
+          {
+            "line": 3,
+            "hint": "Say you arrived this morning and ask if it is far.",
+            "hint_vi": "Nói mới đến sáng nay và hỏi xa không. Gợi ý: Is the hotel far from here?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask the person to repeat the directions.",
+            "hint_vi": "Nhờ nhắc lại đường. Gợi ý: Could you say that again?"
+          },
+          {
+            "line": 7,
+            "hint": "Check where the hotel is.",
+            "hint_vi": "Xác nhận khách sạn ở đâu. Gợi ý: Is it next to the coffee shop?"
+          },
+          {
+            "line": 9,
+            "hint": "Repeat the door colour and ask how long it takes.",
+            "hint_vi": "Nhắc lại màu cửa, hỏi mất bao lâu. Gợi ý: How long does it take?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask if it is safe in the evening.",
+            "hint_vi": "Hỏi buổi tối có an toàn không. Gợi ý: Is it safe to walk there?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank the person warmly.",
+            "hint_vi": "Cảm ơn người giúp thật chân thành. Gợi ý: Thank you very much."
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Excuse me, how do I get to the train station?",
+      "vi": "Xin lỗi, đi đến ga tàu thế nào ạ?"
+    },
+    {
+      "text": "Excuse me, is it far from here, or can I walk there?",
+      "vi": "Từ đây có xa không, hay tôi đi bộ được?"
+    },
+    {
+      "text": "Go straight for two blocks, then turn left.",
+      "vi": "Đi thẳng hai dãy phố rồi rẽ trái."
+    },
+    {
+      "text": "Turn right at the traffic light by the bank.",
+      "vi": "Rẽ phải ở đèn giao thông cạnh ngân hàng."
+    },
+    {
+      "text": "It's on your left, next to the big pharmacy.",
+      "vi": "Nó ở bên trái bạn, cạnh hiệu thuốc lớn."
+    },
+    {
+      "text": "Sorry, could you repeat that a little more slowly?",
+      "vi": "Xin lỗi, bạn nhắc lại chậm hơn một chút được không?"
+    },
+    {
+      "text": "So I go straight, then turn left. Is that right?",
+      "vi": "Vậy tôi đi thẳng rồi rẽ trái. Đúng không ạ?"
+    },
+    {
+      "text": "Which bus can I take if the walk is too long?",
+      "vi": "Tôi đi xe buýt nào nếu đường đi bộ quá dài?"
+    },
+    {
+      "text": "Thank you so much, you have saved my afternoon.",
+      "vi": "Cảm ơn bạn rất nhiều, bạn đã cứu buổi chiều của tôi."
+    },
+    {
+      "text": "Excuse me, I'm a little lost. Where is the post office, please?",
+      "vi": "Xin lỗi, tôi hơi bị lạc. Bưu điện ở đâu ạ?"
+    },
+    {
+      "text": "It's near the big park. Walk down this long street for ten minutes.",
+      "vi": "Nó gần công viên. Đi dọc con đường này mười phút."
+    },
+    {
+      "text": "Ten minutes is fine, thank you. Do I turn at the corner?",
+      "vi": "Mười phút thì được. Tôi rẽ ở góc đường phải không?"
+    },
+    {
+      "text": "Yes, turn right at the corner and you will see it on your left.",
+      "vi": "Đúng, rẽ phải ở góc đường là bạn sẽ thấy nó."
+    },
+    {
+      "text": "Great, thank you. I really appreciate your time.",
+      "vi": "Tuyệt, cảm ơn bạn. Tôi rất biết ơn bạn đã dành thời gian."
+    },
+    {
+      "text": "You're welcome, any time. Have a nice day in our beautiful city, and be careful.",
+      "vi": "Không có chi. Chúc bạn một ngày vui ở thành phố đẹp của chúng tôi, và cẩn thận nhé."
+    },
+    {
+      "text": "Excuse me, I think I took the wrong way. Where am I?",
+      "vi": "Xin lỗi, tôi nghĩ mình đi nhầm đường. Tôi đang ở đâu?"
+    },
+    {
+      "text": "You are on Green Street. What place do you want to find?",
+      "vi": "Bạn đang ở phố Green. Bạn muốn tìm nơi nào?"
+    },
+    {
+      "text": "I'm looking for the museum. A taxi driver said it was close.",
+      "vi": "Tôi đang tìm bảo tàng. Một tài xế taxi nói nó gần đây."
+    },
+    {
+      "text": "It is close, but you went the wrong way. Go back to the bridge.",
+      "vi": "Nó gần, nhưng bạn đi nhầm hướng. Hãy quay lại cây cầu."
+    },
+    {
+      "text": "Back to the bridge? Is it that way, past the market?",
+      "vi": "Quay lại cây cầu? Có phải hướng đó, qua chợ không?"
+    },
+    {
+      "text": "No, no. The bridge is behind you. Turn around and cross the street.",
+      "vi": "Không, không. Cây cầu ở sau lưng bạn. Quay lại và qua đường."
+    },
+    {
+      "text": "Oh, I see now. Then do I walk along the river?",
+      "vi": "À, giờ tôi hiểu. Rồi tôi đi dọc bờ sông phải không?"
+    },
+    {
+      "text": "Yes, walk along the river until you see a white building.",
+      "vi": "Đúng, đi dọc bờ sông đến khi bạn thấy một toà nhà màu trắng."
+    },
+    {
+      "text": "A white building. Is the museum inside that building?",
+      "vi": "Một toà nhà trắng. Bảo tàng ở trong toà nhà đó à?"
+    },
+    {
+      "text": "It's across from it. You can't miss the big blue sign.",
+      "vi": "Nó ở đối diện. Bạn không thể bỏ lỡ tấm biển xanh lớn."
+    },
+    {
+      "text": "Across from it, with a blue sign. Thank you, that's clear now.",
+      "vi": "Đối diện, có biển xanh. Cảm ơn bạn, giờ rõ rồi."
+    },
+    {
+      "text": "Be careful when you cross the road. The cars come very fast.",
+      "vi": "Cẩn thận khi qua đường. Xe chạy rất nhanh."
+    },
+    {
+      "text": "I will. Is it far to walk, or should I take a bus?",
+      "vi": "Tôi sẽ cẩn thận. Đi bộ có xa không, hay nên đi xe buýt?"
+    },
+    {
+      "text": "It's only fifteen minutes on foot. Walking is easier.",
+      "vi": "Chỉ mười lăm phút đi bộ. Đi bộ dễ hơn."
+    },
+    {
+      "text": "Thanks for your patience. I'm sorry I asked so many questions.",
+      "vi": "Cảm ơn sự kiên nhẫn của bạn. Xin lỗi tôi hỏi nhiều quá."
+    },
+    {
+      "text": "Hello! You look lost. Can I help you?",
+      "vi": "Xin chào! Trông bạn bị lạc. Tôi giúp được gì không?"
+    },
+    {
+      "text": "Yes, please. How do I get to the Sun Hotel from here?",
+      "vi": "Vâng, làm ơn. Từ đây đi đến khách sạn Sun thế nào?"
+    },
+    {
+      "text": "The Sun Hotel is near the central market. Is it your first day here?",
+      "vi": "Khách sạn Sun gần chợ trung tâm. Hôm nay là ngày đầu bạn ở đây à?"
+    },
+    {
+      "text": "Yes, I arrived this morning. Is the hotel far from here?",
+      "vi": "Vâng, tôi mới đến sáng nay. Khách sạn có xa từ đây không?"
+    },
+    {
+      "text": "Not really. Go straight and turn left at the second corner.",
+      "vi": "Không xa lắm. Đi thẳng và rẽ trái ở góc thứ hai."
+    },
+    {
+      "text": "Sorry, could you say that again? Straight, then left at the second corner?",
+      "vi": "Xin lỗi, bạn nói lại được không? Thẳng, rồi trái ở góc thứ hai?"
+    },
+    {
+      "text": "That's right. After that, you will see a small coffee shop.",
+      "vi": "Đúng rồi. Sau đó bạn sẽ thấy một quán cà phê nhỏ."
+    },
+    {
+      "text": "And the hotel is next to the coffee shop?",
+      "vi": "Và khách sạn nằm cạnh quán cà phê phải không?"
+    },
+    {
+      "text": "Yes, it's right next to it. It has a red door.",
+      "vi": "Đúng, nó ngay bên cạnh. Nó có cánh cửa màu đỏ."
+    },
+    {
+      "text": "A red door, next to the coffee shop. How long does it take?",
+      "vi": "Cửa đỏ, cạnh quán cà phê. Mất bao lâu ạ?"
+    },
+    {
+      "text": "About ten minutes on foot. You don't need a taxi.",
+      "vi": "Khoảng mười phút đi bộ. Bạn không cần taxi."
+    },
+    {
+      "text": "Great. Is it safe to walk there in the evening?",
+      "vi": "Tuyệt. Buổi tối đi bộ ở đó có an toàn không?"
+    },
+    {
+      "text": "Yes, the street is bright, and there are many people around.",
+      "vi": "Có, con phố sáng đèn và có nhiều người xung quanh."
+    },
+    {
+      "text": "Thank you very much. You have been very kind to me.",
+      "vi": "Cảm ơn bạn rất nhiều. Bạn đã rất tốt với tôi."
+    },
+    {
+      "text": "My pleasure. Enjoy your stay in our city!",
+      "vi": "Rất vui được giúp. Chúc bạn ở thành phố này vui vẻ!"
+    }
+  ]
+}
