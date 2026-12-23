@@ -44,16 +44,37 @@ Vai: ba
 ## Mục: Mockup
 Vai: designer
 
-### Handoff
-Đã xong (commit): data v4 (`tools/build-demo-topics-v4.mjs`), `demo/js/screens/topics.js` (list theo nhóm + "Sắp có", mục tiêu "nói được", Mẫu câu có lọc register, Nhập vai `rp/hint/rsample`, trắc nghiệm evidence chuỗi, screens[] mới), `demo/css/topics.css` (cuối file, khối v4). Cú pháp JS ok; chụp thử 390 sáng ra `screenshots/topics-v5/` (23 màn, đã đọc ảnh 06 và 10: đúng).
-Bước tiếp theo:
-- Chạy lại: `PW_CORE=/home/thuongbv/.npm/_npx/9833c18b2d85bc59/node_modules/playwright-core node tools/mockup-shots.mjs --module topics --out docs/specs/design/screenshots/topics-v5` (3 cỡ × sáng/tối); xoá ảnh cũ trong topics-v5 trước. Mục tiêu: không tràn ngang (lần thử có 28px ở màn Mẫu câu, đã sửa bằng `.tp-phf .seg` scroll; kiểm tra lại), không lỗi console. Đọc thử ảnh màn 03 (mục tiêu), 07, 11 (nhập vai câu mẫu), 14 (trắc nghiệm sai), 15.
-- Đổi `docs/specs/design/screens/topics.md`: thêm dòng v5, chạy `node tools/mockup-screens-doc.mjs --write` (xem cách ở wip topics-lessons-c).
-- Tick 3 ô Mockup, viết `### Kết quả` (link GitHub ảnh chính, điện thoại trước), `### MR` (Title + Summary/Impact/Note), đặt dòng index `✅ xong` (chỉ dòng của task trong `wip/index.md`), `bin/codemap-check exam-prep-web`, xoá `### Handoff`, commit.
-Ghi chú: lệnh nói "git push origin main" nhưng nhiệm vụ cụ thể cấm push; đã làm trên nhánh `wip/topics-real-talk`, không push.
 Phụ thuộc: Nội dung mẫu
-- [ ] Mockup theo 3 mẫu: đầu chủ đề hiện "Sau chủ đề này bạn nói được: …"; màn Mẫu câu (nghe từng câu, nhãn lịch sự/thân mật); màn Nhập vai (app nói vai A, bạn nói vai B, nút gợi ý); trắc nghiệm tình huống
-- [ ] Danh sách chủ đề theo nhóm tình huống (lọc nhóm), giữ tiến độ theo bài
-- [ ] Chụp 390/768/1440 sáng + tối vào `docs/specs/design/screenshots/topics-v5/`; link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` các ảnh chính (điện thoại trước) vào `### Kết quả`
+- [x] Mockup theo 3 mẫu: đầu chủ đề hiện "Sau chủ đề này bạn nói được: …"; màn Mẫu câu (nghe từng câu, nhãn lịch sự/thân mật); màn Nhập vai (app nói vai A, bạn nói vai B, nút gợi ý); trắc nghiệm tình huống
+- [x] Danh sách chủ đề theo nhóm tình huống (lọc nhóm), giữ tiến độ theo bài
+- [x] Chụp 390/768/1440 sáng + tối vào `docs/specs/design/screenshots/topics-v5/`; link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` các ảnh chính (điện thoại trước) vào `### Kết quả`
+
+### Kết quả
+- Mockup v5 trong `demo/` (data: `tools/build-demo-topics-v4.mjs`, màn: `demo/js/screens/topics.js`, `demo/css/topics.css`): danh sách theo nhóm + lọc + "Sắp có"; mục tiêu "nói được"; Mẫu câu có nghe từng câu + lọc lịch sự/thân mật; Nhập vai (app đọc vai A, bạn vai B, gợi ý, câu mẫu); trắc nghiệm tình huống có giải thích.
+- Ảnh: 23 màn × 3 cỡ (390/768/1440) × sáng/tối trong `docs/specs/design/screenshots/topics-v5/`. Link chính (điện thoại trước):
+  - Danh sách theo nhóm: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v5/topics-01-danh-sach-chu-de-theo-nhom-tinh-huong-mobile-light.png
+  - Mục tiêu "nói được": https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v5/topics-03-chu-de-muc-tieu-noi-duoc-danh-sach-bai-1-mobile-light.png
+  - Mẫu câu (nhãn lịch sự/thân mật): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v5/topics-06-bai-1-mau-cau-nghe-tung-cau-nhan-lich-su-mobile-light.png
+  - Nhập vai, gợi ý: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v5/topics-10-bai-3-nhap-vai-luot-cua-ban-goi-y-mobile-light.png
+  - Trắc nghiệm tình huống (sai + giải thích): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v5/topics-14-trac-nghiem-tinh-huong-sai-co-giai-thich-mobile-light.png
+- Test: `mockup-shots --module topics`: OK, không tràn ngang, không lỗi console; `mockup-screens-doc`: missing 0, extra 0; `codemap-check`: ok (75 files). Đã đọc ảnh 06, 10, 11.
+- Quyết định tự chọn: giữ tên màn cũ, thêm dòng v5 vào `screens/topics.md`; không push (nhiệm vụ cấm).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: không có tiến trình nền.
+
+### MR
+Title: feat(design): topics v5 mockup for real-talk lessons
+
+Summary
+- Mockup of the "Daily" topics for real conversation: topic list grouped by situation, "you will be able to say" goals, phrase screen (per-phrase audio, polite/casual label), role play (app plays A, learner plays B, hints, sample answer), situational multiple choice with explanations.
+- 3 sample topics (v4 content) feed the demo; 23 screens captured at 390/768/1440, light and dark.
+
+Impact
+- Only `demo/`, `tools/build-demo-topics-v4.mjs`, `docs/specs/design/` and `wip/`. No app code, no deploy.
+
+Note
+- Tested: `node tools/mockup-shots.mjs --module topics` (no horizontal overflow, no console errors); `node tools/mockup-screens-doc.mjs` (missing 0, extra 0); `bin/codemap-check` ok.
+- Waiting for owner approval of the screenshots before any app change.
+
 
 ## Kết quả
