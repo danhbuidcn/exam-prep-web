@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SETS = [
     (ROOT / "content/seed/dictation", ROOT / "content/seed/dictation-audio"),
     (ROOT / "content/seed/daily-topics", ROOT / "content/seed/daily-topics-audio"),
+    (ROOT / "content/seed/daily-topics-v4", ROOT / "content/seed/daily-topics-audio"),
 ]
 CACHE = ROOT / ".cache/tts"
 VOICE = "bf_emma"

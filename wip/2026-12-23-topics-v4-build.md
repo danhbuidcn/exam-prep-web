@@ -101,7 +101,14 @@ Vai: ba
 ## Mục: Kiểm nội dung + âm thanh
 Vai: dev
 Phụ thuộc: Viết nhóm 1, Viết nhóm 2, Viết nhóm 3
-- [ ] Checker v4 (đủ 54, giới hạn từ/câu/câu hỏi, `answer`/`evidence` hợp lệ, không trùng slug/câu)
+
+### Handoff (2026-12-23 13:45)
+- Xong: checker `content/scripts/check-daily-topics-v4.mjs` (54 chủ đề, 0 lỗi); viết nốt 3 chủ đề còn thiếu (buying-a-phone-sim, buying-a-gift, ordering-coffee); sửa evidence, câu trùng ≥8 từ, `est_minutes` (= max(20, công thức)) ở các file cũ. `gen-dictation-audio.py` đã thêm thư mục v4.
+- Đang dở: mp3. Chạy `scripts/gen-dictation-audio.sh` (Docker + Kokoro, ~35 file/phút, ~2984 câu v4, khoảng 85 phút). Script giữ file đã có nên chạy lại là tiếp tục. Model ở `.cache/tts/` (gitignore).
+- Bước tiếp: chạy lại script tới khi hết, `node content/scripts/check-daily-topics-v4.mjs --audio` phải 0 lỗi, commit `content/seed/daily-topics-audio/` (mp3 mới), tick bước 2, viết `### Kết quả`.
+- Kinh nghiệm: ghi `est_minutes` bằng regex trên text thô để không đổi định dạng JSON của file.
+
+- [x] Checker v4 (đủ 54, giới hạn từ/câu/câu hỏi, `answer`/`evidence` hợp lệ, không trùng slug/câu) — `check-daily-topics-v4.mjs`: 54 chủ đề, 0 lỗi (câu trùng chỉ tính từ 8 từ trở lên; câu xã giao ngắn dùng chung có chủ ý)
 - [ ] Tạo mp3 cho mọi câu (cách tạo như phần cũ), kiểm `--audio`
 
 ## Mục: Màn thật
