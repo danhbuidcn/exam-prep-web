@@ -1,0 +1,983 @@
+{
+  "title": "Reporting a problem at home",
+  "title_vi": "Báo hỏng: điện, nước, wifi",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "housing",
+  "goals": [
+    "Mô tả sự cố: mất điện, nước rỉ, wifi chậm",
+    "Nói từ khi nào bị hỏng",
+    "Hẹn giờ người sửa đến",
+    "Hỏi giá sửa và xác nhận đã sửa xong"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for problems",
+      "title_vi": "Mẫu câu báo sự cố",
+      "kind": "phrases",
+      "speakers": [
+        "Landlord",
+        "Huong"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, I have a problem in my room.",
+          "vi": "Chào, phòng tôi có sự cố.",
+          "use_vi": "Mở đầu khi gọi chủ nhà.",
+          "register": "neutral"
+        },
+        {
+          "text": "There is no electricity.",
+          "vi": "Không có điện.",
+          "use_vi": "Báo mất điện.",
+          "register": "neutral"
+        },
+        {
+          "text": "The tap is leaking.",
+          "vi": "Vòi nước bị rỉ.",
+          "use_vi": "Báo vòi nước hỏng.",
+          "register": "neutral"
+        },
+        {
+          "text": "The wifi is very slow.",
+          "vi": "Wifi rất chậm.",
+          "use_vi": "Báo mạng yếu.",
+          "register": "neutral"
+        },
+        {
+          "text": "It stopped working last night.",
+          "vi": "Nó hỏng từ tối qua.",
+          "use_vi": "Nói từ khi nào bị hỏng.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you send someone to fix it?",
+          "vi": "Bạn cử người đến sửa được không?",
+          "use_vi": "Nhờ sửa, lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "When can the repairman come?",
+          "vi": "Khi nào thợ đến được?",
+          "use_vi": "Hỏi giờ thợ đến.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'll be home after six o'clock.",
+          "vi": "Tôi ở nhà sau sáu giờ.",
+          "use_vi": "Hẹn giờ có mặt.",
+          "register": "neutral"
+        },
+        {
+          "text": "How much will the repair cost?",
+          "vi": "Sửa hết bao nhiêu tiền?",
+          "use_vi": "Hỏi giá sửa.",
+          "register": "neutral"
+        },
+        {
+          "text": "It works now. Thank you!",
+          "vi": "Giờ chạy rồi. Cảm ơn!",
+          "use_vi": "Báo đã sửa xong.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello, this is the landlord. How can I help you?",
+          "vi": "Chào, tôi là chủ nhà. Tôi giúp gì được bạn?",
+          "speaker": "Landlord"
+        },
+        {
+          "text": "Hello, I have a problem in my room. There is no electricity.",
+          "vi": "Chào, phòng tôi có sự cố. Không có điện.",
+          "speaker": "Huong"
+        },
+        {
+          "text": "Oh no. Is it the whole room or only the lights?",
+          "vi": "Ôi. Cả phòng hay chỉ đèn thôi?",
+          "speaker": "Landlord"
+        },
+        {
+          "text": "The whole room. It stopped working last night, around nine.",
+          "vi": "Cả phòng. Nó hỏng từ tối qua, khoảng chín giờ.",
+          "speaker": "Huong"
+        },
+        {
+          "text": "Please check the small box near the door. Is it down?",
+          "vi": "Bạn xem cái hộp nhỏ gần cửa. Cầu dao có bị tụt không?",
+          "speaker": "Landlord"
+        },
+        {
+          "text": "Yes, it's down, but it goes down again after one minute.",
+          "vi": "Có, bị tụt, nhưng một phút sau lại tụt.",
+          "speaker": "Huong"
+        },
+        {
+          "text": "I see. I'll send the repairman this afternoon.",
+          "vi": "Tôi hiểu. Chiều nay tôi sẽ cử thợ đến.",
+          "speaker": "Landlord"
+        },
+        {
+          "text": "Thank you. I'll be home after six o'clock.",
+          "vi": "Cảm ơn. Tôi ở nhà sau sáu giờ.",
+          "speaker": "Huong"
+        },
+        {
+          "text": "Okay, he will come at six thirty. His name is Mr. Binh.",
+          "vi": "Được, anh ấy sẽ đến lúc sáu giờ rưỡi. Anh ấy tên là Bình.",
+          "speaker": "Landlord"
+        },
+        {
+          "text": "Should I call you if the light goes off again tonight?",
+          "vi": "Nếu tối nay đèn tắt lại tôi có nên gọi ông không?",
+          "speaker": "Huong"
+        },
+        {
+          "text": "Yes, call me anytime. Thank you for telling me quickly.",
+          "vi": "Có, cứ gọi tôi bất cứ lúc nào. Cảm ơn bạn đã báo nhanh.",
+          "speaker": "Landlord"
+        },
+        {
+          "text": "Perfect. Thanks a lot for your help!",
+          "vi": "Tuyệt. Cảm ơn ông rất nhiều!",
+          "speaker": "Huong"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your room has no light and no fan. What do you say to the landlord?",
+          "options": [
+            "My room is angry.",
+            "I like the dark.",
+            "The light is a person.",
+            "There is no electricity in my room."
+          ],
+          "answer": 3,
+          "evidence": "There is no electricity.",
+          "explain_vi": "Nói ngắn gọn sự cố: \"There is no …\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The tap in your kitchen drips all the time. What do you say?",
+          "options": [
+            "The tap is leaking.",
+            "The tap is singing.",
+            "The kitchen is wet because I am.",
+            "I am a tap."
+          ],
+          "answer": 0,
+          "evidence": "The tap is leaking.",
+          "explain_vi": "\"Leaking\" = rỉ nước."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The landlord says, \"I'll send the repairman this afternoon.\" What will happen?",
+          "options": [
+            "You must repair it yourself",
+            "A repairman will come in the afternoon",
+            "You must move out",
+            "The landlord will call tomorrow"
+          ],
+          "answer": 1,
+          "evidence": "I'll send the repairman this afternoon.",
+          "explain_vi": "\"Send the repairman\" = cử thợ đến."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "He says, \"Please check the small box near the door.\" What is he asking?",
+          "options": [
+            "To open the door",
+            "To buy a box",
+            "To check if the power switch is down",
+            "To call the police"
+          ],
+          "answer": 2,
+          "evidence": "Please check the small box near the door.",
+          "explain_vi": "Chủ nhà nhờ xem cầu dao."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence is better to ask for help?",
+          "options": [
+            "Fix it now. I'm waiting.",
+            "Your house is old and bad.",
+            "Fixing is your job, so go.",
+            "Could you send someone to fix it?"
+          ],
+          "answer": 3,
+          "evidence": "Could you send someone to fix it?",
+          "explain_vi": "Dùng \"Could you …?\" nhờ lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You will be home after six. What do you say?",
+          "options": [
+            "I'll be home after six o'clock.",
+            "I will be home before sunrise.",
+            "Six is not a time.",
+            "Home is after."
+          ],
+          "answer": 0,
+          "evidence": "I'll be home after six o'clock.",
+          "explain_vi": "Báo giờ có mặt để thợ đến đúng lúc."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "problem",
+          "vi": "sự cố"
+        },
+        {
+          "word": "electricity",
+          "vi": "điện"
+        },
+        {
+          "word": "tap",
+          "vi": "vòi nước"
+        },
+        {
+          "word": "leaking",
+          "vi": "rỉ nước"
+        },
+        {
+          "word": "repairman",
+          "vi": "thợ sửa"
+        },
+        {
+          "word": "landlord",
+          "vi": "chủ nhà"
+        },
+        {
+          "word": "wifi",
+          "vi": "mạng không dây"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A slow wifi and a late repairman",
+      "title_vi": "Thợ đến trễ, báo lại, hỏi giá sửa",
+      "kind": "dialogue",
+      "speakers": [
+        "Technician",
+        "Duc"
+      ],
+      "sentences": [
+        {
+          "text": "Hello, this is Duc in room twelve. The wifi is very slow.",
+          "vi": "Chào, Đức ở phòng mười hai đây. Wifi rất chậm.",
+          "speaker": "Duc"
+        },
+        {
+          "text": "Hi Duc. Since when is it slow?",
+          "vi": "Chào Đức. Nó chậm từ khi nào?",
+          "speaker": "Technician"
+        },
+        {
+          "text": "Since yesterday morning. I can't open any websites.",
+          "vi": "Từ sáng hôm qua. Tôi không mở được trang nào.",
+          "speaker": "Duc"
+        },
+        {
+          "text": "Did you restart the router? It's the small white box.",
+          "vi": "Bạn tắt mở lại bộ phát chưa? Là cái hộp trắng nhỏ.",
+          "speaker": "Technician"
+        },
+        {
+          "text": "Yes, I did it twice, but it still doesn't work.",
+          "vi": "Rồi, tôi làm hai lần nhưng vẫn không được.",
+          "speaker": "Duc"
+        },
+        {
+          "text": "I see. Could I come tomorrow at ten in the morning?",
+          "vi": "Tôi hiểu. Sáng mai mười giờ tôi đến được không?",
+          "speaker": "Technician"
+        },
+        {
+          "text": "Sorry, I have to work at ten. Could you come at six in the evening?",
+          "vi": "Xin lỗi, mười giờ tôi phải đi làm. Sáu giờ tối anh đến được không?",
+          "speaker": "Duc"
+        },
+        {
+          "text": "Yes, six in the evening is fine. See you then.",
+          "vi": "Được, sáu giờ tối ổn. Hẹn gặp lúc đó.",
+          "speaker": "Technician"
+        },
+        {
+          "text": "The next day, at seven o'clock: Hello? You said six, but it's seven now.",
+          "vi": "Hôm sau, bảy giờ: Alo? Anh nói sáu giờ, nhưng giờ là bảy giờ rồi.",
+          "speaker": "Duc"
+        },
+        {
+          "text": "I'm so sorry. There was a lot of traffic. I'm ten minutes away.",
+          "vi": "Xin lỗi bạn. Đường kẹt quá. Tôi còn cách mười phút.",
+          "speaker": "Technician"
+        },
+        {
+          "text": "Okay, no problem. Please call me when you arrive.",
+          "vi": "Được, không sao. Anh gọi cho tôi khi đến nhé.",
+          "speaker": "Duc"
+        },
+        {
+          "text": "Hello, I'm at your door. Can I come in?",
+          "vi": "Alo, tôi ở cửa nhà bạn. Tôi vào được không?",
+          "speaker": "Technician"
+        },
+        {
+          "text": "Yes, please come in. The router is on the desk.",
+          "vi": "Vâng, mời vào. Bộ phát ở trên bàn.",
+          "speaker": "Duc"
+        },
+        {
+          "text": "I found the problem. The cable is broken. I'll change it.",
+          "vi": "Tôi thấy lỗi rồi. Dây bị đứt. Tôi sẽ thay.",
+          "speaker": "Technician"
+        },
+        {
+          "text": "How much will the repair cost?",
+          "vi": "Sửa hết bao nhiêu tiền?",
+          "speaker": "Duc"
+        },
+        {
+          "text": "Only one hundred thousand dong for the new cable.",
+          "vi": "Chỉ một trăm nghìn đồng cho dây mới.",
+          "speaker": "Technician"
+        },
+        {
+          "text": "Good. It works now. Thank you very much!",
+          "vi": "Tốt. Giờ chạy rồi. Cảm ơn anh nhiều!",
+          "speaker": "Duc"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The technician asks, \"Since when is it slow?\" What does he want to know?",
+          "options": [
+            "Your name",
+            "The time the problem began",
+            "Your job",
+            "The price of wifi"
+          ],
+          "answer": 1,
+          "evidence": "Since when is it slow?",
+          "explain_vi": "\"Since when\" = từ khi nào."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The technician wants to come at ten, but you are at work. What do you say?",
+          "options": [
+            "No. Never come.",
+            "Ten is my favorite.",
+            "Sorry, I have to work at ten. Could you come at six in the evening?",
+            "Work is the best."
+          ],
+          "answer": 2,
+          "evidence": "I have to work at ten.",
+          "explain_vi": "Từ chối giờ và đề nghị giờ khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The technician says, \"There was a lot of traffic.\" Why is he late?",
+          "options": [
+            "He forgot",
+            "His car is broken",
+            "He doesn't like you",
+            "The road was busy"
+          ],
+          "answer": 3,
+          "evidence": "a lot of traffic",
+          "explain_vi": "\"Traffic\" = giao thông đông, kẹt xe."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The repairman is late. Which sentence is polite?",
+          "options": [
+            "Okay, no problem. Please call me when you arrive.",
+            "You are very bad at work.",
+            "I will not open the door.",
+            "Stay away from me."
+          ],
+          "answer": 0,
+          "evidence": "no problem. Please call me when you arrive.",
+          "explain_vi": "Giữ bình tĩnh, nhờ gọi khi đến."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the price before the repair. What do you ask?",
+          "options": [
+            "What is your new name?",
+            "How much will the repair cost?",
+            "Can I repair the price?",
+            "Why is the cable?"
+          ],
+          "answer": 1,
+          "evidence": "How much will the repair cost?",
+          "explain_vi": "\"Repair cost\" = giá sửa chữa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The wifi works now. What do you say?",
+          "options": [
+            "Thank you, I don't need it.",
+            "Works is a verb.",
+            "It works now. Thank you very much!",
+            "The cable is a teacher."
+          ],
+          "answer": 2,
+          "evidence": "It works now. Thank you very much!",
+          "explain_vi": "Báo đã chạy và cảm ơn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "router",
+          "vi": "bộ phát wifi"
+        },
+        {
+          "word": "website",
+          "vi": "trang web"
+        },
+        {
+          "word": "cable",
+          "vi": "dây cáp"
+        },
+        {
+          "word": "broken",
+          "vi": "hỏng, đứt"
+        },
+        {
+          "word": "traffic",
+          "vi": "giao thông"
+        },
+        {
+          "word": "restart",
+          "vi": "khởi động lại"
+        },
+        {
+          "word": "arrive",
+          "vi": "đến nơi"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Calling to report a leak",
+      "title_vi": "Nhập vai: báo nước rỉ và hẹn thợ",
+      "kind": "roleplay",
+      "speakers": [
+        "Landlady",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Landlady",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you have a problem and where.",
+            "hint_vi": "Nói có sự cố và ở đâu. Gợi ý: I have a problem in …"
+          },
+          {
+            "line": 3,
+            "hint": "Describe what you see.",
+            "hint_vi": "Tả điều bạn thấy. Gợi ý: The tap is … and there is …"
+          },
+          {
+            "line": 5,
+            "hint": "Say when it started.",
+            "hint_vi": "Nói từ khi nào. Gợi ý: It started …"
+          },
+          {
+            "line": 7,
+            "hint": "Ask for a repairman politely.",
+            "hint_vi": "Nhờ cử thợ. Gợi ý: Could you send someone …?"
+          },
+          {
+            "line": 9,
+            "hint": "Say you are busy and offer another time.",
+            "hint_vi": "Báo bận và đề nghị giờ khác. Gợi ý: Can he come at …?"
+          },
+          {
+            "line": 11,
+            "hint": "Say you will wait for him.",
+            "hint_vi": "Nói bạn sẽ chờ. Gợi ý: I will wait …"
+          },
+          {
+            "line": 13,
+            "hint": "Ask about the cost.",
+            "hint_vi": "Hỏi tiền sửa. Gợi ý: Do I need to pay …?"
+          },
+          {
+            "line": 15,
+            "hint": "Give your room number.",
+            "hint_vi": "Nói số phòng. Gợi ý: My room number is …"
+          },
+          {
+            "line": 17,
+            "hint": "Close the call politely.",
+            "hint_vi": "Kết thúc cuộc gọi. Gợi ý: That's all. Thank you."
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hello, Mrs. Mai speaking. How can I help you?",
+          "vi": "Alo, bà Mai nghe. Tôi giúp gì được bạn?",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Hello, Mrs. Mai. I have a problem in my bathroom.",
+          "vi": "Chào bà Mai. Phòng tắm của tôi có sự cố.",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh dear. What's the problem?",
+          "vi": "Ôi trời. Sự cố gì vậy?",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "The tap is leaking and there is water on the floor.",
+          "vi": "Vòi nước bị rỉ và có nước trên sàn.",
+          "speaker": "You"
+        },
+        {
+          "text": "Since when is it leaking?",
+          "vi": "Nó rỉ từ khi nào?",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "It started this morning. It's getting worse.",
+          "vi": "Nó bắt đầu sáng nay. Càng lúc càng tệ.",
+          "speaker": "You"
+        },
+        {
+          "text": "Please turn off the water near the sink. Can you do that?",
+          "vi": "Nhờ bạn khoá nước gần bồn rửa. Bạn làm được không?",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Yes, I turned it off. Could you send someone to fix it?",
+          "vi": "Vâng, tôi khoá rồi. Bà cử người đến sửa được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. The repairman can come at four this afternoon, before the rain starts.",
+          "vi": "Tất nhiên. Thợ có thể đến lúc bốn giờ chiều nay, trước khi trời mưa.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Sorry, I'm at work until five. Can he come at six?",
+          "vi": "Xin lỗi, tôi đi làm đến năm giờ. Sáu giờ anh ấy đến được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, six is fine. His name is Mr. Tam, and his phone number is on the door.",
+          "vi": "Được, sáu giờ ổn. Anh ấy tên là Tâm, số điện thoại ghi ở cửa.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Great. I will wait for him in the room.",
+          "vi": "Tốt. Tôi sẽ chờ anh ấy trong phòng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you. Please also keep the door open for him.",
+          "vi": "Cảm ơn. Nhờ bạn cũng để cửa mở cho anh ấy.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Thank you. Do I need to pay for the repair?",
+          "vi": "Cảm ơn bà. Tôi có phải trả tiền sửa không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No, the owner pays for the pipes. You only pay if you broke it.",
+          "vi": "Không, chủ nhà trả tiền ống nước. Bạn chỉ trả nếu bạn làm hỏng.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "I see. Please tell him my room number is eight.",
+          "vi": "Tôi hiểu. Nhờ bà nói với anh ấy phòng tôi là số tám.",
+          "speaker": "You"
+        },
+        {
+          "text": "I'll tell him. Is there anything else you need? Maybe a bucket for the water?",
+          "vi": "Tôi sẽ nói với anh ấy. Bạn cần gì nữa không? Có thể một cái xô hứng nước?",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "No, that's all. Thank you for your help, Mrs. Mai.",
+          "vi": "Không, hết rồi. Cảm ơn bà đã giúp, bà Mai.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You see water on the floor from the tap. What do you tell the landlady?",
+          "options": [
+            "The floor is happy.",
+            "I like water here.",
+            "Tap means money.",
+            "The tap is leaking and there is water on the floor."
+          ],
+          "answer": 3,
+          "evidence": "The tap is leaking and there is water on the floor.",
+          "explain_vi": "Nói rõ cái gì hỏng và thấy gì."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"Please turn off the water near the sink.\" What does she want?",
+          "options": [
+            "You stop the water so the leak stops",
+            "You open the window",
+            "You buy a new tap",
+            "You clean the floor"
+          ],
+          "answer": 0,
+          "evidence": "Please turn off the water near the sink.",
+          "explain_vi": "\"Turn off\" = khoá, tắt."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The repairman is coming at four, but you are at work. What do you say?",
+          "options": [
+            "Four is not a good number.",
+            "Sorry, I'm at work until five. Can he come at six?",
+            "He cannot come ever.",
+            "I hate work."
+          ],
+          "answer": 1,
+          "evidence": "Sorry, I'm at work until five.",
+          "explain_vi": "Báo bận và đề nghị giờ khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"You only pay if you broke it.\" When do you pay?",
+          "options": [
+            "Always",
+            "Never, even if you broke it",
+            "Only if you caused the damage",
+            "Only on Sunday"
+          ],
+          "answer": 2,
+          "evidence": "You only pay if you broke it.",
+          "explain_vi": "Tự làm hỏng thì mình trả."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence ends the call politely?",
+          "options": [
+            "I'm done. Bye.",
+            "No more talk, thanks.",
+            "Your help was late.",
+            "That's all. Thank you for your help, Mrs. Mai."
+          ],
+          "answer": 3,
+          "evidence": "Thank you for your help",
+          "explain_vi": "Cảm ơn và gọi đúng tên người."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to give the repairman your room number. What do you say?",
+          "options": [
+            "Please tell him my room number is eight.",
+            "Eight is a tall number.",
+            "Tell him I'm a number.",
+            "My number is the sink."
+          ],
+          "answer": 0,
+          "evidence": "my room number is eight",
+          "explain_vi": "Cho thợ biết số phòng để họ tìm đúng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "bathroom",
+          "vi": "phòng tắm"
+        },
+        {
+          "word": "sink",
+          "vi": "bồn rửa"
+        },
+        {
+          "word": "floor",
+          "vi": "sàn"
+        },
+        {
+          "word": "pipe",
+          "vi": "ống nước"
+        },
+        {
+          "word": "worse",
+          "vi": "tệ hơn"
+        },
+        {
+          "word": "owner",
+          "vi": "chủ nhà"
+        },
+        {
+          "word": "room number",
+          "vi": "số phòng"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about a problem in your home and how you solved it.",
+        "q_vi": "Kể cho bạn một sự cố ở nhà bạn và bạn đã xử lý ra sao.",
+        "sample": "Last month the wifi was very slow in my room. I restarted the router, but it didn't work. Then I called the landlord, and a repairman came in the evening. He changed the cable, and it works now.",
+        "sample_vi": "Tháng trước wifi trong phòng tôi rất chậm. Tôi tắt mở bộ phát nhưng không được. Rồi tôi gọi chủ nhà và một thợ đến vào buổi tối. Anh ấy thay dây và giờ chạy rồi."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, I have a problem in my room.",
+      "vi": "Chào, phòng tôi có sự cố."
+    },
+    {
+      "text": "There is no electricity.",
+      "vi": "Không có điện."
+    },
+    {
+      "text": "The tap is leaking.",
+      "vi": "Vòi nước bị rỉ."
+    },
+    {
+      "text": "The wifi is very slow.",
+      "vi": "Wifi rất chậm."
+    },
+    {
+      "text": "It stopped working last night.",
+      "vi": "Nó hỏng từ tối qua."
+    },
+    {
+      "text": "Could you send someone to fix it?",
+      "vi": "Bạn cử người đến sửa được không?"
+    },
+    {
+      "text": "When can the repairman come?",
+      "vi": "Khi nào thợ đến được?"
+    },
+    {
+      "text": "I'll be home after six o'clock.",
+      "vi": "Tôi ở nhà sau sáu giờ."
+    },
+    {
+      "text": "How much will the repair cost?",
+      "vi": "Sửa hết bao nhiêu tiền?"
+    },
+    {
+      "text": "It works now. Thank you!",
+      "vi": "Giờ chạy rồi. Cảm ơn!"
+    },
+    {
+      "text": "Hello, this is the landlord. How can I help you?",
+      "vi": "Chào, tôi là chủ nhà. Tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Hello, I have a problem in my room. There is no electricity.",
+      "vi": "Chào, phòng tôi có sự cố. Không có điện."
+    },
+    {
+      "text": "Oh no. Is it the whole room or only the lights?",
+      "vi": "Ôi. Cả phòng hay chỉ đèn thôi?"
+    },
+    {
+      "text": "The whole room. It stopped working last night, around nine.",
+      "vi": "Cả phòng. Nó hỏng từ tối qua, khoảng chín giờ."
+    },
+    {
+      "text": "Please check the small box near the door. Is it down?",
+      "vi": "Bạn xem cái hộp nhỏ gần cửa. Cầu dao có bị tụt không?"
+    },
+    {
+      "text": "Yes, it's down, but it goes down again after one minute.",
+      "vi": "Có, bị tụt, nhưng một phút sau lại tụt."
+    },
+    {
+      "text": "I see. I'll send the repairman this afternoon.",
+      "vi": "Tôi hiểu. Chiều nay tôi sẽ cử thợ đến."
+    },
+    {
+      "text": "Thank you. I'll be home after six o'clock.",
+      "vi": "Cảm ơn. Tôi ở nhà sau sáu giờ."
+    },
+    {
+      "text": "Okay, he will come at six thirty. His name is Mr. Binh.",
+      "vi": "Được, anh ấy sẽ đến lúc sáu giờ rưỡi. Anh ấy tên là Bình."
+    },
+    {
+      "text": "Should I call you if the light goes off again tonight?",
+      "vi": "Nếu tối nay đèn tắt lại tôi có nên gọi ông không?"
+    },
+    {
+      "text": "Yes, call me anytime. Thank you for telling me quickly.",
+      "vi": "Có, cứ gọi tôi bất cứ lúc nào. Cảm ơn bạn đã báo nhanh."
+    },
+    {
+      "text": "Perfect. Thanks a lot for your help!",
+      "vi": "Tuyệt. Cảm ơn ông rất nhiều!"
+    },
+    {
+      "text": "Hello, this is Duc in room twelve. The wifi is very slow.",
+      "vi": "Chào, Đức ở phòng mười hai đây. Wifi rất chậm."
+    },
+    {
+      "text": "Hi Duc. Since when is it slow?",
+      "vi": "Chào Đức. Nó chậm từ khi nào?"
+    },
+    {
+      "text": "Since yesterday morning. I can't open any websites.",
+      "vi": "Từ sáng hôm qua. Tôi không mở được trang nào."
+    },
+    {
+      "text": "Did you restart the router? It's the small white box.",
+      "vi": "Bạn tắt mở lại bộ phát chưa? Là cái hộp trắng nhỏ."
+    },
+    {
+      "text": "Yes, I did it twice, but it still doesn't work.",
+      "vi": "Rồi, tôi làm hai lần nhưng vẫn không được."
+    },
+    {
+      "text": "I see. Could I come tomorrow at ten in the morning?",
+      "vi": "Tôi hiểu. Sáng mai mười giờ tôi đến được không?"
+    },
+    {
+      "text": "Sorry, I have to work at ten. Could you come at six in the evening?",
+      "vi": "Xin lỗi, mười giờ tôi phải đi làm. Sáu giờ tối anh đến được không?"
+    },
+    {
+      "text": "Yes, six in the evening is fine. See you then.",
+      "vi": "Được, sáu giờ tối ổn. Hẹn gặp lúc đó."
+    },
+    {
+      "text": "The next day, at seven o'clock: Hello? You said six, but it's seven now.",
+      "vi": "Hôm sau, bảy giờ: Alo? Anh nói sáu giờ, nhưng giờ là bảy giờ rồi."
+    },
+    {
+      "text": "I'm so sorry. There was a lot of traffic. I'm ten minutes away.",
+      "vi": "Xin lỗi bạn. Đường kẹt quá. Tôi còn cách mười phút."
+    },
+    {
+      "text": "Okay, no problem. Please call me when you arrive.",
+      "vi": "Được, không sao. Anh gọi cho tôi khi đến nhé."
+    },
+    {
+      "text": "Hello, I'm at your door. Can I come in?",
+      "vi": "Alo, tôi ở cửa nhà bạn. Tôi vào được không?"
+    },
+    {
+      "text": "Yes, please come in. The router is on the desk.",
+      "vi": "Vâng, mời vào. Bộ phát ở trên bàn."
+    },
+    {
+      "text": "I found the problem. The cable is broken. I'll change it.",
+      "vi": "Tôi thấy lỗi rồi. Dây bị đứt. Tôi sẽ thay."
+    },
+    {
+      "text": "How much will the repair cost?",
+      "vi": "Sửa hết bao nhiêu tiền?"
+    },
+    {
+      "text": "Only one hundred thousand dong for the new cable.",
+      "vi": "Chỉ một trăm nghìn đồng cho dây mới."
+    },
+    {
+      "text": "Good. It works now. Thank you very much!",
+      "vi": "Tốt. Giờ chạy rồi. Cảm ơn anh nhiều!"
+    },
+    {
+      "text": "Hello, Mrs. Mai speaking. How can I help you?",
+      "vi": "Alo, bà Mai nghe. Tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Hello, Mrs. Mai. I have a problem in my bathroom.",
+      "vi": "Chào bà Mai. Phòng tắm của tôi có sự cố."
+    },
+    {
+      "text": "Oh dear. What's the problem?",
+      "vi": "Ôi trời. Sự cố gì vậy?"
+    },
+    {
+      "text": "The tap is leaking and there is water on the floor.",
+      "vi": "Vòi nước bị rỉ và có nước trên sàn."
+    },
+    {
+      "text": "Since when is it leaking?",
+      "vi": "Nó rỉ từ khi nào?"
+    },
+    {
+      "text": "It started this morning. It's getting worse.",
+      "vi": "Nó bắt đầu sáng nay. Càng lúc càng tệ."
+    },
+    {
+      "text": "Please turn off the water near the sink. Can you do that?",
+      "vi": "Nhờ bạn khoá nước gần bồn rửa. Bạn làm được không?"
+    },
+    {
+      "text": "Yes, I turned it off. Could you send someone to fix it?",
+      "vi": "Vâng, tôi khoá rồi. Bà cử người đến sửa được không?"
+    },
+    {
+      "text": "Of course. The repairman can come at four this afternoon, before the rain starts.",
+      "vi": "Tất nhiên. Thợ có thể đến lúc bốn giờ chiều nay, trước khi trời mưa."
+    },
+    {
+      "text": "Sorry, I'm at work until five. Can he come at six?",
+      "vi": "Xin lỗi, tôi đi làm đến năm giờ. Sáu giờ anh ấy đến được không?"
+    },
+    {
+      "text": "Yes, six is fine. His name is Mr. Tam, and his phone number is on the door.",
+      "vi": "Được, sáu giờ ổn. Anh ấy tên là Tâm, số điện thoại ghi ở cửa."
+    },
+    {
+      "text": "Great. I will wait for him in the room.",
+      "vi": "Tốt. Tôi sẽ chờ anh ấy trong phòng."
+    },
+    {
+      "text": "Thank you. Please also keep the door open for him.",
+      "vi": "Cảm ơn. Nhờ bạn cũng để cửa mở cho anh ấy."
+    },
+    {
+      "text": "Thank you. Do I need to pay for the repair?",
+      "vi": "Cảm ơn bà. Tôi có phải trả tiền sửa không?"
+    },
+    {
+      "text": "No, the owner pays for the pipes. You only pay if you broke it.",
+      "vi": "Không, chủ nhà trả tiền ống nước. Bạn chỉ trả nếu bạn làm hỏng."
+    },
+    {
+      "text": "I see. Please tell him my room number is eight.",
+      "vi": "Tôi hiểu. Nhờ bà nói với anh ấy phòng tôi là số tám."
+    },
+    {
+      "text": "I'll tell him. Is there anything else you need? Maybe a bucket for the water?",
+      "vi": "Tôi sẽ nói với anh ấy. Bạn cần gì nữa không? Có thể một cái xô hứng nước?"
+    },
+    {
+      "text": "No, that's all. Thank you for your help, Mrs. Mai.",
+      "vi": "Không, hết rồi. Cảm ơn bà đã giúp, bà Mai."
+    }
+  ]
+}
