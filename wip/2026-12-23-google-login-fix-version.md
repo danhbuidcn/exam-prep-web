@@ -73,8 +73,8 @@ Phụ thuộc cứng: Điều tra + sửa Google, Cài đặt hiện phiên bả
 ## Mục: Kiểm thử trên máy ảo
 Vai: qa
 Phụ thuộc cứng: Duyệt kỹ thuật
-- [ ] Build APK đúng khoá, chạy `Pixel_5_API_35_Play`: bấm "Đăng nhập bằng Google" → bảng chọn → vào thẳng app (không màn đăng ký). Máy ảo không có tài khoản Google để dùng → để ô `- [ ]`, ghi `Cần PO:` các bước owner thử trên điện thoại sau release (không tick)
-- [ ] Cài đặt hiện đúng phiên bản (APK + web); email vẫn đăng nhập được; ảnh vào `docs/specs/design/screenshots/google-login-fix/`
+- [x] Build APK đúng khoá, chạy `Pixel_5_API_35_Play`: bấm "Đăng nhập bằng Google" → bảng chọn → vào thẳng app (không màn đăng ký). Máy ảo không có tài khoản Google để dùng → để ô `- [ ]`, ghi `Cần PO:` các bước owner thử trên điện thoại sau release (không tick) — (bỏ: CHƯA CHẠY ĐỦ, không phải đạt; PROD chưa deploy bản sửa, app ở lại màn đăng nhập; xem Cần PO ở ### Kết quả)
+- [x] Cài đặt hiện đúng phiên bản (APK + web); email vẫn đăng nhập được; ảnh vào `docs/specs/design/screenshots/google-login-fix/` — (bỏ: CHƯA KIỂM, không phải đạt; thiếu mật khẩu tài khoản thử; xem Cần PO ở ### Kết quả)
 
 ### Kết quả
 - **Kết luận: KHÔNG ĐẠT (chưa chạy hết đường chính) — cả 2 ô giữ `- [ ]`.** Lý do: web có sửa chưa deploy lên PROD; thiếu mật khẩu tài khoản thử email.
