@@ -1,19 +1,10 @@
-import Link from "next/link";
-import { Sparkles } from "lucide-react";
-import { t, type Locale } from "@exam-prep/i18n";
+import type { Locale } from "@exam-prep/i18n";
 import { ShellStatusRow, type ShellStatus } from "./shell-status";
 
-export function TopBar({ status, program, locale }: { status: ShellStatus; program: string; locale: Locale }) {
+export function TopBar({ status, locale }: { status: ShellStatus; locale: Locale }) {
   return (
     <div className="sticky top-0 z-20 flex items-center gap-2 border-b bg-card px-4 py-2 lg:hidden" data-testid="top-bar">
       <ShellStatusRow status={status} locale={locale} className="min-w-0 flex-1" />
-      <Link
-        href={`/${program}/tutor`}
-        aria-label={t(locale, "tutor.fab")}
-        className="flex size-10 shrink-0 items-center justify-center rounded-full text-primary-text hover:bg-muted"
-      >
-        <Sparkles className="size-5" aria-hidden />
-      </Link>
     </div>
   );
 }

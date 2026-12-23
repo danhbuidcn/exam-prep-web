@@ -9,7 +9,7 @@ const today = (done: number, total = 3, day = 13) => ({
   finished: false,
   items: Array.from({ length: total }, (_, i) => ({ done: i < done })),
 });
-const bar = (status: ReturnType<typeof shellStatus>) => render(<TopBar status={status} program="ielts" locale="vi" />);
+const bar = (status: ReturnType<typeof shellStatus>) => render(<TopBar status={status} locale="vi" />);
 
 describe("TopBar", () => {
   it("labels each number: streak, today's tasks and progress to the target band", () => {
@@ -18,11 +18,6 @@ describe("TopBar", () => {
     expect(text).toContain("Tới band 7.0 · 3%");
     expect(screen.getByRole("link", { name: "Hôm nay 1/3 việc" })).toHaveAttribute("href", "/ielts/plan/today");
     expect(text).not.toContain("XP");
-  });
-
-  it("links the AI tutor from the bar", () => {
-    bar(shellStatus(0, today(0)));
-    expect(screen.getByRole("link", { name: "Mở Gia sư AI" })).toHaveAttribute("href", "/ielts/tutor");
   });
 
   it("still renders when today cannot be read", () => {
