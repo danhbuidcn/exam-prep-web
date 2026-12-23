@@ -20,6 +20,11 @@ Model: opus — khảo sát kiến trúc toàn repo, chốt cấu trúc
 - [x] Chốt cấu trúc thư mục + quy tắc đặt component chung (shared/ui vs features), pattern dùng (vd composition, container/presentational, adapter cho AI provider), cập nhật `docs/code-principles.md` / `docs/architecture.md`
 - [x] Chia việc DEV thành 3–6 đợt nhỏ (mỗi đợt ≤ 5 ô, 1 PR), thứ tự ưu tiên: vùng sắp có việc UI trước; ghi vào `### Kết quả` + viết sẵn các mục DEV vào cuối file này (`## Mục: Gom — <tên>`, `Vai: dev`, `Phụ thuộc: Khảo sát`) và sửa dòng `Phụ thuộc:` của mục "Kiểm tra lại" thành danh sách các mục `Gom — …`
 
+### Kết quả
+- Chi tiết khảo sát: xem `### Khảo sát (architect)` bên dưới (lần chạy trước đã làm xong 3 ô).
+- Lần chạy lại 2026-12-23: thấy `packages/core/src/modules/mock-test/application/test-lists.ts` đã đổi `size: 12` → `LIST_PAGE_SIZE` nhưng chưa commit (spec thứ 7). Đã commit. Kiểm: `LIST_PAGE_SIZE = 12` ở `packages/shared/src/list.ts:36`, cùng kiểu import với `browse-dictation.ts:1`. Không chạy được `tsc` lần này: worktree chưa có `node_modules`; không cài lại vì máy dùng chung.
+- Không push: luật worker của task cấm push/merge; runner sẽ làm.
+
 ## Mục: Kiểm tra lại
 Vai: reviewer
 Phụ thuộc: Khảo sát

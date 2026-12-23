@@ -1,4 +1,4 @@
-import { listOf, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, listOf, type ListSpec } from "@exam-prep/shared";
 import { testProgressOf, type HistoryItem, type TestProgress } from "../domain/attempt";
 import type { TestCatalog } from "../domain/mock-test-repository";
 import { facetOf, type TestFacet, type TestSummary } from "../domain/test-content";
@@ -11,7 +11,7 @@ const HISTORY_PAGE_SOURCE = 1000;
 
 export const TEST_LIST: ListSpec<TestItem> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (test) => `${test.title} ${test.series ?? ""}`,
   filters: { series: (test) => test.series },
 };
