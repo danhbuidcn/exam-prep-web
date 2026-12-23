@@ -91,17 +91,17 @@ Quyết định tự chọn: không build APK/máy ảo khi 3 điều kiện ch�
 ### MR
 Title: feat(mobile): sign in with Google through the Android account picker
 
-## Summary
+#### Summary
 - The APK now opens the Android account picker (`@react-native-google-signin/google-signin`) when the WebView starts Google sign-in, then sends the `idToken` to the new web route `POST /auth/native-google`, which creates the session cookie with `signInWithIdToken`.
 - Cancel keeps the user on `/login`; picker errors or a missing `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` fall back to the existing Chrome flow.
 - Rejects `next` paths containing a backslash (`/\evil.com`) after sign-in.
 
-## Impact
+#### Impact
 - New native dependency: the next APK needs `expo prebuild` again. New env `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (name added to `apps/mobile/.env.example`).
 - Web in the browser and email sign-in are unchanged (one new route only).
 - Needs an Android OAuth client (package `com.danhbuidcn.examprep` + debug-keystore SHA-1) in Google Cloud; not created yet.
 
-## Note
+#### Note
 - Tested: mobile jest 28/28, mobile `tsc` clean, web route vitest 4/4, `expo prebuild` links the Google module.
 - Not tested on a device (no Android client, no `.env`, route not deployed). Owner steps are in the "Kiểm thử" section of the plan.
 
