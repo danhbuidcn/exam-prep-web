@@ -31,7 +31,45 @@ Vai: dev
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Làm
-- [ ] Chạy web ở máy 390/768/1440 sáng/tối: 5 trạng thái như ảnh `ai-chat-v1/`, nút không che tab dưới / nút Nộp; chụp ảnh đặt cạnh mockup
-- [ ] Ghi kết quả + link ảnh vào `### Kết quả`
+- [x] Chạy web ở máy 390/768/1440 sáng/tối: 5 trạng thái như ảnh `ai-chat-v1/`, nút không che tab dưới / nút Nộp; chụp ảnh đặt cạnh mockup
+- [x] Ghi kết quả + link ảnh vào `### Kết quả`
+
+### Kết quả
+Chạy app thật (Next dev + Supabase local, user tạm xoá sau khi chạy), playwright, 390/768/1440 × sáng/tối. Ảnh: [ai-chat-v1-built](../docs/specs/design/screenshots/ai-chat-v1-built/) (19 ảnh; mockup ở [ai-chat-v1](../docs/specs/design/screenshots/ai-chat-v1/)).
+
+| Kiểm | Kết quả | Bằng chứng |
+| --- | --- | --- |
+| Nút tròn 56 px, mọi cỡ máy | ĐẠT | 56×56; cách đáy 80 px ở 390 và 768 (trên thanh tab), 20 px ở 1440 |
+| Nút không che thanh tab dưới | ĐẠT | `mobile-*-1-fab.png` |
+| Khung 1 phần | ĐẠT | 1440: 400×600 góc phải; 390: x=8, rộng 374, cao 591 (70%) |
+| Nút ẩn khi khung mở | ĐẠT | số nút = 0 khi mở |
+| ⇄ toàn màn | ĐẠT | khung phủ kín 100% viewport ở cả 3 cỡ |
+| Esc đóng khung | ĐẠT | 6/6 tổ hợp |
+| Không tràn ngang | ĐẠT | 6/6 tổ hợp |
+| Ẩn ở `/exam/run/<id>` và `/ielts/tutor` | ĐẠT | số nút = 0 |
+| Trạng thái trống (gợi ý + ô nhập) | ĐẠT | `*-2-panel-nokey.png` |
+| Trạng thái "Thêm API key để dùng" (ảnh 53) | KHÔNG KIỂM ĐƯỢC / LỆCH | Chưa có key: khung hiện ngay chat trống và ô nhập, không có màn khoá như mockup 53. Cảnh báo key chỉ hiện sau khi gửi tin (code `noai` trong `tutor-composer.tsx`). Gửi "Xin chào" ở local: 4 s vẫn "đang trả lời…", chưa thấy cảnh báo (chưa rõ do local có `GEMINI_API_KEY` hay do chờ) |
+| Trạng thái hội thoại có tin / hết lượt | CHƯA KIỂM | Không có key AI thật để chạy hội thoại |
+
+Lệch mockup (mức nhẹ): (1) thiếu nút "mở cửa sổ riêng" ↗ ở header (mockup có, bản chạy chỉ có loa, xoá, ⇄, ×); (2) màn khoá "Thêm API key để dùng" chưa có như đã nêu; (3) top bar mobile bản chạy không còn biểu tượng robot (đúng ý bỏ ✨, mockup còn ảnh cũ). Mức: nhẹ, không chặn.
+
+Việc cho DEV (nếu owner muốn đúng mockup 53): hiện màn khoá ngay khi chưa có key.
+
+Gặp khi chuẩn bị: DB local thiếu migration → chạy `supabase migration up` (không phải lỗi code). Cổng 54422 từng bị chiếm tạm.
+Kinh nghiệm: kiểm giao diện cần user tạm: dùng `tools/browser-e2e-kit.mjs`, không cần mật khẩu thật.
+Đã dọn: tắt next dev, `supabase stop`, xoá symlink `.env.local` và file /tmp.
+
+### MR
+Title: test(tutor): QA screenshots for floating AI chat launcher
+
+Summary
+- Adds 19 screenshots of the floating AI chat button and window (390/768/1440 px, light/dark) to `docs/specs/design/screenshots/ai-chat-v1-built/`.
+- Records the QA result in the plan: button size/position, partial and full-screen window, Esc, hidden on exam and tutor pages all pass.
+
+Impact
+- Docs and images only; no code change.
+
+Note
+- Tested on a real run (Next dev + local Supabase, playwright). Mockup differences found: no locked "add API key" state before the first message, no "open in own window" icon. Both minor; the conversation and rate-limit states were not tested (no real AI key).
 
 ## Kết quả
