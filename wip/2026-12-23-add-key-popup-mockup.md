@@ -77,3 +77,10 @@ Vai: designer
 - Quyết định tự chọn: làm nút dính đáy bằng `sticky` trong thân cuộn, không đổi HTML. Không push: tác vụ nói runner tự merge, nên giữ nhánh.
 - Đã dọn: xoá /tmp/akv3.
 Kinh nghiệm: không có gì mới.
+
+## Mục: Bỏ nút hiện key
+Owner (2026-12-23): "không có button hiện key, thêm rồi thì chỉ lưu dạng mã hóa thôi". Mockup hiện có nút "Hiện key"/"Ẩn key" (`docs/specs/design/demo/js/screens/topics.js:229`, act `tp:show`); app thật cũng có nút tương tự (`apps/web/src/_pages/account/ai-keys/ui/ai-keys-manager.tsx`) — app sửa ở plan DEV sau khi owner ok.
+Ô key luôn che (`type=password`), không có cách xem lại. Sau khi lưu chỉ hiện `•••• ` + 4 ký tự cuối (máy chủ đã lưu mã hoá, không trả key về trình duyệt).
+Vai: designer
+- [ ] Bỏ nút "Hiện key"/"Ẩn key" + act `tp:show` khỏi mockup; ô key luôn che; key đã lưu hiện `•••• abcd`
+- [ ] Chụp lại ảnh `ai-keys-v3/` (ghi đè) các trạng thái có pop up, ghi link GitHub ảnh điện thoại vào `### Kết quả`
