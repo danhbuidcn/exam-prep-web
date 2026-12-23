@@ -60,13 +60,38 @@ Còn lại: checker v3 (code) và viết 54 chủ đề chưa làm (ngoài phạ
 Vai: designer
 Phụ thuộc: Nội dung mẫu
 
-### Handoff
-Cập nhật 2026-12-23: code mockup đã viết, CHƯA chạy và CHƯA chụp ảnh.
-- Đã làm (chưa kiểm bằng trình duyệt): `docs/specs/design/demo/data/daily-topics-v2.js` dựng lại từ 3 mẫu `lessons[]`; `demo/js/screens/topics.js` (lessonsOf/LV, danh sách theo bài, `topicPage` danh sách Bài 1/2/3, route `#/ielts/topics/<slug>/<n>`, "Nói về bạn" trong bước Kết quả, 23 màn trong `screens`); `demo/css/topics.css` (cuối file: `.tp-segs`, `.tp-les*`, `.tp-about`). `node` kiểm cú pháp topics.js: ok.
-- Bước tiếp: (1) mở demo, sửa lỗi chạy (kiểm `#/ielts/topics`, `/morning-routine`, `/morning-routine/2`, `?step=result` ở bài cuối); (2) chạy `PW_CORE=<đường dẫn playwright-core> node tools/mockup-shots.mjs --module topics --only mobile|tablet|desktop --out docs/specs/design/screenshots/topics-v4` (worktree chưa có node_modules; Chrome có ở /usr/bin/google-chrome; tìm playwright-core trong `~/.npm/_npx` hoặc `npm i` ở /tmp); (3) cập nhật `docs/specs/design/screens/topics.md` (khối `screens:begin` sinh bởi `tools/mockup-screens-doc.mjs`); (4) ghi link GitHub ảnh vào `### Kết quả`, tick 3 bước, viết `### MR`, đặt row index `✅ xong`.
-- Quyết định designer: mọi bài mở sẵn, chip "Nên học tiếp"; card danh sách = 3 đoạn tiến độ + "Bài 2/3 · xong 1/3 bài"; hero "Tiếp tục" mở thẳng bài đang dở.
-- [ ] Mockup: trang chủ đề có danh sách Bài 1/2/3 (tiến độ từng bài, khoá/mở tuỳ BA), trong bài giữ 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả; bài cuối có "Nói về bạn"
-- [ ] Danh sách chủ đề: tiến độ theo bài, "Tiếp tục hôm nay" mở đúng bài
-- [ ] Chụp 390/768/1440 sáng + tối vào `docs/specs/design/screenshots/topics-v4/`; ghi link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` các ảnh chính (điện thoại trước) vào `### Kết quả`
+- [x] Danh sách chủ đề: tiến độ theo bài, "Tiếp tục hôm nay" mở đúng bài
+- [x] Chụp 390/768/1440 sáng + tối vào `docs/specs/design/screenshots/topics-v4/`; ghi link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` các ảnh chính (điện thoại trước) vào `### Kết quả`
 
+
+### Kết quả
+- Đã chạy `tools/mockup-shots.mjs --module topics` ở 390/768/1440 × sáng/tối: `mockup-shots: OK`, không tràn ngang, không lỗi trang/console. 23 màn × 6 = 138 ảnh trong `docs/specs/design/screenshots/topics-v4/`. Đã đọc thử ảnh 03 và 15: đúng.
+- `docs/specs/design/screens/topics.md`: thêm dòng v4, bảng route sinh lại bằng `tools/mockup-screens-doc.mjs --write` (check: missing 0, extra 0).
+- Ảnh chính (điện thoại, sáng):
+  - Danh sách chủ đề: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v4/topics-01-danh-sach-chu-de-tien-do-theo-bai-mobile-light.png
+  - Chủ đề: danh sách Bài 1/2/3: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v4/topics-03-chu-de-danh-sach-bai-1-xong-1-dang-hoc-mobile-light.png
+  - Bài 2 hội thoại: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v4/topics-06-bai-2-hoi-thoai-doc-va-nghe-ca-bai-mobile-light.png
+  - Bài 3 "Nói về bạn": https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v4/topics-08-bai-3-tinh-huong-an-nghia-co-noi-ve-ban-mobile-light.png
+  - Kết quả bài cuối + "Nói về bạn": https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v4/topics-15-ket-qua-bai-cuoi-noi-ve-ban-da-ghi-am-co-mobile-light.png
+- Quyết định tự chọn (designer): mọi bài mở sẵn, chip "Nên học tiếp" (không khoá); card danh sách có 3 đoạn tiến độ + "Bài 2/3 · xong 1/3 bài"; "Tiếp tục" mở thẳng bài đang dở.
+- Ghi chú: ảnh 17–23 là các màn API key do cùng module `topics` kéo theo trong registry, không thuộc đợt này.
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: không có tiến trình nền; không tạo thư mục tạm.
+
+### MR
+Title: feat(design): topics v4 mockup with 2-3 lessons per topic
+
+Summary
+- Mockup chủ đề "Hằng ngày" theo phương án C: trang chủ đề liệt kê Bài 1/2/3 với tiến độ từng bài; trong bài giữ 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả; bài cuối có "Nói về bạn".
+- Danh sách chủ đề hiện tiến độ theo bài ("Bài 2/3 · xong 1/3 bài"); "Tiếp tục" mở đúng bài đang dở (`#/ielts/topics/<slug>/<n>`).
+- Dữ liệu demo dựng từ 3 chủ đề mẫu `lessons[]`; thêm 138 ảnh `screenshots/topics-v4/`; cập nhật `screens/topics.md`.
+
+Impact
+- Chỉ thư mục mockup `docs/specs/design/` và wip. Không sửa code app, không deploy.
+
+Note
+- Test: `node tools/mockup-shots.mjs --module topics` ở 390/768/1440 sáng/tối: OK, không tràn ngang, không lỗi console; `node tools/mockup-screens-doc.mjs`: missing 0, extra 0.
+- Chờ owner duyệt mockup rồi mới sửa code.
+
+- [x] Mockup: trang chủ đề có danh sách Bài 1/2/3 (tiến độ từng bài, khoá/mở tuỳ BA), trong bài giữ 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả; bài cuối có "Nói về bạn"
 ## Kết quả
