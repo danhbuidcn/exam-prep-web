@@ -59,6 +59,12 @@ Còn lại: checker v3 (code) và viết 54 chủ đề chưa làm (ngoài phạ
 ## Mục: Mockup
 Vai: designer
 Phụ thuộc: Nội dung mẫu
+
+### Handoff
+Cập nhật 2026-12-23: code mockup đã viết, CHƯA chạy và CHƯA chụp ảnh.
+- Đã làm (chưa kiểm bằng trình duyệt): `docs/specs/design/demo/data/daily-topics-v2.js` dựng lại từ 3 mẫu `lessons[]`; `demo/js/screens/topics.js` (lessonsOf/LV, danh sách theo bài, `topicPage` danh sách Bài 1/2/3, route `#/ielts/topics/<slug>/<n>`, "Nói về bạn" trong bước Kết quả, 23 màn trong `screens`); `demo/css/topics.css` (cuối file: `.tp-segs`, `.tp-les*`, `.tp-about`). `node` kiểm cú pháp topics.js: ok.
+- Bước tiếp: (1) mở demo, sửa lỗi chạy (kiểm `#/ielts/topics`, `/morning-routine`, `/morning-routine/2`, `?step=result` ở bài cuối); (2) chạy `PW_CORE=<đường dẫn playwright-core> node tools/mockup-shots.mjs --module topics --only mobile|tablet|desktop --out docs/specs/design/screenshots/topics-v4` (worktree chưa có node_modules; Chrome có ở /usr/bin/google-chrome; tìm playwright-core trong `~/.npm/_npx` hoặc `npm i` ở /tmp); (3) cập nhật `docs/specs/design/screens/topics.md` (khối `screens:begin` sinh bởi `tools/mockup-screens-doc.mjs`); (4) ghi link GitHub ảnh vào `### Kết quả`, tick 3 bước, viết `### MR`, đặt row index `✅ xong`.
+- Quyết định designer: mọi bài mở sẵn, chip "Nên học tiếp"; card danh sách = 3 đoạn tiến độ + "Bài 2/3 · xong 1/3 bài"; hero "Tiếp tục" mở thẳng bài đang dở.
 - [ ] Mockup: trang chủ đề có danh sách Bài 1/2/3 (tiến độ từng bài, khoá/mở tuỳ BA), trong bài giữ 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả; bài cuối có "Nói về bạn"
 - [ ] Danh sách chủ đề: tiến độ theo bài, "Tiếp tục hôm nay" mở đúng bài
 - [ ] Chụp 390/768/1440 sáng + tối vào `docs/specs/design/screenshots/topics-v4/`; ghi link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` các ảnh chính (điện thoại trước) vào `### Kết quả`

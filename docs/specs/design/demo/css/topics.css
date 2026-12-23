@@ -115,3 +115,22 @@
 .tp-pop .tp-form { padding: 0; }
 .tp-pop .tp-fa { position: sticky; bottom: -20px; background: var(--card); padding: 8px 0 20px; margin-bottom: -20px; }
 .tp-max { color: var(--muted-fg); display: block; margin-top: 8px; }
+/* v3: topic = lessons. List card: one segment per lesson; topic page: lesson cards. */
+.tp-segs { display: flex; gap: 4px; }
+.tp-sg { flex: 1; height: 8px; border-radius: 999px; background: var(--muted); overflow: hidden; }
+.tp-sg i { display: block; height: 100%; background: var(--primary); }
+.tp-sg.ok i { background: var(--success); }
+.tp-lesl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tp-les { display: flex; gap: 12px; padding: 16px; align-items: flex-start; }
+.tp-les.next { border-color: var(--primary); }
+.tp-ln0 { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--muted); font-weight: 700; }
+.tp-les.next .tp-ln0 { background: var(--primary); color: var(--primary-fg); }
+.tp-lc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-lh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.tp-lt0 { font-size: 18px; line-height: 28px; overflow-wrap: anywhere; }
+.tp-ls0, .tp-lm { margin: 0; color: var(--muted-fg); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.tp-la { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tp-la .btn { min-height: 44px; }
+.tp-about { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tp-about .tp-qt { margin: 0; }
+.tp-about .tp-vi { margin: 0; }

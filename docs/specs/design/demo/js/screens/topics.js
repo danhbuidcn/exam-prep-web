@@ -14,10 +14,22 @@
   var store = function () { return A.store('topics'); };
   var keys = function () { return store().get('keys', [{ id: 'k1', provider: 'gemini', model: 'gemini-3.6-flash', last4: 'a9F2', active: true }]); };
   var setKeys = function (k) { store().set('keys', k); };
-  // Practised sentences per topic (sample: first 4 topics have progress). Stored in A.store('topics').
-  var SEED = [14, 8, 0, 4];
-  var prog = function (slug, i) { var m = store().get('prog', {}); return m[slug] != null ? m[slug] : (i < SEED.length ? SEED[i] : 0); };
-  var setProg = function (slug, n) { var m = store().get('prog', {}); m[slug] = n; store().set('prog', m); };
+  // v3: a topic = lessons[] (2-3 lessons). Each lesson is a v2 lesson (passage/dialogue + questions + vocab); the last one may carry "speak" (Nói về bạn).
+  // Progress is kept per lesson, key "<slug>-<n>". Sample progress: lesson 1 of morning-routine done, lesson 2 half way, ordering-coffee lesson 1 just started.
+  var SEED = { 'morning-routine-1': 19, 'morning-routine-2': 8, 'ordering-coffee-1': 4 };
+  var prog = function (L) { var m = store().get('prog', {}); return m[L.key] != null ? m[L.key] : (SEED[L.key] || 0); };
+  var setProg = function (key, n) { var m = store().get('prog', {}); m[key] = n; store().set('prog', m); };
+  var VC = {};
+  // Lesson view: the lesson fields + topic info + its key. Old 6-sentence topics (no lessons[]) are one lesson of their own.
+  function lessonsOf(T) { return (T.lessons || [T]).map(function (l, i) { return LV(T, i + 1, l); }); }
+  function LV(T, n, l) {
+    var k = T.slug + '-' + n; if (VC[k]) return VC[k];
+    l = l || (T.lessons || [T])[n - 1];
+    var v = {}; Object.keys(l).forEach(function (x) { v[x] = l[x]; });
+    v.T = T; v.n = n; v.N = (T.lessons || [T]).length; v.key = k; v.slug = T.slug; v.cefr = T.cefr;
+    return (VC[k] = v);
+  }
+  var QSEED = { 'morning-routine-1': 6 }; // sample: all 6 questions of lesson 1 answered, the 3rd wrong
   // v2: a topic = a passage/dialogue (sentences) + multiple-choice questions + vocab. Progress counts sentences practised + questions answered.
   var STEPS = [['read', 'Đọc'], ['practice', 'Luyện'], ['quiz', 'Trắc nghiệm'], ['result', 'Kết quả']];
   var SKILL = { detail: 'Chi tiết', inference: 'Suy luận', vocab: 'Từ vựng' };
@@ -26,15 +38,23 @@
   var nQ = function (t) { return (t.questions || []).length; };
   var total = function (t) { return t.sentences.length + nQ(t); };
   var nWords = function (t) { return t.sentences.map(function (x) { return x.text; }).join(' ').split(/\s+/).length; };
-  var QSEED = { 'morning-routine': 3 }; // sample: 3 questions already answered, the 3rd wrong
   var ans = function (t) {
-    var m = store().get('qa', {}); if (m[t.slug]) return m[t.slug];
-    return QSEED[t.slug] ? t.questions.slice(0, QSEED[t.slug]).map(function (q, i) { return i === 2 ? (q.answer + 1) % q.options.length : q.answer; }) : [];
+    var m = store().get('qa', {}); if (m[t.key]) return m[t.key];
+    return QSEED[t.key] ? t.questions.slice(0, QSEED[t.key]).map(function (q, i) { return i === 2 ? (q.answer + 1) % q.options.length : q.answer; }) : [];
   };
-  var setAns = function (slug, a) { var m = store().get('qa', {}); m[slug] = a; store().set('qa', m); };
+  var setAns = function (key, a) { var m = store().get('qa', {}); m[key] = a; store().set('qa', m); };
   var qDone = function (t) { return ans(t).filter(function (x) { return x != null; }).length; };
   var qRight = function (t) { var a = ans(t); return (t.questions || []).filter(function (q, i) { return a[i] === q.answer; }).length; };
-  var done = function (t) { return Math.min(prog(t.slug, D.indexOf(t)), t.sentences.length) + qDone(t); };
+  var done = function (t) { return Math.min(prog(t), t.sentences.length) + qDone(t); };
+  // Topic totals over its lessons
+  var tDone = function (T) { return lessonsOf(T).reduce(function (a, l) { return a + done(l); }, 0); };
+  var tTotal = function (T) { return lessonsOf(T).reduce(function (a, l) { return a + total(l); }, 0); };
+  var lDone = function (l) { return done(l) >= total(l); };
+  var nDoneL = function (T) { return lessonsOf(T).filter(lDone).length; };
+  var minutes = function (T) { return lessonsOf(T).reduce(function (a, l) { return a + (l.est_minutes || 0); }, 0); };
+  // Lesson to open from "Tiếp tục": the one half done, else the first not done, else the first.
+  var resume = function (T) { var ls = lessonsOf(T); return ls.filter(function (l) { return done(l) > 0 && !lDone(l); })[0] || ls.filter(function (l) { return !lDone(l); })[0] || ls[0]; };
+  var lhref = function (l) { return '#/ielts/topics/' + l.slug + (l.N > 1 ? '/' + l.n : ''); };
   var MODES = [['listen', 'Nghe'], ['repeat', 'Nhắc lại'], ['speak', 'Nói']];
   var MODE_HINT = { listen: 'Nghe câu mẫu, nhìn chữ để làm quen.', repeat: 'Nghe xong, đọc theo to. Không chấm, không cần key.', speak: 'Chữ được ẩn. Nhớ câu và nói, rồi AI chấm giọng.' };
 
@@ -64,11 +84,12 @@
     if (failed) return '<div class="page tp-page">' + head + A.ui.error({ act: 'app:retry' }) + '</div>';
     if (!need()) return '<div class="page tp-page">' + head + A.ui.loading() + '</div>';
     var groups = {}; D.forEach(function (t) { groups[t.topic] = GROUP_VI[t.topic] || t.topic; });
-    var items = D.map(function (t, i) { var d = done(t), n = total(t); return { t: t, n: i, topic: t.topic, cefr: t.cefr, done: d, tot: n, st: d >= n ? 'done' : d > 0 ? 'doing' : 'new' }; });
+    var items = D.map(function (t, i) { var d = tDone(t), n = tTotal(t); return { t: t, n: i, topic: t.topic, cefr: t.cefr, done: d, tot: n, st: d >= n ? 'done' : d > 0 ? 'doing' : 'new' }; });
     var pick = items.filter(function (it) { return it.st === 'doing'; })[0] || items.filter(function (it) { return it.st === 'new'; })[0];
+    var rl = pick && resume(pick.t), multi = pick && rl.N > 1;
     var hero = pick ? '<section class="card tp-hero" aria-label="Gợi ý hôm nay"><div class="tp-hm"><span class="ls-kick">' + (pick.st === 'doing' ? 'Tiếp tục hôm nay' : 'Gợi ý hôm nay') + ' · ' + esc(groups[pick.topic]) + '</span>' +
-      '<b class="tp-ht">' + esc(pick.t.title_vi) + '</b><span class="tp-hs">' + esc(pick.t.title) + ' · ' + pick.done + '/' + total(pick.t) + ' bước</span>' + A.ui.bar(pick.done / total(pick.t) * 100) + '</div>' +
-      A.ui.btn(pick.st === 'doing' ? 'Tiếp tục' : 'Bắt đầu', { kind: 'pri', icon: 'headphones', href: '#/ielts/topics/' + pick.t.slug }) + '</section>' : '';
+      '<b class="tp-ht">' + esc(pick.t.title_vi) + '</b><span class="tp-hs">' + (multi ? 'Bài ' + rl.n + '/' + rl.N + ': ' + esc(rl.title_vi) + ' · ' + done(rl) + '/' + total(rl) + ' bước' : esc(pick.t.title) + ' · ' + pick.done + '/' + pick.tot + ' bước') + '</span>' + A.ui.bar((multi ? done(rl) / total(rl) : pick.done / pick.tot) * 100) + '</div>' +
+      A.ui.btn(pick.st === 'doing' ? 'Tiếp tục' + (multi ? ' Bài ' + rl.n : '') : 'Bắt đầu', { kind: 'pri', icon: 'headphones', href: lhref(rl) }) + '</section>' : '';
     var nDone = items.filter(function (it) { return it.st === 'done'; }).length;
     var cfg = { id: 'topics', kind: 'page', size: 12, items: items, layout: 'grid', cls: 'ls-g3', placeholder: 'Tìm chủ đề',
       text: function (it) { return it.t.title + ' ' + it.t.title_vi; },
@@ -76,11 +97,12 @@
         { key: 'group', label: 'Nhóm', options: [['all', 'Mọi nhóm']].concat(Object.keys(groups).sort().map(function (k) { return [k, groups[k]]; })), test: function (it, v) { return it.topic === v; } },
         { key: 'cefr', label: 'Cấp', options: [['all', 'Mọi cấp'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']], test: function (it, v) { return it.cefr === v; } }],
       row: function (it) {
-        var h = '#/ielts/topics/' + it.t.slug;
+        var ls = lessonsOf(it.t), N = ls.length, nd = nDoneL(it.t), rs = resume(it.t), h = N > 1 ? '#/ielts/topics/' + it.t.slug : lhref(rs);
+        var segs = N > 1 ? '<div class="tp-segs" role="img" aria-label="' + nd + '/' + N + ' bài xong">' + ls.map(function (l) { return '<span class="tp-sg' + (lDone(l) ? ' ok' : done(l) ? ' on' : '') + '"><i style="width:' + Math.round(done(l) / total(l) * 100) + '%"></i></span>'; }).join('') + '</div>' : A.ui.bar(it.done / it.tot * 100);
+        var st = it.st === 'done' ? '<span class="chip ok">Xong' + (N > 1 ? ' ' + N + '/' + N + ' bài' : '') + '</span>' : N > 1 ? (it.st === 'doing' ? '<span><b>Bài ' + rs.n + '/' + N + '</b> · xong ' + nd + '/' + N + ' bài</span>' : '<span>' + N + ' bài · ~' + minutes(it.t) + ' phút</span>') : '<span>' + it.done + '/' + it.tot + (it.t.kind ? ' bước' : ' câu') + '</span>';
         return '<article class="card ls-card"><div class="ls-ck"><span class="ls-kick">' + esc(groups[it.topic]) + '</span><span class="chip mut">' + it.cefr + '</span></div>' +
-          '<b class="ls-ct"><a href="' + h + '">' + esc(it.t.title_vi) + '</a></b><p class="ls-cs">' + esc(it.t.title) + (it.t.kind ? ' · ' + KIND[it.t.kind] + ' · ~' + it.t.est_minutes + ' phút' : '') + '</p>' +
-          A.ui.bar(it.done / it.tot * 100) +
-          '<div class="ls-cf"><span class="ls-meta">' + (it.st === 'done' ? '<span class="chip ok">Xong</span>' : '<span>' + it.done + "/" + it.tot + (it.t.kind ? ' bước' : ' câu') + '</span>') + '</span><a class="btn out sm" href="' + h + '"><span>' + (it.st === 'doing' ? 'Tiếp tục' : it.st === 'done' ? 'Ôn lại' : 'Luyện') + '</span></a></div></article>';
+          '<b class="ls-ct"><a href="' + h + '">' + esc(it.t.title_vi) + '</a></b><p class="ls-cs">' + esc(it.t.title) + (N > 1 ? ' · ' + N + ' bài · ~' + minutes(it.t) + ' phút' : it.t.kind ? ' · ' + KIND[it.t.kind] + ' · ~' + it.t.est_minutes + ' phút' : '') + '</p>' + segs +
+          '<div class="ls-cf"><span class="ls-meta">' + st + '</span><a class="btn out sm" href="' + h + '"><span>' + (it.st === 'done' ? 'Xem lại' : it.st === 'doing' ? 'Tiếp tục' : 'Bắt đầu') + '</span></a></div></article>';
       },
       empty: { title: 'Không có chủ đề nào', icon: 'headphones' } };
     return '<div class="page tp-page">' + head + hero + '<p class="hint tp-sum">Đã xong ' + nDone + '/' + items.length + ' chủ đề</p>' + EP.list.view(A, q, cfg) + '</div>';
@@ -88,7 +110,7 @@
 
   // ── Topic screen: 4 steps (Đọc → Luyện → Trắc nghiệm → Kết quả) ──
   function meta(t) {
-    var h = '<span class="chip mut">' + t.cefr + '</span>';
+    var h = (t.N > 1 ? '<span class="chip">Bài ' + t.n + '/' + t.N + '</span>' : '') + '<span class="chip mut">' + t.cefr + '</span>';
     if (t.kind) h += '<span class="chip mut">' + KIND[t.kind] + '</span><span>~' + t.est_minutes + ' phút</span><span>' + nWords(t) + ' từ</span><span>' + t.sentences.length + ' câu</span><span>' + nQ(t) + ' câu hỏi</span>';
     else h += '<span>' + t.sentences.length + ' câu</span>';
     return '<p class="tp-meta">' + h + '</p>';
@@ -110,6 +132,7 @@
       '<div class="tp-bt">' + A.ui.seg([['1', 'Hiện nghĩa'], ['0', 'Ẩn nghĩa']], p.vi ? '1' : '0', 'tp:vi') + '</div></div>';
     var voc = (t.vocab || []).length ? '<section class="card tp-vocab"><h2 class="tp-h">Từ vựng chính (' + t.vocab.length + ')</h2><ul class="tp-voc">' + t.vocab.map(function (v) { return '<li><b>' + esc(v.word) + '</b><span>' + esc(v.vi) + '</span></li>'; }).join('') + '</ul></section>' : '';
     return bar + '<div class="card tp-pass"><ol class="tp-lines">' + lines + '</ol></div>' + voc +
+      (t.speak ? '<p class="hint">Cuối bài này có phần <b>Nói về bạn</b>: tự nói 3–5 câu về chính bạn.</p>' : '') +
       '<div class="tp-nav">' + A.ui.btn('Luyện từng câu', { kind: 'pri', icon: 'headphones', act: 'tp:step', data: { v: 'practice' } }) + '</div>';
   }
   function practiceBody(t, p) {
@@ -117,7 +140,7 @@
     var mode = p.mode, canRec = mode !== 'listen', canGrade = mode === 'speak';
     var score = !canGrade ? '' : hasKey ? (res ? '<div class="note ' + (res >= 70 ? 'ok' : 'warn') + '" role="status">' + A.ic(res >= 70 ? 'check' : 'alert', 16) + '<span>Giọng đọc khớp ' + res + '%. ' + (res >= 70 ? 'Tốt, sang câu sau.' : 'Nghe lại rồi đọc thêm lần nữa.') + '</span></div>'
       : A.ui.btn('Chấm giọng đọc', { kind: 'pri', icon: 'check', act: 'tp:grade', disabled: !p.rec[p.at] }) + (p.rec[p.at] ? '' : '<p class="hint">Ghi âm trước, rồi bấm Chấm.</p>')) : noKey('topic');
-    var hidden = mode === 'speak' && !p.rec[p.at], dn = Math.min(prog(t.slug, D.indexOf(t)), n);
+    var hidden = mode === 'speak' && !p.rec[p.at], dn = Math.min(prog(t), n);
     var last = p.at === n - 1;
     return '<div class="tp-top">' + A.ui.seg(MODES, mode, 'tp:mode') + A.ui.btn('Nghe cả bài', { kind: 'out', sm: true, icon: 'volume', act: 'tp:all' }) + '</div><p class="hint tp-mh">' + MODE_HINT[mode] + '</p>' +
       dots(n, function (i) { return i < dn ? 'ok' : ''; }, 'tp:at', p.at) +
@@ -143,7 +166,7 @@
       (!checked ? A.ui.btn('Kiểm tra', { kind: 'pri', icon: 'check', act: 'tp:check', disabled: sel == null }) : p.qi < nq - 1 ? A.ui.btn('Câu sau', { kind: 'pri', act: 'tp:qgo', data: { d: 1 } }) : A.ui.btn('Xem kết quả', { kind: 'pri', act: 'tp:step', data: { v: 'result' } })) + '</div>';
   }
   function resultBody(t, p) {
-    var qs = t.questions, a = ans(t), nq = qs.length, dn = qDone(t), right = qRight(t), pct = Math.round(right / nq * 100), sd = Math.min(prog(t.slug, D.indexOf(t)), t.sentences.length);
+    var qs = t.questions, a = ans(t), nq = qs.length, dn = qDone(t), right = qRight(t), pct = Math.round(right / nq * 100), sd = Math.min(prog(t), t.sentences.length);
     var verdict = dn < nq ? 'Còn ' + (nq - dn) + ' câu hỏi chưa làm.' : pct >= 80 ? 'Hiểu bài tốt. Sang chủ đề tiếp theo.' : pct >= 50 ? 'Khá. Đọc lại các câu sai rồi làm lại.' : 'Cần nghe và đọc lại bài trước khi làm lại.';
     var sk = Object.keys(SKILL).map(function (k) {
       var idx = qs.map(function (q, i) { return q.skill === k ? i : -1; }).filter(function (i) { return i >= 0; }); if (!idx.length) return '';
@@ -152,31 +175,58 @@
     var rows = qs.map(function (q, i) {
       var st = a[i] == null ? 'mut' : a[i] === q.answer ? 'ok' : 'no';
       return '<li class="tp-rr ' + st + '"><span class="tp-ri">' + (st === 'ok' ? A.ic('check', 16) : st === 'no' ? A.ic('x', 16) : (i + 1)) + '</span><span class="tp-rq">' + esc(q.q) + '</span>' + A.ui.btn('Xem', { kind: 'ghost', sm: true, act: 'tp:review', data: { i: i } }) + '</li>'; }).join('');
-    var nxt = D[D.indexOf(t) + 1];
+    var T = t.T, nxtL = t.n < t.N ? LV(T, t.n + 1) : null, nxt = !nxtL && D[D.indexOf(T) + 1];
+    var spk = !t.speak ? '' : '<section class="card tp-about"><span class="ls-kick">Nói về bạn</span><h2 class="tp-qt">' + esc(t.speak.q) + '</h2><p class="tp-vi">' + esc(t.speak.q_vi) + '</p>' +
+      '<p class="hint">Tự nói 3–5 câu bằng lời của bạn. Không có đáp án đúng hay sai.</p><div class="tp-ctl">' +
+      A.ui.btn(p.srec === 'on' ? 'Dừng ghi âm' : p.srec ? 'Ghi âm lại' : 'Ghi âm', { kind: p.srec === 'on' ? 'dng' : 'out', icon: 'mic', act: 'tp:srec' }) +
+      A.ui.btn(p.sample ? 'Ẩn câu mẫu' : 'Xem câu mẫu', { kind: 'ghost', icon: 'eye', act: 'tp:sample' }) + '</div>' +
+      (p.sample ? '<blockquote class="tp-ev"><small>Câu mẫu, không cần nói giống</small>“' + esc(t.speak.sample) + '”<span class="tp-vi">' + esc(t.speak.sample_vi) + '</span></blockquote>' : '') +
+      (keys().length ? (p.srec === 'done' ? '<div class="note ok" role="status">' + A.ic('check', 16) + '<span>Đã ghi âm. Bấm "Nhờ AI nhận xét" để xem góp ý về từ và ngữ pháp.</span></div>' + A.ui.btn('Nhờ AI nhận xét', { kind: 'pri', icon: 'check', act: 'tp:sgrade' }) : '') : noKey('topic')) + '</section>';
     return '<div class="card tp-res"><div class="tp-rs">' + A.ui.ring(pct, 96) + '<div><b class="tp-rn">' + right + '/' + nq + ' câu đúng</b><p class="tp-rv">' + verdict + '</p></div></div>' +
       '<ul class="tp-sk">' + sk + '</ul></div>' +
-      '<div class="card tp-sum2"><div><b>' + sd + '/' + t.sentences.length + '</b><small>câu đã luyện nói</small></div><div><b>' + dn + '/' + nq + '</b><small>câu hỏi đã làm</small></div><div><b>' + done(t) + '/' + total(t) + '</b><small>bước của chủ đề</small></div></div>' +
-      '<section class="card"><h2 class="tp-h">Từng câu hỏi</h2><ul class="tp-rl">' + rows + '</ul></section>' +
+      '<div class="card tp-sum2"><div><b>' + sd + '/' + t.sentences.length + '</b><small>câu đã luyện nói</small></div><div><b>' + dn + '/' + nq + '</b><small>câu hỏi đã làm</small></div><div><b>' + done(t) + '/' + total(t) + '</b><small>bước của bài' + (t.N > 1 ? ' ' + t.n : '') + '</small></div></div>' +
+      spk + '<section class="card"><h2 class="tp-h">Từng câu hỏi</h2><ul class="tp-rl">' + rows + '</ul></section>' +
       (right < nq && dn === nq && t.vocab ? '<section class="card tp-vocab"><h2 class="tp-h">Ôn lại từ vựng</h2><ul class="tp-voc">' + t.vocab.slice(0, 4).map(function (v) { return '<li><b>' + esc(v.word) + '</b><span>' + esc(v.vi) + '</span></li>'; }).join('') + '</ul></section>' : '') +
-      '<div class="tp-nav">' + A.ui.btn('Làm lại trắc nghiệm', { kind: 'out', icon: 'refresh', act: 'tp:redo' }) + (nxt ? A.ui.btn('Chủ đề tiếp theo', { kind: 'pri', href: '#/ielts/topics/' + nxt.slug }) : A.ui.btn('Về danh sách', { kind: 'pri', href: '#/ielts/topics' })) + '</div>';
+      '<div class="tp-nav">' + A.ui.btn('Làm lại trắc nghiệm', { kind: 'out', icon: 'refresh', act: 'tp:redo' }) +
+      (nxtL ? A.ui.btn('Sang Bài ' + nxtL.n + '/' + nxtL.N, { kind: 'pri', href: lhref(nxtL) }) : nxt ? A.ui.btn('Chủ đề tiếp theo', { kind: 'pri', href: '#/ielts/topics/' + nxt.slug }) : A.ui.btn('Về danh sách', { kind: 'pri', href: '#/ielts' + '/topics' })) + (t.N > 1 ? A.ui.btn('Về danh sách bài', { kind: 'ghost', href: '#/ielts/topics/' + t.slug }) : '') + '</div>';
   }
-  function player(slug, q) {
-    var t = D && D.filter(function (x) { return x.slug === slug; })[0];
+  // ── Topic page: list of lessons (Bài 1/2/3) with progress per lesson ──
+  function topicPage(slug) {
+    var T = D && D.filter(function (x) { return x.slug === slug; })[0];
     var back = { label: 'Chủ đề', href: '#/ielts/topics' };
+    if (!T) return A.ui.empty({ title: 'Không tìm thấy chủ đề', icon: 'headphones', action: A.ui.btn('Về danh sách', { href: '#/ielts/topics' }) });
+    var ls = lessonsOf(T), N = ls.length, nd = nDoneL(T), rs = resume(T), d = tDone(T), n = tTotal(T);
+    var words = ls.reduce(function (a, l) { return a + nWords(l); }, 0), qs = ls.reduce(function (a, l) { return a + nQ(l); }, 0), voc = ls.reduce(function (a, l) { return a + (l.vocab || []).length; }, 0);
+    var head = A.ui.pageTitle(T.title_vi) + '<p class="tp-meta"><span class="chip mut">' + T.cefr + '</span><span>' + esc(T.title) + '</span><span>' + N + ' bài · ~' + minutes(T) + ' phút</span><span>' + words + ' từ</span><span>' + qs + ' câu hỏi</span><span>' + voc + ' từ vựng</span></p>';
+    var sum = '<section class="card tp-hero" aria-label="Tiến độ chủ đề"><div class="tp-hm"><span class="ls-kick">Tiến độ chủ đề</span><b class="tp-ht">Xong ' + nd + '/' + N + ' bài</b>' +
+      '<span class="tp-hs">' + d + '/' + n + ' bước</span>' + A.ui.bar(d / n * 100) + '</div>' +
+      (nd < N ? A.ui.btn((d > 0 ? 'Tiếp tục Bài ' : 'Bắt đầu Bài ') + rs.n, { kind: 'pri', icon: 'headphones', href: lhref(rs) }) : '') + '</section>';
+    var rows = ls.map(function (l) {
+      var dl = done(l), tl = total(l), st = lDone(l) ? 'done' : dl > 0 ? 'doing' : 'new', next = l === rs && nd < N;
+      var chip = st === 'done' ? '<span class="chip ok">Xong</span>' : st === 'doing' ? '<span class="chip">Đang học · ' + dl + '/' + tl + ' bước</span>' : '<span class="chip mut">Chưa học</span>';
+      return '<li class="card tp-les' + (next ? ' next' : '') + '"><span class="tp-ln0" aria-hidden="true">' + l.n + '</span><div class="tp-lc"><div class="tp-lh"><b class="tp-lt0">Bài ' + l.n + ': ' + esc(l.title_vi) + '</b>' + chip + '</div>' +
+        '<p class="tp-ls0">' + esc(l.title) + ' · ' + KIND[l.kind] + '</p>' +
+        '<p class="tp-lm">~' + l.est_minutes + ' phút · ' + nWords(l) + ' từ · ' + l.sentences.length + ' câu · ' + nQ(l) + ' câu hỏi' + (l.speak ? ' · có <b>Nói về bạn</b>' : '') + '</p>' + A.ui.bar(dl / tl * 100) +
+        '<div class="tp-la">' + (next ? '<span class="chip">Nên học tiếp</span>' : '') + A.ui.btn(st === 'done' ? 'Học lại' : st === 'doing' ? 'Tiếp tục' : 'Học bài ' + l.n, { kind: st === 'done' || !next && st === 'new' ? 'out' : 'pri', href: lhref(l) }) + '</div></div></li>'; }).join('');
+    return '<div class="page tp-page">' + head + sum + '<p class="hint">Các bài đều mở sẵn. Nên học từ Bài 1 để theo mạch; bạn vẫn chọn bài nào cũng được. Mỗi bài có 4 bước: Đọc · Luyện · Trắc nghiệm · Kết quả.</p><ol class="tp-lesl">' + rows + '</ol></div>';
+  }
+  function player(slug, n, q) {
+    var T = D && D.filter(function (x) { return x.slug === slug; })[0], t = T && (T.lessons || [T])[n - 1] && LV(T, n);
+    var back = t && t.N > 1 ? { label: 'Bài học', href: '#/ielts/topics/' + slug } : { label: 'Chủ đề', href: '#/ielts/topics' };
     if (!need()) return A.ui.examFrame({ back: back, title: 'Chủ đề', body: A.ui.loading() });
     if (!t) return A.ui.examFrame({ back: back, title: 'Chủ đề', body: A.ui.empty({ title: 'Không tìm thấy chủ đề', icon: 'headphones', action: A.ui.btn('Về danh sách', { href: '#/ielts/topics' }) }) });
     var steps = STEPS.filter(function (s) { return nQ(t) || (s[0] === 'read' || s[0] === 'practice'); });
-    var pk = slug + JSON.stringify(q || {});
+    var pk = slug + '/' + n + JSON.stringify(q || {});
     if (!UI.pl || UI.pl.pk !== pk) { // (re)open: the query only seeds the state, so the demo/screenshots can land on any step
-      var p0 = UI.pl = { pk: pk, slug: slug, step: steps.some(function (s) { return s[0] === q.step; }) ? q.step : 'read', at: +q.at || 0, qi: +q.qi || 0, sel: q.sel != null ? +q.sel : null, vi: q.vi !== '0', play: q.play === '1', rec: {}, res: {}, mode: q.mode === 'speak' || q.mode === 'repeat' ? q.mode : 'listen' };
-      if (q.full === '1' && nQ(t)) setAns(slug, t.questions.map(function (x, i) { return i === 2 || i === 5 ? (x.answer + 1) % x.options.length : x.answer; }));
+      var p0 = UI.pl = { pk: pk, t: t, step: steps.some(function (s) { return s[0] === q.step; }) ? q.step : 'read', at: +q.at || 0, qi: +q.qi || 0, sel: q.sel != null ? +q.sel : null, vi: q.vi !== '0', play: q.play === '1', sample: q.sample === '1', srec: q.srec || null, rec: {}, res: {}, mode: q.mode === 'speak' || q.mode === 'repeat' ? q.mode : 'listen' };
+      if (q.full === '1' && nQ(t)) setAns(t.key, t.questions.map(function (x, i) { return i === 2 || i === 5 ? (x.answer + 1) % x.options.length : x.answer; }));
       if (q.pick != null) { var aa = ans(t).slice(); aa[p0.qi] = +q.pick; setAns(slug, aa); }
     }
     var p = UI.pl, n = t.sentences.length, nq = nQ(t);
     var label = p.step === 'practice' ? 'Câu ' + (p.at + 1) + '/' + n : p.step === 'quiz' ? 'Hỏi ' + (p.qi + 1) + '/' + nq : done(t) + '/' + total(t) + ' bước';
     var body = p.step === 'practice' ? practiceBody(t, p) : p.step === 'quiz' && nq ? quizBody(t, p) : p.step === 'result' && nq ? resultBody(t, p) : readBody(t, p);
     var nav = steps.length > 1 ? '<div class="tp-steps">' + A.ui.seg(steps, p.step, 'tp:step') + '</div>' : '';
-    return A.ui.examFrame({ back: back, title: t.title_vi, q: { bar: Math.round(done(t) / total(t) * 100), label: label }, body: '<div class="page tp-play">' + meta(t) + nav + body + '</div>' });
+    return A.ui.examFrame({ back: back, title: (t.N > 1 ? 'Bài ' + t.n + '/' + t.N + ' · ' : '') + t.title_vi, q: { bar: Math.round(done(t) / total(t) * 100), label: label }, body: '<div class="page tp-play">' + meta(t) + nav + body + '</div>' });
   }
 
   // ── Key management (Settings → API key) ──
@@ -283,31 +333,39 @@
       case 'listen': A.toast('Đang phát mẫu', 'Nghe mp3 không cần key'); return;
       case 'rec': p.rec[p.at] = p.rec[p.at] === 'on' ? 'done' : 'on'; break;
       case 'grade': p.res[p.at] = 62 + (p.at * 9) % 34; break;
-      case 'go': var T = D.filter(function (x) { return x.slug === p.slug; })[0], nn = T.sentences.length, from = p.at;
-        if (+d.d > 0) setProg(p.slug, Math.max(prog(p.slug, D.indexOf(T)), from + 1));
-        if (+d.d > 0 && from === nn - 1) { if (nQ(T)) { p.step = 'quiz'; break; } location.hash = '#/ielts/topics'; return; }
+      case 'go': var T = p.t, nn = T.sentences.length, from = p.at;
+        if (+d.d > 0) setProg(T.key, Math.max(prog(T), from + 1));
+        if (+d.d > 0 && from === nn - 1) { if (nQ(T)) { p.step = 'quiz'; break; } location.hash = '#/ielts/topics' + (T.N > 1 ? '/' + T.slug : ''); return; }
         p.at = Math.max(0, Math.min(nn - 1, from + (+d.d))); break;
       case 'pick': p.sel = +d.i; break;
-      case 'check': var T2 = D.filter(function (x) { return x.slug === p.slug; })[0], a2 = ans(T2).slice(); a2[p.qi] = p.sel; setAns(p.slug, a2); p.sel = null; break;
+      case 'check': var a2 = ans(p.t).slice(); a2[p.qi] = p.sel; setAns(p.t.key, a2); p.sel = null; break;
       case 'qgo': p.qi = Math.max(0, p.qi + (+d.d)); p.sel = null; break;
       case 'qat': p.qi = +d.i; p.sel = null; break;
       case 'ev': p.at = +d.i; p.step = 'read'; break;
       case 'review': p.qi = +d.i; p.sel = null; p.step = 'quiz'; break;
-      case 'redo': setAns(p.slug, []); p.qi = 0; p.sel = null; p.step = 'quiz'; break;
+      case 'redo': setAns(p.t.key, []); p.qi = 0; p.sel = null; p.step = 'quiz'; break;
+      case 'srec': p.srec = p.srec === 'on' ? 'done' : 'on'; break;
+      case 'sample': p.sample = !p.sample; break;
+      case 'sgrade': A.toast('AI đang nhận xét', 'Dùng key của bạn'); return;
     }
     A.render();
   }
 
   EP.register({
     id: 'topics', prefix: 'tp', sprint: 'Hằng ngày', title: 'Hằng ngày + API key',
-    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Đoạn văn · Đọc và nghe cả bài'], ['#/ielts/topics/ordering-coffee?play=1&at=4', 'Hội thoại · Đang phát cả bài'], ['#/ielts/topics/at-the-office?vi=0', 'Tình huống · Đọc, ẩn nghĩa'], ['#/ielts/topics/morning-routine?step=practice&at=3', 'Luyện câu · Nghe'], ['#/ielts/topics/morning-routine?step=practice&mode=repeat&at=3', 'Luyện câu · Nhắc lại'], ['#/ielts/topics/ordering-coffee?step=practice&mode=speak&at=1', 'Luyện câu · Nói (chữ ẩn)'], ['#/ielts/topics/morning-routine?step=quiz&qi=3&sel=2', 'Trắc nghiệm · Đang chọn'], ['#/ielts/topics/morning-routine?step=quiz&qi=2', 'Trắc nghiệm · Trả lời sai, có giải thích'], ['#/ielts/topics/at-the-office?step=quiz&qi=0&pick=1', 'Trắc nghiệm · Trả lời đúng'], ['#/ielts/topics/ordering-coffee?step=result&full=1', 'Kết quả chủ đề'], ['#/ielts/topics/at-the-office?step=result', 'Kết quả · Chưa làm trắc nghiệm'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/settings?tab=keys&form=pick', 'Cài đặt · Thêm key (chọn sẵn)'], ['#/settings?tab=keys&form=manual', 'Cài đặt · Thêm key (nhập tay)'], ['#/settings?tab=keys&form=old', 'Cài đặt · Đổi model (model cũ)'], ['#/settings?tab=keys&form=error', 'Cài đặt · Thêm key (lỗi)'], ['#/settings?tab=keys&form=full', 'Cài đặt · Đủ 5 key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
+    screens: [['#/ielts/topics', 'Danh sách chủ đề (tiến độ theo bài)'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Chủ đề · Danh sách bài (1 xong, 1 đang học)'], ['#/ielts/topics/ordering-coffee', 'Chủ đề · Danh sách bài (vừa bắt đầu)'], ['#/ielts/topics/at-the-office', 'Chủ đề · Danh sách bài (chưa học)'], ['#/ielts/topics/morning-routine/2', 'Bài 2 · Hội thoại, đọc và nghe cả bài'], ['#/ielts/topics/morning-routine/1?play=1&at=4', 'Bài 1 · Đoạn văn đang phát'], ['#/ielts/topics/at-the-office/3?vi=0', 'Bài 3 · Tình huống, ẩn nghĩa, có Nói về bạn'], ['#/ielts/topics/morning-routine/2?step=practice&at=3', 'Luyện câu · Nghe'], ['#/ielts/topics/ordering-coffee/1?step=practice&mode=speak&at=1', 'Luyện câu · Nói (chữ ẩn)'], ['#/ielts/topics/morning-routine/2?step=quiz&qi=3&sel=2', 'Trắc nghiệm · Đang chọn'], ['#/ielts/topics/morning-routine/1?step=quiz&qi=2', 'Trắc nghiệm · Trả lời sai, có giải thích'], ['#/ielts/topics/at-the-office/1?step=quiz&qi=0&pick=1', 'Trắc nghiệm · Trả lời đúng'], ['#/ielts/topics/morning-routine/1?step=result', 'Kết quả Bài 1 · Sang Bài 2'], ['#/ielts/topics/ordering-coffee/3?step=result&full=1&sample=1&srec=done', 'Kết quả Bài cuối · Nói về bạn (đã ghi âm, có câu mẫu)'], ['#/ielts/topics/at-the-office/3?step=result', 'Kết quả Bài cuối · Chưa làm trắc nghiệm'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/settings?tab=keys&form=pick', 'Cài đặt · Thêm key (chọn sẵn)'], ['#/settings?tab=keys&form=manual', 'Cài đặt · Thêm key (nhập tay)'], ['#/settings?tab=keys&form=old', 'Cài đặt · Đổi model (model cũ)'], ['#/settings?tab=keys&form=error', 'Cài đặt · Thêm key (lỗi)'], ['#/settings?tab=keys&form=full', 'Cài đặt · Đủ 5 key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
     route: function (p, q, api) {
       A = api;
       if (p[0] === 'settings' && q.tab === 'keys') { seedForm(q); return keysPage(); }
       if (p[0] !== 'ielts') return null;
       if (p[1] === 'nokey') return { active: 'topics', sub: true, title: 'Cần API key', html: '<div class="page tp-page">' + noKey(q.from) + '</div>' };
       if (p[1] !== 'topics') return null;
-      if (p[2]) return { full: true, html: player(p[2], q) };
+      if (p[2]) {
+        if (!need()) return { full: true, html: player(p[2], 1, q) };
+        var T = D.filter(function (x) { return x.slug === p[2]; })[0];
+        if (T && T.lessons && !p[3]) return { active: 'topics', sub: true, title: T.title_vi, html: topicPage(p[2]) };
+        return { full: true, html: player(p[2], +p[3] || 1, q) };
+      }
       return { active: 'topics', title: 'Hằng ngày', html: listPage(q) };
     },
     act: act
