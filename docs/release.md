@@ -23,6 +23,13 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
 
+## Ghi chú v0.7.1 (2026-12-23, build 11)
+
+- Sửa đăng nhập Google trong APK: web không còn chặn `/auth/native-google`.
+- Cài đặt hiện đúng số phiên bản.
+- Script build APK tự tìm JDK 17 và in SHA-1 khoá ký (phải khớp SHA-1 đã đăng ký ở Google Cloud).
+- APK ký khoá debug như v0.7.0 (SHA-1 `19:2E:7A:…:86:6F`).
+
 ## Ghi chú v0.7.0 (2026-12-23, build 10)
 
 - Pop up API key: thêm/sửa key, chọn model, không có nút hiện key.

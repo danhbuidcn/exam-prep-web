@@ -5,14 +5,14 @@ const config: ExpoConfig = {
   name: 'Exam Prep',
   slug: 'exam-prep',
   scheme: 'examprep',
-  version: '0.7.0',
+  version: '0.7.1',
   orientation: 'default',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
   ios: { bundleIdentifier: 'com.danhbuidcn.examprep', supportsTablet: true },
   android: {
     package: 'com.danhbuidcn.examprep',
-    versionCode: 10,
+    versionCode: 11,
     // WebView microphone (shadowing / speaking recorder) needs this in the manifest.
     permissions: ['android.permission.RECORD_AUDIO'],
     adaptiveIcon: {
