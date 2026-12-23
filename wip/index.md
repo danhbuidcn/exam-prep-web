@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-23 | Google hiện "Exam Prep" khi đăng nhập (xác minh thương hiệu) | 🔄 worker | [google-brand-verify](2026-12-23-google-brand-verify.md) |
 | 2026-12-23 | Release v0.7.0: deploy web + APK + tag (chờ 5 việc xong) | ⏳ chờ | [release-v0.7.0](2026-12-23-release-v0.7.0.md) |
 | 2026-12-23 | Chủ đề v4: viết 51 chủ đề + làm màn thật | 🔄 worker | [topics-v4-build](2026-12-23-topics-v4-build.md) |
 | 2026-12-23 | Code nút AI chat nổi góc phải | 🔄 worker | [ai-chat-launcher-code](2026-12-23-ai-chat-launcher-code.md) |
