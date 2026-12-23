@@ -1,0 +1,992 @@
+{
+  "title": "Playing sports",
+  "title_vi": "Rủ chơi thể thao",
+  "group": "Giải trí & bạn bè",
+  "cefr": "A2",
+  "topic": "sport",
+  "goals": [
+    "Rủ bạn chơi thể thao",
+    "Hỏi luật chơi",
+    "Chia đội",
+    "Khen và an ủi khi thắng thua"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for sports",
+      "title_vi": "Mẫu câu rủ chơi, hỏi luật, chia đội",
+      "kind": "phrases",
+      "speakers": [
+        "Leo",
+        "Sara"
+      ],
+      "phrases": [
+        {
+          "text": "Do you want to play football this Sunday?",
+          "vi": "Chủ nhật này bạn muốn đá bóng không?",
+          "use_vi": "Rủ chơi.",
+          "register": "neutral"
+        },
+        {
+          "text": "Where do we play, and what time?",
+          "vi": "Mình chơi ở đâu và lúc mấy giờ?",
+          "use_vi": "Hỏi nơi và giờ.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm new to this game. What are the rules?",
+          "vi": "Mình mới chơi trò này. Luật thế nào?",
+          "use_vi": "Hỏi luật.",
+          "register": "polite"
+        },
+        {
+          "text": "How many players are in each team?",
+          "vi": "Mỗi đội có bao nhiêu người?",
+          "use_vi": "Hỏi số người.",
+          "register": "neutral"
+        },
+        {
+          "text": "Let's make two teams.",
+          "vi": "Mình chia hai đội nhé.",
+          "use_vi": "Chia đội.",
+          "register": "casual"
+        },
+        {
+          "text": "Can I join your team?",
+          "vi": "Mình vào đội bạn được không?",
+          "use_vi": "Xin vào đội.",
+          "register": "polite"
+        },
+        {
+          "text": "Pass the ball to me!",
+          "vi": "Chuyền bóng cho mình!",
+          "use_vi": "Gọi đồng đội.",
+          "register": "casual"
+        },
+        {
+          "text": "Good game! You played really well.",
+          "vi": "Trận hay! Bạn chơi rất tốt.",
+          "use_vi": "Khen đối thủ.",
+          "register": "polite"
+        },
+        {
+          "text": "Don't worry. We'll win next time.",
+          "vi": "Đừng lo. Lần sau mình sẽ thắng.",
+          "use_vi": "An ủi khi thua.",
+          "register": "casual"
+        },
+        {
+          "text": "Let's play again next weekend.",
+          "vi": "Cuối tuần sau mình chơi lại nhé.",
+          "use_vi": "Hẹn chơi tiếp.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Sara! Do you want to play football this Sunday?",
+          "vi": "Chào Sara! Chủ nhật này bạn muốn đá bóng không?",
+          "speaker": "Leo"
+        },
+        {
+          "text": "I'd love to, but I'm new to this game. What are the rules?",
+          "vi": "Mình rất muốn, nhưng mình mới chơi trò này. Luật thế nào?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "It's easy. You can't touch the ball with your hands, except the goalkeeper.",
+          "vi": "Dễ thôi. Bạn không được chạm bóng bằng tay, trừ thủ môn.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "How many players are in each team?",
+          "vi": "Mỗi đội có bao nhiêu người?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Five players, and one of them is the goalkeeper. Let's make two teams.",
+          "vi": "Năm người, và một người là thủ môn. Mình chia hai đội nhé.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Okay. Where do we play, and what time?",
+          "vi": "Được. Mình chơi ở đâu và lúc mấy giờ?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "At the school field at nine in the morning. Bring water and a hat.",
+          "vi": "Ở sân trường lúc chín giờ sáng. Bạn mang nước và nón.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Can I join your team? I only know you and your brother.",
+          "vi": "Mình vào đội bạn được không? Mình chỉ biết bạn và em trai bạn.",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Of course. You can play in front, and I'll stay at the back.",
+          "vi": "Tất nhiên. Bạn chơi tiền đạo, mình đứng phía sau.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Pass the ball to me when I'm free, okay?",
+          "vi": "Khi mình trống chỗ thì chuyền bóng cho mình nhé?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Sure. Good game, Sara! You played really well today.",
+          "vi": "Chắc rồi. Trận hay, Sara! Hôm nay bạn chơi rất tốt.",
+          "speaker": "Leo"
+        },
+        {
+          "text": "Thank you. Let's play again next weekend.",
+          "vi": "Cảm ơn. Cuối tuần sau mình chơi lại nhé.",
+          "speaker": "Sara"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to invite a friend to play football. What do you say?",
+          "options": [
+            "Football is you Sunday?",
+            "Do you want to play football this Sunday?",
+            "Play me, Sunday.",
+            "Sunday is a ball you?"
+          ],
+          "answer": 1,
+          "evidence": "Do you want to play football this Sunday?",
+          "explain_vi": "Rủ chơi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You do not know the rules. What do you ask?",
+          "options": [
+            "Rules are new game me.",
+            "This game is a rule.",
+            "I'm new to this game. What are the rules?",
+            "New is the game?"
+          ],
+          "answer": 2,
+          "evidence": "I'm new to this game. What are the rules?",
+          "explain_vi": "Hỏi luật."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How many players are in each team?",
+          "options": [
+            "Eleven",
+            "Three",
+            "Seven",
+            "Five"
+          ],
+          "answer": 3,
+          "evidence": "Five players",
+          "explain_vi": "Nghe: five."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where do they play?",
+          "options": [
+            "At the school field",
+            "At the beach",
+            "In a gym",
+            "At home"
+          ],
+          "answer": 0,
+          "evidence": "At the school field",
+          "explain_vi": "Sân trường."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time do they play?",
+          "options": [
+            "Six in the evening",
+            "Nine in the morning",
+            "Noon",
+            "Seven at night"
+          ],
+          "answer": 1,
+          "evidence": "nine in the morning",
+          "explain_vi": "Nghe: nine."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence praises a player?",
+          "options": [
+            "You are slow.",
+            "I won, not you.",
+            "Good game! You played really well.",
+            "Next time stay home."
+          ],
+          "answer": 2,
+          "evidence": "Good game! You played really well",
+          "explain_vi": "Khen người chơi."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "football",
+          "vi": "bóng đá"
+        },
+        {
+          "word": "rules",
+          "vi": "luật"
+        },
+        {
+          "word": "goalkeeper",
+          "vi": "thủ môn"
+        },
+        {
+          "word": "team",
+          "vi": "đội"
+        },
+        {
+          "word": "field",
+          "vi": "sân"
+        },
+        {
+          "word": "hands",
+          "vi": "tay"
+        },
+        {
+          "word": "in front",
+          "vi": "phía trước"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "Choosing teams",
+      "title_vi": "Chia đội và một bàn thua",
+      "kind": "dialogue",
+      "speakers": [
+        "Ryan",
+        "Nina"
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Nina! Thanks for coming. Today we play basketball in the gym.",
+          "vi": "Chào Nina! Cảm ơn bạn đã đến. Hôm nay mình chơi bóng rổ trong nhà thể thao.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "No problem. How many players are in each team here?",
+          "vi": "Không sao. Ở đây mỗi đội có bao nhiêu người?",
+          "speaker": "Nina"
+        },
+        {
+          "text": "Five. We have ten people today, so let's make two teams.",
+          "vi": "Năm. Hôm nay có mười người, nên mình chia hai đội.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Can I join Tom's team? I know him from work.",
+          "vi": "Mình vào đội Tom được không? Mình quen anh ấy ở chỗ làm.",
+          "speaker": "Nina"
+        },
+        {
+          "text": "Sure. I'll take the other team. We play until one team gets twenty points.",
+          "vi": "Được. Mình sẽ vào đội kia. Chơi đến khi một đội được hai mươi điểm.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Oh, one more question. Can I run with the ball in my hands?",
+          "vi": "Ồ, một câu nữa. Mình cầm bóng chạy được không?",
+          "speaker": "Nina"
+        },
+        {
+          "text": "No, you must bounce the ball while you walk. That is a basic rule.",
+          "vi": "Không, bạn phải đập bóng khi đi. Đó là luật cơ bản.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "I see. Pass the ball to me, Tom! I'm free here!",
+          "vi": "Mình hiểu rồi. Chuyền bóng cho mình, Tom! Mình trống chỗ ở đây!",
+          "speaker": "Nina"
+        },
+        {
+          "text": "Nice shot, Nina! That's three points for your team.",
+          "vi": "Cú ném đẹp, Nina! Đội bạn được ba điểm.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Thanks! I didn't think I could do it. Your defense was strong, though.",
+          "vi": "Cảm ơn! Mình không nghĩ mình làm được. Nhưng hàng thủ của bạn mạnh lắm.",
+          "speaker": "Nina"
+        },
+        {
+          "text": "We were tired in the last minutes. You won fair and square.",
+          "vi": "Mấy phút cuối tụi mình mệt. Bạn thắng công bằng.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Don't worry. You'll win next time. You played really well.",
+          "vi": "Đừng lo. Lần sau bạn sẽ thắng. Bạn chơi rất tốt.",
+          "speaker": "Nina"
+        },
+        {
+          "text": "Good game! Do you want to have a cold drink with us?",
+          "vi": "Trận hay! Bạn uống nước lạnh với tụi mình không?",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Yes, thank you. Where is the nearest shop?",
+          "vi": "Có, cảm ơn. Cửa hàng gần nhất ở đâu?",
+          "speaker": "Nina"
+        },
+        {
+          "text": "There's a small shop across the street. I'll show you.",
+          "vi": "Có một cửa hàng nhỏ bên kia đường. Mình chỉ cho bạn.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Great. Let's play again next weekend, if you are free.",
+          "vi": "Tuyệt. Cuối tuần sau mình chơi lại, nếu bạn rảnh.",
+          "speaker": "Nina"
+        },
+        {
+          "text": "I'm free on Saturday afternoon. I'll send everyone a message.",
+          "vi": "Chiều thứ bảy mình rảnh. Mình sẽ nhắn mọi người.",
+          "speaker": "Ryan"
+        },
+        {
+          "text": "Perfect. I'll bring a friend who also wants to join.",
+          "vi": "Hoàn hảo. Mình sẽ dẫn một người bạn cũng muốn tham gia.",
+          "speaker": "Nina"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What sport do they play today?",
+          "options": [
+            "Football",
+            "Tennis",
+            "Swimming",
+            "Basketball"
+          ],
+          "answer": 3,
+          "evidence": "today we play basketball in the gym",
+          "explain_vi": "Nghe: basketball."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How many points does the game go to?",
+          "options": [
+            "Twenty",
+            "Ten",
+            "Five",
+            "Fifty"
+          ],
+          "answer": 0,
+          "evidence": "until one team gets twenty points",
+          "explain_vi": "Nghe: twenty."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to join a team. What do you ask?",
+          "options": [
+            "Join is Tom's team me.",
+            "Can I join Tom's team?",
+            "Team of Tom is me?",
+            "I am a team now."
+          ],
+          "answer": 1,
+          "evidence": "Can I join Tom's team?",
+          "explain_vi": "Xin vào đội."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want the ball. What do you shout?",
+          "options": [
+            "Ball goes to me, no!",
+            "Tom is a ball!",
+            "Pass the ball to me, Tom!",
+            "Give Tom me!"
+          ],
+          "answer": 2,
+          "evidence": "Pass the ball to me, Tom!",
+          "explain_vi": "Gọi đồng đội."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is the basic rule Nina learns?",
+          "options": [
+            "Use your feet",
+            "Never pass the ball",
+            "Run with the ball",
+            "Bounce the ball while you walk"
+          ],
+          "answer": 3,
+          "evidence": "you must bounce the ball while you walk",
+          "explain_vi": "Phải đập bóng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence comforts the other team?",
+          "options": [
+            "Don't worry. You'll win next time.",
+            "You are weak.",
+            "We won because you are bad.",
+            "Never play again."
+          ],
+          "answer": 0,
+          "evidence": "Don't worry. You'll win next time.",
+          "explain_vi": "An ủi lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "basketball",
+          "vi": "bóng rổ"
+        },
+        {
+          "word": "gym",
+          "vi": "nhà thể thao"
+        },
+        {
+          "word": "points",
+          "vi": "điểm"
+        },
+        {
+          "word": "bounce",
+          "vi": "đập bóng"
+        },
+        {
+          "word": "shot",
+          "vi": "cú ném"
+        },
+        {
+          "word": "defense",
+          "vi": "hàng thủ"
+        },
+        {
+          "word": "fair",
+          "vi": "công bằng"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Tennis with a coworker",
+      "title_vi": "Nhập vai: rủ đồng nghiệp chơi tennis",
+      "kind": "roleplay",
+      "speakers": [
+        "Colleague",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Colleague",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Invite your coworker to play.",
+            "hint_vi": "Rủ chơi. Gợi ý: Do you want to play …?"
+          },
+          {
+            "line": 3,
+            "hint": "Explain a basic rule.",
+            "hint_vi": "Giải thích luật. Gợi ý: It's easy. You …"
+          },
+          {
+            "line": 5,
+            "hint": "Say two players, ask where.",
+            "hint_vi": "Nói hai người, hỏi nơi. Gợi ý: Where can we …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask what time.",
+            "hint_vi": "Hỏi giờ. Gợi ý: What time works …?"
+          },
+          {
+            "line": 9,
+            "hint": "Offer a racket.",
+            "hint_vi": "Cho mượn vợt. Gợi ý: I'll bring …"
+          },
+          {
+            "line": 11,
+            "hint": "Comfort and give advice.",
+            "hint_vi": "An ủi, khuyên. Gợi ý: Don't worry. Keep …"
+          },
+          {
+            "line": 13,
+            "hint": "Praise the shot.",
+            "hint_vi": "Khen cú đánh. Gợi ý: Nice shot! You are …"
+          },
+          {
+            "line": 15,
+            "hint": "Praise your partner.",
+            "hint_vi": "Khen đối thủ. Gợi ý: Good game! You played …"
+          },
+          {
+            "line": 17,
+            "hint": "Agree to play again.",
+            "hint_vi": "Đồng ý chơi lại. Gợi ý: See you next …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hi! You said you like sports. What do you play?",
+          "vi": "Chào! Bạn nói bạn thích thể thao. Bạn chơi môn gì?",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "I play tennis on weekends. Do you want to play this Saturday?",
+          "vi": "Cuối tuần tôi chơi tennis. Thứ bảy này bạn chơi không?",
+          "speaker": "You"
+        },
+        {
+          "text": "I'd love to, but I'm new to this game. What are the rules?",
+          "vi": "Tôi rất muốn, nhưng tôi mới chơi. Luật thế nào?",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "It's easy. You hit the ball over the net, and it can bounce only once.",
+          "vi": "Dễ thôi. Bạn đánh bóng qua lưới và bóng chỉ được nảy một lần.",
+          "speaker": "You"
+        },
+        {
+          "text": "How many players are there? Is it two or four?",
+          "vi": "Có bao nhiêu người chơi? Hai hay bốn?",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Both are fine. Let's start with two. Where can we play?",
+          "vi": "Cả hai đều được. Mình bắt đầu với hai. Mình chơi ở đâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "There's a public court near my house. It's free in the morning.",
+          "vi": "Có sân công cộng gần nhà tôi. Buổi sáng sân trống.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Great. What time works for you?",
+          "vi": "Tuyệt. Mấy giờ bạn tiện?",
+          "speaker": "You"
+        },
+        {
+          "text": "How about eight o'clock? I can bring the balls.",
+          "vi": "Tám giờ thì sao? Tôi mang bóng được.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Perfect. I'll bring two rackets, so you can use one.",
+          "vi": "Hoàn hảo. Tôi mang hai vợt, bạn dùng một cái.",
+          "speaker": "You"
+        },
+        {
+          "text": "That is kind. Oh no, I missed the ball again!",
+          "vi": "Bạn tốt quá. Ôi không, tôi lại đánh trượt!",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Don't worry. Keep your eyes on the ball and try again.",
+          "vi": "Đừng lo. Nhìn vào bóng và thử lại.",
+          "speaker": "You"
+        },
+        {
+          "text": "Got it! Did you see that? The ball went over the net!",
+          "vi": "Được rồi! Bạn thấy không? Bóng qua lưới rồi!",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Nice shot! You are learning fast.",
+          "vi": "Cú đẹp! Bạn học nhanh quá.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you. You beat me six to two, though.",
+          "vi": "Cảm ơn. Nhưng bạn thắng tôi sáu hai.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Good game! You played really well for a first time.",
+          "vi": "Trận hay! Lần đầu mà bạn chơi rất tốt.",
+          "speaker": "You"
+        },
+        {
+          "text": "Let's play again next weekend. I want to win one game.",
+          "vi": "Cuối tuần sau mình chơi lại. Tôi muốn thắng một ván.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Sure! See you next Saturday at eight.",
+          "vi": "Chắc rồi! Hẹn thứ bảy sau lúc tám giờ.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to invite a coworker to play tennis. What do you say?",
+          "options": [
+            "Saturday is a tennis you.",
+            "Do you want to play this Saturday?",
+            "Play me a Saturday?",
+            "You this Saturday want?"
+          ],
+          "answer": 1,
+          "evidence": "Do you want to play this Saturday?",
+          "explain_vi": "Rủ chơi."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is the rule about the ball?",
+          "options": [
+            "It cannot bounce",
+            "It must hit a wall",
+            "It can bounce only once",
+            "Hands are okay"
+          ],
+          "answer": 2,
+          "evidence": "it can bounce only once",
+          "explain_vi": "Nảy một lần."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where can they play?",
+          "options": [
+            "At school",
+            "At a gym",
+            "At the beach",
+            "At a public court near the coworker's house"
+          ],
+          "answer": 3,
+          "evidence": "a public court near my house",
+          "explain_vi": "Sân công cộng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You offer a racket. What do you say?",
+          "options": [
+            "I'll bring two rackets, so you can use one.",
+            "Rackets are two you.",
+            "Use me a racket.",
+            "I bring you home."
+          ],
+          "answer": 0,
+          "evidence": "I'll bring two rackets",
+          "explain_vi": "Cho mượn vợt."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What was the score?",
+          "options": [
+            "Two to six",
+            "Six to two",
+            "Ten to one",
+            "Five to five"
+          ],
+          "answer": 1,
+          "evidence": "six to two",
+          "explain_vi": "Nghe điểm: six to two."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence praises your partner?",
+          "options": [
+            "You are bad at this.",
+            "Tennis is not for you.",
+            "Good game! You played really well for a first time.",
+            "I won easily."
+          ],
+          "answer": 2,
+          "evidence": "Good game! You played really well",
+          "explain_vi": "Khen lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "tennis",
+          "vi": "quần vợt"
+        },
+        {
+          "word": "net",
+          "vi": "lưới"
+        },
+        {
+          "word": "court",
+          "vi": "sân"
+        },
+        {
+          "word": "rackets",
+          "vi": "vợt"
+        },
+        {
+          "word": "bounce",
+          "vi": "nảy"
+        },
+        {
+          "word": "public",
+          "vi": "công cộng"
+        },
+        {
+          "word": "beat",
+          "vi": "thắng"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about a sport you like.",
+        "q_vi": "Kể cho bạn nghe về một môn thể thao bạn thích.",
+        "sample": "I like playing football with my friends. We play every Sunday morning at the school field. There are five players in each team. I am not very fast, but I enjoy the game and the friends I meet there.",
+        "sample_vi": "Tôi thích đá bóng với bạn. Chúng tôi chơi mỗi sáng chủ nhật ở sân trường. Mỗi đội có năm người. Tôi không chạy nhanh, nhưng tôi thích trận đấu và những người bạn ở đó."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Do you want to play football this Sunday?",
+      "vi": "Chủ nhật này bạn muốn đá bóng không?"
+    },
+    {
+      "text": "Where do we play, and what time?",
+      "vi": "Mình chơi ở đâu và lúc mấy giờ?"
+    },
+    {
+      "text": "I'm new to this game. What are the rules?",
+      "vi": "Mình mới chơi trò này. Luật thế nào?"
+    },
+    {
+      "text": "How many players are in each team?",
+      "vi": "Mỗi đội có bao nhiêu người?"
+    },
+    {
+      "text": "Let's make two teams.",
+      "vi": "Mình chia hai đội nhé."
+    },
+    {
+      "text": "Can I join your team?",
+      "vi": "Mình vào đội bạn được không?"
+    },
+    {
+      "text": "Pass the ball to me!",
+      "vi": "Chuyền bóng cho mình!"
+    },
+    {
+      "text": "Good game! You played really well.",
+      "vi": "Trận hay! Bạn chơi rất tốt."
+    },
+    {
+      "text": "Don't worry. We'll win next time.",
+      "vi": "Đừng lo. Lần sau mình sẽ thắng."
+    },
+    {
+      "text": "Let's play again next weekend.",
+      "vi": "Cuối tuần sau mình chơi lại nhé."
+    },
+    {
+      "text": "Hi, Sara! Do you want to play football this Sunday?",
+      "vi": "Chào Sara! Chủ nhật này bạn muốn đá bóng không?"
+    },
+    {
+      "text": "I'd love to, but I'm new to this game. What are the rules?",
+      "vi": "Mình rất muốn, nhưng mình mới chơi trò này. Luật thế nào?"
+    },
+    {
+      "text": "It's easy. You can't touch the ball with your hands, except the goalkeeper.",
+      "vi": "Dễ thôi. Bạn không được chạm bóng bằng tay, trừ thủ môn."
+    },
+    {
+      "text": "How many players are in each team?",
+      "vi": "Mỗi đội có bao nhiêu người?"
+    },
+    {
+      "text": "Five players, and one of them is the goalkeeper. Let's make two teams.",
+      "vi": "Năm người, và một người là thủ môn. Mình chia hai đội nhé."
+    },
+    {
+      "text": "Okay. Where do we play, and what time?",
+      "vi": "Được. Mình chơi ở đâu và lúc mấy giờ?"
+    },
+    {
+      "text": "At the school field at nine in the morning. Bring water and a hat.",
+      "vi": "Ở sân trường lúc chín giờ sáng. Bạn mang nước và nón."
+    },
+    {
+      "text": "Can I join your team? I only know you and your brother.",
+      "vi": "Mình vào đội bạn được không? Mình chỉ biết bạn và em trai bạn."
+    },
+    {
+      "text": "Of course. You can play in front, and I'll stay at the back.",
+      "vi": "Tất nhiên. Bạn chơi tiền đạo, mình đứng phía sau."
+    },
+    {
+      "text": "Pass the ball to me when I'm free, okay?",
+      "vi": "Khi mình trống chỗ thì chuyền bóng cho mình nhé?"
+    },
+    {
+      "text": "Sure. Good game, Sara! You played really well today.",
+      "vi": "Chắc rồi. Trận hay, Sara! Hôm nay bạn chơi rất tốt."
+    },
+    {
+      "text": "Thank you. Let's play again next weekend.",
+      "vi": "Cảm ơn. Cuối tuần sau mình chơi lại nhé."
+    },
+    {
+      "text": "Hi, Nina! Thanks for coming. Today we play basketball in the gym.",
+      "vi": "Chào Nina! Cảm ơn bạn đã đến. Hôm nay mình chơi bóng rổ trong nhà thể thao."
+    },
+    {
+      "text": "No problem. How many players are in each team here?",
+      "vi": "Không sao. Ở đây mỗi đội có bao nhiêu người?"
+    },
+    {
+      "text": "Five. We have ten people today, so let's make two teams.",
+      "vi": "Năm. Hôm nay có mười người, nên mình chia hai đội."
+    },
+    {
+      "text": "Can I join Tom's team? I know him from work.",
+      "vi": "Mình vào đội Tom được không? Mình quen anh ấy ở chỗ làm."
+    },
+    {
+      "text": "Sure. I'll take the other team. We play until one team gets twenty points.",
+      "vi": "Được. Mình sẽ vào đội kia. Chơi đến khi một đội được hai mươi điểm."
+    },
+    {
+      "text": "Oh, one more question. Can I run with the ball in my hands?",
+      "vi": "Ồ, một câu nữa. Mình cầm bóng chạy được không?"
+    },
+    {
+      "text": "No, you must bounce the ball while you walk. That is a basic rule.",
+      "vi": "Không, bạn phải đập bóng khi đi. Đó là luật cơ bản."
+    },
+    {
+      "text": "I see. Pass the ball to me, Tom! I'm free here!",
+      "vi": "Mình hiểu rồi. Chuyền bóng cho mình, Tom! Mình trống chỗ ở đây!"
+    },
+    {
+      "text": "Nice shot, Nina! That's three points for your team.",
+      "vi": "Cú ném đẹp, Nina! Đội bạn được ba điểm."
+    },
+    {
+      "text": "Thanks! I didn't think I could do it. Your defense was strong, though.",
+      "vi": "Cảm ơn! Mình không nghĩ mình làm được. Nhưng hàng thủ của bạn mạnh lắm."
+    },
+    {
+      "text": "We were tired in the last minutes. You won fair and square.",
+      "vi": "Mấy phút cuối tụi mình mệt. Bạn thắng công bằng."
+    },
+    {
+      "text": "Don't worry. You'll win next time. You played really well.",
+      "vi": "Đừng lo. Lần sau bạn sẽ thắng. Bạn chơi rất tốt."
+    },
+    {
+      "text": "Good game! Do you want to have a cold drink with us?",
+      "vi": "Trận hay! Bạn uống nước lạnh với tụi mình không?"
+    },
+    {
+      "text": "Yes, thank you. Where is the nearest shop?",
+      "vi": "Có, cảm ơn. Cửa hàng gần nhất ở đâu?"
+    },
+    {
+      "text": "There's a small shop across the street. I'll show you.",
+      "vi": "Có một cửa hàng nhỏ bên kia đường. Mình chỉ cho bạn."
+    },
+    {
+      "text": "Great. Let's play again next weekend, if you are free.",
+      "vi": "Tuyệt. Cuối tuần sau mình chơi lại, nếu bạn rảnh."
+    },
+    {
+      "text": "I'm free on Saturday afternoon. I'll send everyone a message.",
+      "vi": "Chiều thứ bảy mình rảnh. Mình sẽ nhắn mọi người."
+    },
+    {
+      "text": "Perfect. I'll bring a friend who also wants to join.",
+      "vi": "Hoàn hảo. Mình sẽ dẫn một người bạn cũng muốn tham gia."
+    },
+    {
+      "text": "Hi! You said you like sports. What do you play?",
+      "vi": "Chào! Bạn nói bạn thích thể thao. Bạn chơi môn gì?"
+    },
+    {
+      "text": "I play tennis on weekends. Do you want to play this Saturday?",
+      "vi": "Cuối tuần tôi chơi tennis. Thứ bảy này bạn chơi không?"
+    },
+    {
+      "text": "I'd love to, but I'm new to this game. What are the rules?",
+      "vi": "Tôi rất muốn, nhưng tôi mới chơi. Luật thế nào?"
+    },
+    {
+      "text": "It's easy. You hit the ball over the net, and it can bounce only once.",
+      "vi": "Dễ thôi. Bạn đánh bóng qua lưới và bóng chỉ được nảy một lần."
+    },
+    {
+      "text": "How many players are there? Is it two or four?",
+      "vi": "Có bao nhiêu người chơi? Hai hay bốn?"
+    },
+    {
+      "text": "Both are fine. Let's start with two. Where can we play?",
+      "vi": "Cả hai đều được. Mình bắt đầu với hai. Mình chơi ở đâu?"
+    },
+    {
+      "text": "There's a public court near my house. It's free in the morning.",
+      "vi": "Có sân công cộng gần nhà tôi. Buổi sáng sân trống."
+    },
+    {
+      "text": "Great. What time works for you?",
+      "vi": "Tuyệt. Mấy giờ bạn tiện?"
+    },
+    {
+      "text": "How about eight o'clock? I can bring the balls.",
+      "vi": "Tám giờ thì sao? Tôi mang bóng được."
+    },
+    {
+      "text": "Perfect. I'll bring two rackets, so you can use one.",
+      "vi": "Hoàn hảo. Tôi mang hai vợt, bạn dùng một cái."
+    },
+    {
+      "text": "That is kind. Oh no, I missed the ball again!",
+      "vi": "Bạn tốt quá. Ôi không, tôi lại đánh trượt!"
+    },
+    {
+      "text": "Don't worry. Keep your eyes on the ball and try again.",
+      "vi": "Đừng lo. Nhìn vào bóng và thử lại."
+    },
+    {
+      "text": "Got it! Did you see that? The ball went over the net!",
+      "vi": "Được rồi! Bạn thấy không? Bóng qua lưới rồi!"
+    },
+    {
+      "text": "Nice shot! You are learning fast.",
+      "vi": "Cú đẹp! Bạn học nhanh quá."
+    },
+    {
+      "text": "Thank you. You beat me six to two, though.",
+      "vi": "Cảm ơn. Nhưng bạn thắng tôi sáu hai."
+    },
+    {
+      "text": "Good game! You played really well for a first time.",
+      "vi": "Trận hay! Lần đầu mà bạn chơi rất tốt."
+    },
+    {
+      "text": "Let's play again next weekend. I want to win one game.",
+      "vi": "Cuối tuần sau mình chơi lại. Tôi muốn thắng một ván."
+    },
+    {
+      "text": "Sure! See you next Saturday at eight.",
+      "vi": "Chắc rồi! Hẹn thứ bảy sau lúc tám giờ."
+    }
+  ]
+}
