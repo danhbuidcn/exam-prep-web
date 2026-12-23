@@ -87,7 +87,6 @@ Kết luận: đạt phần kiểm được trên máy dev; độ chính xác th
 5. Mục "Hằng ngày" (`/ielts/topics`): lặp lại bước 2 với 5 câu.
 6. Mở cùng bài trong trình duyệt điện thoại (ngoài app): vẫn ghi âm + Whisper như cũ.
 
-## Kết quả`
 
 ### MR
 
