@@ -1,0 +1,865 @@
+{
+  "title": "Talking with coworkers",
+  "title_vi": "Nói chuyện với đồng nghiệp",
+  "group": "Công việc",
+  "cefr": "A2",
+  "topic": "work",
+  "goals": [
+    "Nhờ đồng nghiệp giúp một việc nhỏ",
+    "Hẹn và dời giờ họp",
+    "Báo mình sẽ trễ việc và xin thêm thời gian",
+    "Nói chuyện thân thiện với đồng nghiệp"
+  ],
+  "lessons": [
+    {
+      "title": "Office phrases",
+      "title_vi": "Mẫu câu ở văn phòng",
+      "kind": "phrases",
+      "speakers": [
+        "Coworker",
+        "You"
+      ],
+      "phrases": [
+        {
+          "text": "Good morning, Tom. Did you have a nice weekend?",
+          "vi": "Chào buổi sáng, Tom. Cuối tuần bạn vui chứ?",
+          "use_vi": "Chào hỏi.",
+          "register": "neutral"
+        },
+        {
+          "text": "Excuse me, do you have a minute to help me with this file?",
+          "vi": "Xin lỗi, bạn có chút thời gian giúp tôi file này không?",
+          "use_vi": "Nhờ giúp.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you show me how to use the new printer, please?",
+          "vi": "Bạn chỉ tôi cách dùng máy in mới được không?",
+          "use_vi": "Nhờ chỉ cách.",
+          "register": "polite"
+        },
+        {
+          "text": "Can we have a short meeting about the project tomorrow?",
+          "vi": "Mai mình họp ngắn về dự án được không?",
+          "use_vi": "Hẹn họp.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is two o'clock okay for you, or is three o'clock better?",
+          "vi": "Hai giờ được không, hay ba giờ tiện hơn?",
+          "use_vi": "Chọn giờ.",
+          "register": "neutral"
+        },
+        {
+          "text": "I am sorry, but I cannot come to the meeting at two.",
+          "vi": "Xin lỗi, tôi không đến họp lúc hai giờ được.",
+          "use_vi": "Dời họp.",
+          "register": "polite"
+        },
+        {
+          "text": "I am a little late with my report. Could I have until Friday?",
+          "vi": "Tôi hơi trễ báo cáo. Tôi xin đến thứ sáu được không?",
+          "use_vi": "Xin thêm thời gian.",
+          "register": "polite"
+        },
+        {
+          "text": "I will send you the file by email this afternoon.",
+          "vi": "Chiều nay tôi sẽ gửi file cho bạn qua email.",
+          "use_vi": "Hứa gửi file.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thanks a lot for your help. I really appreciate it.",
+          "vi": "Cảm ơn bạn nhiều vì đã giúp. Tôi rất trân trọng.",
+          "use_vi": "Cảm ơn.",
+          "register": "polite"
+        },
+        {
+          "text": "Would you like to have lunch together at noon?",
+          "vi": "Bạn muốn ăn trưa cùng nhau lúc mười hai giờ không?",
+          "use_vi": "Rủ ăn trưa.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Mai. You look busy this morning. Can I help?",
+          "vi": "Chào Mai. Sáng nay bạn có vẻ bận. Tôi giúp được không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Yes, please. I cannot open this file on my computer.",
+          "vi": "Vâng. Tôi không mở được file này trên máy tính.",
+          "speaker": "You"
+        },
+        {
+          "text": "Let me see. Oh, you need to save it as a new file first.",
+          "vi": "Để tôi xem. Ồ, bạn cần lưu thành file mới trước.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "I see. Thank you for showing me how to do that.",
+          "vi": "Tôi hiểu rồi. Cảm ơn bạn đã chỉ tôi cách làm.",
+          "speaker": "You"
+        },
+        {
+          "text": "No problem. Ask me again if you have any other question.",
+          "vi": "Không sao. Cứ hỏi tôi nếu bạn có câu hỏi khác.",
+          "speaker": "Coworker"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want help with a file. What do you say?",
+          "options": [
+            "Help my file, one minute.",
+            "This file is a minute, you?",
+            "You help file, excuse.",
+            "Excuse me, do you have a minute to help me with this file?"
+          ],
+          "answer": 3,
+          "evidence": "do you have a minute to help me with this file",
+          "explain_vi": "\"Do you have a minute …?\" là cách nhờ lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "A coworker says, \"Is two o'clock okay for you?\" What does he ask?",
+          "options": [
+            "If you are free at two.",
+            "If you like the clock.",
+            "If you work until two.",
+            "If you are two people."
+          ],
+          "answer": 0,
+          "evidence": "Is two o'clock okay for you",
+          "explain_vi": "\"Okay for you\" là hỏi bạn tiện không."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You cannot come to the meeting at two. What do you say?",
+          "options": [
+            "No, I will not come.",
+            "Two is a bad meeting.",
+            "I am sorry, but I cannot come to the meeting at two.",
+            "I do not like meetings."
+          ],
+          "answer": 2,
+          "evidence": "I am sorry, but I cannot come to the meeting at two",
+          "explain_vi": "Xin lỗi trước rồi mới từ chối."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mai says, \"I cannot open this file.\" What is her problem?",
+          "options": [
+            "She lost her computer.",
+            "The file will not open.",
+            "She cannot read.",
+            "The file is too big to send."
+          ],
+          "answer": 1,
+          "evidence": "I cannot open this file on my computer",
+          "explain_vi": "\"Cannot open\" là không mở được."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are late with a report. What do you say?",
+          "options": [
+            "I am a little late with my report. Could I have until Friday?",
+            "My report is Friday, late.",
+            "Friday is my report, give.",
+            "Late me report, Friday."
+          ],
+          "answer": 0,
+          "evidence": "I am a little late with my report. Could I have until Friday",
+          "explain_vi": "Báo trễ sớm và đề nghị ngày mới."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "A coworker helped you. What do you say?",
+          "options": [
+            "Thanks a lot for your help. I really appreciate it.",
+            "You finally helped me.",
+            "I knew that already.",
+            "Help me again, soon."
+          ],
+          "answer": 0,
+          "evidence": "Thanks a lot for your help. I really appreciate it",
+          "explain_vi": "Cảm ơn rõ ràng khi được giúp."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "file",
+          "vi": "tệp tin"
+        },
+        {
+          "word": "printer",
+          "vi": "máy in"
+        },
+        {
+          "word": "meeting",
+          "vi": "cuộc họp"
+        },
+        {
+          "word": "report",
+          "vi": "báo cáo"
+        },
+        {
+          "word": "appreciate",
+          "vi": "trân trọng"
+        },
+        {
+          "word": "a minute",
+          "vi": "một chút thời gian"
+        },
+        {
+          "word": "weekend",
+          "vi": "cuối tuần"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Moving a meeting",
+      "title_vi": "Dời một cuộc họp",
+      "kind": "dialogue",
+      "speakers": [
+        "Coworker",
+        "You"
+      ],
+      "sentences": [
+        {
+          "text": "Hello, Linh. Do you have a few minutes to talk?",
+          "vi": "Chào Linh. Bạn có vài phút nói chuyện không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Sure, Ben. What is it about, and is it urgent?",
+          "vi": "Được, Ben. Chuyện gì vậy, và có gấp không?",
+          "speaker": "You"
+        },
+        {
+          "text": "It is about the team meeting on Wednesday morning.",
+          "vi": "Chuyện về cuộc họp nhóm sáng thứ tư.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Yes. I have it in my diary for ten o'clock in the main room.",
+          "vi": "Vâng. Tôi ghi trong lịch là mười giờ ở phòng chính.",
+          "speaker": "You"
+        },
+        {
+          "text": "I have a problem. I need to go to the dentist that morning.",
+          "vi": "Tôi có chuyện. Sáng đó tôi phải đi nha sĩ.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Oh, no. Can you come to the meeting in the afternoon instead?",
+          "vi": "Ôi. Thay vào đó bạn dự họp buổi chiều được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, I am free after two. Is that okay with everyone?",
+          "vi": "Được, tôi rảnh sau hai giờ. Mọi người có đồng ý không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "I think so. Let me ask the others and tell you soon.",
+          "vi": "Tôi nghĩ vậy. Để tôi hỏi mọi người rồi báo bạn sớm.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you. Also, I am late with the sales report.",
+          "vi": "Cảm ơn. Ngoài ra, tôi trễ báo cáo bán hàng.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "How much more time do you need for the report?",
+          "vi": "Bạn cần thêm bao nhiêu thời gian cho báo cáo?",
+          "speaker": "You"
+        },
+        {
+          "text": "Two more days would help me a lot. Is that fine?",
+          "vi": "Hai ngày nữa sẽ giúp tôi nhiều. Được không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "I will ask our manager. I think she will say yes.",
+          "vi": "Tôi sẽ hỏi quản lý. Tôi nghĩ chị ấy sẽ đồng ý.",
+          "speaker": "You"
+        },
+        {
+          "text": "That is very kind of you. I am sorry for the trouble.",
+          "vi": "Bạn tốt quá. Tôi xin lỗi vì phiền bạn.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Do not worry. We all have very busy weeks sometimes.",
+          "vi": "Đừng lo. Ai cũng có những tuần rất bận.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you, Linh. Let us have lunch together tomorrow.",
+          "vi": "Cảm ơn Linh. Mai mình ăn trưa cùng nhau nhé.",
+          "speaker": "Coworker"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Ben says, \"I need to go to the dentist that morning.\" What is the problem?",
+          "options": [
+            "He lost his tooth.",
+            "He cannot come in the morning.",
+            "He does not like the meeting.",
+            "He is late for lunch."
+          ],
+          "answer": 1,
+          "evidence": "I need to go to the dentist that morning",
+          "explain_vi": "Ben bận vào buổi sáng hôm đó."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You can come in the afternoon. What do you say?",
+          "options": [
+            "After two is my free.",
+            "Everyone is two, okay.",
+            "I free the afternoon, you.",
+            "Yes, I am free after two. Is that okay with everyone?"
+          ],
+          "answer": 3,
+          "evidence": "I am free after two. Is that okay with everyone",
+          "explain_vi": "Nói giờ rảnh và hỏi mọi người có ổn không."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want more time for a report. What do you say?",
+          "options": [
+            "Give me two days, now.",
+            "Two more days would help me a lot. Is that fine?",
+            "Report is two days, ok.",
+            "Two days, I do not care."
+          ],
+          "answer": 1,
+          "evidence": "Two more days would help me a lot. Is that fine",
+          "explain_vi": "Nói lợi ích và hỏi lại có được không."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Linh says, \"Let me ask the others.\" What will she do?",
+          "options": [
+            "She will leave the others.",
+            "She will ask the other people.",
+            "She will cancel the meeting.",
+            "She will ask for money."
+          ],
+          "answer": 1,
+          "evidence": "Let me ask the others and tell you soon",
+          "explain_vi": "\"Ask the others\" là hỏi những người khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to say sorry for the trouble. What do you say?",
+          "options": [
+            "The trouble is very kind.",
+            "I trouble you, sorry me.",
+            "You are kind, trouble.",
+            "That is very kind of you. I am sorry for the trouble."
+          ],
+          "answer": 3,
+          "evidence": "That is very kind of you. I am sorry for the trouble",
+          "explain_vi": "Xin lỗi và cảm ơn khi nhờ vả."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to invite her to lunch. What do you say?",
+          "options": [
+            "Lunch is tomorrow, you come.",
+            "You must eat with me.",
+            "Let us have lunch together tomorrow.",
+            "I eat, you pay, lunch."
+          ],
+          "answer": 2,
+          "evidence": "Let us have lunch together tomorrow",
+          "explain_vi": "\"Let us …\" là lời rủ thân thiện."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "diary",
+          "vi": "lịch cá nhân"
+        },
+        {
+          "word": "dentist",
+          "vi": "nha sĩ"
+        },
+        {
+          "word": "manager",
+          "vi": "quản lý"
+        },
+        {
+          "word": "free",
+          "vi": "rảnh"
+        },
+        {
+          "word": "trouble",
+          "vi": "sự phiền"
+        },
+        {
+          "word": "sales",
+          "vi": "bán hàng"
+        },
+        {
+          "word": "busy",
+          "vi": "bận"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Roleplay: asking for help",
+      "title_vi": "Nhập vai: nhờ đồng nghiệp",
+      "kind": "roleplay",
+      "speakers": [
+        "Coworker",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about your office or school. Say you need help, ask for a short meeting, and ask for more time.",
+        "q_vi": "Nghĩ về nơi làm việc hoặc trường học. Nói bạn cần giúp, hẹn một cuộc họp ngắn, xin thêm thời gian.",
+        "sample": "Excuse me, do you have a minute to help me with this file? Can we have a short meeting tomorrow? I am late with my report. Could I have until Friday? Thank you.",
+        "sample_vi": "Xin lỗi, bạn có chút thời gian giúp tôi file này không? Mai mình họp ngắn được không? Tôi trễ báo cáo. Tôi xin đến thứ sáu được không? Cảm ơn."
+      },
+      "sentences": [
+        {
+          "text": "Good morning. You are here very early today, Linh.",
+          "vi": "Chào buổi sáng. Hôm nay bạn đến rất sớm, Linh.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Good morning. Yes, I have a lot of work to finish.",
+          "vi": "Chào buổi sáng. Vâng, tôi có nhiều việc phải xong.",
+          "speaker": "You"
+        },
+        {
+          "text": "Do you need any help with anything this morning?",
+          "vi": "Sáng nay bạn có cần giúp gì không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Yes, please. Could you show me how to use the new printer?",
+          "vi": "Có. Bạn chỉ tôi cách dùng máy in mới được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. Press this green button first, then choose your file.",
+          "vi": "Được. Nhấn nút xanh này trước, rồi chọn file của bạn.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "I see. Thank you. Can we have a short meeting tomorrow about the project?",
+          "vi": "Tôi hiểu. Cảm ơn. Mai mình họp ngắn về dự án được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. Is ten o'clock tomorrow okay for you?",
+          "vi": "Dĩ nhiên. Mười giờ mai được không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Sorry, I have a class at ten. Could we meet at eleven?",
+          "vi": "Xin lỗi, mười giờ tôi có lớp. Mình gặp lúc mười một giờ được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Eleven is fine. I will book the small meeting room for us.",
+          "vi": "Mười một giờ được. Tôi sẽ đặt phòng họp nhỏ cho chúng ta.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Great. I am also late with my report. Could I have until Friday?",
+          "vi": "Tuyệt. Tôi cũng trễ báo cáo. Tôi xin đến thứ sáu được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "That should be fine. I will tell our manager for you.",
+          "vi": "Chắc được. Tôi sẽ nói với quản lý giúp bạn.",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "Thanks a lot. I will send you the file this afternoon.",
+          "vi": "Cảm ơn nhiều. Chiều nay tôi sẽ gửi file cho bạn.",
+          "speaker": "You"
+        },
+        {
+          "text": "Good. Would you like to have lunch together at noon?",
+          "vi": "Tốt. Bạn muốn ăn trưa cùng nhau lúc mười hai giờ không?",
+          "speaker": "Coworker"
+        },
+        {
+          "text": "I would love to. Thank you for your help today.",
+          "vi": "Tôi rất muốn. Cảm ơn sự giúp đỡ hôm nay của bạn.",
+          "speaker": "You"
+        },
+        {
+          "text": "You are welcome. See you at lunch, and have a good morning.",
+          "vi": "Không có chi. Hẹn gặp bữa trưa, và chúc buổi sáng tốt lành.",
+          "speaker": "Coworker"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a short meeting tomorrow. What do you say?",
+          "options": [
+            "Can we have a short meeting tomorrow about the project?",
+            "Meeting is short, my project.",
+            "Tomorrow is a meeting, short.",
+            "We short meet the project."
+          ],
+          "answer": 0,
+          "evidence": "Can we have a short meeting tomorrow about the project",
+          "explain_vi": "\"Can we have …?\" là cách hẹn họp."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"I will book the small meeting room.\" What will she do?",
+          "options": [
+            "Buy a meeting room.",
+            "Clean the meeting room.",
+            "Close the meeting room.",
+            "Reserve a room for the meeting."
+          ],
+          "answer": 3,
+          "evidence": "I will book the small meeting room",
+          "explain_vi": "\"Book\" ở đây là đặt trước."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You cannot meet at ten. What do you say?",
+          "options": [
+            "No ten, only eleven.",
+            "Sorry, I have a class at ten. Could we meet at eleven?",
+            "Eleven is my class, sorry.",
+            "I meet you, not ten."
+          ],
+          "answer": 1,
+          "evidence": "Sorry, I have a class at ten. Could we meet at eleven",
+          "explain_vi": "Xin lỗi, nêu lý do và đề nghị giờ khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"That should be fine.\" What does that mean?",
+          "options": [
+            "It will probably be okay.",
+            "It is not okay.",
+            "She does not know.",
+            "She said no."
+          ],
+          "answer": 0,
+          "evidence": "That should be fine",
+          "explain_vi": "\"Should be fine\" là chắc sẽ ổn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You promise to send the file. What do you say?",
+          "options": [
+            "The file is a send, afternoon.",
+            "You send file, I wait.",
+            "I will send you the file this afternoon.",
+            "Afternoon file, I send you."
+          ],
+          "answer": 2,
+          "evidence": "I will send you the file this afternoon",
+          "explain_vi": "\"I will …\" là lời hứa rõ ràng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "She asks you to lunch. What do you say?",
+          "options": [
+            "Lunch is fine, maybe.",
+            "I would love to. Thank you for your help today.",
+            "I eat alone, thanks.",
+            "Pay for me, please."
+          ],
+          "answer": 1,
+          "evidence": "I would love to. Thank you for your help today",
+          "explain_vi": "\"I would love to\" là nhận lời thân thiện."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "early",
+          "vi": "sớm"
+        },
+        {
+          "word": "button",
+          "vi": "nút"
+        },
+        {
+          "word": "choose",
+          "vi": "chọn"
+        },
+        {
+          "word": "class",
+          "vi": "lớp học"
+        },
+        {
+          "word": "book",
+          "vi": "đặt trước"
+        },
+        {
+          "word": "meeting room",
+          "vi": "phòng họp"
+        },
+        {
+          "word": "noon",
+          "vi": "giữa trưa"
+        }
+      ],
+      "roleplay": {
+        "partner": "Coworker",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you came early to finish work.",
+            "hint_vi": "Nói bạn đến sớm để xong việc. Gợi ý: Yes, I have a lot of work …"
+          },
+          {
+            "line": 3,
+            "hint": "Ask her to show you the printer.",
+            "hint_vi": "Nhờ chỉ cách dùng máy in. Gợi ý: Could you show me how to …?"
+          },
+          {
+            "line": 5,
+            "hint": "Thank her and ask for a meeting.",
+            "hint_vi": "Cảm ơn và hẹn họp. Gợi ý: Can we have a short meeting …?"
+          },
+          {
+            "line": 7,
+            "hint": "Say you cannot come at ten.",
+            "hint_vi": "Nói bạn không đến lúc mười giờ. Gợi ý: Sorry, I have a class …"
+          },
+          {
+            "line": 9,
+            "hint": "Say you are late and ask for time.",
+            "hint_vi": "Nói bạn trễ và xin thêm thời gian. Gợi ý: I am late with my report …"
+          },
+          {
+            "line": 11,
+            "hint": "Promise to send the file.",
+            "hint_vi": "Hứa gửi file. Gợi ý: I will send you the file …"
+          },
+          {
+            "line": 13,
+            "hint": "Accept lunch and thank her.",
+            "hint_vi": "Nhận lời ăn trưa và cảm ơn. Gợi ý: I would love to …"
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Good morning, Tom. Did you have a nice weekend?",
+      "vi": "Chào buổi sáng, Tom. Cuối tuần bạn vui chứ?"
+    },
+    {
+      "text": "Excuse me, do you have a minute to help me with this file?",
+      "vi": "Xin lỗi, bạn có chút thời gian giúp tôi file này không?"
+    },
+    {
+      "text": "Could you show me how to use the new printer, please?",
+      "vi": "Bạn chỉ tôi cách dùng máy in mới được không?"
+    },
+    {
+      "text": "Can we have a short meeting about the project tomorrow?",
+      "vi": "Mai mình họp ngắn về dự án được không?"
+    },
+    {
+      "text": "Is two o'clock okay for you, or is three o'clock better?",
+      "vi": "Hai giờ được không, hay ba giờ tiện hơn?"
+    },
+    {
+      "text": "I am sorry, but I cannot come to the meeting at two.",
+      "vi": "Xin lỗi, tôi không đến họp lúc hai giờ được."
+    },
+    {
+      "text": "I am a little late with my report. Could I have until Friday?",
+      "vi": "Tôi hơi trễ báo cáo. Tôi xin đến thứ sáu được không?"
+    },
+    {
+      "text": "I will send you the file by email this afternoon.",
+      "vi": "Chiều nay tôi sẽ gửi file cho bạn qua email."
+    },
+    {
+      "text": "Thanks a lot for your help. I really appreciate it.",
+      "vi": "Cảm ơn bạn nhiều vì đã giúp. Tôi rất trân trọng."
+    },
+    {
+      "text": "Would you like to have lunch together at noon?",
+      "vi": "Bạn muốn ăn trưa cùng nhau lúc mười hai giờ không?"
+    },
+    {
+      "text": "Hi, Mai. You look busy this morning. Can I help?",
+      "vi": "Chào Mai. Sáng nay bạn có vẻ bận. Tôi giúp được không?"
+    },
+    {
+      "text": "Yes, please. I cannot open this file on my computer.",
+      "vi": "Vâng. Tôi không mở được file này trên máy tính."
+    },
+    {
+      "text": "Let me see. Oh, you need to save it as a new file first.",
+      "vi": "Để tôi xem. Ồ, bạn cần lưu thành file mới trước."
+    },
+    {
+      "text": "I see. Thank you for showing me how to do that.",
+      "vi": "Tôi hiểu rồi. Cảm ơn bạn đã chỉ tôi cách làm."
+    },
+    {
+      "text": "No problem. Ask me again if you have any other question.",
+      "vi": "Không sao. Cứ hỏi tôi nếu bạn có câu hỏi khác."
+    },
+    {
+      "text": "Hello, Linh. Do you have a few minutes to talk?",
+      "vi": "Chào Linh. Bạn có vài phút nói chuyện không?"
+    },
+    {
+      "text": "Sure, Ben. What is it about, and is it urgent?",
+      "vi": "Được, Ben. Chuyện gì vậy, và có gấp không?"
+    },
+    {
+      "text": "It is about the team meeting on Wednesday morning.",
+      "vi": "Chuyện về cuộc họp nhóm sáng thứ tư."
+    },
+    {
+      "text": "Yes. I have it in my diary for ten o'clock in the main room.",
+      "vi": "Vâng. Tôi ghi trong lịch là mười giờ ở phòng chính."
+    },
+    {
+      "text": "I have a problem. I need to go to the dentist that morning.",
+      "vi": "Tôi có chuyện. Sáng đó tôi phải đi nha sĩ."
+    },
+    {
+      "text": "Oh, no. Can you come to the meeting in the afternoon instead?",
+      "vi": "Ôi. Thay vào đó bạn dự họp buổi chiều được không?"
+    },
+    {
+      "text": "Yes, I am free after two. Is that okay with everyone?",
+      "vi": "Được, tôi rảnh sau hai giờ. Mọi người có đồng ý không?"
+    },
+    {
+      "text": "I think so. Let me ask the others and tell you soon.",
+      "vi": "Tôi nghĩ vậy. Để tôi hỏi mọi người rồi báo bạn sớm."
+    },
+    {
+      "text": "Thank you. Also, I am late with the sales report.",
+      "vi": "Cảm ơn. Ngoài ra, tôi trễ báo cáo bán hàng."
+    },
+    {
+      "text": "How much more time do you need for the report?",
+      "vi": "Bạn cần thêm bao nhiêu thời gian cho báo cáo?"
+    },
+    {
+      "text": "Two more days would help me a lot. Is that fine?",
+      "vi": "Hai ngày nữa sẽ giúp tôi nhiều. Được không?"
+    },
+    {
+      "text": "I will ask our manager. I think she will say yes.",
+      "vi": "Tôi sẽ hỏi quản lý. Tôi nghĩ chị ấy sẽ đồng ý."
+    },
+    {
+      "text": "That is very kind of you. I am sorry for the trouble.",
+      "vi": "Bạn tốt quá. Tôi xin lỗi vì phiền bạn."
+    },
+    {
+      "text": "Do not worry. We all have very busy weeks sometimes.",
+      "vi": "Đừng lo. Ai cũng có những tuần rất bận."
+    },
+    {
+      "text": "Thank you, Linh. Let us have lunch together tomorrow.",
+      "vi": "Cảm ơn Linh. Mai mình ăn trưa cùng nhau nhé."
+    },
+    {
+      "text": "Good morning. You are here very early today, Linh.",
+      "vi": "Chào buổi sáng. Hôm nay bạn đến rất sớm, Linh."
+    },
+    {
+      "text": "Good morning. Yes, I have a lot of work to finish.",
+      "vi": "Chào buổi sáng. Vâng, tôi có nhiều việc phải xong."
+    },
+    {
+      "text": "Do you need any help with anything this morning?",
+      "vi": "Sáng nay bạn có cần giúp gì không?"
+    },
+    {
+      "text": "Yes, please. Could you show me how to use the new printer?",
+      "vi": "Có. Bạn chỉ tôi cách dùng máy in mới được không?"
+    },
+    {
+      "text": "Sure. Press this green button first, then choose your file.",
+      "vi": "Được. Nhấn nút xanh này trước, rồi chọn file của bạn."
+    },
+    {
+      "text": "I see. Thank you. Can we have a short meeting tomorrow about the project?",
+      "vi": "Tôi hiểu. Cảm ơn. Mai mình họp ngắn về dự án được không?"
+    },
+    {
+      "text": "Of course. Is ten o'clock tomorrow okay for you?",
+      "vi": "Dĩ nhiên. Mười giờ mai được không?"
+    },
+    {
+      "text": "Sorry, I have a class at ten. Could we meet at eleven?",
+      "vi": "Xin lỗi, mười giờ tôi có lớp. Mình gặp lúc mười một giờ được không?"
+    },
+    {
+      "text": "Eleven is fine. I will book the small meeting room for us.",
+      "vi": "Mười một giờ được. Tôi sẽ đặt phòng họp nhỏ cho chúng ta."
+    },
+    {
+      "text": "Great. I am also late with my report. Could I have until Friday?",
+      "vi": "Tuyệt. Tôi cũng trễ báo cáo. Tôi xin đến thứ sáu được không?"
+    },
+    {
+      "text": "That should be fine. I will tell our manager for you.",
+      "vi": "Chắc được. Tôi sẽ nói với quản lý giúp bạn."
+    },
+    {
+      "text": "Thanks a lot. I will send you the file this afternoon.",
+      "vi": "Cảm ơn nhiều. Chiều nay tôi sẽ gửi file cho bạn."
+    },
+    {
+      "text": "Good. Would you like to have lunch together at noon?",
+      "vi": "Tốt. Bạn muốn ăn trưa cùng nhau lúc mười hai giờ không?"
+    },
+    {
+      "text": "I would love to. Thank you for your help today.",
+      "vi": "Tôi rất muốn. Cảm ơn sự giúp đỡ hôm nay của bạn."
+    },
+    {
+      "text": "You are welcome. See you at lunch, and have a good morning.",
+      "vi": "Không có chi. Hẹn gặp bữa trưa, và chúc buổi sáng tốt lành."
+    }
+  ]
+}

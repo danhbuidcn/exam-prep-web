@@ -53,23 +53,34 @@ Còn lại / lưu ý:
 ## Mục: Viết nhóm 2
 Vai: ba
 
-### Handoff (2026-12-23 lần 2, hết context)
-- Xong và đã commit trong `content/seed/daily-topics-v4/`: #21–#30 (at-the-restaurant, food-allergies-diet, ordering-delivery, cooking-with-friends, inviting-to-eat, asking-for-directions, taking-a-taxi, taking-the-bus, at-the-airport, booking-a-hotel). Đều đạt giới hạn khi chạy `build.py` (#25 đã sửa xong).
-- Còn viết: #31 lost-and-delayed, #32 renting-a-bike-car, #33 job-interview-basics, #34 at-the-office. File #35 talking-about-my-job, #36 phone-and-email, #37 giving-opinions-at-work do worker khác viết sẵn: chỉ kiểm lại (đừng ghi đè).
-- Lỗi cần sửa: `build.py` báo ordering-delivery trùng câu "How long will it take?" với `haircut-and-salon.json` (nhóm 3). Sửa câu đó trong `src/23.txt` rồi chạy lại.
-- Công cụ: `projects/exam-prep-web/g2-tools/` (đã cập nhật `src/21..30.txt`, `ed.py` giờ bỏ qua cặp không khớp và in MISSING). Chép về `/tmp/g2/` rồi `python3 build.py | grep -E "^X|<slug>"`. Mỗi bài tôi viết thường thiếu 15–25% từ: viết câu 11–13 từ, bài 1 gồm ~8 mẫu câu + 6–8 lời thoại.
-- Việc cuối: bảng tóm tắt (từ/câu mỗi bài) vào `### Kết quả`, tick 2 bước, xoá Handoff, commit file JSON mới.
+- [x] Viết 17 chủ đề tiếp theo vào `content/seed/daily-topics-v4/` (#21–#37; #35–37 do worker khác viết, đã kiểm lại)
+- [x] Đếm bằng script, sửa tới khi đạt; bảng vào `### Kết quả`
 
-### Handoff cũ (đã lỗi thời, chỉ để tham khảo)
-- Nhóm 2 = #21–#37 trong `daily-topics-list.md` (nhóm 1 = #1–#20 gồm 3 mẫu).
-- Xong, đạt giới hạn, đã nằm trong `content/seed/daily-topics-v4/` (commit 6d016de2): #21 at-the-restaurant, #22 food-allergies-diet, #23 ordering-delivery, #24 cooking-with-friends.
-- Đang dở: #25 inviting-to-eat (`src/25.txt`): phrases 135w, dialogue 144w, roleplay 148w (cần ≥160); evidence "Help yourself to the snacks" và "Let's have dinner together next week" không khớp chữ trong bài; vocab "invite" không có trong bài; trùng câu trong chủ đề. Sửa rồi chạy build.
-- Còn #26–#37 (12 chủ đề): asking-for-directions, taking-a-taxi, taking-the-bus, at-the-airport, booking-a-hotel, lost-and-delayed, renting-a-bike-car, job-interview-basics, at-the-office, talking-about-my-job, phone-and-email, giving-opinions-at-work. LƯU Ý: `giving-opinions-at-work`, `phone-and-email`, `talking-about-my-job` đã có file do worker khác (nhóm 3?) viết — kiểm lại, đừng ghi đè.
-- Công cụ (ngoài git): `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/g2-tools/` (`build.py`, `ed.py`, `src/NN.txt`); chép về `/tmp/g2/` rồi `python3 build.py`. Định dạng dòng: `T`, `G`, `L`, `P`, `A`/`B` (lời thoại), `Q skill|q|đúng|sai1|sai2|sai3|evidence|giải thích`, `V`, `H`, `K`. Builder tự xáo vị trí đáp án, tự kiểm 160–250 từ, 15–25 câu, 6 câu hỏi đủ 3 skill, evidence, vocab, câu trùng; chỉ ghi file khi không lỗi.
-- Bài học: viết mỗi câu ~10–11 từ (hội thoại 17–20 câu), không lặp nguyên văn câu mẫu của bài 1 ở bài 2/3, evidence chép đúng nguyên văn một đoạn ngắn.
-- Việc cuối: bảng tóm tắt (từ/câu mỗi bài) vào `### Kết quả`, tick 2 bước.
-- [ ] Viết 17 chủ đề tiếp theo vào `content/seed/daily-topics-v4/`
-- [ ] Đếm bằng script, sửa tới khi đạt; bảng vào `### Kết quả`
+### Kết quả
+- [x] Đếm bằng script (`build.py`: 0 lỗi; thêm kiểm lại bằng đếm trực tiếp từ JSON). Mỗi bài 160–250 từ, 15–22 câu, 6 câu hỏi đủ say/understand/polite, không trùng câu giữa các chủ đề. Sửa trùng "How long will it take?" ở ordering-delivery.
+- Quyết định tự chọn: bài 1 mẫu câu = 10 mẫu + 5 lời thoại; chủ đề #33 mức B1, còn lại A2.
+
+| # | Chủ đề | Bài 1 | Bài 2 | Bài 3 |
+|---|---|---|---|---|
+| 21 | at-the-restaurant | 176w/22s | 166w/17s | 177w/18s |
+| 22 | food-allergies-diet | 162/20 | 167/16 | 171/16 |
+| 23 | ordering-delivery | 162/20 | 168/17 | 168/16 |
+| 24 | cooking-with-friends | 178/22 | 181/19 | 176/17 |
+| 25 | inviting-to-eat | 171/21 | 166/15 | 163/16 |
+| 26 | asking-for-directions | 161/15 | 173/15 | 163/15 |
+| 27 | taking-a-taxi | 161/15 | 172/15 | 168/15 |
+| 28 | taking-the-bus | 186/16 | 163/15 | 170/15 |
+| 29 | at-the-airport | 162/15 | 173/15 | 162/15 |
+| 30 | booking-a-hotel | 161/15 | 168/15 | 166/15 |
+| 31 | lost-and-delayed | 160/15 | 196/15 | 170/15 |
+| 32 | renting-a-bike-car | 160/15 | 165/15 | 171/15 |
+| 33 | job-interview-basics | 165/15 | 160/15 | 169/16 |
+| 34 | at-the-office | 164/15 | 164/15 | 165/15 |
+| 35 | talking-about-my-job | 165/21 | 166/18 | 166/18 |
+| 36 | phone-and-email | 173/22 | 162/19 | 177/18 |
+| 37 | giving-opinions-at-work | 161/21 | 165/18 | 181/18 |
+
+Kinh nghiệm: viết câu 11–13 từ ngay từ đầu; bài nào cũng thiếu 5–10% từ nếu viết câu ngắn. Chưa làm audio/mp3 (thuộc mục khác).
 
 ## Mục: Viết nhóm 3
 Vai: ba
