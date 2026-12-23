@@ -22,8 +22,9 @@ Vai: performance
 ## Mục: Giao diện APK
 Vai: dev
 Phụ thuộc: Tốc độ
+Owner (2026-12-23): xem mockup + ảnh trước, ok mới làm. Bước 1 chỉ làm ảnh trước + mockup đề xuất, rồi DỪNG chờ owner.
 - [ ] Chụp web ở 360 px và vỏ APK hiện tại, liệt kê lỗi xấu (ảnh trước)
-- [ ] Sửa vỏ (icon, màn chờ, thanh trạng thái, màn mất mạng) + CSS cỡ điện thoại
+- [ ] (Chờ owner ok mockup) Sửa vỏ (icon, màn chờ, thanh trạng thái, màn mất mạng) + CSS cỡ điện thoại
 - [ ] Chụp ảnh sau, đặt cạnh ảnh trước
 
 ## Mục: Kiểm
