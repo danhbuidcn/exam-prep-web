@@ -45,15 +45,15 @@ Kinh nghiệm: tham số `full=1` trong hash làm tool chụp ảnh chụp cả 
 ## MR
 Title: feat(design): floating AI chat button with side card and full-screen mockup
 
-## Summary
+### Summary
 - Mockup: nút Gia sư AI tròn nổi góc phải dưới, bấm mở khung chat 400×600 ở góc (điện thoại: cao 70%), có nút phóng to toàn màn hình, thu nhỏ, ×, Esc.
 - Chưa có API key: khung hiện "Thêm API key để dùng" + nút tới Cài đặt › API key.
 - Ảnh 390/768/1440 sáng + tối: `docs/specs/design/screenshots/ai-chat-v1/`.
 
-## Impact
+### Impact
 - Chỉ mockup (`docs/specs/design/demo/js/screens/s6-practice.js`, `css/s6-practice.css`) và ảnh. Không đổi code app.
 - Đảo quyết định Q36b (bỏ nút nổi) theo yêu cầu owner 2026-12-23; khung chat không còn đẩy trang sang trái ở ≥ 1024 px.
 
-## Note
+### Note
 - Test: `node tools/mockup-shots.mjs` (không lỗi, không tràn ngang), xem ảnh từng trạng thái.
 - Chờ owner duyệt mockup trước khi sửa code app.
