@@ -177,15 +177,15 @@ Kinh nghiệm: không có gì mới.
 ### MR
 Title: test(web): e2e for topics v4 and QA screenshots
 
-## Summary
+**Summary**
 - Add `apps/web/scripts/e2e-topics.mjs`: logs in a temp user, walks one topic (3 lessons, 6-question quiz each), checks no horizontal overflow, progress rows (1/2/3) and the "continue today" card.
 - Add 24 QA screenshots (390/1440, light/dark) in `docs/specs/design/screenshots/topics-v4-qa/`.
 - Record QA result in the plan.
 
-## Impact
+**Impact**
 No app code changed. Only a test script, images and docs.
 
-## Note
+**Note**
 Tested locally (local DB, `next dev`): 4 runs (390/1440 × light/dark) pass. Known issues for follow-up: right/wrong option colour missing in the quiz; no gap between "Xem trong bài" and "Câu sau".
 
 ## Kết quả
