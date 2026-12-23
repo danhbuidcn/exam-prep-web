@@ -15,6 +15,7 @@ Lịch: architect → dev → reviewer → qa
 
 ## Mục: Khảo sát
 Vai: architect
+Model: opus — khảo sát kiến trúc toàn repo, chốt cấu trúc
 - [ ] Quét trùng lặp (UI component, hook, logic, style, mockup JS), liệt kê: chỗ trùng · file:dòng · component/pattern đề xuất · rủi ro
 - [ ] Chốt cấu trúc thư mục + quy tắc đặt component chung (shared/ui vs features), pattern dùng (vd composition, container/presentational, adapter cho AI provider), cập nhật `docs/code-principles.md` / `docs/architecture.md`
 - [ ] Chia việc DEV thành 3–6 đợt nhỏ (mỗi đợt ≤ 5 ô, 1 PR), thứ tự ưu tiên: vùng sắp có việc UI trước; ghi vào `### Kết quả` + viết sẵn các mục DEV vào cuối file này (`## Mục: Gom — <tên>`, `Vai: dev`, `Phụ thuộc: Khảo sát`) và sửa dòng `Phụ thuộc:` của mục "Kiểm tra lại" thành danh sách các mục `Gom — …`
