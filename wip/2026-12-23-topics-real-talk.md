@@ -21,6 +21,12 @@ Lịch: ba → designer
 
 ## Mục: Nội dung mẫu
 Vai: ba
+### Handoff
+- 2026-12-23: Bước 3 làm xong phần dữ liệu (chưa tick vì còn thiếu bảng C / v4 trong `### Kết quả`). 3 file mẫu đã có ở `content/seed/daily-topics-v4-samples/` (`asking-how-someone-is`, `at-the-market`, `at-the-doctor`), mỗi file 3 bài, đạt kiểm: 160–182 từ/bài, 19–25 câu, 6 câu trắc nghiệm, 6–8 từ vựng, ≥ 20 phút; 494–533 từ, 18 câu hỏi mỗi chủ đề.
+- Cấu trúc JSON v4 (cho spec): chủ đề thêm `group`, `goals[]`; bài thêm `kind` = `phrases`|`dialogue`|`roleplay`; bài 1 có `phrases[]` {text, vi, use_vi, register: polite|casual|neutral}; bài 3 có `roleplay` {partner, you, hints[{line (chỉ số câu của vai bạn), hint, hint_vi}]} và `speak`; `questions[]` có `skill` ∈ say|understand|polite, `evidence` = đoạn câu tiếng Anh trong bài; `sentences` cấp chủ đề = phrases rồi sentences của từng bài. Giới hạn kiểm: 160–250 từ/bài (phrases + hội thoại), 15–25 câu, mỗi câu ≤ 20 từ.
+- Bước tiếp: (1) viết `docs/specs/daily-topics-list.md` (54 chủ đề, 9 nhóm: Chào hỏi 6, Sức khoẻ 6, Mua sắm 7, Ăn uống 6, Đi lại 7, Công việc 5, Nhà ở & dịch vụ 7, Xã giao 6, Giải trí & bạn bè 4; giữ/thay so với 54 cũ trong `content/seed/daily-topics/`); (2) viết lại `docs/specs/daily-topics-v2.md` theo v4 (có thể đổi tên nội dung, đừng đổi tên file); (3) `### Kết quả` với bảng C / v4 (số từ, câu hỏi từ 3 file JSON), Quyết định tự chọn, Kinh nghiệm; (4) `<AI_coordinator>/bin/codemap-check exam-prep-web` nếu có codemap; tick 3 ô.
+- Generator (/tmp) đã mất: không cần, JSON là nguồn. Sửa nội dung thì sửa tay JSON, rồi cập nhật `sentences` cấp chủ đề và `est_minutes` (công thức cũ: ceil(2×từ/110 + 0.5×số_câu + số_câu_hỏi + 0.2×từ_vựng)).
+
 - [ ] Danh sách 54 chủ đề tình huống theo nhóm (tên en + vi + mục tiêu "nói được" 1 dòng), ghi rõ chủ đề cũ nào giữ / thay; lưu `docs/specs/daily-topics-list.md`
 - [ ] Sửa spec: mục tiêu, mẫu câu (`phrases[]`: câu, nghĩa, khi dùng, lịch sự/thân mật), nhập vai (`roleplay`: vai A/B, gợi ý), trắc nghiệm tình huống
 - [ ] Viết 3 chủ đề mẫu: Hỏi thăm sức khoẻ, Đi chợ (hỏi giá, mặc cả), Đi khám bệnh; đếm bằng script, bảng C / v4 vào `### Kết quả`
