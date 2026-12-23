@@ -85,18 +85,18 @@ Kinh nghiệm: viết câu 11–13 từ ngay từ đầu; bài nào cũng thiế
 ## Mục: Viết nhóm 3
 Vai: ba
 
-### Handoff (2026-12-23, hết context lần 2)
-- Cập nhật: xong thêm #40–#48 (at-the-bank, at-the-post-office, doing-the-laundry, haircut-and-salon, with-neighbors, apologizing-and-thanking, inviting-and-declining, giving-compliments, making-plans), đã commit. Còn 6: #49 celebrating-birthday-tet, 50 small-talk-weather, 51 visiting-a-friend, 52 watching-a-movie, 53 playing-sports, 54 talking-about-hobbies.
-- Push lên main bị từ chối (non-fast-forward); worker không pull/rebase, để runner xử lý.
-- Mẹo thêm: lesson 2 cần ≥18 dòng hội thoại hoặc ~180 từ mới đủ est_minutes ≥20; evidence phải khớp nguyên văn; vocab phải có trong bài (kể cả dạng chữ chính xác).
-- Phạm vi nhóm 3 = chủ đề #35–#54 trong `docs/specs/daily-topics-list.md` (20 chủ đề; nhóm 1 = #1–17, nhóm 2 = #18–34).
-- Xong (5, đã commit, qua script đủ giới hạn): talking-about-my-job (35), phone-and-email (36), giving-opinions-at-work (37), renting-a-room (38), reporting-a-problem (39).
-- Còn 15: #40 at-the-bank, 41 at-the-post-office, 42 doing-the-laundry, 43 haircut-and-salon, 44 with-neighbors, 45 apologizing-and-thanking, 46 inviting-and-declining, 47 giving-compliments, 48 making-plans, 49 celebrating-birthday-tet, 50 small-talk-weather, 51 visiting-a-friend, 52 watching-a-movie, 53 playing-sports, 54 talking-about-hobbies.
-- Công cụ (local, ngoài git): `/tmp/v4g3/lib.py` (hàm `build(...)`: tự tính `sentences`, `est_minutes`, `line` của hint; báo lỗi từ/câu/skill/evidence/vocab, không ghi file nếu còn lỗi) + `t35.py`…`t39.py` làm mẫu (chạy `cd /tmp/v4g3 && python3 tNN.py`). Mất /tmp thì viết lại theo `docs/specs/daily-topics-v2.md`.
-- Mẹo: câu hội thoại cần trung bình ≥ 10–11 từ, 17–18 câu/bài, nếu không bài hay thiếu 160 từ / dưới 20 phút. Mỗi chủ đề cuối cùng cần kiểm trùng câu với nhóm 1–2 (`sentences` toàn bộ thư mục `daily-topics-v4/`).
-- Sau khi đủ 20: chạy kiểm trùng, viết bảng tóm tắt vào `### Kết quả`, tick 2 bước.
-- [ ] Viết các chủ đề còn lại (tổng đủ 54) vào `content/seed/daily-topics-v4/`
-- [ ] Đếm bằng script, sửa tới khi đạt; bảng vào `### Kết quả`
+- [x] Viết các chủ đề còn lại (tổng đủ 54) vào `content/seed/daily-topics-v4/` — nhóm 3 (#35–#54) xong 20/20
+- [x] Đếm bằng script, sửa tới khi đạt; bảng vào `### Kết quả`
+
+### Kết quả
+- 20 chủ đề nhóm 3 (#35–#54) nằm trong `content/seed/daily-topics-v4/`, mỗi chủ đề 3 bài (Mẫu câu · Hội thoại có sự cố · Nhập vai + "Nói về bạn"), đều qua script đếm: 160–250 từ/bài, 15–25 câu, ≤20 từ/câu, 6 câu hỏi đủ say/understand/polite, evidence khớp nguyên văn, từ vựng có trong bài, est_minutes ≥ 20.
+- 6 chủ đề viết ở lần này (số từ ba bài · số câu): celebrating-birthday-tet 201/207/213 · 22/18/18; small-talk-weather 202/213/199; visiting-a-friend 198/199/186; watching-a-movie 206/214/193; playing-sports 190/199/184; talking-about-hobbies 206/206/204.
+- Kiểm trùng cả thư mục (51 file): 9 câu ngắn dùng chung giữa chủ đề (vd "What do you do?", "Sorry, could you say that again?", "Thank you. Have a nice day!"). Giữ nguyên: câu xã giao chung, mp3 dùng lại được. Không có câu dài trùng.
+- Còn thiếu 3 chủ đề ngoài phạm vi nhóm 3 (thuộc nhóm 2, #18–20): buying-a-phone-sim, buying-a-gift, ordering-coffee.
+- Quyết định tự chọn: `topic` của playing-sports = `sport`, nhóm 9 = "Giải trí & bạn bè" (theo danh sách). Hội thoại chỉ 2 người nói, không có vai nhân viên thứ ba.
+- Push `main`: không làm (worker này nằm trong worktree nhánh `wip/topics-v4-build`; runner xử lý).
+- Đã dọn: không có tiến trình/thư mục tạm cần dọn (/tmp/v4g3 chỉ là script viết bài, không commit).
+- Kinh nghiệm: viết bài bằng script có hàm kiểm (từ/câu/evidence/vocab) giúp qua giới hạn ngay lần chạy đầu; tránh nhét vai thứ ba (nhân viên) vào hội thoại 2 người.
 
 ## Mục: Kiểm nội dung + âm thanh
 Vai: dev
