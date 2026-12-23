@@ -3,7 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const score = vi.fn();
 const upload = vi.fn();
-vi.mock("@/shared/api", () => ({ scoreShadowAction: (...a: unknown[]) => score(...a), writingSpeakingUpload: (...a: unknown[]) => upload(...a) }));
+vi.mock("@/shared/api", () => ({
+  scoreShadowAction: (...a: unknown[]) => score(...a),
+  writingSpeakingUpload: (...a: unknown[]) => upload(...a),
+}));
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
 
 import { useShadowRecording } from "./use-shadow-recording";

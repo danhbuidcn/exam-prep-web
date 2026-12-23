@@ -32,7 +32,6 @@ export interface ListResult<T> {
 
 export const MAX_QUERY = 60;
 export const MAX_SIZE = 100;
-/** Default page size for card/list screens (web and API must agree). */
 export const LIST_PAGE_SIZE = 12;
 export const SIZE_MULTIPLIERS = [1, 2, 4] as const;
 

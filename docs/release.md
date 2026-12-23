@@ -23,6 +23,16 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
 
+## Ghi chú v0.7.0 (2026-12-23, build 10)
+
+- Pop up API key: thêm/sửa key, chọn model, không có nút hiện key.
+- Chủ đề Hằng ngày v4: 51 chủ đề theo nhóm, mỗi chủ đề 3 bài.
+- Nút AI chat nổi góc phải dưới, mở khung chat.
+- Shadowing trong app APK nhận giọng bằng bộ nhận giọng của máy (cần APK mới).
+- Đăng nhập Google trong APK chọn tài khoản có sẵn của Android.
+- Gom code chung thành component; màu tối cho vỏ app.
+- APK ký khoá debug như các bản trước (owner chưa có keystore thật).
+
 ## Ghi chú v0.2.0 (2026-12-04)
 
 - APK dựng được bằng JDK 21 (`JAVA_HOME=~/.local/opt/jdk-21.0.11+10`), máy này không có JDK 17.

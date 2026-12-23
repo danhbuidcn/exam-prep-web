@@ -18,10 +18,7 @@ export function useShadowRecording(lesson: Lesson, playback: ReturnType<typeof u
   const browserRecorder = useRecorder();
   const [listening, setListening] = useState(false);
   const session = useRef<ReturnType<typeof listenApp> | null>(null);
-  // In the app the shell listens (device speech); the recorder's `recording`/`stop` are mirrored from it.
-  const recorder = listening
-    ? { ...browserRecorder, recording: true, stop: () => session.current?.stop() }
-    : browserRecorder;
+  const recorder = listening ? { ...browserRecorder, recording: true, stop: () => session.current?.stop() } : browserRecorder;
 
   useEffect(() => () => session.current?.cancel(), []);
 

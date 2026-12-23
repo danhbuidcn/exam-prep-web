@@ -1,6 +1,6 @@
 // E2E for topics v4: walk one topic (3 lessons), check progress rows and "continue today". Usage:
 // BASE_URL=http://localhost:3002 VW=390 [DARK=1] node scripts/e2e-topics.mjs --shots <dir>
-import { admin, base, createLearner, login, noOverflowHere, ok, openBrowser, pause, shotsDir } from "./e2e-kit.mjs";
+import { admin, base, createLearner, login, noOverflowHere, ok, openBrowser, pause } from "./e2e-kit.mjs";
 
 const learner = await createLearner("topics");
 const { browser, page, errors, shot } = await openBrowser();

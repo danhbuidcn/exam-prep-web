@@ -43,10 +43,13 @@ export function WebShell() {
     return () => subscription.remove();
   }, []);
 
-  const onNavigationStateChange = useCallback((state: WebViewNavigation) => {
-    canGoBack.current = state.canGoBack;
-    if (state.loading) speech.abort();
-  }, [speech]);
+  const onNavigationStateChange = useCallback(
+    (state: WebViewNavigation) => {
+      canGoBack.current = state.canGoBack;
+      if (state.loading) speech.abort();
+    },
+    [speech],
+  );
 
   useEffect(() => () => clearTimeout(retryTimer.current), []);
 

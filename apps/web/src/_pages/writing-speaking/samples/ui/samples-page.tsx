@@ -11,7 +11,6 @@ import { t, toLocale } from "@exam-prep/i18n";
 import { LIST_PAGE_SIZE } from "@exam-prep/shared";
 import { cn } from "@/shared/lib";
 
-
 export async function SamplesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
   const locale = toLocale((await getProfile()).locale);

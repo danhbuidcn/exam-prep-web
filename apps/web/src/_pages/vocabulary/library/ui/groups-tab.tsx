@@ -9,7 +9,6 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "@/features/vocabulary";
 import { Chip } from "@/features/vocabulary";
 
-
 export type GroupsView = { mode: "groups"; result: ListResult<GroupCard> } | { mode: "roots"; result: ListResult<RootCard> };
 
 function groupFilters(view: GroupsView, locale: Locale): ListFilterDef[] {

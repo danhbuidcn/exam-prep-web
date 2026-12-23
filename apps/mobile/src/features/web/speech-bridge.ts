@@ -5,9 +5,7 @@ import { hostOf } from "@/features/web/navigation";
 export const SPEECH_LANGS = ["en-US"];
 export type SpeechReason = "denied" | "no-speech" | "unavailable" | "other";
 export type SpeechCommand = { type: "start"; id: number; lang: string } | { type: "stop"; id: number };
-export type SpeechEvent =
-  | { id: number; type: "partial" | "final"; text: string }
-  | { id: number; type: "error"; reason: SpeechReason };
+export type SpeechEvent = { id: number; type: "partial" | "final"; text: string } | { id: number; type: "error"; reason: SpeechReason };
 
 /** Flag the web reads to know it runs inside the app and can use device speech. */
 export const APP_FLAG_SCRIPT = "window.__EXAM_APP__={speech:true};true;";
@@ -25,8 +23,7 @@ export function parseSpeechCommand(raw: string, pageUrl: string, appUrl: string)
   const m = data as Record<string, unknown>;
   if (m.v !== 1 || typeof m.id !== "number") return null;
   if (m.type === "stop") return { type: "stop", id: m.id };
-  if (m.type === "start" && typeof m.lang === "string" && SPEECH_LANGS.includes(m.lang))
-    return { type: "start", id: m.id, lang: m.lang };
+  if (m.type === "start" && typeof m.lang === "string" && SPEECH_LANGS.includes(m.lang)) return { type: "start", id: m.id, lang: m.lang };
   return null;
 }
 

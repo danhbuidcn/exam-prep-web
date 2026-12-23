@@ -16,7 +16,6 @@ const initial = (target: KeyDialogTarget): KeyDraft =>
     ? { provider: "gemini", model: MODELS.gemini[0], baseUrl: "", key: "" }
     : { provider: target.provider, model: target.model, baseUrl: "", key: "" };
 
-/** Pop up for adding a key or changing a saved key's model. Mount it only while open: closing unmounts and clears the form. */
 export function KeyDialog({
   target,
   locale,
@@ -111,7 +110,9 @@ export function KeyDialog({
                   {tr("aiKeys.modelName")}
                   <Input className={field} value={draft.model} onChange={(e) => setDraft({ ...draft, model: e.target.value })} />
                 </label>
-                {!add && manual && draft.model === target.model && <span className="text-xs text-muted-foreground">{tr("aiKeys.manualNote")}</span>}
+                {!add && manual && draft.model === target.model && (
+                  <span className="text-xs text-muted-foreground">{tr("aiKeys.manualNote")}</span>
+                )}
               </div>
             )}
             {add && (

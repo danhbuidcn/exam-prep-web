@@ -39,7 +39,6 @@ export const sentenceSeconds = (text: string) => Math.max(2, Math.round((dictati
 
 const totalSeconds = (lines: ShadowSentence[]) => Math.round(lines.reduce((sum, line) => sum + line.seconds, 0));
 
-// A v4 topic has 3 lessons; each one can be practised alone as `dt-<topic id>-<n>` (n = 0..2).
 export function lessonsFromTopic(item: StoryItem): ShadowLessonDetail[] {
   return [0, 1, 2]
     .map((n) => ({ ...item, id: `${item.id}-${n}`, sentences: item.sentences.filter((sentence) => sentence.lesson === n) }))

@@ -14,7 +14,6 @@ const TutorChat = dynamic(() => import("./tutor-chat").then((m) => m.TutorChat),
 const OPEN_KEY = "s6.tutor.panel";
 const FULL_KEY = "s6.tutor.full";
 
-// Timed exam screens: the floating button and window stay out of the way.
 const HIDDEN_ON = /\/exam\/run\/[^/]+\/?$/;
 const PanelContext = createContext<{ open: boolean; setOpen: (open: boolean) => void; full: boolean; setFull: (full: boolean) => void }>({
   open: false,

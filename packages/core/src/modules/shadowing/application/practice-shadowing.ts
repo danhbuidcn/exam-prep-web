@@ -11,7 +11,6 @@ import {
   type ShadowLesson,
   type ShadowLessonDetail,
   type ShadowLessonWithNeighbours,
-  type StoryItem,
 } from "../domain/shadow-lesson";
 import type {
   ShadowXpAwarder,

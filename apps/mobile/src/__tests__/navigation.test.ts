@@ -1,6 +1,13 @@
 import { describe, expect, it } from "@jest/globals";
 
-import { authCallbackUrl, googleAuthRequest, MAX_LOAD_RETRIES, nativeSignInScript, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
+import {
+  authCallbackUrl,
+  googleAuthRequest,
+  MAX_LOAD_RETRIES,
+  nativeSignInScript,
+  shouldRetryLoad,
+  staysInApp,
+} from "@/features/web/navigation";
 
 const app = "https://exam-prep-one-phi.vercel.app";
 

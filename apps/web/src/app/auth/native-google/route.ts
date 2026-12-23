@@ -3,11 +3,6 @@ import { userDb } from "@/shared/server";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Sign-in for the Android app: the app gets a Google ID token from the phone's account picker and the WebView
- * posts it here. The custom header makes browsers send a CORS preflight, so other sites cannot trigger this
- * (no login CSRF). The token is never logged or put in a URL.
- */
 export async function POST(request: NextRequest) {
   if (request.headers.get("x-exam-app") !== "1") return NextResponse.json({ ok: false }, { status: 403 });
   const body: unknown = await request.json().catch(() => null);

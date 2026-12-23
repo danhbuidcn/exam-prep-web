@@ -7,7 +7,6 @@ import { ListFrame, type ListFilterDef } from "@/shared/ui";
 import { ListGrid } from "@/shared/ui";
 import { frameStateOf, levelOptions, listApiPath, type SearchParams } from "@/shared/lib";
 
-
 export async function DictationPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
   const [result, profile] = await Promise.all([

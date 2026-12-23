@@ -26,7 +26,11 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
     });
 
   const save = (draft: KeyDraft) => {
-    if (target?.mode === "model") return act(() => changeModelAction(target.id, draft.model.trim()), () => setTarget(null));
+    if (target?.mode === "model")
+      return act(
+        () => changeModelAction(target.id, draft.model.trim()),
+        () => setTarget(null),
+      );
     act(
       () => addKeyAction({ provider: draft.provider, model: draft.model.trim(), baseUrl: draft.baseUrl.trim(), key: draft.key.trim() }),
       () => setTarget(null),
@@ -94,15 +98,7 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
         )}
       </div>
 
-      {target && (
-        <KeyDialog
-          target={target}
-          locale={locale}
-          pending={pending}
-          onClose={() => setTarget(null)}
-          onSubmit={save}
-        />
-      )}
+      {target && <KeyDialog target={target} locale={locale} pending={pending} onClose={() => setTarget(null)} onSubmit={save} />}
     </div>
   );
 }
