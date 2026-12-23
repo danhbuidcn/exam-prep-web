@@ -1,0 +1,992 @@
+{
+  "title": "Visiting a friend's home",
+  "title_vi": "Đến nhà bạn chơi",
+  "group": "Giải trí & bạn bè",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Chào chủ nhà khi đến",
+    "Tặng quà cho chủ nhà",
+    "Xin phép khi ở nhà bạn",
+    "Cảm ơn và chào về"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for visiting",
+      "title_vi": "Mẫu câu đến nhà bạn chơi",
+      "kind": "phrases",
+      "speakers": [
+        "Mai",
+        "Jack"
+      ],
+      "phrases": [
+        {
+          "text": "Thanks for inviting me. You have a lovely home.",
+          "vi": "Cảm ơn đã mời mình. Nhà bạn đẹp quá.",
+          "use_vi": "Chào chủ nhà.",
+          "register": "polite"
+        },
+        {
+          "text": "I brought you some fruit.",
+          "vi": "Mình mang cho bạn ít trái cây.",
+          "use_vi": "Tặng quà.",
+          "register": "neutral"
+        },
+        {
+          "text": "Should I take off my shoes?",
+          "vi": "Mình có nên cởi giày không?",
+          "use_vi": "Hỏi quy tắc nhà.",
+          "register": "polite"
+        },
+        {
+          "text": "Make yourself at home.",
+          "vi": "Bạn cứ tự nhiên như ở nhà.",
+          "use_vi": "Chủ nhà mời khách.",
+          "register": "casual"
+        },
+        {
+          "text": "May I use the bathroom?",
+          "vi": "Mình dùng nhà vệ sinh được không?",
+          "use_vi": "Xin phép.",
+          "register": "polite"
+        },
+        {
+          "text": "Can I help you in the kitchen?",
+          "vi": "Mình giúp bạn trong bếp được không?",
+          "use_vi": "Đề nghị giúp.",
+          "register": "polite"
+        },
+        {
+          "text": "Everything is delicious. Thank you for dinner.",
+          "vi": "Món nào cũng ngon. Cảm ơn bạn về bữa tối.",
+          "use_vi": "Khen và cảm ơn.",
+          "register": "polite"
+        },
+        {
+          "text": "I'm afraid I have to leave soon.",
+          "vi": "Mình e là mình phải về sớm.",
+          "use_vi": "Báo sắp về.",
+          "register": "polite"
+        },
+        {
+          "text": "I had a great time today.",
+          "vi": "Hôm nay mình rất vui.",
+          "use_vi": "Nói lúc về.",
+          "register": "neutral"
+        },
+        {
+          "text": "Please come to my place next time.",
+          "vi": "Lần sau bạn đến nhà mình nhé.",
+          "use_vi": "Mời lại.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Jack! Thanks for inviting me. You have a lovely home.",
+          "vi": "Chào Jack! Cảm ơn đã mời mình. Nhà bạn đẹp quá.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Welcome, Mai! Please come in. Make yourself at home.",
+          "vi": "Chào Mai! Mời vào. Bạn cứ tự nhiên như ở nhà.",
+          "speaker": "Jack"
+        },
+        {
+          "text": "I brought you some fruit. Should I take off my shoes?",
+          "vi": "Mình mang cho bạn ít trái cây. Mình có nên cởi giày không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Thank you, that's very kind. Yes, please. You can leave them by the door.",
+          "vi": "Cảm ơn, bạn tốt quá. Vâng, mời bạn. Bạn để giày cạnh cửa nhé.",
+          "speaker": "Jack"
+        },
+        {
+          "text": "Your living room is so bright. Do you live here alone?",
+          "vi": "Phòng khách của bạn sáng quá. Bạn sống ở đây một mình à?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "No, I share it with my brother. He is cooking in the kitchen now.",
+          "vi": "Không, mình ở chung với em trai. Giờ em đang nấu ăn trong bếp.",
+          "speaker": "Jack"
+        },
+        {
+          "text": "Can I help in the kitchen? I like cooking very much.",
+          "vi": "Mình giúp trong bếp được không? Mình rất thích nấu ăn.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "No, no, you are our guest. Please sit down and have some tea.",
+          "vi": "Không, bạn là khách mà. Bạn ngồi xuống uống trà nhé.",
+          "speaker": "Jack"
+        },
+        {
+          "text": "Thank you. May I use the bathroom before dinner?",
+          "vi": "Cảm ơn. Mình dùng nhà vệ sinh trước bữa tối được không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Of course. It's the second door on the left, next to the stairs.",
+          "vi": "Tất nhiên. Cửa thứ hai bên trái, cạnh cầu thang.",
+          "speaker": "Jack"
+        },
+        {
+          "text": "Everything smells wonderful. What are we having tonight?",
+          "vi": "Mùi thơm quá. Tối nay mình ăn món gì?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Chicken soup and fried rice. I hope you like spicy food.",
+          "vi": "Súp gà và cơm chiên. Mình mong bạn thích đồ cay.",
+          "speaker": "Jack"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You arrive at a friend's house. What do you say first?",
+          "options": [
+            "Your home is a lovely thanks.",
+            "I am here for food.",
+            "Where is my gift?",
+            "Thanks for inviting me. You have a lovely home."
+          ],
+          "answer": 3,
+          "evidence": "Thanks for inviting me. You have a lovely home.",
+          "explain_vi": "Chào chủ nhà."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the house rule about shoes. What do you ask?",
+          "options": [
+            "Should I take off my shoes?",
+            "Shoes are off me?",
+            "Do I take shoes to you?",
+            "Take me shoes?"
+          ],
+          "answer": 0,
+          "evidence": "Should I take off my shoes?",
+          "explain_vi": "Hỏi quy tắc."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did Mai bring?",
+          "options": [
+            "Flowers",
+            "Some fruit",
+            "A cake",
+            "Tea"
+          ],
+          "answer": 1,
+          "evidence": "I brought you some fruit.",
+          "explain_vi": "Nghe: fruit."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Who is cooking in the kitchen?",
+          "options": [
+            "Jack",
+            "Mai",
+            "Jack's brother",
+            "A cook"
+          ],
+          "answer": 2,
+          "evidence": "He is cooking in the kitchen now.",
+          "explain_vi": "Em trai nấu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where is the bathroom?",
+          "options": [
+            "First door on the right",
+            "Upstairs",
+            "In the kitchen",
+            "Second door on the left"
+          ],
+          "answer": 3,
+          "evidence": "It's the second door on the left",
+          "explain_vi": "Cửa thứ hai bên trái."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks permission politely?",
+          "options": [
+            "May I use the bathroom before dinner?",
+            "I go to the bathroom now.",
+            "Bathroom is mine.",
+            "Move, please."
+          ],
+          "answer": 0,
+          "evidence": "May I use the bathroom",
+          "explain_vi": "Xin phép lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "lovely",
+          "vi": "đẹp, dễ thương"
+        },
+        {
+          "word": "fruit",
+          "vi": "trái cây"
+        },
+        {
+          "word": "living room",
+          "vi": "phòng khách"
+        },
+        {
+          "word": "guest",
+          "vi": "khách"
+        },
+        {
+          "word": "stairs",
+          "vi": "cầu thang"
+        },
+        {
+          "word": "bathroom",
+          "vi": "nhà vệ sinh"
+        },
+        {
+          "word": "spicy",
+          "vi": "cay"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A spill at dinner",
+      "title_vi": "Làm đổ nước trong bữa tối",
+      "kind": "dialogue",
+      "speakers": [
+        "Lan",
+        "Tony"
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Tony! I brought you a small box of cookies.",
+          "vi": "Chào Tony! Mình mang cho bạn một hộp bánh quy nhỏ.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Thank you, Lan. You didn't need to. Please make yourself at home.",
+          "vi": "Cảm ơn Lan. Bạn không cần đâu. Bạn cứ tự nhiên nhé.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Your house is so quiet. Are your parents at home today?",
+          "vi": "Nhà bạn yên tĩnh quá. Hôm nay bố mẹ bạn ở nhà không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "No, they went to the village for the weekend. We have the house to ourselves.",
+          "vi": "Không, họ về quê cuối tuần. Chúng ta có cả nhà.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Lovely. Should I put my bag here, or in another room?",
+          "vi": "Hay quá. Mình để túi ở đây hay phòng khác?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Put it on the sofa. Dinner is ready. Let's sit at the table.",
+          "vi": "Để túi trên ghế sofa. Bữa tối xong rồi. Mình ngồi vào bàn nhé.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Everything looks delicious. May I try the fish first?",
+          "vi": "Món nào trông cũng ngon. Mình nếm cá trước được không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. Help yourself to anything. There is plenty of food.",
+          "vi": "Tất nhiên. Bạn cứ lấy món nào cũng được. Còn nhiều đồ ăn lắm.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Oh no! I'm so sorry. I spilled the water on your table.",
+          "vi": "Ôi không! Mình xin lỗi. Mình làm đổ nước lên bàn của bạn.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Don't worry. It's only water. I'll get a towel.",
+          "vi": "Đừng lo. Chỉ là nước thôi. Mình lấy khăn.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Please let me clean it. Where is the kitchen cloth?",
+          "vi": "Để mình lau. Khăn lau bếp ở đâu?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "It's next to the sink. Thank you for being so careful.",
+          "vi": "Cạnh bồn rửa. Cảm ơn bạn cẩn thận quá.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Done. I'm really sorry again. I hope the table is not damaged.",
+          "vi": "Xong rồi. Mình xin lỗi lần nữa. Mình mong bàn không bị hỏng.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "It's fine. Now let's enjoy the food before it gets cold.",
+          "vi": "Không sao. Giờ mình ăn đi kẻo nguội.",
+          "speaker": "Tony"
+        },
+        {
+          "text": "Everything is delicious. Thank you for dinner, Tony.",
+          "vi": "Món nào cũng ngon. Cảm ơn Tony về bữa tối.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "You're welcome. Would you like some more rice or soup?",
+          "vi": "Không có chi. Bạn ăn thêm cơm hay súp nhé?",
+          "speaker": "Tony"
+        },
+        {
+          "text": "A little more soup, please. Then I'm afraid I have to leave soon.",
+          "vi": "Cho mình thêm chút súp. Rồi mình e là phải về sớm.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. I will walk with you to the bus stop.",
+          "vi": "Được thôi. Mình sẽ đi cùng bạn ra trạm xe buýt.",
+          "speaker": "Tony"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why is the house quiet?",
+          "options": [
+            "Everyone is sleeping",
+            "The parents went to the village",
+            "The house is empty",
+            "Tony lives alone"
+          ],
+          "answer": 1,
+          "evidence": "they went to the village for the weekend",
+          "explain_vi": "Bố mẹ về quê."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did Lan spill?",
+          "options": [
+            "Soup",
+            "Tea",
+            "Water",
+            "Rice"
+          ],
+          "answer": 2,
+          "evidence": "I spilled the water on your table.",
+          "explain_vi": "Nghe: water."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You spilled something. What do you say?",
+          "options": [
+            "It is your table.",
+            "Water is a table.",
+            "I did not do it.",
+            "Oh no! I'm so sorry."
+          ],
+          "answer": 3,
+          "evidence": "Oh no! I'm so sorry.",
+          "explain_vi": "Xin lỗi ngay."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to clean the mess. What do you say?",
+          "options": [
+            "Please let me clean it.",
+            "Clean is a table.",
+            "I am the cleaner.",
+            "You clean me."
+          ],
+          "answer": 0,
+          "evidence": "Please let me clean it.",
+          "explain_vi": "Đề nghị lau."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where is the kitchen cloth?",
+          "options": [
+            "On the sofa",
+            "Next to the sink",
+            "In the bag",
+            "By the door"
+          ],
+          "answer": 1,
+          "evidence": "It's next to the sink.",
+          "explain_vi": "Cạnh bồn rửa."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the host for dinner?",
+          "options": [
+            "The food is okay.",
+            "I eat at home.",
+            "Everything is delicious. Thank you for dinner.",
+            "Next time cook more."
+          ],
+          "answer": 2,
+          "evidence": "Thank you for dinner",
+          "explain_vi": "Cảm ơn bữa tối."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "cookies",
+          "vi": "bánh quy"
+        },
+        {
+          "word": "village",
+          "vi": "làng quê"
+        },
+        {
+          "word": "sofa",
+          "vi": "ghế sofa"
+        },
+        {
+          "word": "spilled",
+          "vi": "làm đổ"
+        },
+        {
+          "word": "towel",
+          "vi": "khăn"
+        },
+        {
+          "word": "sink",
+          "vi": "bồn rửa"
+        },
+        {
+          "word": "damaged",
+          "vi": "bị hỏng"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Visiting a classmate",
+      "title_vi": "Nhập vai: đến nhà bạn học",
+      "kind": "roleplay",
+      "speakers": [
+        "Friend",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Friend",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Greet and compliment the home.",
+            "hint_vi": "Chào, khen nhà. Gợi ý: Thanks for inviting me …"
+          },
+          {
+            "line": 3,
+            "hint": "Give a gift and ask about shoes.",
+            "hint_vi": "Tặng quà, hỏi giày. Gợi ý: Should I …?"
+          },
+          {
+            "line": 5,
+            "hint": "Compliment the room and ask.",
+            "hint_vi": "Khen phòng, hỏi. Gợi ý: Do you … every day?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask permission for the bathroom.",
+            "hint_vi": "Xin phép. Gợi ý: May I …?"
+          },
+          {
+            "line": 9,
+            "hint": "Offer to help.",
+            "hint_vi": "Đề nghị giúp. Gợi ý: Can I help you …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask about the food.",
+            "hint_vi": "Hỏi món ăn. Gợi ý: What did you …?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank for lunch.",
+            "hint_vi": "Cảm ơn bữa trưa. Gợi ý: Thank you for …"
+          },
+          {
+            "line": 15,
+            "hint": "Say you must leave.",
+            "hint_vi": "Báo phải về. Gợi ý: I'm afraid I have to …"
+          },
+          {
+            "line": 17,
+            "hint": "Say goodbye and invite back.",
+            "hint_vi": "Chào về, mời lại. Gợi ý: I had a great time …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hello! You found my house. Please come in.",
+          "vi": "Chào! Bạn tìm được nhà mình rồi. Mời vào.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Hello! Thanks for inviting me. You have a lovely home.",
+          "vi": "Chào! Cảm ơn đã mời mình. Nhà bạn đẹp quá.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you. Please make yourself at home.",
+          "vi": "Cảm ơn. Bạn cứ tự nhiên như ở nhà.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I brought you some flowers. Should I take off my shoes?",
+          "vi": "Mình mang cho bạn ít hoa. Mình có nên cởi giày không?",
+          "speaker": "You"
+        },
+        {
+          "text": "The flowers are beautiful! Yes, please. You can use these slippers.",
+          "vi": "Hoa đẹp quá! Vâng, mời bạn. Bạn dùng dép này nhé.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Thank you. Your room is so tidy. Do you clean it every day?",
+          "vi": "Cảm ơn. Phòng bạn gọn quá. Bạn dọn mỗi ngày à?",
+          "speaker": "You"
+        },
+        {
+          "text": "Not every day, only before guests come. Would you like some juice?",
+          "vi": "Không phải mỗi ngày, chỉ trước khi có khách. Bạn uống nước ép nhé?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Yes, please. May I use the bathroom first?",
+          "vi": "Vâng, cảm ơn. Mình dùng nhà vệ sinh trước được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. It's down the hall, on your right.",
+          "vi": "Được. Cuối hành lang, bên phải bạn.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Thank you. Can I help you set the table for lunch?",
+          "vi": "Cảm ơn. Mình giúp bạn dọn bàn ăn trưa được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "That's kind of you. Please put the plates and spoons on the table.",
+          "vi": "Bạn tốt quá. Bạn đặt đĩa và muỗng lên bàn nhé.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Of course. Everything smells delicious. What did you cook?",
+          "vi": "Được. Mùi thơm quá. Bạn nấu món gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "Fried noodles and vegetables. My mother taught me the recipe.",
+          "vi": "Mì xào và rau. Mẹ mình dạy mình công thức.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "It's so tasty. Thank you for lunch.",
+          "vi": "Ngon quá. Cảm ơn bạn về bữa trưa.",
+          "speaker": "You"
+        },
+        {
+          "text": "I'm happy you like it. Would you like to stay a bit longer?",
+          "vi": "Mình vui vì bạn thích. Bạn ở lại thêm chút nữa nhé?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I'm afraid I have to leave soon. I have homework to finish.",
+          "vi": "Mình e là phải về sớm. Mình còn bài tập phải làm.",
+          "speaker": "You"
+        },
+        {
+          "text": "No problem. Thank you for coming and for the flowers.",
+          "vi": "Không sao. Cảm ơn bạn đã đến và hoa nữa.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I had a great time today. Please come to my place next time.",
+          "vi": "Hôm nay mình rất vui. Lần sau bạn đến nhà mình nhé.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You give flowers to your host. What do you say?",
+          "options": [
+            "Flowers are brought you.",
+            "Take the flowers now.",
+            "I bring a house.",
+            "I brought you some flowers."
+          ],
+          "answer": 3,
+          "evidence": "I brought you some flowers.",
+          "explain_vi": "Tặng quà."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does the host give the guest to wear?",
+          "options": [
+            "Slippers",
+            "Shoes",
+            "A hat",
+            "Socks"
+          ],
+          "answer": 0,
+          "evidence": "You can use these slippers.",
+          "explain_vi": "Nghe: slippers."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where is the bathroom?",
+          "options": [
+            "Upstairs",
+            "Down the hall, on the right",
+            "In the kitchen",
+            "Next to the door"
+          ],
+          "answer": 1,
+          "evidence": "down the hall, on your right",
+          "explain_vi": "Cuối hành lang bên phải."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to offer help. What do you say?",
+          "options": [
+            "Table is a help me.",
+            "Do I table you?",
+            "Can I help you set the table?",
+            "Set me, please."
+          ],
+          "answer": 2,
+          "evidence": "Can I help you set the table",
+          "explain_vi": "Đề nghị giúp."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did the host cook?",
+          "options": [
+            "Soup",
+            "Rice and fish",
+            "A cake",
+            "Fried noodles and vegetables"
+          ],
+          "answer": 3,
+          "evidence": "Fried noodles and vegetables.",
+          "explain_vi": "Nghe: fried noodles."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence says you must leave?",
+          "options": [
+            "I'm afraid I have to leave soon.",
+            "I will go because it is boring.",
+            "Leave me alone.",
+            "Your house is small."
+          ],
+          "answer": 0,
+          "evidence": "I'm afraid I have to leave soon.",
+          "explain_vi": "Báo về lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "slippers",
+          "vi": "dép đi trong nhà"
+        },
+        {
+          "word": "tidy",
+          "vi": "gọn gàng"
+        },
+        {
+          "word": "hall",
+          "vi": "hành lang"
+        },
+        {
+          "word": "plates",
+          "vi": "đĩa"
+        },
+        {
+          "word": "recipe",
+          "vi": "công thức"
+        },
+        {
+          "word": "tasty",
+          "vi": "ngon"
+        },
+        {
+          "word": "homework",
+          "vi": "bài tập"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about a time you visited someone's home.",
+        "q_vi": "Kể cho bạn nghe lần bạn đến nhà ai đó chơi.",
+        "sample": "Last Sunday I visited my friend at her home. I brought some fruit for her family. We cooked together, and I helped her set the table. The food was delicious. I thanked her and invited her to my home.",
+        "sample_vi": "Chủ nhật vừa rồi tôi đến nhà bạn chơi. Tôi mang trái cây cho gia đình bạn. Chúng tôi cùng nấu ăn và tôi giúp dọn bàn. Món ăn rất ngon. Tôi cảm ơn và mời bạn đến nhà tôi."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Thanks for inviting me. You have a lovely home.",
+      "vi": "Cảm ơn đã mời mình. Nhà bạn đẹp quá."
+    },
+    {
+      "text": "I brought you some fruit.",
+      "vi": "Mình mang cho bạn ít trái cây."
+    },
+    {
+      "text": "Should I take off my shoes?",
+      "vi": "Mình có nên cởi giày không?"
+    },
+    {
+      "text": "Make yourself at home.",
+      "vi": "Bạn cứ tự nhiên như ở nhà."
+    },
+    {
+      "text": "May I use the bathroom?",
+      "vi": "Mình dùng nhà vệ sinh được không?"
+    },
+    {
+      "text": "Can I help you in the kitchen?",
+      "vi": "Mình giúp bạn trong bếp được không?"
+    },
+    {
+      "text": "Everything is delicious. Thank you for dinner.",
+      "vi": "Món nào cũng ngon. Cảm ơn bạn về bữa tối."
+    },
+    {
+      "text": "I'm afraid I have to leave soon.",
+      "vi": "Mình e là mình phải về sớm."
+    },
+    {
+      "text": "I had a great time today.",
+      "vi": "Hôm nay mình rất vui."
+    },
+    {
+      "text": "Please come to my place next time.",
+      "vi": "Lần sau bạn đến nhà mình nhé."
+    },
+    {
+      "text": "Hi, Jack! Thanks for inviting me. You have a lovely home.",
+      "vi": "Chào Jack! Cảm ơn đã mời mình. Nhà bạn đẹp quá."
+    },
+    {
+      "text": "Welcome, Mai! Please come in. Make yourself at home.",
+      "vi": "Chào Mai! Mời vào. Bạn cứ tự nhiên như ở nhà."
+    },
+    {
+      "text": "I brought you some fruit. Should I take off my shoes?",
+      "vi": "Mình mang cho bạn ít trái cây. Mình có nên cởi giày không?"
+    },
+    {
+      "text": "Thank you, that's very kind. Yes, please. You can leave them by the door.",
+      "vi": "Cảm ơn, bạn tốt quá. Vâng, mời bạn. Bạn để giày cạnh cửa nhé."
+    },
+    {
+      "text": "Your living room is so bright. Do you live here alone?",
+      "vi": "Phòng khách của bạn sáng quá. Bạn sống ở đây một mình à?"
+    },
+    {
+      "text": "No, I share it with my brother. He is cooking in the kitchen now.",
+      "vi": "Không, mình ở chung với em trai. Giờ em đang nấu ăn trong bếp."
+    },
+    {
+      "text": "Can I help in the kitchen? I like cooking very much.",
+      "vi": "Mình giúp trong bếp được không? Mình rất thích nấu ăn."
+    },
+    {
+      "text": "No, no, you are our guest. Please sit down and have some tea.",
+      "vi": "Không, bạn là khách mà. Bạn ngồi xuống uống trà nhé."
+    },
+    {
+      "text": "Thank you. May I use the bathroom before dinner?",
+      "vi": "Cảm ơn. Mình dùng nhà vệ sinh trước bữa tối được không?"
+    },
+    {
+      "text": "Of course. It's the second door on the left, next to the stairs.",
+      "vi": "Tất nhiên. Cửa thứ hai bên trái, cạnh cầu thang."
+    },
+    {
+      "text": "Everything smells wonderful. What are we having tonight?",
+      "vi": "Mùi thơm quá. Tối nay mình ăn món gì?"
+    },
+    {
+      "text": "Chicken soup and fried rice. I hope you like spicy food.",
+      "vi": "Súp gà và cơm chiên. Mình mong bạn thích đồ cay."
+    },
+    {
+      "text": "Hi, Tony! I brought you a small box of cookies.",
+      "vi": "Chào Tony! Mình mang cho bạn một hộp bánh quy nhỏ."
+    },
+    {
+      "text": "Thank you, Lan. You didn't need to. Please make yourself at home.",
+      "vi": "Cảm ơn Lan. Bạn không cần đâu. Bạn cứ tự nhiên nhé."
+    },
+    {
+      "text": "Your house is so quiet. Are your parents at home today?",
+      "vi": "Nhà bạn yên tĩnh quá. Hôm nay bố mẹ bạn ở nhà không?"
+    },
+    {
+      "text": "No, they went to the village for the weekend. We have the house to ourselves.",
+      "vi": "Không, họ về quê cuối tuần. Chúng ta có cả nhà."
+    },
+    {
+      "text": "Lovely. Should I put my bag here, or in another room?",
+      "vi": "Hay quá. Mình để túi ở đây hay phòng khác?"
+    },
+    {
+      "text": "Put it on the sofa. Dinner is ready. Let's sit at the table.",
+      "vi": "Để túi trên ghế sofa. Bữa tối xong rồi. Mình ngồi vào bàn nhé."
+    },
+    {
+      "text": "Everything looks delicious. May I try the fish first?",
+      "vi": "Món nào trông cũng ngon. Mình nếm cá trước được không?"
+    },
+    {
+      "text": "Of course. Help yourself to anything. There is plenty of food.",
+      "vi": "Tất nhiên. Bạn cứ lấy món nào cũng được. Còn nhiều đồ ăn lắm."
+    },
+    {
+      "text": "Oh no! I'm so sorry. I spilled the water on your table.",
+      "vi": "Ôi không! Mình xin lỗi. Mình làm đổ nước lên bàn của bạn."
+    },
+    {
+      "text": "Don't worry. It's only water. I'll get a towel.",
+      "vi": "Đừng lo. Chỉ là nước thôi. Mình lấy khăn."
+    },
+    {
+      "text": "Please let me clean it. Where is the kitchen cloth?",
+      "vi": "Để mình lau. Khăn lau bếp ở đâu?"
+    },
+    {
+      "text": "It's next to the sink. Thank you for being so careful.",
+      "vi": "Cạnh bồn rửa. Cảm ơn bạn cẩn thận quá."
+    },
+    {
+      "text": "Done. I'm really sorry again. I hope the table is not damaged.",
+      "vi": "Xong rồi. Mình xin lỗi lần nữa. Mình mong bàn không bị hỏng."
+    },
+    {
+      "text": "It's fine. Now let's enjoy the food before it gets cold.",
+      "vi": "Không sao. Giờ mình ăn đi kẻo nguội."
+    },
+    {
+      "text": "Everything is delicious. Thank you for dinner, Tony.",
+      "vi": "Món nào cũng ngon. Cảm ơn Tony về bữa tối."
+    },
+    {
+      "text": "You're welcome. Would you like some more rice or soup?",
+      "vi": "Không có chi. Bạn ăn thêm cơm hay súp nhé?"
+    },
+    {
+      "text": "A little more soup, please. Then I'm afraid I have to leave soon.",
+      "vi": "Cho mình thêm chút súp. Rồi mình e là phải về sớm."
+    },
+    {
+      "text": "Of course. I will walk with you to the bus stop.",
+      "vi": "Được thôi. Mình sẽ đi cùng bạn ra trạm xe buýt."
+    },
+    {
+      "text": "Hello! You found my house. Please come in.",
+      "vi": "Chào! Bạn tìm được nhà mình rồi. Mời vào."
+    },
+    {
+      "text": "Hello! Thanks for inviting me. You have a lovely home.",
+      "vi": "Chào! Cảm ơn đã mời mình. Nhà bạn đẹp quá."
+    },
+    {
+      "text": "Thank you. Please make yourself at home.",
+      "vi": "Cảm ơn. Bạn cứ tự nhiên như ở nhà."
+    },
+    {
+      "text": "I brought you some flowers. Should I take off my shoes?",
+      "vi": "Mình mang cho bạn ít hoa. Mình có nên cởi giày không?"
+    },
+    {
+      "text": "The flowers are beautiful! Yes, please. You can use these slippers.",
+      "vi": "Hoa đẹp quá! Vâng, mời bạn. Bạn dùng dép này nhé."
+    },
+    {
+      "text": "Thank you. Your room is so tidy. Do you clean it every day?",
+      "vi": "Cảm ơn. Phòng bạn gọn quá. Bạn dọn mỗi ngày à?"
+    },
+    {
+      "text": "Not every day, only before guests come. Would you like some juice?",
+      "vi": "Không phải mỗi ngày, chỉ trước khi có khách. Bạn uống nước ép nhé?"
+    },
+    {
+      "text": "Yes, please. May I use the bathroom first?",
+      "vi": "Vâng, cảm ơn. Mình dùng nhà vệ sinh trước được không?"
+    },
+    {
+      "text": "Sure. It's down the hall, on your right.",
+      "vi": "Được. Cuối hành lang, bên phải bạn."
+    },
+    {
+      "text": "Thank you. Can I help you set the table for lunch?",
+      "vi": "Cảm ơn. Mình giúp bạn dọn bàn ăn trưa được không?"
+    },
+    {
+      "text": "That's kind of you. Please put the plates and spoons on the table.",
+      "vi": "Bạn tốt quá. Bạn đặt đĩa và muỗng lên bàn nhé."
+    },
+    {
+      "text": "Of course. Everything smells delicious. What did you cook?",
+      "vi": "Được. Mùi thơm quá. Bạn nấu món gì?"
+    },
+    {
+      "text": "Fried noodles and vegetables. My mother taught me the recipe.",
+      "vi": "Mì xào và rau. Mẹ mình dạy mình công thức."
+    },
+    {
+      "text": "It's so tasty. Thank you for lunch.",
+      "vi": "Ngon quá. Cảm ơn bạn về bữa trưa."
+    },
+    {
+      "text": "I'm happy you like it. Would you like to stay a bit longer?",
+      "vi": "Mình vui vì bạn thích. Bạn ở lại thêm chút nữa nhé?"
+    },
+    {
+      "text": "I'm afraid I have to leave soon. I have homework to finish.",
+      "vi": "Mình e là phải về sớm. Mình còn bài tập phải làm."
+    },
+    {
+      "text": "No problem. Thank you for coming and for the flowers.",
+      "vi": "Không sao. Cảm ơn bạn đã đến và hoa nữa."
+    },
+    {
+      "text": "I had a great time today. Please come to my place next time.",
+      "vi": "Hôm nay mình rất vui. Lần sau bạn đến nhà mình nhé."
+    }
+  ]
+}
