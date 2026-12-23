@@ -1,0 +1,992 @@
+{
+  "title": "Talking about hobbies",
+  "title_vi": "Hỏi và kể sở thích",
+  "group": "Giải trí & bạn bè",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Hỏi bạn làm gì cho vui",
+    "Kể sở thích của mình",
+    "Tìm điểm chung",
+    "Rủ bạn cùng làm"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for hobbies",
+      "title_vi": "Mẫu câu hỏi và kể sở thích",
+      "kind": "phrases",
+      "speakers": [
+        "Zoe",
+        "Dan"
+      ],
+      "phrases": [
+        {
+          "text": "What do you do for fun?",
+          "vi": "Bạn làm gì cho vui?",
+          "use_vi": "Hỏi sở thích.",
+          "register": "neutral"
+        },
+        {
+          "text": "What are your hobbies?",
+          "vi": "Sở thích của bạn là gì?",
+          "use_vi": "Hỏi sở thích.",
+          "register": "neutral"
+        },
+        {
+          "text": "I like painting and listening to music.",
+          "vi": "Mình thích vẽ tranh và nghe nhạc.",
+          "use_vi": "Kể sở thích.",
+          "register": "neutral"
+        },
+        {
+          "text": "How often do you do that?",
+          "vi": "Bạn làm việc đó thường xuyên không?",
+          "use_vi": "Hỏi tần suất.",
+          "register": "neutral"
+        },
+        {
+          "text": "I do it twice a week, after work.",
+          "vi": "Mình làm hai lần một tuần, sau giờ làm.",
+          "use_vi": "Nói tần suất.",
+          "register": "neutral"
+        },
+        {
+          "text": "How did you start?",
+          "vi": "Bạn bắt đầu thế nào?",
+          "use_vi": "Hỏi chuyện bắt đầu.",
+          "register": "neutral"
+        },
+        {
+          "text": "Me too! I love it as well.",
+          "vi": "Mình cũng vậy! Mình cũng thích nó.",
+          "use_vi": "Tìm điểm chung.",
+          "register": "casual"
+        },
+        {
+          "text": "That sounds interesting. Tell me more.",
+          "vi": "Nghe thú vị đó. Kể mình nghe thêm.",
+          "use_vi": "Muốn biết thêm.",
+          "register": "polite"
+        },
+        {
+          "text": "Would you like to try it with me?",
+          "vi": "Bạn muốn thử cùng mình không?",
+          "use_vi": "Rủ cùng làm.",
+          "register": "polite"
+        },
+        {
+          "text": "I'm not very good at it, but I enjoy it.",
+          "vi": "Mình không giỏi lắm, nhưng mình thích.",
+          "use_vi": "Nói khiêm tốn.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Dan! What do you do for fun?",
+          "vi": "Chào Dan! Bạn làm gì cho vui?",
+          "speaker": "Zoe"
+        },
+        {
+          "text": "I like playing the guitar and cooking. What about you, Zoe?",
+          "vi": "Mình thích chơi đàn guitar và nấu ăn. Còn bạn, Zoe?",
+          "speaker": "Dan"
+        },
+        {
+          "text": "I like painting and listening to music. How often do you play the guitar?",
+          "vi": "Mình thích vẽ tranh và nghe nhạc. Bạn chơi guitar thường xuyên không?",
+          "speaker": "Zoe"
+        },
+        {
+          "text": "I play twice a week, after work. I'm not very good at it, but I enjoy it.",
+          "vi": "Mình chơi hai lần một tuần, sau giờ làm. Mình không giỏi lắm, nhưng mình thích.",
+          "speaker": "Dan"
+        },
+        {
+          "text": "How did you start? Did someone teach you?",
+          "vi": "Bạn bắt đầu thế nào? Có ai dạy bạn không?",
+          "speaker": "Zoe"
+        },
+        {
+          "text": "My uncle gave me his old guitar when I was twelve. I learned from videos.",
+          "vi": "Chú mình tặng mình cây đàn cũ khi mình mười hai tuổi. Mình học qua video.",
+          "speaker": "Dan"
+        },
+        {
+          "text": "That sounds interesting. I started painting in a small class near my home.",
+          "vi": "Nghe thú vị đó. Mình bắt đầu vẽ ở một lớp nhỏ gần nhà.",
+          "speaker": "Zoe"
+        },
+        {
+          "text": "Do you paint people or places?",
+          "vi": "Bạn vẽ người hay phong cảnh?",
+          "speaker": "Dan"
+        },
+        {
+          "text": "Mostly flowers and trees. I also love listening to old songs.",
+          "vi": "Chủ yếu là hoa và cây. Mình cũng thích nghe nhạc cũ.",
+          "speaker": "Zoe"
+        },
+        {
+          "text": "Me too! I love old songs as well. Which singers do you like?",
+          "vi": "Mình cũng vậy! Mình cũng thích nhạc cũ. Bạn thích ca sĩ nào?",
+          "speaker": "Dan"
+        },
+        {
+          "text": "I like jazz singers. Would you like to go to a jazz cafe with me?",
+          "vi": "Mình thích ca sĩ jazz. Bạn muốn đến quán jazz với mình không?",
+          "speaker": "Zoe"
+        },
+        {
+          "text": "Yes, I'd love to. Let's go this Friday evening.",
+          "vi": "Có, mình rất muốn. Mình đi tối thứ sáu này nhé.",
+          "speaker": "Dan"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask about your friend's hobbies. What do you say?",
+          "options": [
+            "Fun is what you do?",
+            "Do you what for fun?",
+            "What do you do for fun?",
+            "What fun do I?"
+          ],
+          "answer": 2,
+          "evidence": "What do you do for fun?",
+          "explain_vi": "Hỏi sở thích."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How often does Dan play the guitar?",
+          "options": [
+            "Every day",
+            "Once a month",
+            "Never",
+            "Twice a week"
+          ],
+          "answer": 3,
+          "evidence": "I play twice a week, after work.",
+          "explain_vi": "Nghe: twice a week."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How did Dan learn the guitar?",
+          "options": [
+            "From videos",
+            "From a school",
+            "From a book",
+            "From a friend"
+          ],
+          "answer": 0,
+          "evidence": "I learned from videos.",
+          "explain_vi": "Học qua video."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You also love the same thing. What do you say?",
+          "options": [
+            "Too me love as well.",
+            "Me too! I love it as well.",
+            "I am you!",
+            "Love is me too."
+          ],
+          "answer": 1,
+          "evidence": "Me too! I love old songs as well.",
+          "explain_vi": "Tìm điểm chung."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does Zoe paint mostly?",
+          "options": [
+            "People",
+            "Houses",
+            "Flowers and trees",
+            "Animals"
+          ],
+          "answer": 2,
+          "evidence": "Mostly flowers and trees.",
+          "explain_vi": "Nghe: flowers and trees."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence is modest about a hobby?",
+          "options": [
+            "I am the best in the world.",
+            "Nobody plays better.",
+            "It is easy for me.",
+            "I'm not very good at it, but I enjoy it."
+          ],
+          "answer": 3,
+          "evidence": "I'm not very good at it, but I enjoy it.",
+          "explain_vi": "Nói khiêm tốn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "hobbies",
+          "vi": "sở thích"
+        },
+        {
+          "word": "painting",
+          "vi": "vẽ tranh"
+        },
+        {
+          "word": "guitar",
+          "vi": "đàn guitar"
+        },
+        {
+          "word": "twice",
+          "vi": "hai lần"
+        },
+        {
+          "word": "uncle",
+          "vi": "chú, bác"
+        },
+        {
+          "word": "singers",
+          "vi": "ca sĩ"
+        },
+        {
+          "word": "jazz",
+          "vi": "nhạc jazz"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "Different hobbies",
+      "title_vi": "Sở thích khác nhau, vẫn tìm được điểm chung",
+      "kind": "dialogue",
+      "speakers": [
+        "Amy",
+        "Bo"
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Bo! I heard you have a new hobby. What are your hobbies?",
+          "vi": "Chào Bo! Mình nghe bạn có sở thích mới. Sở thích của bạn là gì?",
+          "speaker": "Amy"
+        },
+        {
+          "text": "I started rock climbing last month. It's hard but exciting.",
+          "vi": "Tháng trước mình bắt đầu leo núi trong nhà. Khó nhưng thú vị.",
+          "speaker": "Bo"
+        },
+        {
+          "text": "Wow, that sounds interesting. Tell me more. How often do you go?",
+          "vi": "Ồ, nghe thú vị đó. Kể mình nghe thêm. Bạn đi thường xuyên không?",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Three times a week. A friend from work took me to the gym.",
+          "vi": "Ba lần một tuần. Một người bạn đồng nghiệp đưa mình đến phòng tập.",
+          "speaker": "Bo"
+        },
+        {
+          "text": "I could never do that. I'm afraid of high places.",
+          "vi": "Mình không bao giờ làm được. Mình sợ chỗ cao.",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Don't worry, the walls are not very high for beginners. Do you have a hobby too?",
+          "vi": "Đừng lo, tường không cao lắm cho người mới. Bạn cũng có sở thích chứ?",
+          "speaker": "Bo"
+        },
+        {
+          "text": "I like reading and growing small plants on my balcony.",
+          "vi": "Mình thích đọc sách và trồng cây nhỏ ở ban công.",
+          "speaker": "Amy"
+        },
+        {
+          "text": "I like reading too! What kind of books do you read?",
+          "vi": "Mình cũng thích đọc! Bạn đọc loại sách nào?",
+          "speaker": "Bo"
+        },
+        {
+          "text": "Mostly stories about travel. I read one book every month.",
+          "vi": "Chủ yếu là truyện du lịch. Mỗi tháng mình đọc một cuốn.",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Me too, but I read slowly. I'm not very good at finishing books.",
+          "vi": "Mình cũng vậy, nhưng mình đọc chậm. Mình không giỏi đọc hết sách.",
+          "speaker": "Bo"
+        },
+        {
+          "text": "That's okay. I borrow books from the library, so I must finish them on time.",
+          "vi": "Không sao. Mình mượn sách ở thư viện nên phải đọc xong đúng hạn.",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Good idea. Is the library near here? I want to get a card.",
+          "vi": "Ý hay đó. Thư viện gần đây không? Mình muốn làm thẻ.",
+          "speaker": "Bo"
+        },
+        {
+          "text": "Yes, it's on Pine Street, next to the post office.",
+          "vi": "Có, nó ở đường Pine, cạnh bưu điện.",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Would you like to try climbing with me this Saturday?",
+          "vi": "Bạn muốn thử leo núi trong nhà với mình thứ bảy này không?",
+          "speaker": "Bo"
+        },
+        {
+          "text": "I'm a little scared, but okay. Only the low wall, please!",
+          "vi": "Mình hơi sợ, nhưng được. Chỉ tường thấp thôi nhé!",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Deal! After that, we can go to the library together.",
+          "vi": "Chốt! Sau đó mình cùng đi thư viện.",
+          "speaker": "Bo"
+        },
+        {
+          "text": "Perfect. I'll bring my favorite travel book to show you.",
+          "vi": "Hoàn hảo. Mình sẽ mang cuốn sách du lịch yêu thích cho bạn xem.",
+          "speaker": "Amy"
+        },
+        {
+          "text": "Great. I can't wait. See you on Saturday morning!",
+          "vi": "Tuyệt. Mình không đợi nổi. Hẹn sáng thứ bảy!",
+          "speaker": "Bo"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What new hobby does Bo have?",
+          "options": [
+            "Rock climbing",
+            "Painting",
+            "Cooking",
+            "Football"
+          ],
+          "answer": 0,
+          "evidence": "I started rock climbing last month.",
+          "explain_vi": "Nghe: rock climbing."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How often does Bo go?",
+          "options": [
+            "Once a week",
+            "Three times a week",
+            "Every day",
+            "Twice a month"
+          ],
+          "answer": 1,
+          "evidence": "Three times a week.",
+          "explain_vi": "Nghe: three times."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know more. What do you say?",
+          "options": [
+            "More tell me, interesting.",
+            "Interesting is me more.",
+            "That sounds interesting. Tell me more.",
+            "Say me a tell."
+          ],
+          "answer": 2,
+          "evidence": "That sounds interesting. Tell me more.",
+          "explain_vi": "Muốn nghe thêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a friend to try your hobby. What do you say?",
+          "options": [
+            "Try me climbing, you.",
+            "Climbing is a you.",
+            "Do try me with?",
+            "Would you like to try climbing with me?"
+          ],
+          "answer": 3,
+          "evidence": "Would you like to try climbing with me",
+          "explain_vi": "Rủ thử."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where is the library?",
+          "options": [
+            "Pine Street, next to the post office",
+            "Green Street",
+            "Next to the bank",
+            "Near the station"
+          ],
+          "answer": 0,
+          "evidence": "it's on Pine Street, next to the post office",
+          "explain_vi": "Đường Pine."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence shows a hobby you are not expert in?",
+          "options": [
+            "I never read.",
+            "I'm not very good at finishing books.",
+            "Books are bad.",
+            "I read everything."
+          ],
+          "answer": 1,
+          "evidence": "I'm not very good at finishing books.",
+          "explain_vi": "Nói khiêm tốn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "rock climbing",
+          "vi": "leo núi trong nhà"
+        },
+        {
+          "word": "beginners",
+          "vi": "người mới"
+        },
+        {
+          "word": "balcony",
+          "vi": "ban công"
+        },
+        {
+          "word": "plants",
+          "vi": "cây"
+        },
+        {
+          "word": "library",
+          "vi": "thư viện"
+        },
+        {
+          "word": "borrow",
+          "vi": "mượn"
+        },
+        {
+          "word": "scared",
+          "vi": "sợ"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "A new club",
+      "title_vi": "Nhập vai: nói chuyện sở thích ở câu lạc bộ",
+      "kind": "roleplay",
+      "speakers": [
+        "Member",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Member",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say your hobby and ask back.",
+            "hint_vi": "Kể sở thích, hỏi lại. Gợi ý: I like … What are …?"
+          },
+          {
+            "line": 3,
+            "hint": "Show interest and ask how they started.",
+            "hint_vi": "Tỏ ra thích thú, hỏi. Gợi ý: How did you start …?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask how often.",
+            "hint_vi": "Hỏi tần suất. Gợi ý: How often do you …?"
+          },
+          {
+            "line": 7,
+            "hint": "Be modest about your skill.",
+            "hint_vi": "Nói khiêm tốn. Gợi ý: I'm not very good at …"
+          },
+          {
+            "line": 9,
+            "hint": "Find the common interest.",
+            "hint_vi": "Tìm điểm chung. Gợi ý: Me too! I love … as well."
+          },
+          {
+            "line": 11,
+            "hint": "Invite them to join you.",
+            "hint_vi": "Rủ đi cùng. Gợi ý: Would you like to …?"
+          },
+          {
+            "line": 13,
+            "hint": "Suggest a time and a reason.",
+            "hint_vi": "Đề nghị giờ, lý do. Gợi ý: How about …?"
+          },
+          {
+            "line": 15,
+            "hint": "Ask about the second hobby.",
+            "hint_vi": "Hỏi sở thích thứ hai. Gợi ý: Do you also …?"
+          },
+          {
+            "line": 17,
+            "hint": "Say you are glad.",
+            "hint_vi": "Nói vui. Gợi ý: I'm really glad …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Welcome to the photo club! What do you do for fun?",
+          "vi": "Chào mừng đến câu lạc bộ ảnh! Bạn làm gì cho vui?",
+          "speaker": "Member"
+        },
+        {
+          "text": "I like taking photos and walking in the park. What are your hobbies?",
+          "vi": "Mình thích chụp ảnh và đi bộ trong công viên. Sở thích của bạn là gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "I love taking photos of old buildings. I also play chess on Sundays.",
+          "vi": "Tôi thích chụp các toà nhà cổ. Tôi cũng chơi cờ vua vào chủ nhật.",
+          "speaker": "Member"
+        },
+        {
+          "text": "That sounds interesting. How did you start taking photos?",
+          "vi": "Nghe thú vị đó. Bạn bắt đầu chụp ảnh thế nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "My father gave me an old camera when I was fifteen.",
+          "vi": "Bố tôi tặng tôi một máy ảnh cũ khi tôi mười lăm tuổi.",
+          "speaker": "Member"
+        },
+        {
+          "text": "How often do you go out to take photos?",
+          "vi": "Bạn đi chụp ảnh thường xuyên không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Every weekend. And you? Do you also take photos of people?",
+          "vi": "Mỗi cuối tuần. Còn bạn? Bạn cũng chụp người chứ?",
+          "speaker": "Member"
+        },
+        {
+          "text": "I mostly take photos of trees and flowers. I'm not very good at taking photos of people.",
+          "vi": "Mình chủ yếu chụp cây và hoa. Mình không giỏi chụp người.",
+          "speaker": "You"
+        },
+        {
+          "text": "I like flowers, too! I have a small garden at home.",
+          "vi": "Tôi cũng thích hoa! Tôi có một khu vườn nhỏ ở nhà.",
+          "speaker": "Member"
+        },
+        {
+          "text": "Me too! I love gardening as well. What flowers do you grow?",
+          "vi": "Mình cũng vậy! Mình cũng thích làm vườn. Bạn trồng hoa gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "Roses and sunflowers. They look wonderful in photos.",
+          "vi": "Hoa hồng và hướng dương. Chúng trông tuyệt trong ảnh.",
+          "speaker": "Member"
+        },
+        {
+          "text": "Would you like to go to the flower market with me this Sunday?",
+          "vi": "Bạn muốn đến chợ hoa với mình chủ nhật này không?",
+          "speaker": "You"
+        },
+        {
+          "text": "I'd love to. What time should we go?",
+          "vi": "Tôi rất muốn. Mình đi lúc mấy giờ?",
+          "speaker": "Member"
+        },
+        {
+          "text": "How about eight in the morning? The light is beautiful then.",
+          "vi": "Tám giờ sáng thì sao? Lúc đó ánh sáng rất đẹp.",
+          "speaker": "You"
+        },
+        {
+          "text": "Perfect. I'll bring my big camera, and you can try it.",
+          "vi": "Hoàn hảo. Tôi mang máy ảnh lớn, bạn thử nhé.",
+          "speaker": "Member"
+        },
+        {
+          "text": "Thank you, that's very kind. Do you also play chess with friends?",
+          "vi": "Cảm ơn, bạn tốt quá. Bạn chơi cờ vua với bạn bè à?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, at the park near my home. You can come and learn.",
+          "vi": "Phải, ở công viên gần nhà tôi. Bạn đến học nhé.",
+          "speaker": "Member"
+        },
+        {
+          "text": "I'd love to. Thank you, I'm really glad I joined the club.",
+          "vi": "Mình rất muốn. Cảm ơn bạn, mình rất vui vì đã vào câu lạc bộ.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask a new friend about their hobbies. What do you say?",
+          "options": [
+            "Hobbies are your what?",
+            "Your hobby is me?",
+            "What are your hobbies?",
+            "What hobby are my?"
+          ],
+          "answer": 2,
+          "evidence": "What are your hobbies?",
+          "explain_vi": "Hỏi sở thích."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does the club member photograph?",
+          "options": [
+            "Animals",
+            "People",
+            "Cars",
+            "Old buildings"
+          ],
+          "answer": 3,
+          "evidence": "taking photos of old buildings",
+          "explain_vi": "Chụp toà nhà cổ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When did the member start taking photos?",
+          "options": [
+            "At fifteen",
+            "At ten",
+            "At twenty",
+            "At five"
+          ],
+          "answer": 0,
+          "evidence": "when I was fifteen",
+          "explain_vi": "Mười lăm tuổi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You also like gardening. What do you say?",
+          "options": [
+            "Gardening is me too.",
+            "Me too! I love gardening as well.",
+            "Me love a garden you.",
+            "Too gardening I."
+          ],
+          "answer": 1,
+          "evidence": "Me too! I love gardening as well.",
+          "explain_vi": "Tìm điểm chung."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time do they plan to go to the flower market?",
+          "options": [
+            "Six in the evening",
+            "Noon",
+            "Eight in the morning",
+            "Ten at night"
+          ],
+          "answer": 2,
+          "evidence": "eight in the morning",
+          "explain_vi": "Nghe: eight."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence is modest about your skill?",
+          "options": [
+            "I am the best at photos.",
+            "Photos of people are easy.",
+            "I never fail.",
+            "I'm not very good at taking photos of people."
+          ],
+          "answer": 3,
+          "evidence": "I'm not very good at taking photos of people.",
+          "explain_vi": "Nói khiêm tốn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "photo",
+          "vi": "ảnh"
+        },
+        {
+          "word": "chess",
+          "vi": "cờ vua"
+        },
+        {
+          "word": "camera",
+          "vi": "máy ảnh"
+        },
+        {
+          "word": "gardening",
+          "vi": "làm vườn"
+        },
+        {
+          "word": "sunflowers",
+          "vi": "hoa hướng dương"
+        },
+        {
+          "word": "roses",
+          "vi": "hoa hồng"
+        },
+        {
+          "word": "light",
+          "vi": "ánh sáng"
+        }
+      ],
+      "est_minutes": 21,
+      "speak": {
+        "q": "Tell a friend about your hobbies.",
+        "q_vi": "Kể cho bạn nghe về sở thích của bạn.",
+        "sample": "My hobbies are cooking and listening to music. I cook with my family every Sunday. I started when I was twelve, and my mother taught me. I'm not a great cook, but I enjoy it a lot. What are your hobbies?",
+        "sample_vi": "Sở thích của tôi là nấu ăn và nghe nhạc. Tôi nấu ăn với gia đình mỗi chủ nhật. Tôi bắt đầu từ mười hai tuổi và mẹ dạy tôi. Tôi không phải đầu bếp giỏi, nhưng tôi rất thích. Sở thích của bạn là gì?"
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "What do you do for fun?",
+      "vi": "Bạn làm gì cho vui?"
+    },
+    {
+      "text": "What are your hobbies?",
+      "vi": "Sở thích của bạn là gì?"
+    },
+    {
+      "text": "I like painting and listening to music.",
+      "vi": "Mình thích vẽ tranh và nghe nhạc."
+    },
+    {
+      "text": "How often do you do that?",
+      "vi": "Bạn làm việc đó thường xuyên không?"
+    },
+    {
+      "text": "I do it twice a week, after work.",
+      "vi": "Mình làm hai lần một tuần, sau giờ làm."
+    },
+    {
+      "text": "How did you start?",
+      "vi": "Bạn bắt đầu thế nào?"
+    },
+    {
+      "text": "Me too! I love it as well.",
+      "vi": "Mình cũng vậy! Mình cũng thích nó."
+    },
+    {
+      "text": "That sounds interesting. Tell me more.",
+      "vi": "Nghe thú vị đó. Kể mình nghe thêm."
+    },
+    {
+      "text": "Would you like to try it with me?",
+      "vi": "Bạn muốn thử cùng mình không?"
+    },
+    {
+      "text": "I'm not very good at it, but I enjoy it.",
+      "vi": "Mình không giỏi lắm, nhưng mình thích."
+    },
+    {
+      "text": "Hi, Dan! What do you do for fun?",
+      "vi": "Chào Dan! Bạn làm gì cho vui?"
+    },
+    {
+      "text": "I like playing the guitar and cooking. What about you, Zoe?",
+      "vi": "Mình thích chơi đàn guitar và nấu ăn. Còn bạn, Zoe?"
+    },
+    {
+      "text": "I like painting and listening to music. How often do you play the guitar?",
+      "vi": "Mình thích vẽ tranh và nghe nhạc. Bạn chơi guitar thường xuyên không?"
+    },
+    {
+      "text": "I play twice a week, after work. I'm not very good at it, but I enjoy it.",
+      "vi": "Mình chơi hai lần một tuần, sau giờ làm. Mình không giỏi lắm, nhưng mình thích."
+    },
+    {
+      "text": "How did you start? Did someone teach you?",
+      "vi": "Bạn bắt đầu thế nào? Có ai dạy bạn không?"
+    },
+    {
+      "text": "My uncle gave me his old guitar when I was twelve. I learned from videos.",
+      "vi": "Chú mình tặng mình cây đàn cũ khi mình mười hai tuổi. Mình học qua video."
+    },
+    {
+      "text": "That sounds interesting. I started painting in a small class near my home.",
+      "vi": "Nghe thú vị đó. Mình bắt đầu vẽ ở một lớp nhỏ gần nhà."
+    },
+    {
+      "text": "Do you paint people or places?",
+      "vi": "Bạn vẽ người hay phong cảnh?"
+    },
+    {
+      "text": "Mostly flowers and trees. I also love listening to old songs.",
+      "vi": "Chủ yếu là hoa và cây. Mình cũng thích nghe nhạc cũ."
+    },
+    {
+      "text": "Me too! I love old songs as well. Which singers do you like?",
+      "vi": "Mình cũng vậy! Mình cũng thích nhạc cũ. Bạn thích ca sĩ nào?"
+    },
+    {
+      "text": "I like jazz singers. Would you like to go to a jazz cafe with me?",
+      "vi": "Mình thích ca sĩ jazz. Bạn muốn đến quán jazz với mình không?"
+    },
+    {
+      "text": "Yes, I'd love to. Let's go this Friday evening.",
+      "vi": "Có, mình rất muốn. Mình đi tối thứ sáu này nhé."
+    },
+    {
+      "text": "Hi, Bo! I heard you have a new hobby. What are your hobbies?",
+      "vi": "Chào Bo! Mình nghe bạn có sở thích mới. Sở thích của bạn là gì?"
+    },
+    {
+      "text": "I started rock climbing last month. It's hard but exciting.",
+      "vi": "Tháng trước mình bắt đầu leo núi trong nhà. Khó nhưng thú vị."
+    },
+    {
+      "text": "Wow, that sounds interesting. Tell me more. How often do you go?",
+      "vi": "Ồ, nghe thú vị đó. Kể mình nghe thêm. Bạn đi thường xuyên không?"
+    },
+    {
+      "text": "Three times a week. A friend from work took me to the gym.",
+      "vi": "Ba lần một tuần. Một người bạn đồng nghiệp đưa mình đến phòng tập."
+    },
+    {
+      "text": "I could never do that. I'm afraid of high places.",
+      "vi": "Mình không bao giờ làm được. Mình sợ chỗ cao."
+    },
+    {
+      "text": "Don't worry, the walls are not very high for beginners. Do you have a hobby too?",
+      "vi": "Đừng lo, tường không cao lắm cho người mới. Bạn cũng có sở thích chứ?"
+    },
+    {
+      "text": "I like reading and growing small plants on my balcony.",
+      "vi": "Mình thích đọc sách và trồng cây nhỏ ở ban công."
+    },
+    {
+      "text": "I like reading too! What kind of books do you read?",
+      "vi": "Mình cũng thích đọc! Bạn đọc loại sách nào?"
+    },
+    {
+      "text": "Mostly stories about travel. I read one book every month.",
+      "vi": "Chủ yếu là truyện du lịch. Mỗi tháng mình đọc một cuốn."
+    },
+    {
+      "text": "Me too, but I read slowly. I'm not very good at finishing books.",
+      "vi": "Mình cũng vậy, nhưng mình đọc chậm. Mình không giỏi đọc hết sách."
+    },
+    {
+      "text": "That's okay. I borrow books from the library, so I must finish them on time.",
+      "vi": "Không sao. Mình mượn sách ở thư viện nên phải đọc xong đúng hạn."
+    },
+    {
+      "text": "Good idea. Is the library near here? I want to get a card.",
+      "vi": "Ý hay đó. Thư viện gần đây không? Mình muốn làm thẻ."
+    },
+    {
+      "text": "Yes, it's on Pine Street, next to the post office.",
+      "vi": "Có, nó ở đường Pine, cạnh bưu điện."
+    },
+    {
+      "text": "Would you like to try climbing with me this Saturday?",
+      "vi": "Bạn muốn thử leo núi trong nhà với mình thứ bảy này không?"
+    },
+    {
+      "text": "I'm a little scared, but okay. Only the low wall, please!",
+      "vi": "Mình hơi sợ, nhưng được. Chỉ tường thấp thôi nhé!"
+    },
+    {
+      "text": "Deal! After that, we can go to the library together.",
+      "vi": "Chốt! Sau đó mình cùng đi thư viện."
+    },
+    {
+      "text": "Perfect. I'll bring my favorite travel book to show you.",
+      "vi": "Hoàn hảo. Mình sẽ mang cuốn sách du lịch yêu thích cho bạn xem."
+    },
+    {
+      "text": "Great. I can't wait. See you on Saturday morning!",
+      "vi": "Tuyệt. Mình không đợi nổi. Hẹn sáng thứ bảy!"
+    },
+    {
+      "text": "Welcome to the photo club! What do you do for fun?",
+      "vi": "Chào mừng đến câu lạc bộ ảnh! Bạn làm gì cho vui?"
+    },
+    {
+      "text": "I like taking photos and walking in the park. What are your hobbies?",
+      "vi": "Mình thích chụp ảnh và đi bộ trong công viên. Sở thích của bạn là gì?"
+    },
+    {
+      "text": "I love taking photos of old buildings. I also play chess on Sundays.",
+      "vi": "Tôi thích chụp các toà nhà cổ. Tôi cũng chơi cờ vua vào chủ nhật."
+    },
+    {
+      "text": "That sounds interesting. How did you start taking photos?",
+      "vi": "Nghe thú vị đó. Bạn bắt đầu chụp ảnh thế nào?"
+    },
+    {
+      "text": "My father gave me an old camera when I was fifteen.",
+      "vi": "Bố tôi tặng tôi một máy ảnh cũ khi tôi mười lăm tuổi."
+    },
+    {
+      "text": "How often do you go out to take photos?",
+      "vi": "Bạn đi chụp ảnh thường xuyên không?"
+    },
+    {
+      "text": "Every weekend. And you? Do you also take photos of people?",
+      "vi": "Mỗi cuối tuần. Còn bạn? Bạn cũng chụp người chứ?"
+    },
+    {
+      "text": "I mostly take photos of trees and flowers. I'm not very good at taking photos of people.",
+      "vi": "Mình chủ yếu chụp cây và hoa. Mình không giỏi chụp người."
+    },
+    {
+      "text": "I like flowers, too! I have a small garden at home.",
+      "vi": "Tôi cũng thích hoa! Tôi có một khu vườn nhỏ ở nhà."
+    },
+    {
+      "text": "Me too! I love gardening as well. What flowers do you grow?",
+      "vi": "Mình cũng vậy! Mình cũng thích làm vườn. Bạn trồng hoa gì?"
+    },
+    {
+      "text": "Roses and sunflowers. They look wonderful in photos.",
+      "vi": "Hoa hồng và hướng dương. Chúng trông tuyệt trong ảnh."
+    },
+    {
+      "text": "Would you like to go to the flower market with me this Sunday?",
+      "vi": "Bạn muốn đến chợ hoa với mình chủ nhật này không?"
+    },
+    {
+      "text": "I'd love to. What time should we go?",
+      "vi": "Tôi rất muốn. Mình đi lúc mấy giờ?"
+    },
+    {
+      "text": "How about eight in the morning? The light is beautiful then.",
+      "vi": "Tám giờ sáng thì sao? Lúc đó ánh sáng rất đẹp."
+    },
+    {
+      "text": "Perfect. I'll bring my big camera, and you can try it.",
+      "vi": "Hoàn hảo. Tôi mang máy ảnh lớn, bạn thử nhé."
+    },
+    {
+      "text": "Thank you, that's very kind. Do you also play chess with friends?",
+      "vi": "Cảm ơn, bạn tốt quá. Bạn chơi cờ vua với bạn bè à?"
+    },
+    {
+      "text": "Yes, at the park near my home. You can come and learn.",
+      "vi": "Phải, ở công viên gần nhà tôi. Bạn đến học nhé."
+    },
+    {
+      "text": "I'd love to. Thank you, I'm really glad I joined the club.",
+      "vi": "Mình rất muốn. Cảm ơn bạn, mình rất vui vì đã vào câu lạc bộ."
+    }
+  ]
+}
