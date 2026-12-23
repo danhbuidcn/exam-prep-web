@@ -89,18 +89,18 @@ Kết luận: đạt phần kiểm được trên máy dev; độ chính xác th
 
 ## Kết quả`
 
-## Kết quả
-
 ### MR
 
 Title: test(shadowing): cover device speech flow in useShadowRecording
 
-## Summary
+Summary
 - Add `use-shadow-recording.test.tsx` (6 cases) simulating the mobile shell bridge: final text is scored without uploading audio, shell errors map to the right notes, blank text is silent, unmount sends `stop`, outside the app the shell is never called.
 - Add the on-device check steps (20 sentences, error cases) for the owner to run after building the APK.
 
-## Impact
+Impact
 - Test only; no runtime code changes.
 
-## Note
+Note
 - Tested: web vitest 210 + 6 new pass, tsc and eslint clean, mobile jest 21/21. Real recognition accuracy is not tested (no APK yet).
+
+## Kết quả
