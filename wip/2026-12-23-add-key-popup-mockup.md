@@ -63,3 +63,9 @@ Title: feat(design): add-key and change-model as pop up in API key mockup
 - Tested: `node tools/mockup-shots.mjs --module topics --match "Cài đặt"` at 3 sizes × light/dark: no horizontal overflow, no console error; screenshots checked by eye.
 - Waiting for owner approval of the screenshots before changing the real app.
 
+
+## Mục: Sửa theo góp ý
+Owner (2026-12-23): "pop up ở giữa màn hình". Điện thoại 390 px cũng là hộp GIỮA màn (bỏ tấm trượt từ dưới); rộng ~ màn trừ 16 px mỗi bên, cao tối đa ~85% màn, phần thân cuộn được, nút Lưu/Huỷ cố định ở đáy hộp.
+Vai: designer
+- [ ] Sửa CSS mockup: pop up giữa màn ở mọi cỡ (390/768/1440)
+- [ ] Chụp lại 6 trạng thái × 3 cỡ × sáng/tối vào `docs/specs/design/screenshots/ai-keys-v3/` (ghi đè), ghi link GitHub ảnh điện thoại vào `### Kết quả`
