@@ -36,8 +36,17 @@ Vai: dev
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc: Làm
-- [ ] Rà diff: key không lộ ra DOM/log/trạng thái sau khi lưu, không gửi key ở request khác ngoài POST, không đổi API; dùng lại component chung
-- [ ] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+- [x] Rà diff: key không lộ ra DOM/log/trạng thái sau khi lưu, không gửi key ở request khác ngoài POST, không đổi API; dùng lại component chung
+- [x] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+
+### Kết quả
+Kết luận: **đạt**. 0 phải sửa, 0 nên sửa, 1 tuỳ.
+- Key: chỉ nằm trong state của `KeyDialog` (gỡ khi đóng) và gửi 1 lần qua `addKeyAction` → `POST /me/ai-keys`. Không có `console`/`localStorage` trong thư mục ai-keys. Ô key `type=password`, `autoComplete=off`; danh sách chỉ hiện `••••last4`.
+- Request khác: `changeModelAction` chỉ gửi `{model}` (PATCH có sẵn, `apps/api/src/routes/ai-keys.routes.ts:26`); xoá/đổi dùng id. API và `packages/shared` không đổi (diff không chạm).
+- Dùng lại `Dialog` chung của `shared/ui`, không viết hộp thoại mới.
+- Chạy lại vitest ai-keys: 11/11 xanh.
+- Tuỳ (không sửa): khi lưu lỗi, pop up giữ key trong ô để người dùng thử lại; chấp nhận được, đóng là xoá.
+- Lưu ý: diff nhánh còn file mobile (speech-bridge) của việc khác, ngoài phạm vi review này.
 
 ## Mục: Kiểm thử
 Vai: qa
