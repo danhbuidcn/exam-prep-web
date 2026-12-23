@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Mockup nút AI chat nổi góc phải (1 phần / toàn màn), chờ owner duyệt | 🔄 worker | [ai-chat-launcher-mockup](2026-12-23-ai-chat-launcher-mockup.md) |
+| 2026-12-23 | Mockup nút AI chat nổi góc phải (1 phần / toàn màn), chờ owner duyệt | ✅ xong | [ai-chat-launcher-mockup](2026-12-23-ai-chat-launcher-mockup.md) |
 | 2026-12-23 | Chủ đề v4: học để giao tiếp thật (tình huống, mẫu câu, nhập vai), mẫu + mockup chờ owner duyệt | 🔄 worker | [topics-real-talk](2026-12-23-topics-real-talk.md) |
 | 2026-12-23 | Chủ đề v3: mỗi chủ đề 2–3 bài nhỏ (phương án C), mẫu + mockup chờ owner duyệt | ✅ xong | [topics-lessons-c](2026-12-23-topics-lessons-c.md) |
 | 2026-12-23 | Mockup "Thêm key" dạng pop up, chờ owner duyệt ảnh | ✅ xong | [add-key-popup-mockup](2026-12-23-add-key-popup-mockup.md) |
