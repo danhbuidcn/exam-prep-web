@@ -60,6 +60,7 @@ Còn lại: checker v3 (code) và viết 54 chủ đề chưa làm (ngoài phạ
 Vai: designer
 Phụ thuộc: Nội dung mẫu
 
+- [x] Mockup: trang chủ đề có danh sách Bài 1/2/3 (tiến độ từng bài, khoá/mở tuỳ BA), trong bài giữ 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả; bài cuối có "Nói về bạn"
 - [x] Danh sách chủ đề: tiến độ theo bài, "Tiếp tục hôm nay" mở đúng bài
 - [x] Chụp 390/768/1440 sáng + tối vào `docs/specs/design/screenshots/topics-v4/`; ghi link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` các ảnh chính (điện thoại trước) vào `### Kết quả`
 
@@ -93,5 +94,4 @@ Note
 - Test: `node tools/mockup-shots.mjs --module topics` ở 390/768/1440 sáng/tối: OK, không tràn ngang, không lỗi console; `node tools/mockup-screens-doc.mjs`: missing 0, extra 0.
 - Chờ owner duyệt mockup rồi mới sửa code.
 
-- [x] Mockup: trang chủ đề có danh sách Bài 1/2/3 (tiến độ từng bài, khoá/mở tuỳ BA), trong bài giữ 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả; bài cuối có "Nói về bạn"
 ## Kết quả
