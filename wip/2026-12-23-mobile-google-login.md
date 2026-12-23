@@ -51,5 +51,39 @@ Kết luận: **đạt**. 0 phải sửa, 0 nên sửa, 2 tuỳ (không chặn).
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Duyệt kỹ thuật
-- [ ] Build APK debug ở máy, chạy trên máy ảo Android (có tài khoản Google nếu được) hoặc kiểm bằng test: luồng mở Chrome → quay lại → vào app; huỷ; đăng nhập email vẫn chạy; web trên trình duyệt vẫn đăng nhập Google được
-- [ ] Ghi kết quả + ảnh vào `### Kết quả`; phần không kiểm được trên máy ảo → ghi rõ để owner thử trên điện thoại sau release
+- [x] Build APK debug ở máy, chạy trên máy ảo Android (có tài khoản Google nếu được) hoặc kiểm bằng test: luồng mở Chrome → quay lại → vào app; huỷ; đăng nhập email vẫn chạy; web trên trình duyệt vẫn đăng nhập Google được
+- [x] Ghi kết quả + ảnh vào `### Kết quả`; phần không kiểm được trên máy ảo → ghi rõ để owner thử trên điện thoại sau release
+
+### Kết quả
+Kết luận: **đạt phần kiểm được bằng test + PROD thật; phần Chrome/tài khoản Google trên máy chưa kiểm → owner thử sau release v0.7.0.** 0 lỗi mới.
+
+| Ca | Kết quả | Bằng chứng |
+| --- | --- | --- |
+| Chặn URL Google, đổi `redirect_to`, xử lý deep link đúng/sai/lỗi, huỷ → `/login` | ĐẠT | `npx jest` ở `apps/mobile`: 5 suite, 26/26 xanh (gồm `navigation.test.ts`) |
+| Kiểu dữ liệu + lint | ĐẠT | `tsc --noEmit` sạch; `expo lint` 0 lỗi, 3 cảnh báo cũ ở i18n |
+| Supabase PROD nhận `examprep://auth/callback` | ĐẠT | `GET /auth/v1/authorize?provider=google&redirect_to=examprep://auth/callback` → trả liên kết sang `accounts.google.com` có `redirect_to=examprep%3A%2F%2Fauth%2Fcallback` |
+| Web trên trình duyệt vẫn đăng nhập Google | ĐẠT (theo diff) | `git diff 09d20733~1 HEAD -- apps/web` = 0 dòng; chỉ chặn khi chạy trong APK |
+| Email/mật khẩu trong APK | ĐẠT (theo code) | Chỉ URL `*.supabase.co/auth/v1/authorize?provider=google` bị chặn; kiểm bằng test URL khác trả `null` |
+| Mở Chrome Custom Tab, hiện tài khoản có sẵn, quay về app | CHƯA KIỂM | Cần APK + máy có tài khoản Google |
+| Huỷ giữa chừng trên máy thật | CHƯA KIỂM (test đơn vị đạt) | Như trên |
+
+- Không build APK/máy ảo: máy ảo không có tài khoản Google thật, thêm `expo-web-browser` buộc prebuild lại (việc của release v0.7.0), máy dùng chung nên tránh build nặng. Không có ảnh.
+- Owner thử trên điện thoại sau release: (1) bấm "Đăng nhập bằng Google" → phải hiện Chrome với tài khoản có sẵn; (2) chọn → về app, đã đăng nhập; (3) bấm Back/đóng Chrome → về màn đăng nhập, bấm lại được; (4) đăng nhập email vẫn chạy.
+- Ca phá chưa làm được: mất mạng giữa chừng, bấm 2 lần (có khoá `signingIn`, chỉ kiểm bằng đọc code).
+- Customer feedback: không có dòng khớp repo này/ca này.
+- Kinh nghiệm: kiểm endpoint OAuth bằng `code_challenge` đủ dài (≥43 ký tự), nếu ngắn sẽ nhận 400 dù URL redirect đúng.
+- Đã dọn: không có tiến trình nền; đã xoá `/tmp/qa-h.txt`.
+
+### MR
+Title: feat(mobile): Google sign-in via Chrome Custom Tab with deep link return
+
+## Summary
+- Trong APK, nút Google không còn mở trang đăng nhập Google trong WebView (không thấy tài khoản trên máy). WebView chặn URL `…supabase.co/auth/v1/authorize?provider=google`, đổi `redirect_to` thành `examprep://auth/callback`, mở bằng Chrome Custom Tab (`expo-web-browser`); Chrome hiện tài khoản có sẵn.
+- Về app qua deep link, WebView nạp `/auth/callback?code=…` để đổi code lấy phiên (mã PKCE nằm trong cookie WebView). Huỷ/lỗi/thiếu code → về `/login`.
+- Supabase PROD: thêm Redirect URL `examprep://auth/callback` (chỉ thêm); `supabase/config.toml` thêm cùng URL.
+
+## Impact
+- Chỉ `apps/mobile` (`navigation.ts`, `WebShell.tsx`) + thêm `expo-web-browser`: build APK phải prebuild lại. Code web không đổi; email/mật khẩu giữ nguyên.
+
+## Note
+- Đã test: jest 26/26, `tsc` sạch, lint 0 lỗi; PROD nhận redirect `examprep://auth/callback` (curl). Chưa chạy trên máy thật: owner thử sau release v0.7.0 (bấm Google → chọn tài khoản → về app; huỷ → về `/login`).
