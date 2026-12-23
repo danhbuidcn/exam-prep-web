@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Release v0.7.1 (sửa Google + phiên bản) | ⏳ chờ owner đồng ý deploy | [release-v0.7.1](2026-12-23-release-v0.7.1.md) |
+| 2026-12-23 | Release v0.7.1 (sửa Google + phiên bản) | ⏳ chờ kiểm thử xong (owner đã đồng ý) | [release-v0.7.1](2026-12-23-release-v0.7.1.md) |
 | 2026-12-23 | APK: sửa đăng nhập Google (không bắt đăng ký) + Cài đặt hiện phiên bản | 🔄 worker | [google-login-fix-version](2026-12-23-google-login-fix-version.md) |
 | 2026-12-23 | Gỡ xung đột PR #18 (Gia sư AI toàn màn hình trên điện thoại) | 🔄 đang làm | [2026-12-23-pr18-conflict.md](2026-12-23-pr18-conflict.md) |
 | 2026-12-23 | Kiểm v0.7.0 trên PROD: các màn cần đăng nhập | ✅ xong | [release-v0.7.0-login-check](2026-12-23-release-v0.7.0-login-check.md) |
