@@ -2,10 +2,19 @@ import { useCallback, useEffect, useRef, useState, type ComponentRef } from "rea
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import * as WebBrowser from "expo-web-browser";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 
 import { Button, Screen, useShellColors } from "@/features/shell/ui";
-import { CHROME_USER_AGENT, LOAD_RETRY_DELAY_MS, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
+import {
+  AUTH_DEEP_LINK,
+  authCallbackUrl,
+  CHROME_USER_AGENT,
+  googleAuthRequest,
+  LOAD_RETRY_DELAY_MS,
+  shouldRetryLoad,
+  staysInApp,
+} from "@/features/web/navigation";
 import { useDeviceSpeech } from "@/features/web/useDeviceSpeech";
 import { config } from "@/lib/config";
 
@@ -38,6 +47,21 @@ export function WebShell() {
   }, [speech]);
 
   useEffect(() => () => clearTimeout(retryTimer.current), []);
+
+  // Google sign-in opens in Chrome (shows the phone's accounts); the deep link brings the code back here.
+  const signingIn = useRef(false);
+  const signInWithChrome = useCallback(async (authUrl: string, next: string) => {
+    if (signingIn.current) return;
+    signingIn.current = true;
+    try {
+      const result = await WebBrowser.openAuthSessionAsync(authUrl, AUTH_DEEP_LINK);
+      const target = result.type === "success" ? authCallbackUrl(result.url, config.apiUrl, next) : null;
+      if (target) webView.current?.injectJavaScript(`window.location.replace(${JSON.stringify(target)});true;`);
+      else webView.current?.injectJavaScript(`window.location.replace("/login");true;`);
+    } finally {
+      signingIn.current = false;
+    }
+  }, []);
 
   const restart = useCallback(() => {
     setFailed(false);
@@ -110,6 +134,11 @@ export function WebShell() {
         onError={onLoadError}
         onHttpError={(event) => event.nativeEvent.statusCode >= 500 && setFailed(true)}
         onShouldStartLoadWithRequest={(request) => {
+          const google = googleAuthRequest(request.url);
+          if (google) {
+            void signInWithChrome(google.url, google.next);
+            return false;
+          }
           if (staysInApp(request.url, config.apiUrl)) return true;
           void Linking.openURL(request.url);
           return false;

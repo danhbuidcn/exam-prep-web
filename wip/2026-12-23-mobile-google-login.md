@@ -16,9 +16,19 @@ Lịch: mobile-dev → tech-lead → qa
 
 ## Mục: Làm
 Vai: mobile-dev
-- [ ] APK: nút Google mở Chrome Custom Tab, quay lại app bằng deep link, WebView hoàn tất đăng nhập; huỷ giữa chừng → về màn đăng nhập, không treo
-- [ ] Thêm redirect URL trên Supabase PROD nếu cần (chỉ thêm) + `supabase/config.toml` cho local
-- [ ] Test đơn vị (chặn URL Google, xử lý deep link, huỷ) + tsc + lint xanh; ghi quyết định vào `docs/decisions.md`
+- [x] APK: nút Google mở Chrome Custom Tab, quay lại app bằng deep link, WebView hoàn tất đăng nhập; huỷ giữa chừng → về màn đăng nhập, không treo
+- [x] Thêm redirect URL trên Supabase PROD nếu cần (chỉ thêm) + `supabase/config.toml` cho local
+- [x] Test đơn vị (chặn URL Google, xử lý deep link, huỷ) + tsc + lint xanh; ghi quyết định vào `docs/decisions.md`
+
+### Kết quả
+- Luồng: WebView chặn URL `…supabase.co/auth/v1/authorize?provider=google` (`googleAuthRequest`), đổi `redirect_to` thành `examprep://auth/callback`, mở bằng `WebBrowser.openAuthSessionAsync` (Chrome Custom Tab, hiện tài khoản có sẵn). Về app: `authCallbackUrl` dựng `/auth/callback?code=…&next=…` và WebView nạp lại (PKCE verifier nằm trong cookie WebView nên đổi code phải ở WebView). Huỷ/lỗi/không có code → WebView về `/login`. Khoá `signingIn` chặn mở 2 lần.
+- Không đổi code web. Code: `apps/mobile/src/features/web/{navigation.ts,WebShell.tsx}`, thêm `expo-web-browser ~57.0.3`.
+- Supabase PROD (ref lhgpruivqpxfnmqixtoc): Redirect URLs trước `https://exam-prep-one-phi.vercel.app/**` → sau thêm `examprep://auth/callback` (chỉ thêm). Local: `supabase/config.toml` đã thêm cùng URL.
+- Test: jest 26/26 xanh (thêm 5 test: chặn URL Google, next không an toàn, deep link hợp lệ/sai/lỗi), `tsc --noEmit` sạch, `expo lint` 0 lỗi (3 cảnh báo cũ ở i18n). Chưa chạy trên máy/emulator (việc của QA).
+- Quyết định tự chọn: chặn ở URL Supabase authorize (không phải Google) vì chỉ ở đó đổi được `redirect_to`; deep link không mang `next` (giữ ở biến cục bộ) nên URL allow-list đơn giản. Ghi vào `docs/decisions.md`.
+- Lưu ý git: prompt vừa bảo push main vừa bảo không push; theo quy tắc worktree/runner, mình chỉ commit, không push.
+- Kinh nghiệm: OAuth qua Custom Tab cần `redirect_to` là deep link; phải đổi trước khi vào Chrome.
+- Đã dọn: không có tiến trình/tệp tạm (chỉ /tmp/auth.json chứa cấu hình, đã xoá).
 
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
