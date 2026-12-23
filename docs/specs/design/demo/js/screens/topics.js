@@ -211,12 +211,28 @@
     if (q.form === 'pick') UI.form = { provider: 'gemini', model: 'gemini-3.6-flash', base: '', key: '' };
     if (q.form === 'manual') UI.form = { provider: 'claude', model: 'claude-sonnet-4-20250514', manual: true, base: '', key: '' };
     if (q.form === 'old') UI.edit = { id: 'k1', provider: 'gemini', model: 'gemini-2.5-flash', manual: true, old: true };
+    if (q.form === 'error') { UI.form = { provider: 'other', model: '', base: 'http://api.example.com', key: '' }; UI.err = { base: 'Nhập địa chỉ bắt đầu bằng https://', model: 'Chọn hoặc gõ tên model', key: 'Key quá ngắn, kiểm tra lại' }; }
+    if (q.form === 'full') setKeys(['gemini', 'openai', 'claude', 'other', 'gemini'].map(function (pv, i) { return { id: 'k' + (i + 1), provider: pv, model: MODELS[pv][0] || 'my-model-v1', base: pv === 'other' ? 'https://api.example.com/v1' : '', last4: ['a9F2', 'Qx71', 'm3Zk', 'T0pL', 'w8Rd'][i], active: i === 0 }; }));
+    else if (q.form) setKeys([{ id: 'k1', provider: 'gemini', model: 'gemini-3.6-flash', last4: 'a9F2', active: true }]);
+  }
+  // Pop up (shared dialog from app.js): add form or "Đổi model". Closing by ×, Esc or the dark background clears the form state.
+  function popup() {
+    var ed = UI.edit, f = UI.form;
+    if (!ed && !f) return null;
+    return { title: ed ? 'Đổi model' : 'Thêm key', cls: 'tp-pop', closeLabel: '<span role="img" aria-label="Đóng">' + A.ic('x', 20) + '</span>', body: function () { return ed ? editBox(UI.edit) : addForm(UI.form, UI.err); } };
+  }
+  function addForm(f, e) {
+    return '<div class="tp-form"><div class="tp-prov"><span class="tp-lab">Nhà cung cấp</span>' + A.ui.seg(PROV, f.provider, 'tp:prov') + '</div>' +
+      (f.provider === 'other' ? A.ui.field({ label: 'Địa chỉ API (https)', name: 'base', value: f.base, placeholder: 'https://api.example.com/v1', err: e.base }) : '') +
+      modelField(f, e.model) +
+      A.ui.field({ label: 'API key', name: 'key', type: UI.show ? 'text' : 'password', value: f.key, placeholder: 'Dán key vào đây', err: e.key, hint: 'Sau khi lưu, chỉ hiện 4 ký tự cuối.' }) +
+      '<div class="tp-fa">' + A.ui.btn('Lưu key', { kind: 'pri', act: 'tp:save' }) + A.ui.btn(UI.show ? 'Ẩn key' : 'Hiện key', { kind: 'ghost', icon: 'eye', act: 'tp:show' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:cancel' }) + '</div></div>';
   }
   function editBox(ed) {
     return '<div class="tp-edit">' + modelField(ed, UI.err.edit) + '<div class="tp-fa">' + A.ui.btn('Lưu model', { kind: 'pri', act: 'tp:saveedit' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:canceledit' }) + '</div></div>';
   }
   function keysPage() {
-    var ks = keys(), full = ks.length >= MAX, f = UI.form, e = UI.err;
+    var ks = keys(), full = ks.length >= MAX;
     var tabs = '<div class="seg s1-tabs" role="tablist">' + [['learn', 'Học tập'], ['ai', 'AI'], ['keys', 'API key'], ['admin', 'Quản trị']].map(function (t) {
       return '<a class="segb' + (t[0] === 'keys' ? ' on' : '') + '" role="tab" aria-selected="' + (t[0] === 'keys') + '" href="#/settings?tab=' + t[0] + '">' + t[1] + '</a>'; }).join('') + '</div>';
     var list = ks.length ? '<ul class="tp-keys">' + ks.map(function (k) {
@@ -224,16 +240,12 @@
         '<small>' + (k.base ? esc(k.base) + ' · ' : '') + '•••• ' + esc(k.last4) + '</small></div><div class="tp-ka">' +
         (k.active ? '<span class="chip ok">Đang dùng</span>' : A.ui.btn('Dùng', { kind: 'out', sm: true, act: 'tp:use', data: { id: k.id } })) +
         A.ui.btn('Đổi model', { kind: 'ghost', sm: true, act: 'tp:edit', data: { id: k.id } }) +
-        A.ui.btn('', { kind: 'ghost', sm: true, icon: 'trash', label: 'Xoá key ' + k.last4, act: 'tp:del', data: { id: k.id } }) + '</div>' + (UI.edit && UI.edit.id === k.id ? editBox(UI.edit) : '') + '</li>'; }).join('') + '</ul>'
+        A.ui.btn('', { kind: 'ghost', sm: true, icon: 'trash', label: 'Xoá key ' + k.last4, act: 'tp:del', data: { id: k.id } }) + '</div>' + '</li>'; }).join('') + '</ul>'
       : A.ui.empty({ icon: 'lock', title: 'Chưa có key', desc: 'Thêm key của bạn để AI chấm bài Viết, Nói và giọng đọc.' });
-    var form = '';
-    if (full) form = A.ui.note('Đã đủ ' + MAX + ' key. Xoá bớt 1 key để thêm key mới.', 'warn');
-    else if (!f) form = A.ui.btn('Thêm key', { kind: 'pri', icon: 'plus', act: 'tp:new' });
-    else form = '<div class="card tp-form"><h2 class="tp-h">Thêm key</h2><div class="tp-prov"><span class="tp-lab">Nhà cung cấp</span>' + A.ui.seg(PROV, f.provider, 'tp:prov') + '</div>' +
-      (f.provider === 'other' ? A.ui.field({ label: 'Địa chỉ API (https)', name: 'base', value: f.base, placeholder: 'https://api.example.com/v1', err: e.base }) : '') +
-      modelField(f, e.model) +
-      A.ui.field({ label: 'API key', name: 'key', type: UI.show ? 'text' : 'password', value: f.key, placeholder: 'Dán key vào đây', err: e.key, hint: 'Sau khi lưu, chỉ hiện 4 ký tự cuối.' }) +
-      '<div class="tp-fa">' + A.ui.btn('Lưu key', { kind: 'pri', act: 'tp:save' }) + A.ui.btn(UI.show ? 'Ẩn key' : 'Hiện key', { kind: 'ghost', icon: 'eye', act: 'tp:show' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:cancel' }) + '</div></div>';
+    var form = A.ui.btn('Thêm key', { kind: 'pri', icon: 'plus', act: 'tp:new', disabled: full }) + (full ? '<small class="tp-max">Tối đa ' + MAX + ' key. Xoá bớt 1 key để thêm key mới.</small>' : '');
+    var pop = popup();
+    if (pop && !A.dialogOpen()) { if (UI.opened) { UI.form = UI.edit = null; UI.err = {}; UI.show = false; pop = null; } else A.setDialog(pop); }
+    UI.opened = !!pop;
     return { active: 'settings', sub: true, title: 'Cài đặt', html: '<div class="page s1-page tp-page">' + A.ui.pageTitle('Cài đặt') + tabs +
       '<p class="hint">Tối đa ' + MAX + ' key (' + ks.length + '/' + MAX + '). Key chỉ dùng để gọi AI chấm bài cho bạn.</p>' + list + form + '</div>' };
   }
@@ -241,14 +253,14 @@
   function act(name, el, api) {
     A = api; var d = el.dataset, ks, p = UI.pl;
     switch (name) {
-      case 'new': UI.form = { provider: 'gemini', model: MODELS.gemini[0], base: '', key: '' }; UI.err = {}; break;
-      case 'cancel': UI.form = null; UI.err = {}; UI.show = false; break;
+      case 'new': UI.form = { provider: 'gemini', model: MODELS.gemini[0], base: '', key: '' }; UI.err = {}; UI.opened = true; return A.openDialog(popup());
+      case 'cancel': UI.form = null; UI.err = {}; UI.show = false; UI.opened = false; return A.closeDialog();
       case 'edit': var kk = keys().filter(function (x) { return x.id === d.id; })[0]; UI.err = {};
-        UI.edit = { id: kk.id, provider: kk.provider, model: kk.model, manual: MODELS[kk.provider].indexOf(kk.model) < 0, old: MODELS[kk.provider].indexOf(kk.model) < 0 }; break;
-      case 'canceledit': UI.edit = null; UI.err = {}; break;
+        UI.edit = { id: kk.id, provider: kk.provider, model: kk.model, manual: MODELS[kk.provider].indexOf(kk.model) < 0, old: MODELS[kk.provider].indexOf(kk.model) < 0 }; UI.opened = true; return A.openDialog(popup());
+      case 'canceledit': UI.edit = null; UI.err = {}; UI.opened = false; return A.closeDialog();
       case 'saveedit': readModel(UI.edit);
         if (!(UI.edit.model || '').trim()) { UI.err = { edit: 'Chọn hoặc gõ tên model' }; break; }
-        ks = keys(); ks.forEach(function (k) { if (k.id === UI.edit.id) k.model = UI.edit.model.trim(); }); setKeys(ks); UI.edit = null; UI.err = {}; A.toast('Đã đổi model'); break;
+        ks = keys(); ks.forEach(function (k) { if (k.id === UI.edit.id) k.model = UI.edit.model.trim(); }); setKeys(ks); UI.edit = null; UI.err = {}; UI.opened = false; A.closeDialog(); A.toast('Đã đổi model'); return;
       case 'show': readForm(); UI.show = !UI.show; break;
       case 'prov': readForm(); UI.form.provider = d.v; UI.form.model = MODELS[d.v][0] || ''; UI.form.manual = false; UI.err = {}; break;
       case 'save':
@@ -260,7 +272,7 @@
         ks = keys(); if (ks.length >= MAX) break;
         ks.forEach(function (k) { k.active = false; });
         ks.push({ id: 'k' + Date.now(), provider: f.provider, model: f.model.trim(), base: f.provider === 'other' ? f.base.trim() : '', last4: f.key.trim().slice(-4), active: true });
-        setKeys(ks); UI.form = null; UI.show = false; A.toast('Đã lưu key'); break;
+        setKeys(ks); UI.form = null; UI.show = false; UI.opened = false; A.closeDialog(); A.toast('Đã lưu key'); return;
       case 'use': ks = keys(); ks.forEach(function (k) { k.active = k.id === d.id; }); setKeys(ks); A.toast('Đã chọn key này'); break;
       case 'del': ks = keys().filter(function (k) { return k.id !== d.id; }); if (ks.length && !ks.some(function (k) { return k.active; })) ks[0].active = true; setKeys(ks); A.toast('Đã xoá key'); break;
       case 'mode': p.mode = d.v; break;
@@ -288,7 +300,7 @@
 
   EP.register({
     id: 'topics', prefix: 'tp', sprint: 'Hằng ngày', title: 'Hằng ngày + API key',
-    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Đoạn văn · Đọc và nghe cả bài'], ['#/ielts/topics/ordering-coffee?play=1&at=4', 'Hội thoại · Đang phát cả bài'], ['#/ielts/topics/at-the-office?vi=0', 'Tình huống · Đọc, ẩn nghĩa'], ['#/ielts/topics/morning-routine?step=practice&at=3', 'Luyện câu · Nghe'], ['#/ielts/topics/morning-routine?step=practice&mode=repeat&at=3', 'Luyện câu · Nhắc lại'], ['#/ielts/topics/ordering-coffee?step=practice&mode=speak&at=1', 'Luyện câu · Nói (chữ ẩn)'], ['#/ielts/topics/morning-routine?step=quiz&qi=3&sel=2', 'Trắc nghiệm · Đang chọn'], ['#/ielts/topics/morning-routine?step=quiz&qi=2', 'Trắc nghiệm · Trả lời sai, có giải thích'], ['#/ielts/topics/at-the-office?step=quiz&qi=0&pick=1', 'Trắc nghiệm · Trả lời đúng'], ['#/ielts/topics/ordering-coffee?step=result&full=1', 'Kết quả chủ đề'], ['#/ielts/topics/at-the-office?step=result', 'Kết quả · Chưa làm trắc nghiệm'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/settings?tab=keys&form=pick', 'Cài đặt · Thêm key (chọn sẵn)'], ['#/settings?tab=keys&form=manual', 'Cài đặt · Thêm key (nhập tay)'], ['#/settings?tab=keys&form=old', 'Cài đặt · Đổi model (model cũ)'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
+    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Đoạn văn · Đọc và nghe cả bài'], ['#/ielts/topics/ordering-coffee?play=1&at=4', 'Hội thoại · Đang phát cả bài'], ['#/ielts/topics/at-the-office?vi=0', 'Tình huống · Đọc, ẩn nghĩa'], ['#/ielts/topics/morning-routine?step=practice&at=3', 'Luyện câu · Nghe'], ['#/ielts/topics/morning-routine?step=practice&mode=repeat&at=3', 'Luyện câu · Nhắc lại'], ['#/ielts/topics/ordering-coffee?step=practice&mode=speak&at=1', 'Luyện câu · Nói (chữ ẩn)'], ['#/ielts/topics/morning-routine?step=quiz&qi=3&sel=2', 'Trắc nghiệm · Đang chọn'], ['#/ielts/topics/morning-routine?step=quiz&qi=2', 'Trắc nghiệm · Trả lời sai, có giải thích'], ['#/ielts/topics/at-the-office?step=quiz&qi=0&pick=1', 'Trắc nghiệm · Trả lời đúng'], ['#/ielts/topics/ordering-coffee?step=result&full=1', 'Kết quả chủ đề'], ['#/ielts/topics/at-the-office?step=result', 'Kết quả · Chưa làm trắc nghiệm'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/settings?tab=keys&form=pick', 'Cài đặt · Thêm key (chọn sẵn)'], ['#/settings?tab=keys&form=manual', 'Cài đặt · Thêm key (nhập tay)'], ['#/settings?tab=keys&form=old', 'Cài đặt · Đổi model (model cũ)'], ['#/settings?tab=keys&form=error', 'Cài đặt · Thêm key (lỗi)'], ['#/settings?tab=keys&form=full', 'Cài đặt · Đủ 5 key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
     route: function (p, q, api) {
       A = api;
       if (p[0] === 'settings' && q.tab === 'keys') { seedForm(q); return keysPage(); }

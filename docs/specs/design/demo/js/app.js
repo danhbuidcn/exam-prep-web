@@ -197,10 +197,10 @@
 
   // ── Hộp thoại giữa màn: A.openDialog({ title, body, closeLabel, doneLabel, onDone }) ──
   function dialogHtml(o) {
-    return '<div class="scrim" data-act="app:dialogclose"></div><div class="bsheet" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(o.title) + '">' +
+    return '<div class="scrim" data-act="app:dialogclose"></div><div class="bsheet' + (o.cls ? ' ' + o.cls : '') + '" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(o.title) + '">' +
       '<div class="bshead"><button type="button" class="lnkbtn" data-act="app:dialogclose">' + (o.closeLabel || t('Huỷ')) + '</button><b>' + esc(o.title) + '</b>' +
       (o.doneLabel ? '<button type="button" class="lnkbtn strong" data-act="app:dialogdone">' + o.doneLabel + '</button>' : '<span class="lnkbtn ghost"></span>') + '</div>' +
-      '<div class="bsbody">' + o.body + '</div></div>';
+      '<div class="bsbody">' + (typeof o.body === 'function' ? o.body() : o.body) + '</div></div>';
   }
   function openDialog(o) {
     ui.dialog = o; render();
@@ -341,7 +341,7 @@
   // API đưa cho module: A.S (trạng thái chung) · A.D (dữ liệu chung) · A.ui (component) · A.store(id) · A.go/render/toast/openDialog…
   function API() {
     return { S: S, D: D, t: t, esc: esc, ic: ic, ui: UI, go: go, redirect: redirect, parse: parse, render: render, save: save, toast: toast, isPhone: isPhone, view: view,
-      $: $, $$: $$, frame: frame, clone: clone, store: store, engine: ENG, loadData: loadData, xp: xpNow, openDialog: openDialog, closeDialog: closeDialog, level: level, shell: shell, active: function () { return render.active; } };
+      $: $, $$: $$, frame: frame, clone: clone, store: store, engine: ENG, loadData: loadData, xp: xpNow, openDialog: openDialog, closeDialog: closeDialog, setDialog: function (o) { ui.dialog = o; }, dialogOpen: function () { return !!ui.dialog; }, level: level, shell: shell, active: function () { return render.active; } };
   }
   EP.api = API;
   window.addEventListener('hashchange', render);
