@@ -89,6 +89,12 @@
     var f = UI.form; if (!f) return;
     ['model', 'base', 'key'].forEach(function (k) { var el = document.getElementById('f-' + k); if (el) f[k] = el.value; });
   }
+  // Screenshot/demo seed: ?form=pick|manual opens the add form in that state (applied once per value).
+  function seedForm(q) {
+    if (q.form === UI.seed) return;
+    UI.seed = q.form; UI.err = {};
+    if (q.form === 'pick') UI.form = { provider: 'gemini', model: 'gemini-2.5-flash', base: '', key: '' };
+  }
   function keysPage() {
     var ks = keys(), full = ks.length >= MAX, f = UI.form, e = UI.err;
     var tabs = '<div class="seg s1-tabs" role="tablist">' + [['learn', 'Học tập'], ['ai', 'AI'], ['keys', 'API key'], ['admin', 'Quản trị']].map(function (t) {
@@ -144,10 +150,10 @@
 
   EP.register({
     id: 'topics', prefix: 'tp', sprint: 'Hằng ngày', title: 'Hằng ngày + API key',
-    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Màn luyện chủ đề'], ['#/ielts/topics/morning-routine?mode=repeat', 'Màn luyện · Nhắc lại'], ['#/ielts/topics/morning-routine?mode=speak', 'Màn luyện · Nói (chữ ẩn)'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
+    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Màn luyện chủ đề'], ['#/ielts/topics/morning-routine?mode=repeat', 'Màn luyện · Nhắc lại'], ['#/ielts/topics/morning-routine?mode=speak', 'Màn luyện · Nói (chữ ẩn)'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/settings?tab=keys&form=pick', 'Cài đặt · Thêm key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
     route: function (p, q, api) {
       A = api;
-      if (p[0] === 'settings' && q.tab === 'keys') return keysPage();
+      if (p[0] === 'settings' && q.tab === 'keys') { seedForm(q); return keysPage(); }
       if (p[0] !== 'ielts') return null;
       if (p[1] === 'nokey') return { active: 'topics', sub: true, title: 'Cần API key', html: '<div class="page tp-page">' + noKey(q.from) + '</div>' };
       if (p[1] !== 'topics') return null;
