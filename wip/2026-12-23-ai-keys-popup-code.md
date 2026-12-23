@@ -51,7 +51,30 @@ Kết luận: **đạt**. 0 phải sửa, 0 nên sửa, 1 tuỳ.
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Duyệt kỹ thuật
-- [ ] Chạy UI ở máy (hoặc test e2e có mock API) 390/1440 sáng/tối: đủ 6 trạng thái như ảnh `ai-keys-v3/`; chụp ảnh đặt cạnh ảnh mockup
-- [ ] Ghi kết quả + link ảnh vào `### Kết quả`
+- [x] Chạy UI ở máy (hoặc test e2e có mock API) 390/1440 sáng/tối: đủ 6 trạng thái như ảnh `ai-keys-v3/`; chụp ảnh đặt cạnh ảnh mockup
+- [x] Ghi kết quả + link ảnh vào `### Kết quả`
 
-## Kết quả
+### Kết quả
+Kết luận: **đạt**. 0 lỗi.
+- Cách chạy: `next dev` + trang tạm công khai (dữ liệu giả, không cần đăng nhập/DB), Chromium headless qua playwright-core. Trang tạm đã xoá.
+- Ảnh: [ai-keys-code/](../docs/specs/design/screenshots/ai-keys-code/) — 6 trạng thái (1-dong, 2-chon-san, 3-nhap-tay, 4-doi-model, 5-loi, 6-du-5-key) × mobile 390 / desktop 1440 × sáng/tối = 24 ảnh. Ảnh mockup để so: [ai-keys-v3/](../docs/specs/design/screenshots/ai-keys-v3/).
+- Đo thật (cả 4 tổ hợp): pop up ở giữa (390 px: x=16, rộng 358; 1440 px: tâm 720,450); 1 ô `type=password`; 0 nút hiện/ẩn key; Esc đóng; bấm nền đóng; lưu rỗng → "Key quá ngắn."; 5 key → nút "Thêm key" mờ + "Tối đa 5".
+- Không làm: ảnh đặt cạnh mockup chỉ để cùng tên trạng thái (không ghép ảnh); nhà "Khác" + lỗi địa chỉ https đã có trong vitest, không chụp.
+- Phát hiện: worker khác lỡ commit trang tạm `apps/web/app/terms/qa-keys/page.tsx` (0e21657e); đã xoá ở commit này.
+- Kinh nghiệm: trang tạm dưới đường dẫn công khai dễ bị worker khác commit hộ; đặt file tạm ngoài git hoặc xoá ngay sau khi chụp.
+- Đã dọn: tắt next dev, xoá `.env.local` đã copy, `.next`, thư mục /tmp.
+
+### MR
+Title: feat(web): add-key pop up with model select, no show-key button
+
+**Summary**
+- "Thêm key" and "Đổi model" open a centered pop up (shared `Dialog`; closes with ×, Esc, overlay; form is discarded on close). The in-page form is removed.
+- Model field is a `<select>` of the provider's models plus "Nhập tay…" (free text); saved models outside the list preselect "Nhập tay…". Provider "Khác" shows a text field only.
+- Key input is always `type=password`; no show/hide button; saved keys show `••••` + last 4 only. Max 5 keys: add button disabled with "Tối đa 5 key". Errors show inside the pop up. i18n vi/en.
+
+**Impact**
+- Web only, `apps/web/src/_pages/account/ai-keys` + i18n strings. API unchanged (reuses `PATCH /me/ai-keys/:id`).
+
+**Note**
+- Tests: vitest ai-keys 11/11, `tsc --noEmit`, eslint clean. Real UI checked in headless Chromium at 390/1440 px, light/dark, 6 states (24 screenshots in `docs/specs/design/screenshots/ai-keys-code/`).
+- Branch also holds unrelated mobile speech-bridge commits from another task.

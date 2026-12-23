@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Code: pop up "Thêm key" + ô chọn model + bỏ nút hiện key | 🔄 đang làm | [2026-12-23-ai-keys-popup-code.md](2026-12-23-ai-keys-popup-code.md) |
+| 2026-12-23 | Code: pop up "Thêm key" + ô chọn model + bỏ nút hiện key | ✅ xong | [2026-12-23-ai-keys-popup-code.md](2026-12-23-ai-keys-popup-code.md) |
 | 2026-12-23 | Shadowing trong app APK dùng bộ nhận giọng của máy | 🔄 worker | [shadowing-device-speech](2026-12-23-shadowing-device-speech.md) |
 | 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | ✅ xong | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |
 | 2026-12-23 | Rà việc đang làm / đang dở sau khi clone lại | ✅ xong | [status-review](2026-12-23-status-review.md) |
