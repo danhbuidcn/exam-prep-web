@@ -24,6 +24,20 @@ Release v0.7.1 + kiểm PROD: file riêng [release-v0.7.1](2026-12-23-release-v0
 ## Mục: Điều tra + sửa Google
 Vai: mobile-dev
 Model: opus — lỗi đã lọt qua 1 lượt sonnet, cần tìm gốc bằng bằng chứng
+
+### Handoff
+- 2026-12-23 16:45, phiên hết chỗ. Đã sửa gốc lỗi phía web (commit `0f537d58`), test + tsc xanh.
+- Bước tiếp: (1) `apps/mobile/scripts/release.sh` dòng `JAVA_HOME`: đường dẫn `~/.local/opt/jdk-21.0.11+10` KHÔNG có trên máy; JDK thật ở `~/development/jdk-17` → thêm đường dự phòng + in SHA-1 sau khi ký (`apksigner verify --print-certs`). (2) Sửa dòng JDK trong `## Context` và profile `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/profile.md` nếu có + 1 dòng `playbook/lessons.md`. (3) Codemap: thêm `app/auth/native-google/route.ts`, `src/middleware.test.ts` nếu map có thư mục `apps/web` (hiện chưa có), chạy `bin/codemap-check exam-prep-web`. (4) Chạy `npm run lint` + test toàn web, tick 2 ô còn lại, viết `### Kết quả` hoàn chỉnh, xoá `/tmp/gl-fix-apk`.
+
+### Kết quả (tạm)
+- **Gốc lỗi (2 lỗi chồng nhau, cả APK lẫn mọi bản):**
+  1. `apps/web/middleware.ts` không cho người chưa đăng nhập vào `/auth/native-google` → 307 sang `/login`. `fetch` đi theo chuyển hướng, `r.ok`=true → app mở `next` → lại bị đẩy về `/login`. Người dùng thấy màn đăng nhập/đăng ký.
+  2. Route nằm ở `apps/web/src/app/auth/native-google/` nhưng Next chỉ đọc `apps/web/app/` → route chưa bao giờ tồn tại (404).
+- **Bằng chứng:** curl PROD `POST /auth/native-google` → `307 /login?next=%2Fauth%2Fnative-google`. Next dev cục bộ sau sửa 1: 404; sau sửa 2: 401 với token giả. Log Auth Supabase PROD 08:30–10:30 UTC: 0 lần `grant_type=id_token`, chỉ đăng nhập email → token không tới Supabase.
+- **Đã loại trừ:** SHA-1 APK v0.7.0 = `19:2E:7A:…:86:6F` = SHA-1 đã đăng ký (không phải DEVELOPER_ERROR). Supabase: Google bật, client id web của APK có trong danh sách, `disable_signup=false` → người dùng Google mới được tạo tự động. Người mới chưa onboarding → `/onboarding` (không phải `/signup`). Luồng web: Google nhận redirect_uri (tới trang chọn tài khoản).
+- **Đã sửa:** thêm `/auth/native-google` vào `PUBLIC_PATHS`; chuyển route + test sang `apps/web/app/auth/native-google/`; test mới [middleware.test.ts](../apps/web/src/middleware.test.ts) (người chưa đăng nhập = người dùng Google lần đầu). Web: 229/229 test xanh, tsc 0 lỗi, lint 0 lỗi.
+- Chỉ cần deploy web là APK v0.7.0 đang cài cũng đăng nhập được (không cần APK mới).
+- Ghi chú khác: 07:07 UTC có `/authorize` 400 "code challenge has to be between 43 and 128 characters" (luồng Chrome dự phòng, bản cũ); chưa điều tra.
 - [x] Lấy bằng chứng (SHA-1 APK v0.7.0, log Auth Supabase, log Vercel); ghi gốc lỗi + bằng chứng vào `### Kết quả` trước khi sửa — gốc: middleware web chặn `/auth/native-google` (xem `### Kết quả`)
 - [ ] Sửa gốc: ký APK đúng khoá đã đăng ký (sửa `scripts/release.sh`/build để luôn dùng 1 khoá, tìm được JDK) và/hoặc sửa phía Supabase/web; SHA-1 phải thêm ở Google Cloud → `Cần PO:`
 - [ ] Đăng nhập Google (APK + web) không bao giờ dẫn sang màn đăng ký; người dùng mới tạo tự động; test đơn vị cho nhánh "người dùng Google lần đầu"; tsc + lint + test xanh
