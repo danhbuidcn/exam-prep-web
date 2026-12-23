@@ -1,4 +1,4 @@
-# Cập nhật danh sách model AI (OpenAI, Claude, Gemini)
+# Mockup: chọn model AI (danh sách hoặc nhập tay) + cập nhật tên model
 
 ## Input
 Owner (2026-12-23): user tự quản lý API key (max 5), chọn loại và model; "vd: OPEN AI, Claude, Gemini".
@@ -10,13 +10,17 @@ Owner (2026-12-23): user tự quản lý API key (max 5), chọn loại và mode
 - Kiểm model mặc định ở phía API/core (grep tên model cũ trong `packages/core`, `apps/api`) cho khớp.
 - Máy chưa có env: không deploy; chỉ sửa + test ở máy.
 - Owner (2026-12-23): "Model đang có => cho chọn selection option hoặc nhập tay". Hiện ô model là `<input list>` + `<datalist>` (`ui/ai-keys-manager.tsx:126-134`): trên Android WebView thường không hiện danh sách. Đổi thành `<select>` các model + mục cuối "Nhập tay…" → hiện ô gõ tên. Model đã lưu không có trong danh sách → tự chọn "Nhập tay" và điền sẵn. i18n vi+en, nút ≥ 44 px.
+- Owner (2026-12-23): mọi thay đổi giao diện → mockup + chụp ảnh cho owner xem trước, owner `ok` mới sửa code. Phần này KHÔNG sửa code app.
 - Cỡ: S.
 
-## Mục: Sửa
-Vai: dev
-- [ ] Tra tên model hiện hành 3 nhà cung cấp (nguồn chính chủ)
-- [ ] Sửa `key-models.ts` + model mặc định ở core/api nếu có; giữ ô "tự gõ tên model"
-- [ ] Ô model: `<select>` + "Nhập tay…" (cả lúc thêm key và lúc đổi model), sửa `ai-keys-manager.test.tsx`
-- [ ] Chạy test + lint liên quan, ghi kết quả
+## Mục: Mockup
+Vai: designer
+- [ ] Tra tên model hiện hành 3 nhà cung cấp (nguồn chính chủ), ghi bảng vào `## Kết quả`
+- [ ] Chụp màn `/settings/keys` hiện tại (mockup đang có), 1440 + 390 px (ảnh trước)
+- [ ] Sửa mockup: ô model = danh sách + "Nhập tay…" (lúc thêm key + lúc đổi model, cả trạng thái đang nhập tay)
+- [ ] Chụp ảnh sau 1440/768/390 px, sáng + tối, lưu `docs/specs/design/screenshots/ai-keys-v2/`; bảng trước/sau trong `## Kết quả`
+
+## Việc sau khi owner ok (chưa làm, plan DEV riêng)
+- Sửa `key-models.ts` + model mặc định core/api; ô model `<select>` + "Nhập tay…" ở `ui/ai-keys-manager.tsx`; sửa `ai-keys-manager.test.tsx`; chạy test + lint.
 
 ## Kết quả
