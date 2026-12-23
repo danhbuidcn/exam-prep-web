@@ -1,0 +1,977 @@
+{
+ "title": "Visiting someone who is sick",
+ "title_vi": "Thăm người ốm",
+ "group": "Sức khoẻ",
+ "cefr": "A2",
+ "topic": "health",
+ "goals": [
+  "Hỏi thăm người ốm bằng lời nhẹ nhàng",
+  "Chúc mau khoẻ và động viên",
+  "Hỏi người ốm cần giúp gì",
+  "Chào về đúng lúc để người ốm được nghỉ"
+ ],
+ "lessons": [
+  {
+   "title": "Kind words for a sick friend",
+   "title_vi": "Mẫu câu thăm hỏi và chúc mau khoẻ",
+   "kind": "phrases",
+   "speakers": [
+    "Visitor",
+    "Friend"
+   ],
+   "phrases": [
+    {
+     "text": "How are you feeling today?",
+     "vi": "Hôm nay bạn thấy thế nào?",
+     "use_vi": "Hỏi thăm người ốm.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'm so sorry to hear that you're sick.",
+     "vi": "Tôi rất tiếc khi nghe bạn bị ốm.",
+     "use_vi": "Thể hiện sự quan tâm.",
+     "register": "polite"
+    },
+    {
+     "text": "I brought you some fruit and soup.",
+     "vi": "Tôi mang cho bạn ít trái cây và canh.",
+     "use_vi": "Đưa quà thăm bệnh.",
+     "register": "neutral"
+    },
+    {
+     "text": "Is there anything I can do for you?",
+     "vi": "Tôi có thể giúp bạn việc gì không?",
+     "use_vi": "Hỏi người ốm cần giúp gì.",
+     "register": "polite"
+    },
+    {
+     "text": "Would you like me to go to the shop for you?",
+     "vi": "Bạn có muốn tôi đi mua đồ giúp không?",
+     "use_vi": "Đề nghị giúp mua đồ.",
+     "register": "polite"
+    },
+    {
+     "text": "Have you seen a doctor yet?",
+     "vi": "Bạn đã đi khám bác sĩ chưa?",
+     "use_vi": "Hỏi về việc khám bệnh.",
+     "register": "neutral"
+    },
+    {
+     "text": "You look a little better than yesterday.",
+     "vi": "Trông bạn đỡ hơn hôm qua một chút.",
+     "use_vi": "Động viên nhẹ nhàng.",
+     "register": "neutral"
+    },
+    {
+     "text": "Get well soon, and rest as much as you can.",
+     "vi": "Chúc bạn mau khoẻ, hãy nghỉ ngơi nhiều nhất có thể.",
+     "use_vi": "Chúc mau khoẻ.",
+     "register": "polite"
+    },
+    {
+     "text": "I'll let you rest now. Call me if you need anything.",
+     "vi": "Tôi để bạn nghỉ nhé. Cần gì cứ gọi tôi.",
+     "use_vi": "Xin phép ra về.",
+     "register": "polite"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Could you say it again?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói lại được không?",
+     "use_vi": "Hỏi lại khi người ốm nói nhỏ.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hi, Tam. How are you feeling today?",
+     "vi": "Chào Tâm. Hôm nay bạn thấy thế nào?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "A bit tired, but better than yesterday. Thanks for coming.",
+     "vi": "Hơi mệt, nhưng đỡ hơn hôm qua. Cảm ơn bạn đã đến.",
+     "speaker": "Friend"
+    },
+    {
+     "text": "I brought you some fruit and a bowl of chicken soup.",
+     "vi": "Tôi mang cho bạn ít trái cây và một tô canh gà.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "That is so kind of you. I haven't eaten much today.",
+     "vi": "Bạn tốt quá. Hôm nay tôi chưa ăn nhiều.",
+     "speaker": "Friend"
+    },
+    {
+     "text": "Have you seen a doctor yet? Do you have a fever?",
+     "vi": "Bạn đã đi khám chưa? Bạn có sốt không?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Yes, the doctor said it is just the flu. I need to rest.",
+     "vi": "Rồi, bác sĩ nói chỉ là cúm. Tôi cần nghỉ ngơi.",
+     "speaker": "Friend"
+    },
+    {
+     "text": "Is there anything I can do for you? I can buy medicine.",
+     "vi": "Tôi có thể giúp gì cho bạn không? Tôi có thể mua thuốc.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Could you take out the rubbish on your way out?",
+     "vi": "Bạn có thể mang rác ra ngoài khi về không?",
+     "speaker": "Friend"
+    },
+    {
+     "text": "Of course. Get well soon, and drink plenty of water.",
+     "vi": "Dĩ nhiên rồi. Chúc bạn mau khoẻ và uống nhiều nước nhé.",
+     "speaker": "Visitor"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You visit a sick friend. What do you ask first?",
+     "options": [
+      "Why are you sick?",
+      "How are you feeling today?",
+      "What did you eat?",
+      "Are you lazy?"
+     ],
+     "answer": 1,
+     "evidence": "How are you feeling today?",
+     "explain_vi": "Câu hỏi thăm quen thuộc, nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to offer help. What do you say?",
+     "options": [
+      "Do you owe me?",
+      "Where is the doctor?",
+      "Is there anything I can do for you?",
+      "You must help me."
+     ],
+     "answer": 2,
+     "evidence": "Is there anything I can do for you?",
+     "explain_vi": "Hỏi người ốm cần gì là cách giúp lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Your friend is sick. Which wish is better?",
+     "options": [
+      "Do not be lazy.",
+      "You look terrible.",
+      "See you never.",
+      "Get well soon, and rest as much as you can."
+     ],
+     "answer": 3,
+     "evidence": "Get well soon, and rest as much as you can.",
+     "explain_vi": "Chúc mau khoẻ là lời chúc đúng lúc."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"The doctor said it is just the flu.\" What is wrong with Tam?",
+     "options": [
+      "She has the flu.",
+      "She broke her leg.",
+      "She lost her key.",
+      "She is on holiday."
+     ],
+     "answer": 0,
+     "evidence": "the doctor said it is just the flu",
+     "explain_vi": "'Flu' là bệnh cúm."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Tam asks, \"Could you take out the rubbish?\" What does she need?",
+     "options": [
+      "Some soup.",
+      "Help with the rubbish.",
+      "A doctor.",
+      "A new bag."
+     ],
+     "answer": 1,
+     "evidence": "Could you take out the rubbish on your way out?",
+     "explain_vi": "Cô ấy nhờ bạn mang rác đi khi ra về."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to leave so your friend can rest. What do you say?",
+     "options": [
+      "I am bored here.",
+      "I need to go home.",
+      "I'll let you rest now. Call me if you need anything.",
+      "Stop being sick."
+     ],
+     "answer": 2,
+     "evidence": "I'll let you rest now. Call me if you need anything.",
+     "explain_vi": "Để người ốm nghỉ và dặn gọi khi cần là lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "feeling",
+     "vi": "cảm thấy"
+    },
+    {
+     "word": "fruit",
+     "vi": "trái cây"
+    },
+    {
+     "word": "soup",
+     "vi": "canh"
+    },
+    {
+     "word": "flu",
+     "vi": "cúm"
+    },
+    {
+     "word": "rest",
+     "vi": "nghỉ ngơi"
+    },
+    {
+     "word": "fever",
+     "vi": "sốt"
+    },
+    {
+     "word": "medicine",
+     "vi": "thuốc"
+    },
+    {
+     "word": "rubbish",
+     "vi": "rác"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "At the hospital bed",
+   "title_vi": "Thăm ở bệnh viện, hỏi lại khi nghe không rõ",
+   "kind": "dialogue",
+   "speakers": [
+    "Visitor",
+    "Patient"
+   ],
+   "sentences": [
+    {
+     "text": "Hello, Mr. Kim. I came to see how you are doing.",
+     "vi": "Chào ông Kim. Tôi đến xem ông thế nào.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Oh, thank you for coming. I am feeling a bit weak.",
+     "vi": "Ồ, cảm ơn bạn đã đến. Tôi thấy hơi yếu.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "I'm so sorry to hear about your operation. How did it go?",
+     "vi": "Tôi rất tiếc khi nghe ông phải phẫu thuật. Ca mổ thế nào?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "The doctor said it went well. I can go home in three days.",
+     "vi": "Bác sĩ nói mọi việc tốt. Ba ngày nữa tôi có thể về nhà.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "That is wonderful news. Are you in any pain now?",
+     "vi": "Tin tuyệt quá. Giờ ông có đau không?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "A little, but the nurses give me pills. They are very kind.",
+     "vi": "Hơi đau, nhưng các y tá cho tôi thuốc. Họ rất tốt.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "I brought you some flowers. I hope they make the room brighter.",
+     "vi": "Tôi mang cho ông ít hoa. Hy vọng chúng làm phòng sáng hơn.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Thank you, they are beautiful. Please put them by the window.",
+     "vi": "Cảm ơn, đẹp quá. Hãy đặt chúng cạnh cửa sổ nhé.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "Of course. I hope the room feels warmer and happier now.",
+     "vi": "Dĩ nhiên rồi. Hy vọng phòng giờ ấm áp và vui hơn.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "It does. Having a visitor makes my day much better.",
+     "vi": "Đúng vậy. Có người đến thăm làm ngày của tôi tốt hơn nhiều.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "Can I get you some water or something to eat?",
+     "vi": "Dĩ nhiên rồi. Tôi lấy cho ông nước hoặc đồ ăn nhé?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Water, please. I can't eat anything until tomorrow.",
+     "vi": "Làm ơn cho tôi nước. Tôi không được ăn gì đến mai.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "Sorry, did you say tomorrow or Tuesday? I didn't catch it.",
+     "vi": "Xin lỗi, ông nói ngày mai hay thứ Ba? Tôi chưa nghe rõ.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Tomorrow morning. The doctor will check me first.",
+     "vi": "Sáng mai. Bác sĩ sẽ kiểm tra tôi trước.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "I see. Do you need me to call your family?",
+     "vi": "Tôi hiểu rồi. Ông có cần tôi gọi cho gia đình không?",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "My wife is coming at six. But you can bring me a newspaper tomorrow.",
+     "vi": "Vợ tôi sẽ đến lúc sáu giờ. Nhưng mai bạn mang cho tôi tờ báo nhé.",
+     "speaker": "Patient"
+    },
+    {
+     "text": "Gladly. You should rest now. I'll come back tomorrow.",
+     "vi": "Rất sẵn lòng. Giờ ông nên nghỉ. Mai tôi sẽ quay lại.",
+     "speaker": "Visitor"
+    },
+    {
+     "text": "Thank you again. See you tomorrow!",
+     "vi": "Cảm ơn bạn lần nữa. Mai gặp!",
+     "speaker": "Patient"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You visit someone after an operation. What do you say?",
+     "options": [
+      "Your operation is fun.",
+      "I'm so sorry to hear about your operation. How did it go?",
+      "Who paid for it?",
+      "Why did you do it?"
+     ],
+     "answer": 1,
+     "evidence": "I'm so sorry to hear about your operation.",
+     "explain_vi": "Chia sẻ cảm thông rồi hỏi nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to give something to the patient. What do you say?",
+     "options": [
+      "Take these flowers.",
+      "Flowers are cheap.",
+      "I brought you some flowers.",
+      "Look at my flowers."
+     ],
+     "answer": 2,
+     "evidence": "I brought you some flowers.",
+     "explain_vi": "'I brought you …' là cách đưa quà lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Mr. Kim says, \"I can't eat anything until tomorrow.\" What does he mean?",
+     "options": [
+      "He is not hungry forever.",
+      "He likes water only.",
+      "He ate too much.",
+      "He must not eat today."
+     ],
+     "answer": 3,
+     "evidence": "I can't eat anything until tomorrow.",
+     "explain_vi": "Ông không được ăn đến ngày mai."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You did not hear a day. What do you say?",
+     "options": [
+      "Sorry, did you say tomorrow or Tuesday?",
+      "Say a day now.",
+      "You are too quiet.",
+      "What day is it?"
+     ],
+     "answer": 0,
+     "evidence": "Sorry, did you say tomorrow or Tuesday?",
+     "explain_vi": "Nêu hai lựa chọn giúp người kia trả lời nhanh."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"The doctor will check me first.\" What will happen tomorrow morning?",
+     "options": [
+      "His wife will cook.",
+      "The doctor will see him.",
+      "He will go home.",
+      "He will eat dinner."
+     ],
+     "answer": 1,
+     "evidence": "The doctor will check me first.",
+     "explain_vi": "'Check me' nghĩa là khám cho tôi."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You should leave so the patient can rest. What do you say?",
+     "options": [
+      "I am leaving, bye.",
+      "You look sleepy.",
+      "You should rest now. I'll come back tomorrow.",
+      "Do not talk."
+     ],
+     "answer": 2,
+     "evidence": "You should rest now. I'll come back tomorrow.",
+     "explain_vi": "Khuyên nghỉ và hẹn quay lại thể hiện quan tâm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "operation",
+     "vi": "ca phẫu thuật"
+    },
+    {
+     "word": "weak",
+     "vi": "yếu"
+    },
+    {
+     "word": "nurses",
+     "vi": "y tá"
+    },
+    {
+     "word": "pills",
+     "vi": "viên thuốc"
+    },
+    {
+     "word": "flowers",
+     "vi": "hoa"
+    },
+    {
+     "word": "window",
+     "vi": "cửa sổ"
+    },
+    {
+     "word": "newspaper",
+     "vi": "tờ báo"
+    },
+    {
+     "word": "wife",
+     "vi": "vợ"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "Visiting a neighbor",
+   "title_vi": "Nhập vai: thăm hàng xóm bị ốm",
+   "kind": "roleplay",
+   "speakers": [
+    "Mrs. Hoa",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Oh, it is you! Please come in. Excuse the mess.",
+     "vi": "Ồ, là bạn! Mời vào. Xin thứ lỗi vì nhà hơi bừa.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "Hello, Mrs. Hoa. I heard you were sick. How are you feeling?",
+     "vi": "Chào bà Hoa. Tôi nghe bà bị ốm. Bà thấy thế nào?",
+     "speaker": "You"
+    },
+    {
+     "text": "I have a bad cold, and my back hurts too.",
+     "vi": "Tôi bị cảm nặng và lưng cũng đau.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "I'm so sorry to hear that. Have you seen a doctor?",
+     "vi": "Tôi rất tiếc nghe vậy. Bà đã đi khám chưa?",
+     "speaker": "You"
+    },
+    {
+     "text": "Not yet. My son is taking me tomorrow morning.",
+     "vi": "Chưa. Con trai tôi sẽ đưa tôi đi sáng mai.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "Do you have a fever, or only a cough?",
+     "vi": "Bà có sốt không, hay chỉ ho?",
+     "speaker": "You"
+    },
+    {
+     "text": "No fever, only a cough, and I feel very tired today.",
+     "vi": "Không sốt, chỉ ho và hôm nay tôi thấy rất mệt.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "I see. I brought you some oranges and ginger tea.",
+     "vi": "Tốt quá. Tôi mang cho bà ít cam và trà gừng.",
+     "speaker": "You"
+    },
+    {
+     "text": "How kind of you! You did not need to do that.",
+     "vi": "Bạn tốt quá! Bạn không cần phải làm vậy.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "It is nothing. Is there anything I can do for you?",
+     "vi": "Không có gì đâu. Tôi có thể giúp bà việc gì không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Could you buy me some bread from the shop? Sorry, I didn't ask earlier.",
+     "vi": "Bạn mua giúp tôi ít bánh mì được không? Xin lỗi, tôi chưa nhờ sớm.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "Of course. Would you like anything else, like milk?",
+     "vi": "Dĩ nhiên rồi. Bà có cần gì nữa không, như sữa?",
+     "speaker": "You"
+    },
+    {
+     "text": "Just bread and milk. Here is some money.",
+     "vi": "Chỉ bánh mì và sữa. Tiền đây.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "Please keep it for now. I'll be back in ten minutes.",
+     "vi": "Bà cứ giữ đã. Mười phút nữa tôi quay lại.",
+     "speaker": "You"
+    },
+    {
+     "text": "You are an angel. Thank you so much, dear.",
+     "vi": "Bạn như thiên thần vậy. Cảm ơn bạn nhiều lắm.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "You are welcome. Please rest, and get well soon!",
+     "vi": "Không có gì. Bà nghỉ ngơi và mau khoẻ nhé!",
+     "speaker": "You"
+    },
+    {
+     "text": "Come again soon. I love talking to you, dear.",
+     "vi": "Hãy đến chơi sớm nhé. Tôi thích nói chuyện với bạn.",
+     "speaker": "Mrs. Hoa"
+    },
+    {
+     "text": "I will. Take care of yourself, Mrs. Hoa. Goodbye!",
+     "vi": "Tôi sẽ đến. Bà giữ gìn sức khoẻ nhé, bà Hoa. Tạm biệt!",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Mrs. Hoa",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Greet her and ask how she feels.",
+      "hint_vi": "Chào bà và hỏi bà thấy thế nào. Gợi ý: Hello, …. How are you feeling?"
+     },
+     {
+      "line": 3,
+      "hint": "Show you are sorry and ask about a doctor.",
+      "hint_vi": "Nói tiếc và hỏi đã đi khám chưa. Gợi ý: I'm so sorry … Have you seen a …?"
+     },
+     {
+      "line": 5,
+      "hint": "Ask if she has a fever.",
+      "hint_vi": "Hỏi bà có sốt không. Gợi ý: Do you have a …, or only a …?"
+     },
+     {
+      "line": 7,
+      "hint": "Say what you brought.",
+      "hint_vi": "Nói bạn mang gì. Gợi ý: I brought you some … and …"
+     },
+     {
+      "line": 9,
+      "hint": "Offer help.",
+      "hint_vi": "Đề nghị giúp. Gợi ý: Is there anything I can do for …?"
+     },
+     {
+      "line": 11,
+      "hint": "Offer to buy more.",
+      "hint_vi": "Hỏi có cần mua thêm không. Gợi ý: Would you like anything else, like …?"
+     },
+     {
+      "line": 13,
+      "hint": "Say you will come back soon.",
+      "hint_vi": "Nói sẽ quay lại sớm. Gợi ý: I'll be back in … minutes."
+     },
+     {
+      "line": 15,
+      "hint": "Say goodbye and wish her well.",
+      "hint_vi": "Chào và chúc mau khoẻ. Gợi ý: You are welcome. Please rest, and get …"
+     },
+     {
+      "line": 17,
+      "hint": "Promise to come again and say goodbye.",
+      "hint_vi": "Hứa sẽ đến lại và chào. Gợi ý: I will. Take care of …, Mrs. Hoa. Goodbye!"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You visit a sick neighbor. What do you ask?",
+     "options": [
+      "Why are you sick?",
+      "How are you feeling?",
+      "Are you old?",
+      "Is it your fault?"
+     ],
+     "answer": 1,
+     "evidence": "How are you feeling?",
+     "explain_vi": "Hỏi thăm trước tiên là phép lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You bring fruit for a sick person. What do you say?",
+     "options": [
+      "Here, take it.",
+      "This is cheap.",
+      "I brought you some oranges and ginger tea.",
+      "Eat it or not."
+     ],
+     "answer": 2,
+     "evidence": "I brought you some oranges and ginger tea.",
+     "explain_vi": "Nêu rõ món quà một cách khiêm tốn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Mrs. Hoa says, \"Could you buy me some bread?\" What does she need?",
+     "options": [
+      "A doctor.",
+      "A taxi.",
+      "Her son.",
+      "Bread from the shop."
+     ],
+     "answer": 3,
+     "evidence": "Could you buy me some bread from the shop?",
+     "explain_vi": "Bà nhờ bạn mua bánh mì."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to offer help to a sick person. What do you say?",
+     "options": [
+      "Is there anything I can do for you?",
+      "Do what I tell you.",
+      "Help me first.",
+      "You can do it."
+     ],
+     "answer": 0,
+     "evidence": "Is there anything I can do for you?",
+     "explain_vi": "Hỏi để người ốm tự nói cần gì."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"My son is taking me tomorrow morning.\" Where is she going?",
+     "options": [
+      "To the market.",
+      "To see a doctor.",
+      "To school.",
+      "To the park."
+     ],
+     "answer": 1,
+     "evidence": "My son is taking me tomorrow morning.",
+     "explain_vi": "Câu trước cho biết bà chưa đi khám bác sĩ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You leave her house. Which wish is better?",
+     "options": [
+      "Hurry up, I'm leaving.",
+      "Do not call me.",
+      "Please rest, and get well soon!",
+      "Be careful, old lady."
+     ],
+     "answer": 2,
+     "evidence": "Please rest, and get well soon!",
+     "explain_vi": "Chúc nghỉ ngơi và mau khoẻ là lời chia tay ân cần."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "sick",
+     "vi": "ốm"
+    },
+    {
+     "word": "cold",
+     "vi": "cảm lạnh"
+    },
+    {
+     "word": "back",
+     "vi": "lưng"
+    },
+    {
+     "word": "oranges",
+     "vi": "cam"
+    },
+    {
+     "word": "ginger tea",
+     "vi": "trà gừng"
+    },
+    {
+     "word": "bread",
+     "vi": "bánh mì"
+    },
+    {
+     "word": "milk",
+     "vi": "sữa"
+    },
+    {
+     "word": "rest",
+     "vi": "nghỉ ngơi"
+    }
+   ],
+   "speak": {
+    "q": "Imagine your friend has the flu. Ask how they feel, say what you brought, and offer one kind of help.",
+    "q_vi": "Hãy tưởng tượng bạn bị cúm. Hỏi bạn thấy thế nào, nói bạn mang gì, và đề nghị giúp một việc.",
+    "sample": "Hi, how are you feeling today? I brought you some fruit. Is there anything I can do for you? Get well soon!",
+    "sample_vi": "Chào, hôm nay bạn thấy thế nào? Tôi mang cho bạn ít trái cây. Tôi có thể giúp gì không? Chúc bạn mau khoẻ!"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "How are you feeling today?",
+   "vi": "Hôm nay bạn thấy thế nào?"
+  },
+  {
+   "text": "I'm so sorry to hear that you're sick.",
+   "vi": "Tôi rất tiếc khi nghe bạn bị ốm."
+  },
+  {
+   "text": "I brought you some fruit and soup.",
+   "vi": "Tôi mang cho bạn ít trái cây và canh."
+  },
+  {
+   "text": "Is there anything I can do for you?",
+   "vi": "Tôi có thể giúp bạn việc gì không?"
+  },
+  {
+   "text": "Would you like me to go to the shop for you?",
+   "vi": "Bạn có muốn tôi đi mua đồ giúp không?"
+  },
+  {
+   "text": "Have you seen a doctor yet?",
+   "vi": "Bạn đã đi khám bác sĩ chưa?"
+  },
+  {
+   "text": "You look a little better than yesterday.",
+   "vi": "Trông bạn đỡ hơn hôm qua một chút."
+  },
+  {
+   "text": "Get well soon, and rest as much as you can.",
+   "vi": "Chúc bạn mau khoẻ, hãy nghỉ ngơi nhiều nhất có thể."
+  },
+  {
+   "text": "I'll let you rest now. Call me if you need anything.",
+   "vi": "Tôi để bạn nghỉ nhé. Cần gì cứ gọi tôi."
+  },
+  {
+   "text": "Sorry, I didn't catch that. Could you say it again?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói lại được không?"
+  },
+  {
+   "text": "Hi, Tam. How are you feeling today?",
+   "vi": "Chào Tâm. Hôm nay bạn thấy thế nào?"
+  },
+  {
+   "text": "A bit tired, but better than yesterday. Thanks for coming.",
+   "vi": "Hơi mệt, nhưng đỡ hơn hôm qua. Cảm ơn bạn đã đến."
+  },
+  {
+   "text": "I brought you some fruit and a bowl of chicken soup.",
+   "vi": "Tôi mang cho bạn ít trái cây và một tô canh gà."
+  },
+  {
+   "text": "That is so kind of you. I haven't eaten much today.",
+   "vi": "Bạn tốt quá. Hôm nay tôi chưa ăn nhiều."
+  },
+  {
+   "text": "Have you seen a doctor yet? Do you have a fever?",
+   "vi": "Bạn đã đi khám chưa? Bạn có sốt không?"
+  },
+  {
+   "text": "Yes, the doctor said it is just the flu. I need to rest.",
+   "vi": "Rồi, bác sĩ nói chỉ là cúm. Tôi cần nghỉ ngơi."
+  },
+  {
+   "text": "Is there anything I can do for you? I can buy medicine.",
+   "vi": "Tôi có thể giúp gì cho bạn không? Tôi có thể mua thuốc."
+  },
+  {
+   "text": "Could you take out the rubbish on your way out?",
+   "vi": "Bạn có thể mang rác ra ngoài khi về không?"
+  },
+  {
+   "text": "Of course. Get well soon, and drink plenty of water.",
+   "vi": "Dĩ nhiên rồi. Chúc bạn mau khoẻ và uống nhiều nước nhé."
+  },
+  {
+   "text": "Hello, Mr. Kim. I came to see how you are doing.",
+   "vi": "Chào ông Kim. Tôi đến xem ông thế nào."
+  },
+  {
+   "text": "Oh, thank you for coming. I am feeling a bit weak.",
+   "vi": "Ồ, cảm ơn bạn đã đến. Tôi thấy hơi yếu."
+  },
+  {
+   "text": "I'm so sorry to hear about your operation. How did it go?",
+   "vi": "Tôi rất tiếc khi nghe ông phải phẫu thuật. Ca mổ thế nào?"
+  },
+  {
+   "text": "The doctor said it went well. I can go home in three days.",
+   "vi": "Bác sĩ nói mọi việc tốt. Ba ngày nữa tôi có thể về nhà."
+  },
+  {
+   "text": "That is wonderful news. Are you in any pain now?",
+   "vi": "Tin tuyệt quá. Giờ ông có đau không?"
+  },
+  {
+   "text": "A little, but the nurses give me pills. They are very kind.",
+   "vi": "Hơi đau, nhưng các y tá cho tôi thuốc. Họ rất tốt."
+  },
+  {
+   "text": "I brought you some flowers. I hope they make the room brighter.",
+   "vi": "Tôi mang cho ông ít hoa. Hy vọng chúng làm phòng sáng hơn."
+  },
+  {
+   "text": "Thank you, they are beautiful. Please put them by the window.",
+   "vi": "Cảm ơn, đẹp quá. Hãy đặt chúng cạnh cửa sổ nhé."
+  },
+  {
+   "text": "Of course. I hope the room feels warmer and happier now.",
+   "vi": "Dĩ nhiên rồi. Hy vọng phòng giờ ấm áp và vui hơn."
+  },
+  {
+   "text": "It does. Having a visitor makes my day much better.",
+   "vi": "Đúng vậy. Có người đến thăm làm ngày của tôi tốt hơn nhiều."
+  },
+  {
+   "text": "Can I get you some water or something to eat?",
+   "vi": "Dĩ nhiên rồi. Tôi lấy cho ông nước hoặc đồ ăn nhé?"
+  },
+  {
+   "text": "Water, please. I can't eat anything until tomorrow.",
+   "vi": "Làm ơn cho tôi nước. Tôi không được ăn gì đến mai."
+  },
+  {
+   "text": "Sorry, did you say tomorrow or Tuesday? I didn't catch it.",
+   "vi": "Xin lỗi, ông nói ngày mai hay thứ Ba? Tôi chưa nghe rõ."
+  },
+  {
+   "text": "Tomorrow morning. The doctor will check me first.",
+   "vi": "Sáng mai. Bác sĩ sẽ kiểm tra tôi trước."
+  },
+  {
+   "text": "I see. Do you need me to call your family?",
+   "vi": "Tôi hiểu rồi. Ông có cần tôi gọi cho gia đình không?"
+  },
+  {
+   "text": "My wife is coming at six. But you can bring me a newspaper tomorrow.",
+   "vi": "Vợ tôi sẽ đến lúc sáu giờ. Nhưng mai bạn mang cho tôi tờ báo nhé."
+  },
+  {
+   "text": "Gladly. You should rest now. I'll come back tomorrow.",
+   "vi": "Rất sẵn lòng. Giờ ông nên nghỉ. Mai tôi sẽ quay lại."
+  },
+  {
+   "text": "Thank you again. See you tomorrow!",
+   "vi": "Cảm ơn bạn lần nữa. Mai gặp!"
+  },
+  {
+   "text": "Oh, it is you! Please come in. Excuse the mess.",
+   "vi": "Ồ, là bạn! Mời vào. Xin thứ lỗi vì nhà hơi bừa."
+  },
+  {
+   "text": "Hello, Mrs. Hoa. I heard you were sick. How are you feeling?",
+   "vi": "Chào bà Hoa. Tôi nghe bà bị ốm. Bà thấy thế nào?"
+  },
+  {
+   "text": "I have a bad cold, and my back hurts too.",
+   "vi": "Tôi bị cảm nặng và lưng cũng đau."
+  },
+  {
+   "text": "I'm so sorry to hear that. Have you seen a doctor?",
+   "vi": "Tôi rất tiếc nghe vậy. Bà đã đi khám chưa?"
+  },
+  {
+   "text": "Not yet. My son is taking me tomorrow morning.",
+   "vi": "Chưa. Con trai tôi sẽ đưa tôi đi sáng mai."
+  },
+  {
+   "text": "Do you have a fever, or only a cough?",
+   "vi": "Bà có sốt không, hay chỉ ho?"
+  },
+  {
+   "text": "No fever, only a cough, and I feel very tired today.",
+   "vi": "Không sốt, chỉ ho và hôm nay tôi thấy rất mệt."
+  },
+  {
+   "text": "I see. I brought you some oranges and ginger tea.",
+   "vi": "Tốt quá. Tôi mang cho bà ít cam và trà gừng."
+  },
+  {
+   "text": "How kind of you! You did not need to do that.",
+   "vi": "Bạn tốt quá! Bạn không cần phải làm vậy."
+  },
+  {
+   "text": "It is nothing. Is there anything I can do for you?",
+   "vi": "Không có gì đâu. Tôi có thể giúp bà việc gì không?"
+  },
+  {
+   "text": "Could you buy me some bread from the shop? Sorry, I didn't ask earlier.",
+   "vi": "Bạn mua giúp tôi ít bánh mì được không? Xin lỗi, tôi chưa nhờ sớm."
+  },
+  {
+   "text": "Of course. Would you like anything else, like milk?",
+   "vi": "Dĩ nhiên rồi. Bà có cần gì nữa không, như sữa?"
+  },
+  {
+   "text": "Just bread and milk. Here is some money.",
+   "vi": "Chỉ bánh mì và sữa. Tiền đây."
+  },
+  {
+   "text": "Please keep it for now. I'll be back in ten minutes.",
+   "vi": "Bà cứ giữ đã. Mười phút nữa tôi quay lại."
+  },
+  {
+   "text": "You are an angel. Thank you so much, dear.",
+   "vi": "Bạn như thiên thần vậy. Cảm ơn bạn nhiều lắm."
+  },
+  {
+   "text": "You are welcome. Please rest, and get well soon!",
+   "vi": "Không có gì. Bà nghỉ ngơi và mau khoẻ nhé!"
+  },
+  {
+   "text": "Come again soon. I love talking to you, dear.",
+   "vi": "Hãy đến chơi sớm nhé. Tôi thích nói chuyện với bạn."
+  },
+  {
+   "text": "I will. Take care of yourself, Mrs. Hoa. Goodbye!",
+   "vi": "Tôi sẽ đến. Bà giữ gìn sức khoẻ nhé, bà Hoa. Tạm biệt!"
+  }
+ ]
+}

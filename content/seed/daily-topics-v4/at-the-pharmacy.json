@@ -1,0 +1,995 @@
+{
+ "title": "At the pharmacy",
+ "title_vi": "Mua thuốc ở hiệu thuốc",
+ "group": "Sức khoẻ",
+ "cefr": "A2",
+ "topic": "health",
+ "goals": [
+  "Nói triệu chứng cho dược sĩ bằng câu ngắn",
+  "Hỏi cách dùng và liều dùng thuốc",
+  "Hỏi thuốc có tác dụng phụ không",
+  "Nói mình bị dị ứng hoặc đang dùng thuốc khác"
+ ],
+ "lessons": [
+  {
+   "title": "Asking for medicine",
+   "title_vi": "Mẫu câu mua thuốc và hỏi cách dùng",
+   "kind": "phrases",
+   "speakers": [
+    "Pharmacist",
+    "Customer"
+   ],
+   "phrases": [
+    {
+     "text": "Good morning. Can I help you?",
+     "vi": "Chào buổi sáng. Tôi giúp gì được cho bạn?",
+     "use_vi": "Dược sĩ chào khách.",
+     "register": "polite"
+    },
+    {
+     "text": "I have a headache and a sore throat.",
+     "vi": "Tôi bị đau đầu và đau họng.",
+     "use_vi": "Nói triệu chứng.",
+     "register": "neutral"
+    },
+    {
+     "text": "I've had a cough for three days.",
+     "vi": "Tôi bị ho ba ngày rồi.",
+     "use_vi": "Nói triệu chứng đã kéo dài bao lâu.",
+     "register": "neutral"
+    },
+    {
+     "text": "Do you have anything for a cold?",
+     "vi": "Bạn có thuốc nào trị cảm không?",
+     "use_vi": "Hỏi thuốc theo bệnh.",
+     "register": "polite"
+    },
+    {
+     "text": "How many tablets should I take each time?",
+     "vi": "Mỗi lần tôi nên uống mấy viên?",
+     "use_vi": "Hỏi liều dùng.",
+     "register": "polite"
+    },
+    {
+     "text": "How often should I take it?",
+     "vi": "Tôi nên uống bao lâu một lần?",
+     "use_vi": "Hỏi số lần uống trong ngày.",
+     "register": "neutral"
+    },
+    {
+     "text": "Should I take it before or after meals?",
+     "vi": "Tôi nên uống trước hay sau bữa ăn?",
+     "use_vi": "Hỏi uống lúc nào.",
+     "register": "neutral"
+    },
+    {
+     "text": "Does this medicine have any side effects?",
+     "vi": "Thuốc này có tác dụng phụ không?",
+     "use_vi": "Hỏi về tác dụng phụ.",
+     "register": "polite"
+    },
+    {
+     "text": "I'm allergic to penicillin.",
+     "vi": "Tôi bị dị ứng với penicillin.",
+     "use_vi": "Nói mình bị dị ứng.",
+     "register": "neutral"
+    },
+    {
+     "text": "Sorry, could you speak a little slower, please?",
+     "vi": "Xin lỗi, bạn nói chậm hơn một chút được không?",
+     "use_vi": "Xin nói chậm lại.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hello. What seems to be the problem today?",
+     "vi": "Chào bạn. Hôm nay bạn gặp vấn đề gì?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "I have a bad cough and a runny nose.",
+     "vi": "Tôi bị ho nhiều và chảy nước mũi.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "How long have you had these symptoms?",
+     "vi": "Bạn bị những triệu chứng này bao lâu rồi?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "About three days. Do you have anything for it?",
+     "vi": "Khoảng ba ngày. Bạn có thuốc nào cho việc này không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Yes. Take two tablets, three times a day, after meals.",
+     "vi": "Có. Uống hai viên, ba lần một ngày, sau bữa ăn.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Thank you. Does it make me sleepy?",
+     "vi": "Cảm ơn. Thuốc có làm tôi buồn ngủ không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "A little, so please do not drive after taking it.",
+     "vi": "Một chút, nên đừng lái xe sau khi uống.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Understood. How much is it, please?",
+     "vi": "Tôi hiểu rồi. Thuốc bao nhiêu tiền vậy?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "It is thirty thousand dong. Please drink a lot of warm water.",
+     "vi": "Giá ba mươi nghìn đồng. Hãy uống nhiều nước ấm.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Thank you very much. I hope I feel better tomorrow.",
+     "vi": "Cảm ơn bạn nhiều. Tôi hy vọng mai sẽ đỡ hơn.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "I hope so too. Come back if you still feel unwell.",
+     "vi": "Tôi cũng hy vọng vậy. Hãy quay lại nếu bạn vẫn thấy không khoẻ.",
+     "speaker": "Pharmacist"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You have a cough for three days. What do you say?",
+     "options": [
+      "I am coughing a day.",
+      "My cough is three.",
+      "Cough is here.",
+      "I've had a cough for three days."
+     ],
+     "answer": 3,
+     "evidence": "I've had a cough for three days.",
+     "explain_vi": "'I've had … for …' nói triệu chứng kéo dài bao lâu."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know the dose. What do you say?",
+     "options": [
+      "How many tablets should I take each time?",
+      "Where are my tablets?",
+      "How much money is it?",
+      "What is your name?"
+     ],
+     "answer": 0,
+     "evidence": "How many tablets should I take each time?",
+     "explain_vi": "Hỏi số viên mỗi lần uống để dùng đúng liều."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not understand the pharmacist. Which is better?",
+     "options": [
+      "Speak slowly.",
+      "Sorry, could you speak a little slower, please?",
+      "I cannot understand you.",
+      "What are you saying?"
+     ],
+     "answer": 1,
+     "evidence": "Sorry, could you speak a little slower, please?",
+     "explain_vi": "Câu có 'Sorry' và 'please' nghe lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The pharmacist says, \"Two tablets, three times a day, after meals.\" When do you take the medicine?",
+     "options": [
+      "Before bed only.",
+      "Once a week.",
+      "After meals, three times a day.",
+      "When you feel pain."
+     ],
+     "answer": 2,
+     "evidence": "three times a day, after meals",
+     "explain_vi": "Số lần và thời điểm uống nằm trong câu này."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Please do not drive after taking it.\" What is the warning?",
+     "options": [
+      "The medicine is very sweet.",
+      "The medicine is expensive.",
+      "The medicine is cold.",
+      "The medicine can make you sleepy."
+     ],
+     "answer": 3,
+     "evidence": "do not drive after taking it",
+     "explain_vi": "Thuốc gây buồn ngủ nên không được lái xe."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You are allergic to a medicine. What do you say before buying?",
+     "options": [
+      "I'm allergic to penicillin.",
+      "I like penicillin.",
+      "Penicillin is nice.",
+      "I do not know."
+     ],
+     "answer": 0,
+     "evidence": "I'm allergic to penicillin.",
+     "explain_vi": "Báo dị ứng trước khi mua giúp tránh thuốc nguy hiểm."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "headache",
+     "vi": "đau đầu"
+    },
+    {
+     "word": "sore throat",
+     "vi": "đau họng"
+    },
+    {
+     "word": "cough",
+     "vi": "ho"
+    },
+    {
+     "word": "tablets",
+     "vi": "viên thuốc"
+    },
+    {
+     "word": "side effects",
+     "vi": "tác dụng phụ"
+    },
+    {
+     "word": "allergic",
+     "vi": "dị ứng"
+    },
+    {
+     "word": "meals",
+     "vi": "bữa ăn"
+    },
+    {
+     "word": "runny nose",
+     "vi": "chảy nước mũi"
+    }
+   ],
+   "est_minutes": 22
+  },
+  {
+   "title": "A stomach problem",
+   "title_vi": "Đau bụng, hết thuốc, đổi thuốc khác",
+   "kind": "dialogue",
+   "speakers": [
+    "Pharmacist",
+    "Customer"
+   ],
+   "sentences": [
+    {
+     "text": "Good afternoon. How can I help you?",
+     "vi": "Chào buổi chiều. Tôi giúp gì được cho bạn?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Hi. I have a stomachache and I feel sick since last night.",
+     "vi": "Chào. Tôi bị đau bụng và thấy buồn nôn từ tối qua.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Did you eat anything unusual yesterday?",
+     "vi": "Hôm qua bạn có ăn gì lạ không?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Maybe. I had seafood at a street stall.",
+     "vi": "Có thể. Tôi ăn hải sản ở một quán vỉa hè.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "I see. This medicine should help with the pain.",
+     "vi": "Tôi hiểu. Thuốc này sẽ giúp giảm đau.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Is it safe? I am allergic to aspirin.",
+     "vi": "Có an toàn không? Tôi bị dị ứng với aspirin.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Thank you for telling me. This one has no aspirin.",
+     "vi": "Cảm ơn bạn đã nói. Loại này không có aspirin.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Good. How often should I take it?",
+     "vi": "Tốt. Tôi nên uống bao lâu một lần?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Take one tablet every six hours with a glass of water.",
+     "vi": "Uống một viên mỗi sáu giờ với một cốc nước.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Every four hours?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Mỗi bốn giờ à?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "No, every six hours. Do not take more than four tablets a day.",
+     "vi": "Không, mỗi sáu giờ. Đừng uống quá bốn viên một ngày.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Every six hours, four tablets a day at most. Got it.",
+     "vi": "Mỗi sáu giờ, tối đa bốn viên một ngày. Tôi hiểu rồi.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Do you take any other medicine at the moment?",
+     "vi": "Hiện giờ bạn có uống thuốc nào khác không?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "No, only vitamins in the morning, nothing else.",
+     "vi": "Không, chỉ uống vitamin vào buổi sáng, không gì khác.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Also drink plenty of water and eat only light food.",
+     "vi": "Ngoài ra hãy uống nhiều nước và chỉ ăn đồ nhẹ.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "What if I do not feel better tomorrow?",
+     "vi": "Nếu mai tôi vẫn chưa đỡ thì sao?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Then please see a doctor. It could be food poisoning.",
+     "vi": "Thì hãy đi khám bác sĩ. Có thể là ngộ độc thực phẩm.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "All right. I will pay now. Thank you for your help.",
+     "vi": "Được rồi. Tôi sẽ trả tiền. Cảm ơn bạn đã giúp.",
+     "speaker": "Customer"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You have a stomachache. What do you say to the pharmacist?",
+     "options": [
+      "My stomach is a pain.",
+      "I am hungry and cold.",
+      "I want a gift.",
+      "I have a stomachache and I feel sick."
+     ],
+     "answer": 3,
+     "evidence": "I have a stomachache and I feel sick",
+     "explain_vi": "Nói rõ đau chỗ nào và cảm giác ra sao."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The pharmacist asks if you ate something unusual. You ate seafood. What do you say?",
+     "options": [
+      "Maybe. I had seafood at a street stall.",
+      "No, it is not your business.",
+      "I do not know you.",
+      "Never mind."
+     ],
+     "answer": 0,
+     "evidence": "Maybe. I had seafood at a street stall.",
+     "explain_vi": "Trả lời thật giúp dược sĩ chọn đúng thuốc."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Every six hours, no more than four tablets a day.\" What is the rule?",
+     "options": [
+      "Take them all at once.",
+      "Wait six hours between tablets.",
+      "Take four tablets each time.",
+      "Take them every hour."
+     ],
+     "answer": 1,
+     "evidence": "Take one tablet every six hours",
+     "explain_vi": "Mỗi viên cách nhau sáu giờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You did not hear the number of hours. What do you say?",
+     "options": [
+      "Say it again now.",
+      "You are too fast.",
+      "Sorry, I didn't catch that. Every four hours?",
+      "What?"
+     ],
+     "answer": 2,
+     "evidence": "Sorry, I didn't catch that. Every four hours?",
+     "explain_vi": "Nói lại số bạn nghe để dược sĩ xác nhận hoặc sửa."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"See a doctor. It could be food poisoning.\" When should you see a doctor?",
+     "options": [
+      "Right after you pay.",
+      "Never.",
+      "Only next month.",
+      "If you do not feel better tomorrow."
+     ],
+     "answer": 3,
+     "evidence": "Then please see a doctor.",
+     "explain_vi": "Chỉ cần đi khám nếu mai chưa đỡ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to tell the pharmacist you are allergic to aspirin. Which is better?",
+     "options": [
+      "Is it safe? I am allergic to aspirin.",
+      "Aspirin is bad.",
+      "I will use it anyway.",
+      "Do not look at me."
+     ],
+     "answer": 0,
+     "evidence": "I am allergic to aspirin.",
+     "explain_vi": "Hỏi thuốc có an toàn và nói dị ứng là cách cẩn thận."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "stomachache",
+     "vi": "đau bụng"
+    },
+    {
+     "word": "seafood",
+     "vi": "hải sản"
+    },
+    {
+     "word": "pain",
+     "vi": "cơn đau"
+    },
+    {
+     "word": "aspirin",
+     "vi": "thuốc aspirin"
+    },
+    {
+     "word": "every six hours",
+     "vi": "mỗi sáu giờ"
+    },
+    {
+     "word": "plenty of water",
+     "vi": "nhiều nước"
+    },
+    {
+     "word": "food poisoning",
+     "vi": "ngộ độc thực phẩm"
+    },
+    {
+     "word": "light food",
+     "vi": "đồ ăn nhẹ"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Buying medicine for a child",
+   "title_vi": "Nhập vai: mua thuốc cho con",
+   "kind": "roleplay",
+   "speakers": [
+    "Pharmacist",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hello. What can I get for you today?",
+     "vi": "Chào bạn. Hôm nay tôi lấy gì cho bạn?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Hi. My daughter has a fever and a cough.",
+     "vi": "Chào. Con gái tôi bị sốt và ho.",
+     "speaker": "You"
+    },
+    {
+     "text": "How old is she? And how high is her fever?",
+     "vi": "Cháu bao nhiêu tuổi? Và sốt bao nhiêu độ?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "She is six years old. Her temperature is thirty-eight degrees.",
+     "vi": "Cháu sáu tuổi. Nhiệt độ của cháu là ba mươi tám độ.",
+     "speaker": "You"
+    },
+    {
+     "text": "I see. This syrup is good for children. Does she have any allergies?",
+     "vi": "Tôi hiểu. Siro này tốt cho trẻ em. Cháu có dị ứng gì không?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Yes, she is allergic to peanuts, but not to medicine.",
+     "vi": "Có, cháu dị ứng đậu phộng, nhưng không dị ứng thuốc.",
+     "speaker": "You"
+    },
+    {
+     "text": "Does she take any other medicine right now?",
+     "vi": "Hiện giờ cháu có uống thuốc nào khác không?",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "No, she only takes vitamins every morning with breakfast.",
+     "vi": "Không, cháu chỉ uống vitamin mỗi sáng cùng bữa sáng.",
+     "speaker": "You"
+    },
+    {
+     "text": "That is fine. Give her five milliliters, three times a day.",
+     "vi": "Không sao. Cho cháu uống năm mililít, ba lần một ngày.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Sorry, how much each time? Five or fifteen?",
+     "vi": "Xin lỗi, mỗi lần bao nhiêu? Năm hay mười lăm?",
+     "speaker": "You"
+    },
+    {
+     "text": "Five milliliters. Use the little cup in the box.",
+     "vi": "Năm mililít. Dùng chiếc cốc nhỏ trong hộp.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Five milliliters, three times a day. Does it have side effects?",
+     "vi": "Năm mililít, ba lần một ngày. Thuốc có tác dụng phụ không?",
+     "speaker": "You"
+    },
+    {
+     "text": "It may make her a little sleepy, but that is normal.",
+     "vi": "Thuốc có thể làm cháu hơi buồn ngủ, nhưng bình thường.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "That is okay. How long should she take it?",
+     "vi": "Không sao. Cháu nên uống bao lâu?",
+     "speaker": "You"
+    },
+    {
+     "text": "For three days. If the fever stays, see a doctor.",
+     "vi": "Trong ba ngày. Nếu vẫn sốt hãy đi khám bác sĩ.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "I understand. I will take the syrup, please.",
+     "vi": "Tôi hiểu. Làm ơn cho tôi lấy loại siro này.",
+     "speaker": "You"
+    },
+    {
+     "text": "Here you are. It is fifty thousand dong.",
+     "vi": "Của bạn đây. Giá là năm mươi nghìn đồng.",
+     "speaker": "Pharmacist"
+    },
+    {
+     "text": "Here is the money. Thank you for your advice.",
+     "vi": "Tiền của bạn đây. Cảm ơn lời khuyên của bạn.",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Pharmacist",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say your daughter has a fever and a cough.",
+      "hint_vi": "Nói con gái bị sốt và ho. Gợi ý: My daughter has a … and a …"
+     },
+     {
+      "line": 3,
+      "hint": "Say her age and temperature.",
+      "hint_vi": "Nói tuổi và nhiệt độ. Gợi ý: She is … years old. Her temperature is …"
+     },
+     {
+      "line": 5,
+      "hint": "Say she is allergic to peanuts, not to medicine.",
+      "hint_vi": "Nói cháu dị ứng đậu phộng, không dị ứng thuốc. Gợi ý: Yes, she is allergic to …"
+     },
+     {
+      "line": 7,
+      "hint": "Say she takes only vitamins.",
+      "hint_vi": "Nói cháu chỉ uống vitamin. Gợi ý: No, she only takes … every morning."
+     },
+     {
+      "line": 9,
+      "hint": "Ask how much each time.",
+      "hint_vi": "Hỏi mỗi lần bao nhiêu. Gợi ý: Sorry, how much each time?"
+     },
+     {
+      "line": 11,
+      "hint": "Repeat the dose and ask about side effects.",
+      "hint_vi": "Nhắc lại liều và hỏi tác dụng phụ. Gợi ý: …, three times a day. Does it have …?"
+     },
+     {
+      "line": 13,
+      "hint": "Ask how long she should take it.",
+      "hint_vi": "Hỏi uống bao lâu. Gợi ý: How long should she take it?"
+     },
+     {
+      "line": 15,
+      "hint": "Say you will buy it.",
+      "hint_vi": "Nói bạn lấy loại này. Gợi ý: I will take the …, please."
+     },
+     {
+      "line": 17,
+      "hint": "Pay and say thanks.",
+      "hint_vi": "Trả tiền và cảm ơn. Gợi ý: Here is the money. Thank you for …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your child has a fever. What do you say to the pharmacist?",
+     "options": [
+      "My daughter is hot house.",
+      "I am sick of my daughter.",
+      "Fever is a daughter.",
+      "My daughter has a fever and a cough."
+     ],
+     "answer": 3,
+     "evidence": "My daughter has a fever and a cough.",
+     "explain_vi": "Nêu người bệnh và triệu chứng chính."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The pharmacist asks, \"Does she have any allergies?\" What does he want to know?",
+     "options": [
+      "If she reacts badly to some things.",
+      "If she likes sweets.",
+      "If she goes to school.",
+      "If she is tall."
+     ],
+     "answer": 0,
+     "evidence": "Does she have any allergies?",
+     "explain_vi": "'Allergies' là dị ứng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not hear the dose. Which is better?",
+     "options": [
+      "Say again.",
+      "Sorry, how much each time? Five or fifteen?",
+      "What did you say?",
+      "Louder."
+     ],
+     "answer": 1,
+     "evidence": "Sorry, how much each time?",
+     "explain_vi": "Hỏi lại liều là việc phải làm để dùng thuốc an toàn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"If the fever stays, see a doctor.\" What should you do?",
+     "options": [
+      "Stop the medicine today.",
+      "Give her more syrup.",
+      "Go to a doctor if the fever does not go.",
+      "Wait for a month."
+     ],
+     "answer": 2,
+     "evidence": "If the fever stays, see a doctor.",
+     "explain_vi": "Sốt không giảm thì cần đi khám."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know about side effects. What do you say?",
+     "options": [
+      "Does it hurt a bee?",
+      "Is it a sweet side?",
+      "What is the effect?",
+      "Does it have side effects?"
+     ],
+     "answer": 3,
+     "evidence": "Does it have side effects?",
+     "explain_vi": "Câu hỏi quen thuộc về tác dụng phụ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You finish buying. Which is better?",
+     "options": [
+      "Thank you for your advice.",
+      "Okay, bye.",
+      "You talk too much.",
+      "Give me my change."
+     ],
+     "answer": 0,
+     "evidence": "Thank you for your advice.",
+     "explain_vi": "Cảm ơn lời khuyên của dược sĩ là lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "fever",
+     "vi": "sốt"
+    },
+    {
+     "word": "temperature",
+     "vi": "nhiệt độ"
+    },
+    {
+     "word": "syrup",
+     "vi": "siro"
+    },
+    {
+     "word": "allergies",
+     "vi": "dị ứng"
+    },
+    {
+     "word": "milliliters",
+     "vi": "mililít"
+    },
+    {
+     "word": "side effects",
+     "vi": "tác dụng phụ"
+    },
+    {
+     "word": "sleepy",
+     "vi": "buồn ngủ"
+    },
+    {
+     "word": "advice",
+     "vi": "lời khuyên"
+    }
+   ],
+   "speak": {
+    "q": "You have a cold. Tell the pharmacist your symptoms, say how long, and ask how to take the medicine.",
+    "q_vi": "Bạn bị cảm. Nói với dược sĩ triệu chứng, bao lâu rồi, và hỏi cách uống thuốc.",
+    "sample": "I have a cough and a sore throat. I've had them for three days. How many tablets should I take, and how often?",
+    "sample_vi": "Tôi bị ho và đau họng, đã ba ngày rồi. Tôi nên uống mấy viên, bao lâu một lần?"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Good morning. Can I help you?",
+   "vi": "Chào buổi sáng. Tôi giúp gì được cho bạn?"
+  },
+  {
+   "text": "I have a headache and a sore throat.",
+   "vi": "Tôi bị đau đầu và đau họng."
+  },
+  {
+   "text": "I've had a cough for three days.",
+   "vi": "Tôi bị ho ba ngày rồi."
+  },
+  {
+   "text": "Do you have anything for a cold?",
+   "vi": "Bạn có thuốc nào trị cảm không?"
+  },
+  {
+   "text": "How many tablets should I take each time?",
+   "vi": "Mỗi lần tôi nên uống mấy viên?"
+  },
+  {
+   "text": "How often should I take it?",
+   "vi": "Tôi nên uống bao lâu một lần?"
+  },
+  {
+   "text": "Should I take it before or after meals?",
+   "vi": "Tôi nên uống trước hay sau bữa ăn?"
+  },
+  {
+   "text": "Does this medicine have any side effects?",
+   "vi": "Thuốc này có tác dụng phụ không?"
+  },
+  {
+   "text": "I'm allergic to penicillin.",
+   "vi": "Tôi bị dị ứng với penicillin."
+  },
+  {
+   "text": "Sorry, could you speak a little slower, please?",
+   "vi": "Xin lỗi, bạn nói chậm hơn một chút được không?"
+  },
+  {
+   "text": "Hello. What seems to be the problem today?",
+   "vi": "Chào bạn. Hôm nay bạn gặp vấn đề gì?"
+  },
+  {
+   "text": "I have a bad cough and a runny nose.",
+   "vi": "Tôi bị ho nhiều và chảy nước mũi."
+  },
+  {
+   "text": "How long have you had these symptoms?",
+   "vi": "Bạn bị những triệu chứng này bao lâu rồi?"
+  },
+  {
+   "text": "About three days. Do you have anything for it?",
+   "vi": "Khoảng ba ngày. Bạn có thuốc nào cho việc này không?"
+  },
+  {
+   "text": "Yes. Take two tablets, three times a day, after meals.",
+   "vi": "Có. Uống hai viên, ba lần một ngày, sau bữa ăn."
+  },
+  {
+   "text": "Thank you. Does it make me sleepy?",
+   "vi": "Cảm ơn. Thuốc có làm tôi buồn ngủ không?"
+  },
+  {
+   "text": "A little, so please do not drive after taking it.",
+   "vi": "Một chút, nên đừng lái xe sau khi uống."
+  },
+  {
+   "text": "Understood. How much is it, please?",
+   "vi": "Tôi hiểu rồi. Thuốc bao nhiêu tiền vậy?"
+  },
+  {
+   "text": "It is thirty thousand dong. Please drink a lot of warm water.",
+   "vi": "Giá ba mươi nghìn đồng. Hãy uống nhiều nước ấm."
+  },
+  {
+   "text": "Thank you very much. I hope I feel better tomorrow.",
+   "vi": "Cảm ơn bạn nhiều. Tôi hy vọng mai sẽ đỡ hơn."
+  },
+  {
+   "text": "I hope so too. Come back if you still feel unwell.",
+   "vi": "Tôi cũng hy vọng vậy. Hãy quay lại nếu bạn vẫn thấy không khoẻ."
+  },
+  {
+   "text": "Good afternoon. How can I help you?",
+   "vi": "Chào buổi chiều. Tôi giúp gì được cho bạn?"
+  },
+  {
+   "text": "Hi. I have a stomachache and I feel sick since last night.",
+   "vi": "Chào. Tôi bị đau bụng và thấy buồn nôn từ tối qua."
+  },
+  {
+   "text": "Did you eat anything unusual yesterday?",
+   "vi": "Hôm qua bạn có ăn gì lạ không?"
+  },
+  {
+   "text": "Maybe. I had seafood at a street stall.",
+   "vi": "Có thể. Tôi ăn hải sản ở một quán vỉa hè."
+  },
+  {
+   "text": "I see. This medicine should help with the pain.",
+   "vi": "Tôi hiểu. Thuốc này sẽ giúp giảm đau."
+  },
+  {
+   "text": "Is it safe? I am allergic to aspirin.",
+   "vi": "Có an toàn không? Tôi bị dị ứng với aspirin."
+  },
+  {
+   "text": "Thank you for telling me. This one has no aspirin.",
+   "vi": "Cảm ơn bạn đã nói. Loại này không có aspirin."
+  },
+  {
+   "text": "Good. How often should I take it?",
+   "vi": "Tốt. Tôi nên uống bao lâu một lần?"
+  },
+  {
+   "text": "Take one tablet every six hours with a glass of water.",
+   "vi": "Uống một viên mỗi sáu giờ với một cốc nước."
+  },
+  {
+   "text": "Sorry, I didn't catch that. Every four hours?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Mỗi bốn giờ à?"
+  },
+  {
+   "text": "No, every six hours. Do not take more than four tablets a day.",
+   "vi": "Không, mỗi sáu giờ. Đừng uống quá bốn viên một ngày."
+  },
+  {
+   "text": "Every six hours, four tablets a day at most. Got it.",
+   "vi": "Mỗi sáu giờ, tối đa bốn viên một ngày. Tôi hiểu rồi."
+  },
+  {
+   "text": "Do you take any other medicine at the moment?",
+   "vi": "Hiện giờ bạn có uống thuốc nào khác không?"
+  },
+  {
+   "text": "No, only vitamins in the morning, nothing else.",
+   "vi": "Không, chỉ uống vitamin vào buổi sáng, không gì khác."
+  },
+  {
+   "text": "Also drink plenty of water and eat only light food.",
+   "vi": "Ngoài ra hãy uống nhiều nước và chỉ ăn đồ nhẹ."
+  },
+  {
+   "text": "What if I do not feel better tomorrow?",
+   "vi": "Nếu mai tôi vẫn chưa đỡ thì sao?"
+  },
+  {
+   "text": "Then please see a doctor. It could be food poisoning.",
+   "vi": "Thì hãy đi khám bác sĩ. Có thể là ngộ độc thực phẩm."
+  },
+  {
+   "text": "All right. I will pay now. Thank you for your help.",
+   "vi": "Được rồi. Tôi sẽ trả tiền. Cảm ơn bạn đã giúp."
+  },
+  {
+   "text": "Hello. What can I get for you today?",
+   "vi": "Chào bạn. Hôm nay tôi lấy gì cho bạn?"
+  },
+  {
+   "text": "Hi. My daughter has a fever and a cough.",
+   "vi": "Chào. Con gái tôi bị sốt và ho."
+  },
+  {
+   "text": "How old is she? And how high is her fever?",
+   "vi": "Cháu bao nhiêu tuổi? Và sốt bao nhiêu độ?"
+  },
+  {
+   "text": "She is six years old. Her temperature is thirty-eight degrees.",
+   "vi": "Cháu sáu tuổi. Nhiệt độ của cháu là ba mươi tám độ."
+  },
+  {
+   "text": "I see. This syrup is good for children. Does she have any allergies?",
+   "vi": "Tôi hiểu. Siro này tốt cho trẻ em. Cháu có dị ứng gì không?"
+  },
+  {
+   "text": "Yes, she is allergic to peanuts, but not to medicine.",
+   "vi": "Có, cháu dị ứng đậu phộng, nhưng không dị ứng thuốc."
+  },
+  {
+   "text": "Does she take any other medicine right now?",
+   "vi": "Hiện giờ cháu có uống thuốc nào khác không?"
+  },
+  {
+   "text": "No, she only takes vitamins every morning with breakfast.",
+   "vi": "Không, cháu chỉ uống vitamin mỗi sáng cùng bữa sáng."
+  },
+  {
+   "text": "That is fine. Give her five milliliters, three times a day.",
+   "vi": "Không sao. Cho cháu uống năm mililít, ba lần một ngày."
+  },
+  {
+   "text": "Sorry, how much each time? Five or fifteen?",
+   "vi": "Xin lỗi, mỗi lần bao nhiêu? Năm hay mười lăm?"
+  },
+  {
+   "text": "Five milliliters. Use the little cup in the box.",
+   "vi": "Năm mililít. Dùng chiếc cốc nhỏ trong hộp."
+  },
+  {
+   "text": "Five milliliters, three times a day. Does it have side effects?",
+   "vi": "Năm mililít, ba lần một ngày. Thuốc có tác dụng phụ không?"
+  },
+  {
+   "text": "It may make her a little sleepy, but that is normal.",
+   "vi": "Thuốc có thể làm cháu hơi buồn ngủ, nhưng bình thường."
+  },
+  {
+   "text": "That is okay. How long should she take it?",
+   "vi": "Không sao. Cháu nên uống bao lâu?"
+  },
+  {
+   "text": "For three days. If the fever stays, see a doctor.",
+   "vi": "Trong ba ngày. Nếu vẫn sốt hãy đi khám bác sĩ."
+  },
+  {
+   "text": "I understand. I will take the syrup, please.",
+   "vi": "Tôi hiểu. Làm ơn cho tôi lấy loại siro này."
+  },
+  {
+   "text": "Here you are. It is fifty thousand dong.",
+   "vi": "Của bạn đây. Giá là năm mươi nghìn đồng."
+  },
+  {
+   "text": "Here is the money. Thank you for your advice.",
+   "vi": "Tiền của bạn đây. Cảm ơn lời khuyên của bạn."
+  }
+ ]
+}
