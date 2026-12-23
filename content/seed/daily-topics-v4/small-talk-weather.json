@@ -1,0 +1,992 @@
+{
+  "title": "Small talk: weather and weekend",
+  "title_vi": "Nói chuyện phiếm: thời tiết, cuối tuần",
+  "group": "Quan hệ & xã giao",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Mở chuyện bằng thời tiết",
+    "Hỏi cuối tuần làm gì",
+    "Kể kế hoạch cuối tuần",
+    "Kết thúc chuyện phiếm lịch sự"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for small talk",
+      "title_vi": "Mẫu câu mở chuyện, hỏi cuối tuần",
+      "kind": "phrases",
+      "speakers": [
+        "Ann",
+        "Tom"
+      ],
+      "phrases": [
+        {
+          "text": "Nice weather today, isn't it?",
+          "vi": "Hôm nay trời đẹp nhỉ?",
+          "use_vi": "Mở chuyện bằng thời tiết.",
+          "register": "casual"
+        },
+        {
+          "text": "It's so hot today!",
+          "vi": "Hôm nay nóng quá!",
+          "use_vi": "Nói về thời tiết nóng.",
+          "register": "casual"
+        },
+        {
+          "text": "I heard it will rain tomorrow.",
+          "vi": "Mình nghe nói mai trời sẽ mưa.",
+          "use_vi": "Nói dự báo thời tiết.",
+          "register": "neutral"
+        },
+        {
+          "text": "Do you have any plans for the weekend?",
+          "vi": "Cuối tuần bạn có kế hoạch gì không?",
+          "use_vi": "Hỏi cuối tuần.",
+          "register": "neutral"
+        },
+        {
+          "text": "What did you do last weekend?",
+          "vi": "Cuối tuần trước bạn làm gì?",
+          "use_vi": "Hỏi chuyện đã qua.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm going to visit my parents.",
+          "vi": "Mình sẽ về thăm bố mẹ.",
+          "use_vi": "Kể kế hoạch.",
+          "register": "neutral"
+        },
+        {
+          "text": "That sounds nice. Have fun!",
+          "vi": "Nghe hay đó. Chúc bạn vui!",
+          "use_vi": "Đáp lại kế hoạch.",
+          "register": "polite"
+        },
+        {
+          "text": "I stayed home and watched TV.",
+          "vi": "Mình ở nhà xem ti vi.",
+          "use_vi": "Kể chuyện đã qua.",
+          "register": "casual"
+        },
+        {
+          "text": "It was nice talking to you.",
+          "vi": "Mình rất vui khi nói chuyện với bạn.",
+          "use_vi": "Kết thúc chuyện.",
+          "register": "polite"
+        },
+        {
+          "text": "I have to go now. See you later!",
+          "vi": "Mình phải đi bây giờ. Hẹn gặp lại!",
+          "use_vi": "Rời đi lịch sự.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning, Tom! Nice weather today, isn't it?",
+          "vi": "Chào buổi sáng, Tom! Hôm nay trời đẹp nhỉ?",
+          "speaker": "Ann"
+        },
+        {
+          "text": "Yes, it's sunny and warm. I heard it will rain tomorrow, though.",
+          "vi": "Ừ, trời nắng và ấm. Nhưng mình nghe nói mai sẽ mưa.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Really? I hope the rain stops by Saturday. Do you have any plans for the weekend?",
+          "vi": "Thật à? Mình mong mưa tạnh trước thứ bảy. Cuối tuần bạn có kế hoạch gì không?",
+          "speaker": "Ann"
+        },
+        {
+          "text": "I'm going to visit my parents. They live in a small town near the sea.",
+          "vi": "Mình sẽ về thăm bố mẹ. Họ sống ở một thị trấn nhỏ gần biển.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "That sounds nice. Is it far from here?",
+          "vi": "Nghe hay đó. Có xa đây không?",
+          "speaker": "Ann"
+        },
+        {
+          "text": "About two hours by train. I usually read a book on the way.",
+          "vi": "Khoảng hai tiếng đi tàu. Mình thường đọc sách trên đường.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "What did you do last weekend? You looked very tired on Monday.",
+          "vi": "Cuối tuần trước bạn làm gì? Thứ hai trông bạn rất mệt.",
+          "speaker": "Ann"
+        },
+        {
+          "text": "I stayed home and cleaned the apartment. It took all day!",
+          "vi": "Mình ở nhà dọn căn hộ. Mất cả ngày luôn!",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I understand. Last weekend I went hiking, and I got very wet.",
+          "vi": "Mình hiểu. Cuối tuần trước mình đi bộ đường dài và bị ướt hết.",
+          "speaker": "Ann"
+        },
+        {
+          "text": "Oh no. Did you catch a cold after that?",
+          "vi": "Ôi không. Sau đó bạn có bị cảm không?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "No, I was lucky. I drank hot tea and slept early.",
+          "vi": "Không, mình may mắn. Mình uống trà nóng và đi ngủ sớm.",
+          "speaker": "Ann"
+        },
+        {
+          "text": "Good. It was nice talking to you. I have to go now. See you later!",
+          "vi": "Tốt quá. Mình rất vui khi nói chuyện với bạn. Mình phải đi bây giờ. Hẹn gặp lại!",
+          "speaker": "Tom"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You start a chat about today's weather. What do you say?",
+          "options": [
+            "Weather is a nice you.",
+            "Today you are weather.",
+            "Nice weather today, isn't it?",
+            "Is it nice me?"
+          ],
+          "answer": 2,
+          "evidence": "Nice weather today, isn't it?",
+          "explain_vi": "Mở chuyện bằng thời tiết."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What will the weather be like tomorrow?",
+          "options": [
+            "Snow",
+            "Sunny",
+            "Wind",
+            "Rain"
+          ],
+          "answer": 3,
+          "evidence": "I heard it will rain tomorrow",
+          "explain_vi": "Nghe: rain."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where is Tom going this weekend?",
+          "options": [
+            "To visit his parents",
+            "To the sea alone",
+            "To work",
+            "To a hotel"
+          ],
+          "answer": 0,
+          "evidence": "I'm going to visit my parents.",
+          "explain_vi": "Về thăm bố mẹ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask about your friend's weekend. What do you say?",
+          "options": [
+            "Weekend is your plan?",
+            "Do you have any plans for the weekend?",
+            "Do you plan a weekend you?",
+            "Plans have a weekend?"
+          ],
+          "answer": 1,
+          "evidence": "Do you have any plans for the weekend?",
+          "explain_vi": "Hỏi cuối tuần."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How long is the train ride?",
+          "options": [
+            "About ten minutes",
+            "About five hours",
+            "About two hours",
+            "About one day"
+          ],
+          "answer": 2,
+          "evidence": "About two hours by train.",
+          "explain_vi": "Nghe: two hours."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence ends a chat politely?",
+          "options": [
+            "I do not like talking.",
+            "Stop now.",
+            "You talk too much.",
+            "It was nice talking to you."
+          ],
+          "answer": 3,
+          "evidence": "It was nice talking to you.",
+          "explain_vi": "Kết thúc lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sunny",
+          "vi": "nắng"
+        },
+        {
+          "word": "warm",
+          "vi": "ấm"
+        },
+        {
+          "word": "rain",
+          "vi": "mưa"
+        },
+        {
+          "word": "weekend",
+          "vi": "cuối tuần"
+        },
+        {
+          "word": "hiking",
+          "vi": "đi bộ đường dài"
+        },
+        {
+          "word": "apartment",
+          "vi": "căn hộ"
+        },
+        {
+          "word": "lucky",
+          "vi": "may mắn"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "Rain on the weekend",
+      "title_vi": "Cuối tuần bị mưa phá kế hoạch",
+      "kind": "dialogue",
+      "speakers": [
+        "Kim",
+        "Sam"
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Sam! It's so cold today. Did you see the weather report?",
+          "vi": "Chào Sam! Hôm nay lạnh quá. Bạn xem dự báo thời tiết chưa?",
+          "speaker": "Kim"
+        },
+        {
+          "text": "Yes. It says heavy rain and strong wind all weekend.",
+          "vi": "Rồi. Nó nói mưa to và gió mạnh cả cuối tuần.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "That's bad news. I wanted to go to the park on Saturday.",
+          "vi": "Tin xấu quá. Mình muốn đi công viên thứ bảy.",
+          "speaker": "Kim"
+        },
+        {
+          "text": "I had a plan, too. My cousin wanted to play football with me.",
+          "vi": "Mình cũng có kế hoạch. Anh họ mình muốn đá bóng với mình.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Maybe you can play indoors. Do you know a sports center near here?",
+          "vi": "Có lẽ bạn chơi trong nhà được. Bạn biết trung tâm thể thao nào gần đây không?",
+          "speaker": "Kim"
+        },
+        {
+          "text": "There is one on Green Street. It's not expensive, but it's always busy.",
+          "vi": "Có một cái ở đường Green. Không đắt, nhưng lúc nào cũng đông.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "What did you do last weekend? Was the weather good then?",
+          "vi": "Cuối tuần trước bạn làm gì? Lúc đó thời tiết tốt không?",
+          "speaker": "Kim"
+        },
+        {
+          "text": "It was lovely. We had a picnic by the river and took many photos.",
+          "vi": "Đẹp lắm. Chúng tôi đi dã ngoại bên sông và chụp nhiều ảnh.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "That sounds nice. I stayed home and watched films all day.",
+          "vi": "Nghe hay đó. Mình ở nhà xem phim cả ngày.",
+          "speaker": "Kim"
+        },
+        {
+          "text": "Sometimes a quiet weekend is the best. Do you want to watch a film together?",
+          "vi": "Đôi khi cuối tuần yên tĩnh là tuyệt nhất. Bạn muốn xem phim cùng nhau không?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "I would love to. Come to my place on Saturday afternoon.",
+          "vi": "Mình rất muốn. Thứ bảy chiều bạn đến nhà mình nhé.",
+          "speaker": "Kim"
+        },
+        {
+          "text": "Great. I'll bring some snacks and a big umbrella.",
+          "vi": "Tuyệt. Mình sẽ mang đồ ăn vặt và một cái ô lớn.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Good idea. We can drink hot chocolate while it rains.",
+          "vi": "Ý hay đó. Chúng ta có thể uống sô cô la nóng khi trời mưa.",
+          "speaker": "Kim"
+        },
+        {
+          "text": "Perfect. By the way, is your sister still visiting you next month?",
+          "vi": "Hoàn hảo. À, tháng sau chị bạn vẫn đến thăm bạn chứ?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Yes, she is. She wants to see the city in the spring.",
+          "vi": "Có, chị ấy sẽ đến. Chị muốn xem thành phố vào mùa xuân.",
+          "speaker": "Kim"
+        },
+        {
+          "text": "The weather is usually lovely in the spring. She will enjoy it.",
+          "vi": "Mùa xuân thời tiết thường đẹp. Chị ấy sẽ thích.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "I hope so. Anyway, I have to go to class now. See you Saturday!",
+          "vi": "Mình cũng mong vậy. Thôi, mình phải đi học rồi. Hẹn thứ bảy!",
+          "speaker": "Kim"
+        },
+        {
+          "text": "See you, Kim. It was nice talking to you.",
+          "vi": "Hẹn gặp, Kim. Mình rất vui khi nói chuyện với bạn.",
+          "speaker": "Sam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does the weather report say for the weekend?",
+          "options": [
+            "Heavy rain and strong wind",
+            "Hot and sunny",
+            "Snow",
+            "Cloudy and warm"
+          ],
+          "answer": 0,
+          "evidence": "heavy rain and strong wind all weekend",
+          "explain_vi": "Nghe: heavy rain."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did Sam do last weekend?",
+          "options": [
+            "Stayed home",
+            "Had a picnic by the river",
+            "Went to work",
+            "Played football"
+          ],
+          "answer": 1,
+          "evidence": "We had a picnic by the river",
+          "explain_vi": "Đi dã ngoại."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask what a friend did before. What do you say?",
+          "options": [
+            "What do you last weekend?",
+            "Last weekend is what?",
+            "What did you do last weekend?",
+            "Did you weekend?"
+          ],
+          "answer": 2,
+          "evidence": "What did you do last weekend?",
+          "explain_vi": "Hỏi chuyện đã qua."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to invite a friend to watch a film. What do you say?",
+          "options": [
+            "Film is a together you?",
+            "Do you watch me?",
+            "Together is a film.",
+            "Do you want to watch a film together?"
+          ],
+          "answer": 3,
+          "evidence": "Do you want to watch a film together?",
+          "explain_vi": "Rủ xem phim."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What will they drink on Saturday?",
+          "options": [
+            "Hot chocolate",
+            "Coffee",
+            "Water",
+            "Juice"
+          ],
+          "answer": 0,
+          "evidence": "We can drink hot chocolate",
+          "explain_vi": "Nghe: hot chocolate."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence leaves a chat politely?",
+          "options": [
+            "I am bored now.",
+            "See you, Kim. It was nice talking to you.",
+            "Too many words.",
+            "Leave me alone."
+          ],
+          "answer": 1,
+          "evidence": "It was nice talking to you.",
+          "explain_vi": "Rời đi lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "cold",
+          "vi": "lạnh"
+        },
+        {
+          "word": "wind",
+          "vi": "gió"
+        },
+        {
+          "word": "cousin",
+          "vi": "anh/chị họ"
+        },
+        {
+          "word": "indoors",
+          "vi": "trong nhà"
+        },
+        {
+          "word": "picnic",
+          "vi": "dã ngoại"
+        },
+        {
+          "word": "umbrella",
+          "vi": "cái ô"
+        },
+        {
+          "word": "spring",
+          "vi": "mùa xuân"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Chatting with a neighbor",
+      "title_vi": "Nhập vai: nói chuyện phiếm với hàng xóm",
+      "kind": "roleplay",
+      "speakers": [
+        "Neighbor",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Neighbor",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Agree and share the forecast.",
+            "hint_vi": "Đồng ý, nói dự báo. Gợi ý: I heard it will …"
+          },
+          {
+            "line": 3,
+            "hint": "Offer help, then ask about the weekend.",
+            "hint_vi": "Hỏi cuối tuần. Gợi ý: Do you have any plans …?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask about the trip.",
+            "hint_vi": "Hỏi thời gian. Gợi ý: How long does it take …?"
+          },
+          {
+            "line": 7,
+            "hint": "Tell what you did last weekend.",
+            "hint_vi": "Kể chuyện đã qua. Gợi ý: I stayed home …"
+          },
+          {
+            "line": 9,
+            "hint": "Offer some soup.",
+            "hint_vi": "Mời thử món. Gợi ý: Would you like to …?"
+          },
+          {
+            "line": 11,
+            "hint": "Say no hurry for the umbrella.",
+            "hint_vi": "Nói không gấp. Gợi ý: whenever you like"
+          },
+          {
+            "line": 13,
+            "hint": "Describe the weather here.",
+            "hint_vi": "Tả thời tiết. Gợi ý: Sometimes it is …"
+          },
+          {
+            "line": 15,
+            "hint": "End the chat politely.",
+            "hint_vi": "Kết thúc lịch sự. Gợi ý: It was nice talking …"
+          },
+          {
+            "line": 17,
+            "hint": "Wish them a good trip.",
+            "hint_vi": "Chúc vui. Gợi ý: Enjoy …!"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Good morning! What a gray sky today, don't you think?",
+          "vi": "Chào buổi sáng! Bầu trời xám quá, bạn thấy không?",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Good morning! Yes, it looks like rain. I heard it will rain later.",
+          "vi": "Chào buổi sáng! Vâng, có vẻ sẽ mưa. Tôi nghe nói chiều sẽ mưa.",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh, I forgot my umbrella. I'm going to the market now.",
+          "vi": "Ôi, tôi quên ô. Bây giờ tôi đi chợ.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "You can use mine. Do you have any plans for the weekend?",
+          "vi": "Bạn dùng ô của tôi. Cuối tuần bạn có kế hoạch gì không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you, that's kind. I'm going to visit my daughter in the city.",
+          "vi": "Cảm ơn, bạn tốt quá. Tôi sẽ thăm con gái ở thành phố.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "That sounds nice. How long does it take to get there?",
+          "vi": "Nghe hay đó. Đi đến đó mất bao lâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "About three hours by bus. I usually sleep on the way.",
+          "vi": "Khoảng ba tiếng đi xe buýt. Tôi thường ngủ trên đường.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "I stayed home last weekend and cooked a lot. It was relaxing.",
+          "vi": "Cuối tuần trước tôi ở nhà nấu ăn nhiều. Thật thư giãn.",
+          "speaker": "You"
+        },
+        {
+          "text": "What did you cook? I love trying new food.",
+          "vi": "Bạn nấu món gì? Tôi thích thử món mới.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "I made a big soup. Would you like to try some tomorrow?",
+          "vi": "Tôi nấu một nồi súp lớn. Mai bạn thử nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "I would love that. I'll be back from the market in an hour.",
+          "vi": "Tôi rất muốn. Một tiếng nữa tôi về từ chợ.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Great. Please bring the umbrella back whenever you like.",
+          "vi": "Tuyệt. Bạn trả ô lúc nào cũng được.",
+          "speaker": "You"
+        },
+        {
+          "text": "You are so kind. The weather here changes quickly, doesn't it?",
+          "vi": "Bạn tốt quá. Thời tiết ở đây đổi nhanh nhỉ?",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "Yes, it does. Sometimes it is sunny in the morning and rainy at night.",
+          "vi": "Vâng. Đôi khi sáng nắng, tối mưa.",
+          "speaker": "You"
+        },
+        {
+          "text": "I should go now before the rain starts. Have a nice day!",
+          "vi": "Tôi nên đi trước khi mưa bắt đầu. Chúc bạn một ngày tốt lành!",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "You too! It was nice talking to you. See you later!",
+          "vi": "Bạn cũng vậy! Mình rất vui khi nói chuyện với bạn. Hẹn gặp lại!",
+          "speaker": "You"
+        },
+        {
+          "text": "See you. Thank you again for the umbrella.",
+          "vi": "Hẹn gặp. Cảm ơn bạn lần nữa vì cái ô.",
+          "speaker": "Neighbor"
+        },
+        {
+          "text": "No problem at all. Enjoy the market!",
+          "vi": "Không có gì. Đi chợ vui nhé!",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You hear it will rain. What do you say to a neighbor?",
+          "options": [
+            "Rain is heard you.",
+            "Later I rain.",
+            "I heard it will rain later.",
+            "Rain hears me."
+          ],
+          "answer": 2,
+          "evidence": "I heard it will rain later.",
+          "explain_vi": "Nói dự báo."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where does the neighbor go this weekend?",
+          "options": [
+            "To the sea",
+            "To the market only",
+            "To work",
+            "To visit her daughter"
+          ],
+          "answer": 3,
+          "evidence": "I'm going to visit my daughter in the city.",
+          "explain_vi": "Thăm con gái."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How long is the bus ride?",
+          "options": [
+            "About three hours",
+            "About one hour",
+            "About ten minutes",
+            "About one day"
+          ],
+          "answer": 0,
+          "evidence": "About three hours by bus.",
+          "explain_vi": "Nghe: three hours."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask about the weekend plan. What do you say?",
+          "options": [
+            "Weekend has a plan you?",
+            "Do you have any plans for the weekend?",
+            "Plans do you have?",
+            "You weekend plan?"
+          ],
+          "answer": 1,
+          "evidence": "Do you have any plans for the weekend?",
+          "explain_vi": "Hỏi cuối tuần."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did the speaker make last weekend?",
+          "options": [
+            "A cake",
+            "A salad",
+            "A big soup",
+            "Noodles"
+          ],
+          "answer": 2,
+          "evidence": "I made a big soup.",
+          "explain_vi": "Nghe: soup."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence ends the chat politely?",
+          "options": [
+            "Stop talking to me.",
+            "I do not care.",
+            "Go away now.",
+            "It was nice talking to you. See you later!"
+          ],
+          "answer": 3,
+          "evidence": "It was nice talking to you.",
+          "explain_vi": "Kết thúc lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sky",
+          "vi": "bầu trời"
+        },
+        {
+          "word": "gray",
+          "vi": "xám"
+        },
+        {
+          "word": "market",
+          "vi": "chợ"
+        },
+        {
+          "word": "relaxing",
+          "vi": "thư giãn"
+        },
+        {
+          "word": "soup",
+          "vi": "súp"
+        },
+        {
+          "word": "quickly",
+          "vi": "nhanh"
+        },
+        {
+          "word": "daughter",
+          "vi": "con gái"
+        }
+      ],
+      "est_minutes": 21,
+      "speak": {
+        "q": "Tell a friend what you usually do at the weekend.",
+        "q_vi": "Kể cho bạn nghe bạn thường làm gì vào cuối tuần.",
+        "sample": "At the weekend, I usually sleep late and cook a big breakfast. If the weather is nice, I go to the park with my friends. If it rains, I stay home and watch films. On Sunday evening, I call my parents.",
+        "sample_vi": "Cuối tuần tôi thường ngủ muộn và nấu bữa sáng lớn. Nếu trời đẹp, tôi đi công viên với bạn. Nếu mưa, tôi ở nhà xem phim. Tối chủ nhật tôi gọi cho bố mẹ."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Nice weather today, isn't it?",
+      "vi": "Hôm nay trời đẹp nhỉ?"
+    },
+    {
+      "text": "It's so hot today!",
+      "vi": "Hôm nay nóng quá!"
+    },
+    {
+      "text": "I heard it will rain tomorrow.",
+      "vi": "Mình nghe nói mai trời sẽ mưa."
+    },
+    {
+      "text": "Do you have any plans for the weekend?",
+      "vi": "Cuối tuần bạn có kế hoạch gì không?"
+    },
+    {
+      "text": "What did you do last weekend?",
+      "vi": "Cuối tuần trước bạn làm gì?"
+    },
+    {
+      "text": "I'm going to visit my parents.",
+      "vi": "Mình sẽ về thăm bố mẹ."
+    },
+    {
+      "text": "That sounds nice. Have fun!",
+      "vi": "Nghe hay đó. Chúc bạn vui!"
+    },
+    {
+      "text": "I stayed home and watched TV.",
+      "vi": "Mình ở nhà xem ti vi."
+    },
+    {
+      "text": "It was nice talking to you.",
+      "vi": "Mình rất vui khi nói chuyện với bạn."
+    },
+    {
+      "text": "I have to go now. See you later!",
+      "vi": "Mình phải đi bây giờ. Hẹn gặp lại!"
+    },
+    {
+      "text": "Good morning, Tom! Nice weather today, isn't it?",
+      "vi": "Chào buổi sáng, Tom! Hôm nay trời đẹp nhỉ?"
+    },
+    {
+      "text": "Yes, it's sunny and warm. I heard it will rain tomorrow, though.",
+      "vi": "Ừ, trời nắng và ấm. Nhưng mình nghe nói mai sẽ mưa."
+    },
+    {
+      "text": "Really? I hope the rain stops by Saturday. Do you have any plans for the weekend?",
+      "vi": "Thật à? Mình mong mưa tạnh trước thứ bảy. Cuối tuần bạn có kế hoạch gì không?"
+    },
+    {
+      "text": "I'm going to visit my parents. They live in a small town near the sea.",
+      "vi": "Mình sẽ về thăm bố mẹ. Họ sống ở một thị trấn nhỏ gần biển."
+    },
+    {
+      "text": "That sounds nice. Is it far from here?",
+      "vi": "Nghe hay đó. Có xa đây không?"
+    },
+    {
+      "text": "About two hours by train. I usually read a book on the way.",
+      "vi": "Khoảng hai tiếng đi tàu. Mình thường đọc sách trên đường."
+    },
+    {
+      "text": "What did you do last weekend? You looked very tired on Monday.",
+      "vi": "Cuối tuần trước bạn làm gì? Thứ hai trông bạn rất mệt."
+    },
+    {
+      "text": "I stayed home and cleaned the apartment. It took all day!",
+      "vi": "Mình ở nhà dọn căn hộ. Mất cả ngày luôn!"
+    },
+    {
+      "text": "I understand. Last weekend I went hiking, and I got very wet.",
+      "vi": "Mình hiểu. Cuối tuần trước mình đi bộ đường dài và bị ướt hết."
+    },
+    {
+      "text": "Oh no. Did you catch a cold after that?",
+      "vi": "Ôi không. Sau đó bạn có bị cảm không?"
+    },
+    {
+      "text": "No, I was lucky. I drank hot tea and slept early.",
+      "vi": "Không, mình may mắn. Mình uống trà nóng và đi ngủ sớm."
+    },
+    {
+      "text": "Good. It was nice talking to you. I have to go now. See you later!",
+      "vi": "Tốt quá. Mình rất vui khi nói chuyện với bạn. Mình phải đi bây giờ. Hẹn gặp lại!"
+    },
+    {
+      "text": "Hi, Sam! It's so cold today. Did you see the weather report?",
+      "vi": "Chào Sam! Hôm nay lạnh quá. Bạn xem dự báo thời tiết chưa?"
+    },
+    {
+      "text": "Yes. It says heavy rain and strong wind all weekend.",
+      "vi": "Rồi. Nó nói mưa to và gió mạnh cả cuối tuần."
+    },
+    {
+      "text": "That's bad news. I wanted to go to the park on Saturday.",
+      "vi": "Tin xấu quá. Mình muốn đi công viên thứ bảy."
+    },
+    {
+      "text": "I had a plan, too. My cousin wanted to play football with me.",
+      "vi": "Mình cũng có kế hoạch. Anh họ mình muốn đá bóng với mình."
+    },
+    {
+      "text": "Maybe you can play indoors. Do you know a sports center near here?",
+      "vi": "Có lẽ bạn chơi trong nhà được. Bạn biết trung tâm thể thao nào gần đây không?"
+    },
+    {
+      "text": "There is one on Green Street. It's not expensive, but it's always busy.",
+      "vi": "Có một cái ở đường Green. Không đắt, nhưng lúc nào cũng đông."
+    },
+    {
+      "text": "What did you do last weekend? Was the weather good then?",
+      "vi": "Cuối tuần trước bạn làm gì? Lúc đó thời tiết tốt không?"
+    },
+    {
+      "text": "It was lovely. We had a picnic by the river and took many photos.",
+      "vi": "Đẹp lắm. Chúng tôi đi dã ngoại bên sông và chụp nhiều ảnh."
+    },
+    {
+      "text": "That sounds nice. I stayed home and watched films all day.",
+      "vi": "Nghe hay đó. Mình ở nhà xem phim cả ngày."
+    },
+    {
+      "text": "Sometimes a quiet weekend is the best. Do you want to watch a film together?",
+      "vi": "Đôi khi cuối tuần yên tĩnh là tuyệt nhất. Bạn muốn xem phim cùng nhau không?"
+    },
+    {
+      "text": "I would love to. Come to my place on Saturday afternoon.",
+      "vi": "Mình rất muốn. Thứ bảy chiều bạn đến nhà mình nhé."
+    },
+    {
+      "text": "Great. I'll bring some snacks and a big umbrella.",
+      "vi": "Tuyệt. Mình sẽ mang đồ ăn vặt và một cái ô lớn."
+    },
+    {
+      "text": "Good idea. We can drink hot chocolate while it rains.",
+      "vi": "Ý hay đó. Chúng ta có thể uống sô cô la nóng khi trời mưa."
+    },
+    {
+      "text": "Perfect. By the way, is your sister still visiting you next month?",
+      "vi": "Hoàn hảo. À, tháng sau chị bạn vẫn đến thăm bạn chứ?"
+    },
+    {
+      "text": "Yes, she is. She wants to see the city in the spring.",
+      "vi": "Có, chị ấy sẽ đến. Chị muốn xem thành phố vào mùa xuân."
+    },
+    {
+      "text": "The weather is usually lovely in the spring. She will enjoy it.",
+      "vi": "Mùa xuân thời tiết thường đẹp. Chị ấy sẽ thích."
+    },
+    {
+      "text": "I hope so. Anyway, I have to go to class now. See you Saturday!",
+      "vi": "Mình cũng mong vậy. Thôi, mình phải đi học rồi. Hẹn thứ bảy!"
+    },
+    {
+      "text": "See you, Kim. It was nice talking to you.",
+      "vi": "Hẹn gặp, Kim. Mình rất vui khi nói chuyện với bạn."
+    },
+    {
+      "text": "Good morning! What a gray sky today, don't you think?",
+      "vi": "Chào buổi sáng! Bầu trời xám quá, bạn thấy không?"
+    },
+    {
+      "text": "Good morning! Yes, it looks like rain. I heard it will rain later.",
+      "vi": "Chào buổi sáng! Vâng, có vẻ sẽ mưa. Tôi nghe nói chiều sẽ mưa."
+    },
+    {
+      "text": "Oh, I forgot my umbrella. I'm going to the market now.",
+      "vi": "Ôi, tôi quên ô. Bây giờ tôi đi chợ."
+    },
+    {
+      "text": "You can use mine. Do you have any plans for the weekend?",
+      "vi": "Bạn dùng ô của tôi. Cuối tuần bạn có kế hoạch gì không?"
+    },
+    {
+      "text": "Thank you, that's kind. I'm going to visit my daughter in the city.",
+      "vi": "Cảm ơn, bạn tốt quá. Tôi sẽ thăm con gái ở thành phố."
+    },
+    {
+      "text": "That sounds nice. How long does it take to get there?",
+      "vi": "Nghe hay đó. Đi đến đó mất bao lâu?"
+    },
+    {
+      "text": "About three hours by bus. I usually sleep on the way.",
+      "vi": "Khoảng ba tiếng đi xe buýt. Tôi thường ngủ trên đường."
+    },
+    {
+      "text": "I stayed home last weekend and cooked a lot. It was relaxing.",
+      "vi": "Cuối tuần trước tôi ở nhà nấu ăn nhiều. Thật thư giãn."
+    },
+    {
+      "text": "What did you cook? I love trying new food.",
+      "vi": "Bạn nấu món gì? Tôi thích thử món mới."
+    },
+    {
+      "text": "I made a big soup. Would you like to try some tomorrow?",
+      "vi": "Tôi nấu một nồi súp lớn. Mai bạn thử nhé?"
+    },
+    {
+      "text": "I would love that. I'll be back from the market in an hour.",
+      "vi": "Tôi rất muốn. Một tiếng nữa tôi về từ chợ."
+    },
+    {
+      "text": "Great. Please bring the umbrella back whenever you like.",
+      "vi": "Tuyệt. Bạn trả ô lúc nào cũng được."
+    },
+    {
+      "text": "You are so kind. The weather here changes quickly, doesn't it?",
+      "vi": "Bạn tốt quá. Thời tiết ở đây đổi nhanh nhỉ?"
+    },
+    {
+      "text": "Yes, it does. Sometimes it is sunny in the morning and rainy at night.",
+      "vi": "Vâng. Đôi khi sáng nắng, tối mưa."
+    },
+    {
+      "text": "I should go now before the rain starts. Have a nice day!",
+      "vi": "Tôi nên đi trước khi mưa bắt đầu. Chúc bạn một ngày tốt lành!"
+    },
+    {
+      "text": "You too! It was nice talking to you. See you later!",
+      "vi": "Bạn cũng vậy! Mình rất vui khi nói chuyện với bạn. Hẹn gặp lại!"
+    },
+    {
+      "text": "See you. Thank you again for the umbrella.",
+      "vi": "Hẹn gặp. Cảm ơn bạn lần nữa vì cái ô."
+    },
+    {
+      "text": "No problem at all. Enjoy the market!",
+      "vi": "Không có gì. Đi chợ vui nhé!"
+    }
+  ]
+}
