@@ -3,6 +3,7 @@
 Phân hệ `topics`: [demo](../demo/index.html#/ielts/topics) · màn [topics.js](../demo/js/screens/topics.js) · [topics.css](../demo/css/topics.css) · dữ liệu [daily-topics.js](../demo/data/daily-topics.js) (54 chủ đề thật từ `content/seed/daily-topics/`).
 
 - `#/ielts/topics`: danh sách chủ đề, phân trang 12 mục/trang (`EP.list`), lọc theo nhóm và cấp A1/A2, ô tìm.
+- v2 (mockup chờ owner duyệt): thẻ "Gợi ý / Tiếp tục hôm nay" trên danh sách; mỗi thẻ có thanh tiến độ x/6 câu và nhãn Xong; lọc thêm theo Trạng thái (Chưa luyện / Đang luyện / Xong). Màn luyện có 3 chế độ Nghe → Nhắc lại → Nói (Nói ẩn chữ), nút "Nghe cả bài", chấm số 1–6 để nhảy câu. Ảnh: `screenshots/topics-v2/`.
 - `#/ielts/topics/<slug>`: màn luyện, mỗi chủ đề 6 câu: nghe, ghi âm, chấm giọng đọc. Nghe mẫu không cần key; chỉ bước chấm cần key. Kho key rỗng → khối "Thêm API key để dùng".
 - `#/settings?tab=keys`: quản lý key. Tối đa 5; chọn Gemini / OpenAI / Claude / Khác (Khác bắt buộc địa chỉ `https://`); chọn model trong danh sách hoặc gõ; sau khi lưu chỉ hiện 4 ký tự cuối; nút Dùng / Xoá; đủ 5 key thì ẩn nút thêm và báo.
 - `#/ielts/nokey?from=writing`: trạng thái "Chưa có key" dùng cho màn chấm bài Viết/Nói.
@@ -18,6 +19,8 @@ Phân hệ `topics`: [demo](../demo/index.html#/ielts/topics) · màn [topics.js
 | `#/ielts/topics` | Danh sách chủ đề | topics |
 | `#/ielts/topics?page=2` | Danh sách, trang 2 | topics |
 | `#/ielts/topics/morning-routine` | Màn luyện chủ đề | topics |
+| `#/ielts/topics/morning-routine?mode=repeat` | Màn luyện · Nhắc lại | topics |
+| `#/ielts/topics/morning-routine?mode=speak` | Màn luyện · Nói (chữ ẩn) | topics |
 | `#/settings?tab=keys` | Cài đặt · API key | topics |
 | `#/ielts/nokey?from=writing` | Chưa có key (chấm bài Viết) | topics |
 

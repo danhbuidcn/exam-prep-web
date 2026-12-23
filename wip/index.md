@@ -4,8 +4,9 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Mockup chọn model AI (danh sách / nhập tay), chờ owner duyệt ảnh | ⏳ hàng chờ | [ai-model-list](2026-12-23-ai-model-list.md) |
-| 2026-12-23 | Mockup cải thiện mục "Hằng ngày" (web + mobile), chờ owner duyệt ảnh | 🔄 worker | [topics-mockup](2026-12-23-topics-mockup.md) |
+| 2026-12-23 | Mockup ô chọn model AI (danh sách / nhập tay), chờ owner duyệt ảnh | 🔄 worker | [model-picker-mockup](2026-12-23-model-picker-mockup.md) |
+| 2026-12-23 | Cập nhật danh sách model AI (OpenAI, Claude, Gemini) | ✅ xong | [ai-model-list](2026-12-23-ai-model-list.md) |
+| 2026-12-23 | Mockup cải thiện mục "Hằng ngày" (web + mobile) | ⏸ chờ owner duyệt ảnh | [topics-mockup](2026-12-23-topics-mockup.md) |
 | 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | 🔄 worker | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |
 | 2026-12-23 | Rà việc đang làm / đang dở sau khi clone lại | ✅ xong | [status-review](2026-12-23-status-review.md) |
 | 2026-12-22 | API key của người dùng + Shadowing 50 chủ đề hằng ngày | ✅ xong · release v0.6.0 | [user-api-keys-shadowing-topics](2026-12-22-user-api-keys-shadowing-topics.md) |

@@ -5,9 +5,9 @@ export const MAX_KEYS = 5;
 export const PROVIDERS: KeyProvider[] = ["gemini", "openai", "claude", "other"];
 
 export const MODELS: Record<KeyProvider, string[]> = {
-  gemini: ["gemini-2.5-flash", "gemini-2.5-pro"],
-  openai: ["gpt-4o-mini", "gpt-4o"],
-  claude: ["claude-haiku-4-5", "claude-sonnet-4-5"],
+  gemini: ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"],
+  openai: ["gpt-6-luna", "gpt-6.2-sol", "gpt-6.3-astra"],
+  claude: ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"],
   other: [],
 };
 
