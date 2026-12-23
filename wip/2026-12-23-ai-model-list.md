@@ -9,12 +9,14 @@ Owner (2026-12-23): user tự quản lý API key (max 5), chọn loại và mode
 - Tra trang chính chủ (docs OpenAI, Anthropic, Google AI) lấy tên model đang bán, mỗi loại 2–4 model (rẻ/nhanh → mạnh), ghi URL + ngày đọc. Ví dụ Claude hiện có `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`.
 - Kiểm model mặc định ở phía API/core (grep tên model cũ trong `packages/core`, `apps/api`) cho khớp.
 - Máy chưa có env: không deploy; chỉ sửa + test ở máy.
+- Owner (2026-12-23): "Model đang có => cho chọn selection option hoặc nhập tay". Hiện ô model là `<input list>` + `<datalist>` (`ui/ai-keys-manager.tsx:126-134`): trên Android WebView thường không hiện danh sách. Đổi thành `<select>` các model + mục cuối "Nhập tay…" → hiện ô gõ tên. Model đã lưu không có trong danh sách → tự chọn "Nhập tay" và điền sẵn. i18n vi+en, nút ≥ 44 px.
 - Cỡ: S.
 
 ## Mục: Sửa
 Vai: dev
 - [ ] Tra tên model hiện hành 3 nhà cung cấp (nguồn chính chủ)
 - [ ] Sửa `key-models.ts` + model mặc định ở core/api nếu có; giữ ô "tự gõ tên model"
+- [ ] Ô model: `<select>` + "Nhập tay…" (cả lúc thêm key và lúc đổi model), sửa `ai-keys-manager.test.tsx`
 - [ ] Chạy test + lint liên quan, ghi kết quả
 
 ## Kết quả
