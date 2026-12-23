@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ListResult } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, type ListResult } from "@exam-prep/shared";
 import { callApi } from "@/shared/server";
 import { ListFrame, type ListFilterDef } from "@/shared/ui";
 import { ListGrid } from "@/shared/ui";
@@ -9,7 +9,6 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { TestCard } from "./test-card";
 import { Search, TestItem } from "./library-shared";
 
-const TESTS_PAGE = 12;
 
 export async function Tests({
   locale,
@@ -75,9 +74,9 @@ export async function Tests({
           placeholder={tr("list.search.tests")}
           filters={filters}
           facets={result.facets}
-          state={frameStateOf(result, TESTS_PAGE)}
+          state={frameStateOf(result, LIST_PAGE_SIZE)}
           total={result.total}
-          defaultSize={TESTS_PAGE}
+          defaultSize={LIST_PAGE_SIZE}
         >
           <ListGrid>
             {result.items.map((test) => (

@@ -1,11 +1,10 @@
 import Link from "next/link";
-import type { ListResult } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, type ListResult } from "@exam-prep/shared";
 import { callApi, getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
 import { Button, ListFrame, ListGrid, type ListFilterDef } from "@/shared/ui";
 import { fill, frameStateOf, levelOptions, listApiPath, type SearchParams } from "@/shared/lib";
 
-const PAGE_SIZE = 12;
 
 type TopicItem = { id: string; title: string; titleVi: string | null; cefr: string; topic: string | null; sentences: number };
 
@@ -36,9 +35,9 @@ export async function TopicsPage({ searchParams }: { searchParams: Promise<Searc
         placeholder={tr("topics.search")}
         filters={filters}
         facets={result.facets}
-        state={frameStateOf(result, PAGE_SIZE)}
+        state={frameStateOf(result, LIST_PAGE_SIZE)}
         total={result.total}
-        defaultSize={PAGE_SIZE}
+        defaultSize={LIST_PAGE_SIZE}
       >
         <ListGrid>
           {result.items.map((it) => (

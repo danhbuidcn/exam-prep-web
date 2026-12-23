@@ -1,4 +1,4 @@
-import { listOf, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, listOf, type ListSpec } from "@exam-prep/shared";
 import { aiQuota } from "../grading";
 import { speakingTests } from "../prompts";
 import type { SpeakingPorts } from "./speaking-ports";
@@ -7,7 +7,7 @@ export type SpeakingListItem = { name: string; part1: string[]; part2: string | 
 
 export const SPEAKING_LIST: ListSpec<SpeakingListItem> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (x) => `${x.name} ${[...x.part1, x.part2, x.part3].join(" ").replaceAll("_", " ")}`,
   filters: { topic: (x) => [...x.part1.map((c) => `p1_${c}`), `p2_${x.part2}`, `p3_${x.part3}`] },
 };

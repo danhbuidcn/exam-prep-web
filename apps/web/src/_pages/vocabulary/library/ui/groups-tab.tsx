@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ListResult } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, type ListResult } from "@exam-prep/shared";
 import { ListFrame, type ListFilterDef } from "@/shared/ui";
 import { ListCard, ListGrid } from "@/shared/ui";
 import { frameStateOf, levelOptions } from "@/shared/lib";
@@ -9,7 +9,6 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "@/features/vocabulary";
 import { Chip } from "@/features/vocabulary";
 
-export const GROUPS_PAGE_SIZE = 12;
 
 export type GroupsView = { mode: "groups"; result: ListResult<GroupCard> } | { mode: "roots"; result: ListResult<RootCard> };
 
@@ -91,9 +90,9 @@ export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }
       placeholder={tr(view.mode === "roots" ? "list.search.roots" : "list.search.groups")}
       filters={groupFilters(view, locale)}
       facets={facets}
-      state={frameStateOf(result, GROUPS_PAGE_SIZE)}
+      state={frameStateOf(result, LIST_PAGE_SIZE)}
       total={result.total}
-      defaultSize={GROUPS_PAGE_SIZE}
+      defaultSize={LIST_PAGE_SIZE}
       collapseFilters
     >
       <ListGrid>
