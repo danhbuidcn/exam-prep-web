@@ -4,8 +4,9 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-23 | Gỡ xung đột PR #18 (Gia sư AI toàn màn hình trên điện thoại) | 🔄 đang làm | [2026-12-23-pr18-conflict.md](2026-12-23-pr18-conflict.md) |
 | 2026-12-23 | Kiểm v0.7.0 trên PROD: các màn cần đăng nhập | ✅ xong | [release-v0.7.0-login-check](2026-12-23-release-v0.7.0-login-check.md) |
-| 2026-12-23 | Gia sư AI: điện thoại mở toàn màn hình luôn (sau v0.7.0) | ⏳ chờ release | [tutor-mobile-fullscreen](2026-12-23-tutor-mobile-fullscreen.md) |
+| 2026-12-23 | Gia sư AI: điện thoại mở toàn màn hình luôn (sau v0.7.0) | ✅ xong | [tutor-mobile-fullscreen](2026-12-23-tutor-mobile-fullscreen.md) |
 | 2026-12-23 | Google "Exam Prep": điền thương hiệu trên Google Cloud (sau v0.7.0) | ❌ đã bỏ (làm giống Daynest) | [google-brand-publish](2026-12-23-google-brand-publish.md) |
 | 2026-12-23 | Google hiện "Exam Prep" khi đăng nhập (xác minh thương hiệu) | ✅ xong | [google-brand-verify](2026-12-23-google-brand-verify.md) |
 | 2026-12-23 | APK: đăng nhập Google bằng bảng chọn tài khoản của Android (giống Daynest) | ✅ xong | [2026-12-23-mobile-google-native.md](2026-12-23-mobile-google-native.md) |
