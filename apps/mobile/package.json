@@ -21,6 +21,7 @@
     "expo-constants": "~57.0.21",
     "expo-linking": "~57.0.12",
     "expo-router": "~57.0.30",
+    "expo-speech-recognition": "^58.2.0",
     "expo-splash-screen": "~57.0.9",
     "expo-status-bar": "~57.0.1",
     "i18next": "^26.4.2",

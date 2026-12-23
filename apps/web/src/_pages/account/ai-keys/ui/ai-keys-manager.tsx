@@ -3,20 +3,17 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { KeyRoundIcon, Trash2Icon } from "lucide-react";
-import { Button, Input } from "@/shared/ui";
+import { KeyRoundIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { Button } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
-import { activateKeyAction, addKeyAction, deleteKeyAction } from "../api/ai-keys-actions";
-import { MAX_KEYS, MODELS, PROVIDERS, validateKeyDraft, type KeyDraft, type KeyProvider, type KeyView } from "../model/key-models";
-
-const empty: KeyDraft = { provider: "gemini", model: MODELS.gemini[0], baseUrl: "", key: "" };
-const field = "h-11 text-base";
+import { activateKeyAction, addKeyAction, changeModelAction, deleteKeyAction } from "../api/ai-keys-actions";
+import { KeyDialog, type KeyDialogTarget } from "./key-dialog";
+import { MAX_KEYS, type KeyDraft, type KeyView } from "../model/key-models";
 
 export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Locale }) {
   const tr = (k: string) => t(locale, k);
   const router = useRouter();
-  const [draft, setDraft] = useState<KeyDraft>(empty);
-  const [error, setError] = useState<string | null>(null);
+  const [target, setTarget] = useState<KeyDialogTarget | null>(null);
   const [pending, start] = useTransition();
   const full = keys.length >= MAX_KEYS;
 
@@ -28,14 +25,11 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
       router.refresh();
     });
 
-  const pickProvider = (provider: KeyProvider) => setDraft({ ...draft, provider, model: MODELS[provider][0] ?? "" });
-  const save = () => {
-    const err = validateKeyDraft(draft);
-    setError(err);
-    if (err) return;
+  const save = (draft: KeyDraft) => {
+    if (target?.mode === "model") return act(() => changeModelAction(target.id, draft.model.trim()), () => setTarget(null));
     act(
       () => addKeyAction({ provider: draft.provider, model: draft.model.trim(), baseUrl: draft.baseUrl.trim(), key: draft.key.trim() }),
-      () => setDraft(empty),
+      () => setTarget(null),
     );
   };
 
@@ -59,6 +53,15 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
                 <b>{tr(`aiKeys.p.${k.provider}`)}</b> · <span className="break-all">{k.model}</span>
                 <div className="text-sm text-muted-foreground">••••{k.last4}</div>
               </div>
+              <Button
+                variant="ghost"
+                className="size-11 p-0"
+                disabled={pending}
+                aria-label={`${tr("aiKeys.change")} ••••${k.last4}`}
+                onClick={() => setTarget({ mode: "model", id: k.id, provider: k.provider, model: k.model })}
+              >
+                <PencilIcon className="size-5" aria-hidden />
+              </Button>
               {k.active ? (
                 <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{tr("aiKeys.inUse")}</span>
               ) : (
@@ -80,79 +83,25 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
         </ul>
       )}
 
-      {full ? (
-        <p role="status" className="text-sm text-muted-foreground">
-          {tr("aiKeys.full")}
-        </p>
-      ) : (
-        <form
-          className="flex flex-col gap-3 rounded-2xl border bg-card p-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            save();
-          }}
-        >
-          <h2 className="font-bold">{tr("aiKeys.add")}</h2>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            {tr("aiKeys.provider")}
-            <select
-              className={`${field} rounded-lg border border-input bg-transparent px-2.5`}
-              value={draft.provider}
-              onChange={(e) => pickProvider(e.target.value as KeyProvider)}
-            >
-              {PROVIDERS.map((p) => (
-                <option key={p} value={p}>
-                  {tr(`aiKeys.p.${p}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          {draft.provider === "other" && (
-            <label className="flex flex-col gap-1 text-sm font-medium">
-              {tr("aiKeys.url")}
-              <Input
-                className={field}
-                inputMode="url"
-                placeholder="https://api.example.com/v1"
-                value={draft.baseUrl}
-                onChange={(e) => setDraft({ ...draft, baseUrl: e.target.value })}
-              />
-            </label>
-          )}
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            {tr("aiKeys.model")}
-            <Input
-              className={field}
-              list="ai-key-models"
-              value={draft.model}
-              onChange={(e) => setDraft({ ...draft, model: e.target.value })}
-            />
-            <datalist id="ai-key-models">
-              {MODELS[draft.provider].map((m) => (
-                <option key={m} value={m} />
-              ))}
-            </datalist>
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            {tr("aiKeys.key")}
-            <Input
-              className={field}
-              type="password"
-              autoComplete="off"
-              value={draft.key}
-              onChange={(e) => setDraft({ ...draft, key: e.target.value })}
-            />
-          </label>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {tr(error)}
-            </p>
-          )}
-          <Button type="submit" className="h-11 font-bold" disabled={pending}>
-            {tr("aiKeys.save")}
-          </Button>
-          <p className="text-xs text-muted-foreground">{tr("aiKeys.privacy")}</p>
-        </form>
+      <div className="flex flex-col items-start gap-1">
+        <Button className="h-11 font-bold" disabled={full} onClick={() => setTarget({ mode: "add" })}>
+          {tr("aiKeys.add")}
+        </Button>
+        {full && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {tr("aiKeys.maxHint")} · {tr("aiKeys.full")}
+          </p>
+        )}
+      </div>
+
+      {target && (
+        <KeyDialog
+          target={target}
+          locale={locale}
+          pending={pending}
+          onClose={() => setTarget(null)}
+          onSubmit={save}
+        />
       )}
     </div>
   );

@@ -27,3 +27,7 @@ export async function deleteKeyAction(id: string): Promise<KeyResult> {
 export async function activateKeyAction(id: string): Promise<KeyResult> {
   return run(() => callApi("PUT", `/me/ai-keys/${encodeURIComponent(id)}/active`));
 }
+
+export async function changeModelAction(id: string, model: string): Promise<KeyResult> {
+  return run(() => callApi("PATCH", `/me/ai-keys/${encodeURIComponent(id)}`, { model }));
+}
