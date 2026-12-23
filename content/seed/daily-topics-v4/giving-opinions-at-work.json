@@ -1,0 +1,983 @@
+{
+  "title": "Giving opinions at work",
+  "title_vi": "Nêu ý kiến, đồng ý, không đồng ý",
+  "group": "Công việc",
+  "cefr": "A2",
+  "topic": "work",
+  "goals": [
+    "Nói ý kiến bằng \"I think…\"",
+    "Đồng ý và không đồng ý một cách nhẹ nhàng",
+    "Đề xuất cách làm khác",
+    "Xin ý kiến người khác trong cuộc họp"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for opinions",
+      "title_vi": "Mẫu câu nêu ý kiến",
+      "kind": "phrases",
+      "speakers": [
+        "Jane",
+        "Tuan"
+      ],
+      "phrases": [
+        {
+          "text": "I think we should start earlier.",
+          "vi": "Tôi nghĩ ta nên bắt đầu sớm hơn.",
+          "use_vi": "Nêu ý kiến của mình.",
+          "register": "neutral"
+        },
+        {
+          "text": "What do you think?",
+          "vi": "Bạn nghĩ sao?",
+          "use_vi": "Xin ý kiến người khác.",
+          "register": "neutral"
+        },
+        {
+          "text": "I agree with you.",
+          "vi": "Tôi đồng ý với bạn.",
+          "use_vi": "Đồng ý.",
+          "register": "neutral"
+        },
+        {
+          "text": "That's a good idea.",
+          "vi": "Ý đó hay đấy.",
+          "use_vi": "Khen ý kiến của người khác.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm not sure about that.",
+          "vi": "Tôi chưa chắc về điều đó.",
+          "use_vi": "Không đồng ý nhẹ nhàng.",
+          "register": "polite"
+        },
+        {
+          "text": "I see your point, but I think differently.",
+          "vi": "Tôi hiểu ý bạn, nhưng tôi nghĩ khác.",
+          "use_vi": "Phản đối lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "How about trying a different way?",
+          "vi": "Thử cách khác thì sao?",
+          "use_vi": "Đề xuất cách làm khác.",
+          "register": "casual"
+        },
+        {
+          "text": "Maybe we could ask the customers first.",
+          "vi": "Có lẽ ta nên hỏi khách trước.",
+          "use_vi": "Đề xuất nhẹ nhàng.",
+          "register": "polite"
+        },
+        {
+          "text": "Can I add something?",
+          "vi": "Tôi nói thêm một điều được không?",
+          "use_vi": "Xin phép nói trong cuộc họp.",
+          "register": "polite"
+        },
+        {
+          "text": "Let's decide together.",
+          "vi": "Hãy cùng quyết định.",
+          "use_vi": "Chốt ý kiến chung.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "We need to choose a date for the new product launch.",
+          "vi": "Chúng ta cần chọn ngày ra mắt sản phẩm mới.",
+          "speaker": "Jane"
+        },
+        {
+          "text": "I think we should do it in March. What do you think, Jane?",
+          "vi": "Tôi nghĩ ta nên làm vào tháng Ba. Bạn nghĩ sao, Jane?",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "I see your point, but I think March is too early.",
+          "vi": "Tôi hiểu ý bạn, nhưng tôi nghĩ tháng Ba là quá sớm.",
+          "speaker": "Jane"
+        },
+        {
+          "text": "Really? Why do you think so?",
+          "vi": "Thật sao? Sao bạn nghĩ vậy?",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "We still need two more weeks to finish the test.",
+          "vi": "Chúng ta còn cần thêm hai tuần để làm xong bản thử.",
+          "speaker": "Jane"
+        },
+        {
+          "text": "That's true. How about the first week of April?",
+          "vi": "Đúng vậy. Còn tuần đầu tháng Tư thì sao?",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "I agree with you. That sounds better.",
+          "vi": "Tôi đồng ý với bạn. Nghe hợp lý hơn.",
+          "speaker": "Jane"
+        },
+        {
+          "text": "Maybe we could ask the sales team first.",
+          "vi": "Có lẽ ta nên hỏi bộ phận bán hàng trước.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Good idea. Let's decide together after their answer.",
+          "vi": "Ý hay. Hãy cùng quyết định sau khi họ trả lời.",
+          "speaker": "Jane"
+        },
+        {
+          "text": "Can I add something? I also think we need a clear date for the team meeting.",
+          "vi": "Tôi nói thêm một điều được không? Tôi cũng nghĩ ta cần ngày rõ ràng cho buổi họp nhóm.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Yes, that is important. I will send everyone an email today.",
+          "vi": "Vâng, điều đó quan trọng. Hôm nay tôi sẽ gửi email cho mọi người.",
+          "speaker": "Jane"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your boss asks for your opinion about a new plan. You like it. What do you say?",
+          "options": [
+            "I do not talk.",
+            "I think it's a good plan.",
+            "The plan is a boss.",
+            "You are the plan."
+          ],
+          "answer": 1,
+          "evidence": "I think we should start earlier.",
+          "explain_vi": "Dùng \"I think …\" để nêu ý kiến."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A colleague suggests March, but you think it is too early. What is polite?",
+          "options": [
+            "No. You are wrong.",
+            "March is stupid.",
+            "I see your point, but I think March is too early.",
+            "I don't listen to you."
+          ],
+          "answer": 2,
+          "evidence": "I see your point, but I think",
+          "explain_vi": "Công nhận ý người kia trước, rồi nêu ý mình."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Jane says, \"I'm not sure about that.\" What does she mean?",
+          "options": [
+            "She loves the idea",
+            "She did not hear",
+            "She wants to leave",
+            "She does not fully agree"
+          ],
+          "answer": 3,
+          "evidence": "I'm not sure about that.",
+          "explain_vi": "\"Not sure\" là cách từ chối nhẹ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Tuan says, \"How about the first week of April?\" What does he do?",
+          "options": [
+            "He suggests a new date",
+            "He cancels the plan",
+            "He asks for money",
+            "He says goodbye"
+          ],
+          "answer": 0,
+          "evidence": "How about the first week of April?",
+          "explain_vi": "\"How about …?\" = đề xuất."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which way is better to speak in a meeting?",
+          "options": [
+            "Stop. I speak now.",
+            "Can I add something?",
+            "Be quiet, everyone.",
+            "Listen only to me."
+          ],
+          "answer": 1,
+          "evidence": "Can I add something?",
+          "explain_vi": "Xin phép trước khi nói thêm là lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You agree with your colleague. What do you say?",
+          "options": [
+            "I do not know you.",
+            "You agree with me, no.",
+            "I agree with you.",
+            "Agree is a table."
+          ],
+          "answer": 2,
+          "evidence": "I agree with you.",
+          "explain_vi": "Câu đơn giản và rõ để đồng ý."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "product",
+          "vi": "sản phẩm"
+        },
+        {
+          "word": "launch",
+          "vi": "ra mắt"
+        },
+        {
+          "word": "date",
+          "vi": "ngày"
+        },
+        {
+          "word": "point",
+          "vi": "ý kiến"
+        },
+        {
+          "word": "agree",
+          "vi": "đồng ý"
+        },
+        {
+          "word": "early",
+          "vi": "sớm"
+        },
+        {
+          "word": "sales team",
+          "vi": "bộ phận bán hàng"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "A meeting with different ideas",
+      "title_vi": "Họp có ý kiến khác nhau, xin nhắc lại",
+      "kind": "dialogue",
+      "speakers": [
+        "Boss",
+        "Linh"
+      ],
+      "sentences": [
+        {
+          "text": "Today we must decide how to reduce the cost of our shipping.",
+          "vi": "Hôm nay ta phải quyết định cách giảm chi phí vận chuyển.",
+          "speaker": "Boss"
+        },
+        {
+          "text": "Sorry, could you say that again? What must we decide?",
+          "vi": "Xin lỗi, anh nhắc lại được không? Ta phải quyết định gì?",
+          "speaker": "Linh"
+        },
+        {
+          "text": "How to reduce the cost of shipping. Linh, what's your idea?",
+          "vi": "Cách giảm chi phí vận chuyển. Linh, ý của bạn là gì?",
+          "speaker": "Boss"
+        },
+        {
+          "text": "I think we should use a cheaper company.",
+          "vi": "Tôi nghĩ ta nên dùng một công ty rẻ hơn.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "I'm not sure about that. Cheaper companies are often slower.",
+          "vi": "Tôi chưa chắc. Công ty rẻ hơn thường chậm hơn.",
+          "speaker": "Boss"
+        },
+        {
+          "text": "That's a good point. Maybe we could test them for one month.",
+          "vi": "Ý đó đúng. Có lẽ ta thử họ trong một tháng.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Hmm, I don't agree. Customers want fast delivery.",
+          "vi": "Ừm, tôi không đồng ý. Khách muốn giao nhanh.",
+          "speaker": "Boss"
+        },
+        {
+          "text": "I understand, but the price is also important to them.",
+          "vi": "Tôi hiểu, nhưng giá cũng quan trọng với họ.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "You are right. What about changing only some orders?",
+          "vi": "Bạn nói đúng. Chỉ đổi một số đơn hàng thì sao?",
+          "speaker": "Boss"
+        },
+        {
+          "text": "I like that idea. We can start with small orders.",
+          "vi": "Tôi thích ý đó. Ta có thể bắt đầu với đơn nhỏ.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Good. Can you write a short plan by Friday?",
+          "vi": "Tốt. Bạn viết kế hoạch ngắn trước thứ Sáu được không?",
+          "speaker": "Boss"
+        },
+        {
+          "text": "Yes, I can. Can I ask Minh to help me?",
+          "vi": "Được ạ. Tôi nhờ Minh giúp được không?",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Of course. Please share the plan with everyone.",
+          "vi": "Tất nhiên. Hãy gửi kế hoạch cho mọi người.",
+          "speaker": "Boss"
+        },
+        {
+          "text": "I'll send it by email on Thursday afternoon.",
+          "vi": "Tôi sẽ gửi qua email chiều thứ Năm.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Thank you, Linh. That was a useful meeting.",
+          "vi": "Cảm ơn Linh. Buổi họp rất hữu ích.",
+          "speaker": "Boss"
+        },
+        {
+          "text": "Thank you for listening to my ideas.",
+          "vi": "Cảm ơn anh đã lắng nghe ý kiến của tôi.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Let's meet again next Monday and see the results.",
+          "vi": "Thứ Hai tới ta họp lại để xem kết quả.",
+          "speaker": "Boss"
+        },
+        {
+          "text": "Good. Have a nice weekend, everyone!",
+          "vi": "Tốt. Chúc mọi người cuối tuần vui vẻ!",
+          "speaker": "Linh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You did not hear the question in the meeting. What do you say?",
+          "options": [
+            "Be quiet.",
+            "I am deaf now.",
+            "What a boring question.",
+            "Sorry, could you say that again?"
+          ],
+          "answer": 3,
+          "evidence": "Sorry, could you say that again?",
+          "explain_vi": "Xin lỗi và nhờ nhắc lại là lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The boss says, \"Cheaper companies are often slower.\" What is his worry?",
+          "options": [
+            "The delivery may take longer",
+            "The price may go up",
+            "The company is small",
+            "The boss is late"
+          ],
+          "answer": 0,
+          "evidence": "Cheaper companies are often slower.",
+          "explain_vi": "Rẻ hơn thường chậm hơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You disagree a little with your boss. What is a soft way?",
+          "options": [
+            "You are wrong again.",
+            "I understand, but the price is also important to them.",
+            "This is a silly idea.",
+            "I will not work."
+          ],
+          "answer": 1,
+          "evidence": "I understand, but",
+          "explain_vi": "Nói \"I understand, but …\" để phản đối nhẹ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The boss says, \"You are right. What about changing only some orders?\" What does he do?",
+          "options": [
+            "He cancels the meeting",
+            "He gives you money",
+            "He accepts your point and offers a new idea",
+            "He leaves the room"
+          ],
+          "answer": 2,
+          "evidence": "What about changing only some orders?",
+          "explain_vi": "Sếp chấp nhận ý bạn và đề xuất thêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want help from a colleague. Which is better?",
+          "options": [
+            "Minh, come here now.",
+            "Minh must work for me.",
+            "I don't need Minh.",
+            "Can I ask Minh to help me?"
+          ],
+          "answer": 3,
+          "evidence": "Can I ask Minh to help me?",
+          "explain_vi": "Xin phép trước khi nhờ người khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The meeting ends and you want to thank your boss. What do you say?",
+          "options": [
+            "Thank you for listening to my ideas.",
+            "Meeting is over, bye.",
+            "Your ideas are bad.",
+            "I did all the work."
+          ],
+          "answer": 0,
+          "evidence": "Thank you for listening to my ideas.",
+          "explain_vi": "Cảm ơn vì được lắng nghe là cách kết thúc tốt."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "reduce",
+          "vi": "giảm"
+        },
+        {
+          "word": "cost",
+          "vi": "chi phí"
+        },
+        {
+          "word": "shipping",
+          "vi": "vận chuyển"
+        },
+        {
+          "word": "delivery",
+          "vi": "giao hàng"
+        },
+        {
+          "word": "order",
+          "vi": "đơn hàng"
+        },
+        {
+          "word": "plan",
+          "vi": "kế hoạch"
+        },
+        {
+          "word": "useful",
+          "vi": "hữu ích"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Choosing a plan together",
+      "title_vi": "Nhập vai: bàn cách làm với đồng nghiệp",
+      "kind": "roleplay",
+      "speakers": [
+        "Ken",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Ken",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Give your opinion with \"I think\".",
+            "hint_vi": "Nêu ý kiến. Gợi ý: I think we should …"
+          },
+          {
+            "line": 3,
+            "hint": "Suggest another idea.",
+            "hint_vi": "Đề xuất ý khác. Gợi ý: How about …?"
+          },
+          {
+            "line": 5,
+            "hint": "Offer a different place.",
+            "hint_vi": "Đề xuất nơi khác. Gợi ý: Maybe we could …"
+          },
+          {
+            "line": 7,
+            "hint": "Answer with a small plan.",
+            "hint_vi": "Trả lời bằng cách xử lý nhỏ. Gợi ý: Can we …?"
+          },
+          {
+            "line": 9,
+            "hint": "Agree and suggest asking the team.",
+            "hint_vi": "Đồng ý và đề xuất hỏi nhóm. Gợi ý: Shall we …?"
+          },
+          {
+            "line": 11,
+            "hint": "Say you will do it.",
+            "hint_vi": "Nhận việc. Gợi ý: I'll …"
+          },
+          {
+            "line": 13,
+            "hint": "Say you will decide together.",
+            "hint_vi": "Nói cùng quyết định. Gợi ý: Let's decide together."
+          },
+          {
+            "line": 15,
+            "hint": "Ask him to tell you other opinions.",
+            "hint_vi": "Nhờ báo ý kiến khác. Gợi ý: Please tell me if …"
+          },
+          {
+            "line": 17,
+            "hint": "Thank him and close.",
+            "hint_vi": "Cảm ơn và kết thúc. Gợi ý: Thank you. It was a good talk."
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hi! We need to choose a place for our team party.",
+          "vi": "Chào! Ta cần chọn nơi tổ chức tiệc của nhóm.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Hi Ken. I think we should go to a restaurant near the office.",
+          "vi": "Chào Ken. Tôi nghĩ ta nên đi nhà hàng gần văn phòng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Hmm, I'm not sure. Restaurants are expensive this month.",
+          "vi": "Ừm, tôi chưa chắc. Tháng này nhà hàng đắt.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "I see your point. How about having a party at the office?",
+          "vi": "Tôi hiểu ý bạn. Tổ chức tiệc tại văn phòng thì sao?",
+          "speaker": "You"
+        },
+        {
+          "text": "That's a good idea, but the office is too small for twenty people.",
+          "vi": "Ý hay đấy, nhưng văn phòng quá nhỏ cho hai mươi người.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "You are right. Maybe we could use the park near the river.",
+          "vi": "Bạn nói đúng. Có lẽ ta dùng công viên gần sông.",
+          "speaker": "You"
+        },
+        {
+          "text": "The park is nice, but what if it rains?",
+          "vi": "Công viên đẹp, nhưng nếu trời mưa thì sao?",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Good question. Can we choose a day in the dry season?",
+          "vi": "Câu hỏi hay. Ta chọn ngày trong mùa khô được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Okay, I agree. What do you think about Saturday?",
+          "vi": "Được, tôi đồng ý. Bạn nghĩ thứ Bảy thì sao?",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Saturday is fine for me. Shall we ask the others?",
+          "vi": "Thứ Bảy tôi ổn. Ta hỏi những người khác nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, please send a short message to the group.",
+          "vi": "Vâng, nhờ bạn gửi tin ngắn cho cả nhóm.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Sure. I'll write the message and send it now.",
+          "vi": "Được. Tôi sẽ viết tin và gửi ngay.",
+          "speaker": "You"
+        },
+        {
+          "text": "Great. Can you also ask who wants to bring food?",
+          "vi": "Tốt. Bạn cũng hỏi ai muốn mang đồ ăn nhé?",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Of course. Let's decide together after we hear from them.",
+          "vi": "Tất nhiên. Ta cùng quyết định sau khi nghe họ trả lời.",
+          "speaker": "You"
+        },
+        {
+          "text": "Perfect. Thanks for your good ideas today.",
+          "vi": "Tuyệt. Cảm ơn những ý hay của bạn hôm nay.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Please tell me if the others have a different opinion.",
+          "vi": "Nhờ báo tôi nếu những người khác có ý kiến khác.",
+          "speaker": "You"
+        },
+        {
+          "text": "I will. See you at the meeting on Monday.",
+          "vi": "Tôi sẽ báo. Hẹn gặp bạn ở buổi họp thứ Hai.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Thank you, Ken. It was a good talk.",
+          "vi": "Cảm ơn Ken. Buổi trao đổi rất tốt.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your colleague wants a restaurant, but it is too expensive. What do you say?",
+          "options": [
+            "No restaurant. Done.",
+            "I see your point. How about having a party at the office?",
+            "You pay for it.",
+            "Money is a party."
+          ],
+          "answer": 1,
+          "evidence": "I see your point. How about",
+          "explain_vi": "Công nhận ý họ rồi đề xuất cách khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Ken says, \"What if it rains?\" What is he worried about?",
+          "options": [
+            "The price of food",
+            "The size of the office",
+            "The weather on the party day",
+            "The time of the bus"
+          ],
+          "answer": 2,
+          "evidence": "what if it rains",
+          "explain_vi": "\"What if …?\" = lỡ như … thì sao."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to say you will send the message. What do you say?",
+          "options": [
+            "Messages are old.",
+            "Send you a bird.",
+            "The message is a letter box.",
+            "I'll write the message and send it now."
+          ],
+          "answer": 3,
+          "evidence": "I'll write the message and send it now.",
+          "explain_vi": "Nhận việc rõ ràng bằng \"I'll …\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Ken says, \"Saturday?\" and you say, \"Saturday is fine for me.\" What do you mean?",
+          "options": [
+            "You agree to the day",
+            "You refuse the day",
+            "You don't know the day",
+            "You want Sunday"
+          ],
+          "answer": 0,
+          "evidence": "Saturday is fine for me.",
+          "explain_vi": "\"Is fine for me\" = tôi ổn với ngày đó."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which line closes the talk kindly?",
+          "options": [
+            "Done. Bye now.",
+            "Thank you, Ken. It was a good talk.",
+            "Talk is boring.",
+            "Why are you here?"
+          ],
+          "answer": 1,
+          "evidence": "It was a good talk.",
+          "explain_vi": "Cảm ơn và nhận xét tốt là cách kết thúc đẹp."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You agree after hearing a good answer. What do you say?",
+          "options": [
+            "Okay, I disagree.",
+            "Maybe never.",
+            "Okay, I agree.",
+            "I don't know the day."
+          ],
+          "answer": 2,
+          "evidence": "I agree.",
+          "explain_vi": "\"I agree\" ngắn gọn, rõ ràng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "party",
+          "vi": "tiệc"
+        },
+        {
+          "word": "office",
+          "vi": "văn phòng"
+        },
+        {
+          "word": "expensive",
+          "vi": "đắt"
+        },
+        {
+          "word": "park",
+          "vi": "công viên"
+        },
+        {
+          "word": "dry season",
+          "vi": "mùa khô"
+        },
+        {
+          "word": "decide",
+          "vi": "quyết định"
+        },
+        {
+          "word": "message",
+          "vi": "tin nhắn"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Your friends want to go to the cinema, but you prefer a picnic. Say your idea politely.",
+        "q_vi": "Bạn bè muốn đi xem phim, nhưng bạn thích đi dã ngoại hơn. Hãy nói ý bạn lịch sự.",
+        "sample": "I see your point, but I think a picnic is better. The weather is nice, and it is cheaper. Maybe we could watch a movie next week. What do you think?",
+        "sample_vi": "Tôi hiểu ý các bạn, nhưng tôi nghĩ đi dã ngoại tốt hơn. Thời tiết đẹp và rẻ hơn. Có lẽ tuần sau mình xem phim. Các bạn nghĩ sao?"
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I think we should start earlier.",
+      "vi": "Tôi nghĩ ta nên bắt đầu sớm hơn."
+    },
+    {
+      "text": "What do you think?",
+      "vi": "Bạn nghĩ sao?"
+    },
+    {
+      "text": "I agree with you.",
+      "vi": "Tôi đồng ý với bạn."
+    },
+    {
+      "text": "That's a good idea.",
+      "vi": "Ý đó hay đấy."
+    },
+    {
+      "text": "I'm not sure about that.",
+      "vi": "Tôi chưa chắc về điều đó."
+    },
+    {
+      "text": "I see your point, but I think differently.",
+      "vi": "Tôi hiểu ý bạn, nhưng tôi nghĩ khác."
+    },
+    {
+      "text": "How about trying a different way?",
+      "vi": "Thử cách khác thì sao?"
+    },
+    {
+      "text": "Maybe we could ask the customers first.",
+      "vi": "Có lẽ ta nên hỏi khách trước."
+    },
+    {
+      "text": "Can I add something?",
+      "vi": "Tôi nói thêm một điều được không?"
+    },
+    {
+      "text": "Let's decide together.",
+      "vi": "Hãy cùng quyết định."
+    },
+    {
+      "text": "We need to choose a date for the new product launch.",
+      "vi": "Chúng ta cần chọn ngày ra mắt sản phẩm mới."
+    },
+    {
+      "text": "I think we should do it in March. What do you think, Jane?",
+      "vi": "Tôi nghĩ ta nên làm vào tháng Ba. Bạn nghĩ sao, Jane?"
+    },
+    {
+      "text": "I see your point, but I think March is too early.",
+      "vi": "Tôi hiểu ý bạn, nhưng tôi nghĩ tháng Ba là quá sớm."
+    },
+    {
+      "text": "Really? Why do you think so?",
+      "vi": "Thật sao? Sao bạn nghĩ vậy?"
+    },
+    {
+      "text": "We still need two more weeks to finish the test.",
+      "vi": "Chúng ta còn cần thêm hai tuần để làm xong bản thử."
+    },
+    {
+      "text": "That's true. How about the first week of April?",
+      "vi": "Đúng vậy. Còn tuần đầu tháng Tư thì sao?"
+    },
+    {
+      "text": "I agree with you. That sounds better.",
+      "vi": "Tôi đồng ý với bạn. Nghe hợp lý hơn."
+    },
+    {
+      "text": "Maybe we could ask the sales team first.",
+      "vi": "Có lẽ ta nên hỏi bộ phận bán hàng trước."
+    },
+    {
+      "text": "Good idea. Let's decide together after their answer.",
+      "vi": "Ý hay. Hãy cùng quyết định sau khi họ trả lời."
+    },
+    {
+      "text": "Can I add something? I also think we need a clear date for the team meeting.",
+      "vi": "Tôi nói thêm một điều được không? Tôi cũng nghĩ ta cần ngày rõ ràng cho buổi họp nhóm."
+    },
+    {
+      "text": "Yes, that is important. I will send everyone an email today.",
+      "vi": "Vâng, điều đó quan trọng. Hôm nay tôi sẽ gửi email cho mọi người."
+    },
+    {
+      "text": "Today we must decide how to reduce the cost of our shipping.",
+      "vi": "Hôm nay ta phải quyết định cách giảm chi phí vận chuyển."
+    },
+    {
+      "text": "Sorry, could you say that again? What must we decide?",
+      "vi": "Xin lỗi, anh nhắc lại được không? Ta phải quyết định gì?"
+    },
+    {
+      "text": "How to reduce the cost of shipping. Linh, what's your idea?",
+      "vi": "Cách giảm chi phí vận chuyển. Linh, ý của bạn là gì?"
+    },
+    {
+      "text": "I think we should use a cheaper company.",
+      "vi": "Tôi nghĩ ta nên dùng một công ty rẻ hơn."
+    },
+    {
+      "text": "I'm not sure about that. Cheaper companies are often slower.",
+      "vi": "Tôi chưa chắc. Công ty rẻ hơn thường chậm hơn."
+    },
+    {
+      "text": "That's a good point. Maybe we could test them for one month.",
+      "vi": "Ý đó đúng. Có lẽ ta thử họ trong một tháng."
+    },
+    {
+      "text": "Hmm, I don't agree. Customers want fast delivery.",
+      "vi": "Ừm, tôi không đồng ý. Khách muốn giao nhanh."
+    },
+    {
+      "text": "I understand, but the price is also important to them.",
+      "vi": "Tôi hiểu, nhưng giá cũng quan trọng với họ."
+    },
+    {
+      "text": "You are right. What about changing only some orders?",
+      "vi": "Bạn nói đúng. Chỉ đổi một số đơn hàng thì sao?"
+    },
+    {
+      "text": "I like that idea. We can start with small orders.",
+      "vi": "Tôi thích ý đó. Ta có thể bắt đầu với đơn nhỏ."
+    },
+    {
+      "text": "Good. Can you write a short plan by Friday?",
+      "vi": "Tốt. Bạn viết kế hoạch ngắn trước thứ Sáu được không?"
+    },
+    {
+      "text": "Yes, I can. Can I ask Minh to help me?",
+      "vi": "Được ạ. Tôi nhờ Minh giúp được không?"
+    },
+    {
+      "text": "Of course. Please share the plan with everyone.",
+      "vi": "Tất nhiên. Hãy gửi kế hoạch cho mọi người."
+    },
+    {
+      "text": "I'll send it by email on Thursday afternoon.",
+      "vi": "Tôi sẽ gửi qua email chiều thứ Năm."
+    },
+    {
+      "text": "Thank you, Linh. That was a useful meeting.",
+      "vi": "Cảm ơn Linh. Buổi họp rất hữu ích."
+    },
+    {
+      "text": "Thank you for listening to my ideas.",
+      "vi": "Cảm ơn anh đã lắng nghe ý kiến của tôi."
+    },
+    {
+      "text": "Let's meet again next Monday and see the results.",
+      "vi": "Thứ Hai tới ta họp lại để xem kết quả."
+    },
+    {
+      "text": "Good. Have a nice weekend, everyone!",
+      "vi": "Tốt. Chúc mọi người cuối tuần vui vẻ!"
+    },
+    {
+      "text": "Hi! We need to choose a place for our team party.",
+      "vi": "Chào! Ta cần chọn nơi tổ chức tiệc của nhóm."
+    },
+    {
+      "text": "Hi Ken. I think we should go to a restaurant near the office.",
+      "vi": "Chào Ken. Tôi nghĩ ta nên đi nhà hàng gần văn phòng."
+    },
+    {
+      "text": "Hmm, I'm not sure. Restaurants are expensive this month.",
+      "vi": "Ừm, tôi chưa chắc. Tháng này nhà hàng đắt."
+    },
+    {
+      "text": "I see your point. How about having a party at the office?",
+      "vi": "Tôi hiểu ý bạn. Tổ chức tiệc tại văn phòng thì sao?"
+    },
+    {
+      "text": "That's a good idea, but the office is too small for twenty people.",
+      "vi": "Ý hay đấy, nhưng văn phòng quá nhỏ cho hai mươi người."
+    },
+    {
+      "text": "You are right. Maybe we could use the park near the river.",
+      "vi": "Bạn nói đúng. Có lẽ ta dùng công viên gần sông."
+    },
+    {
+      "text": "The park is nice, but what if it rains?",
+      "vi": "Công viên đẹp, nhưng nếu trời mưa thì sao?"
+    },
+    {
+      "text": "Good question. Can we choose a day in the dry season?",
+      "vi": "Câu hỏi hay. Ta chọn ngày trong mùa khô được không?"
+    },
+    {
+      "text": "Okay, I agree. What do you think about Saturday?",
+      "vi": "Được, tôi đồng ý. Bạn nghĩ thứ Bảy thì sao?"
+    },
+    {
+      "text": "Saturday is fine for me. Shall we ask the others?",
+      "vi": "Thứ Bảy tôi ổn. Ta hỏi những người khác nhé?"
+    },
+    {
+      "text": "Yes, please send a short message to the group.",
+      "vi": "Vâng, nhờ bạn gửi tin ngắn cho cả nhóm."
+    },
+    {
+      "text": "Sure. I'll write the message and send it now.",
+      "vi": "Được. Tôi sẽ viết tin và gửi ngay."
+    },
+    {
+      "text": "Great. Can you also ask who wants to bring food?",
+      "vi": "Tốt. Bạn cũng hỏi ai muốn mang đồ ăn nhé?"
+    },
+    {
+      "text": "Of course. Let's decide together after we hear from them.",
+      "vi": "Tất nhiên. Ta cùng quyết định sau khi nghe họ trả lời."
+    },
+    {
+      "text": "Perfect. Thanks for your good ideas today.",
+      "vi": "Tuyệt. Cảm ơn những ý hay của bạn hôm nay."
+    },
+    {
+      "text": "Please tell me if the others have a different opinion.",
+      "vi": "Nhờ báo tôi nếu những người khác có ý kiến khác."
+    },
+    {
+      "text": "I will. See you at the meeting on Monday.",
+      "vi": "Tôi sẽ báo. Hẹn gặp bạn ở buổi họp thứ Hai."
+    },
+    {
+      "text": "Thank you, Ken. It was a good talk.",
+      "vi": "Cảm ơn Ken. Buổi trao đổi rất tốt."
+    }
+  ]
+}

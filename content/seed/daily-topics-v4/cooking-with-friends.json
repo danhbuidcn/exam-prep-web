@@ -1,0 +1,987 @@
+{
+  "title": "Cooking with friends",
+  "title_vi": "Nấu ăn cùng bạn",
+  "group": "Ăn uống",
+  "cefr": "A2",
+  "topic": "food",
+  "goals": [
+    "Nhờ bạn đưa nguyên liệu và dụng cụ",
+    "Hỏi cách nấu và hỏi bước tiếp theo",
+    "Hiểu lời chỉ dẫn ngắn (cắt, khuấy, nêm, đợi)",
+    "Khen món ăn và hỏi công thức"
+  ],
+  "lessons": [
+    {
+      "title": "Helping in the kitchen",
+      "title_vi": "Nhờ giúp và hỏi cách nấu",
+      "kind": "phrases",
+      "speakers": [
+        "Anna",
+        "Mai"
+      ],
+      "phrases": [
+        {
+          "text": "Can you pass me the salt, please?",
+          "vi": "Bạn đưa giúp tôi lọ muối được không?",
+          "use_vi": "Nhờ lấy đồ trong bếp.",
+          "register": "polite"
+        },
+        {
+          "text": "What should I do first?",
+          "vi": "Tôi nên làm gì trước?",
+          "use_vi": "Hỏi việc đầu tiên.",
+          "register": "neutral"
+        },
+        {
+          "text": "How do you cook this?",
+          "vi": "Món này nấu thế nào?",
+          "use_vi": "Hỏi cách nấu.",
+          "register": "neutral"
+        },
+        {
+          "text": "Do I cut it into small pieces?",
+          "vi": "Tôi cắt nhỏ ra đúng không?",
+          "use_vi": "Xác nhận cách làm.",
+          "register": "neutral"
+        },
+        {
+          "text": "How long should I cook it?",
+          "vi": "Tôi nên nấu bao lâu?",
+          "use_vi": "Hỏi thời gian nấu.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is it ready yet?",
+          "vi": "Món xong chưa?",
+          "use_vi": "Hỏi khi chờ.",
+          "register": "casual"
+        },
+        {
+          "text": "Could you stir the soup for me?",
+          "vi": "Bạn khuấy giúp tôi nồi súp được không?",
+          "use_vi": "Nhờ làm giúp một việc.",
+          "register": "polite"
+        },
+        {
+          "text": "I think it needs more salt.",
+          "vi": "Tôi nghĩ cần thêm muối.",
+          "use_vi": "Nêm nếm.",
+          "register": "neutral"
+        },
+        {
+          "text": "This tastes delicious!",
+          "vi": "Món này ngon quá!",
+          "use_vi": "Khen món ăn.",
+          "register": "casual"
+        },
+        {
+          "text": "Could I have the recipe?",
+          "vi": "Cho tôi xin công thức được không?",
+          "use_vi": "Xin cách làm.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Mai! Come in. Today we are making vegetable soup.",
+          "vi": "Chào Mai! Vào đi. Hôm nay mình nấu súp rau.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Great! I'm happy to help. What should I do first?",
+          "vi": "Tuyệt! Mình sẵn lòng giúp. Mình nên làm gì trước?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "First, wash the carrots and potatoes in the sink.",
+          "vi": "Trước tiên, rửa cà rốt và khoai tây ở bồn.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Okay. Do I cut them into small pieces after that?",
+          "vi": "Được. Rửa xong mình cắt nhỏ ra đúng không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Yes, please. Here is a knife and a cutting board.",
+          "vi": "Đúng rồi. Đây là con dao và cái thớt.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Thanks. Could you pass me the big bowl, please?",
+          "vi": "Cảm ơn. Bạn đưa giúp mình cái tô lớn nhé?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Sure, here you go. Then I put everything in the pot.",
+          "vi": "Được, đây nè. Rồi mình cho tất cả vào nồi.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "How long should we cook it? Is twenty minutes enough?",
+          "vi": "Mình nên nấu bao lâu? Hai mươi phút đủ không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "About thirty minutes, and we stir it sometimes.",
+          "vi": "Khoảng ba mươi phút, và thỉnh thoảng khuấy.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Perfect. I'll watch the pot while you set the table.",
+          "vi": "Hoàn hảo. Mình canh nồi trong lúc bạn dọn bàn.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Thanks. It will be ready in about thirty minutes. Please sit and drink some tea.",
+          "vi": "Khoảng ba mươi phút. Bạn ngồi uống trà đi.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Thank you, Anna. I am happy to cook with you today.",
+          "vi": "Cảm ơn Anna. Mình vui được nấu với bạn hôm nay.",
+          "speaker": "Mai"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want your friend to give you the salt. What do you say?",
+          "options": [
+            "Salt is white.",
+            "Can you pass me the salt, please?",
+            "Why is salt here?",
+            "I am a salt."
+          ],
+          "answer": 1,
+          "evidence": "Can you pass me the salt, please",
+          "explain_vi": "Dùng \"Can you pass me … please?\" để nhờ lấy đồ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"First, wash the carrots and potatoes.\" What do you do first?",
+          "options": [
+            "Cut the vegetables.",
+            "Wash the vegetables.",
+            "Eat the vegetables.",
+            "Buy the vegetables."
+          ],
+          "answer": 1,
+          "evidence": "wash the carrots and potatoes",
+          "explain_vi": "\"First\" là bước đầu tiên, tức là rửa rau củ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want help with the soup. Which sentence is more polite?",
+          "options": [
+            "Could you stir the soup for me?",
+            "Stir it now.",
+            "You stir.",
+            "Soup, stir!"
+          ],
+          "answer": 0,
+          "evidence": "Could you stir the soup for me",
+          "explain_vi": "\"Could you … for me?\" nhẹ nhàng hơn câu ra lệnh."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are not sure how to cut the potatoes. What do you ask?",
+          "options": [
+            "Why is the potato round?",
+            "Do I cut them into small pieces?",
+            "Potatoes are big.",
+            "Who cut my day?"
+          ],
+          "answer": 1,
+          "evidence": "Do I cut them into small pieces",
+          "explain_vi": "Hỏi xác nhận trước khi làm giúp tránh sai."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"About thirty minutes, and we stir it sometimes.\" What does she mean?",
+          "options": [
+            "Cook three minutes.",
+            "Never stir the soup.",
+            "Cook half an hour and stir now and then.",
+            "Stir it all night."
+          ],
+          "answer": 2,
+          "evidence": "About thirty minutes",
+          "explain_vi": "\"Sometimes\" nghĩa là thỉnh thoảng, không phải liên tục."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Your friend cooked a meal. What do you say after tasting it?",
+          "options": [
+            "It is okay, I guess.",
+            "This tastes delicious!",
+            "Too much salt.",
+            "I want pizza."
+          ],
+          "answer": 1,
+          "evidence": "This tastes delicious",
+          "explain_vi": "Khen món ăn tự nhiên khiến chủ nhà vui."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "carrot",
+          "vi": "cà rốt"
+        },
+        {
+          "word": "potato",
+          "vi": "khoai tây"
+        },
+        {
+          "word": "knife",
+          "vi": "con dao"
+        },
+        {
+          "word": "cutting board",
+          "vi": "cái thớt"
+        },
+        {
+          "word": "pot",
+          "vi": "cái nồi"
+        },
+        {
+          "word": "stir",
+          "vi": "khuấy"
+        },
+        {
+          "word": "pieces",
+          "vi": "miếng"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A problem in the kitchen",
+      "title_vi": "Sự cố khi nấu",
+      "kind": "dialogue",
+      "speakers": [
+        "Anna",
+        "Tom"
+      ],
+      "sentences": [
+        {
+          "text": "Tom, the soup is almost ready. Can you taste it?",
+          "vi": "Tom, súp sắp xong rồi. Bạn nếm thử được không?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Sure. Hmm, it needs a little more salt, I think.",
+          "vi": "Được. Hmm, mình nghĩ cần thêm chút muối.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Okay, the salt is next to the stove.",
+          "vi": "Được, muối ở cạnh bếp.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "I can't find it. Is it the white jar or the blue jar?",
+          "vi": "Mình không thấy. Là hũ trắng hay hũ xanh?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "The blue jar. The white jar is sugar.",
+          "vi": "Hũ xanh. Hũ trắng là đường.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Thanks! Oh no, I put too much salt in the soup.",
+          "vi": "Cảm ơn! Ôi không, mình cho muối nhiều quá vào súp.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Don't worry. We can add some water and a potato.",
+          "vi": "Đừng lo. Mình thêm ít nước và một củ khoai tây.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Really? How does a potato help?",
+          "vi": "Thật sao? Khoai tây giúp thế nào?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "It takes some salt away. Cut it in half, please.",
+          "vi": "Nó hút bớt muối. Bạn cắt đôi nó nhé.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Okay. Could you hold the potato for me? The knife is wet.",
+          "vi": "Được. Bạn giữ củ khoai giúp mình nhé? Con dao ướt.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Careful! Use the cutting board, and keep your fingers back.",
+          "vi": "Cẩn thận! Dùng cái thớt và giữ ngón tay lùi ra.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Thanks. Now I put it in the pot. How long do we wait?",
+          "vi": "Cảm ơn. Giờ mình cho vào nồi. Chờ bao lâu?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Ten minutes. Then we taste it again.",
+          "vi": "Mười phút. Rồi mình nếm lại.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Good idea. Let's set the table while we wait.",
+          "vi": "Ý hay. Mình dọn bàn trong lúc chờ nhé.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Yes. Please bring the plates and the spoons.",
+          "vi": "Ừ. Bạn mang đĩa và muỗng nhé.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Sure. The soup smells wonderful now.",
+          "vi": "Được. Giờ súp thơm tuyệt.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Thank you. I think we saved dinner!",
+          "vi": "Cảm ơn. Mình nghĩ ta đã cứu bữa tối rồi!",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Hmm, the soup smells good. I am very hungry now, so let's hurry.",
+          "vi": "Hmm, súp thơm quá. Giờ mình đói lắm nên nhanh lên.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Yes, I'm hungry too. Let me wash my hands first.",
+          "vi": "Ừ, mình cũng đói. Để mình rửa tay trước.",
+          "speaker": "Anna"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"The white jar is sugar.\" What is in the white jar?",
+          "options": [
+            "Sugar.",
+            "Salt.",
+            "Rice.",
+            "Water."
+          ],
+          "answer": 0,
+          "evidence": "The white jar is sugar",
+          "explain_vi": "Hũ trắng là đường, không phải muối."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You put too much salt in the soup. What do you say?",
+          "options": [
+            "The soup is happy.",
+            "I like water.",
+            "Salt is a cat.",
+            "Oh no, I put too much salt in the soup."
+          ],
+          "answer": 3,
+          "evidence": "I put too much salt in the soup",
+          "explain_vi": "Nói thẳng chuyện đã xảy ra để bạn giúp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Your hands are wet and you need help. Which is more polite?",
+          "options": [
+            "Hold it.",
+            "You, potato.",
+            "Don't move.",
+            "Could you hold the potato for me?"
+          ],
+          "answer": 3,
+          "evidence": "Could you hold the potato for me",
+          "explain_vi": "Nhờ giúp kèm \"Could you … for me?\" rất tự nhiên."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"It takes some salt away.\" What does she mean?",
+          "options": [
+            "The potato is salty.",
+            "The salt is gone.",
+            "The potato helps make the soup less salty.",
+            "The soup is cold."
+          ],
+          "answer": 2,
+          "evidence": "It takes some salt away",
+          "explain_vi": "\"Take away\" nghĩa là lấy bớt đi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know how long to wait. What do you ask?",
+          "options": [
+            "Where do we wait?",
+            "Who is waiting?",
+            "Why a wait?",
+            "How long do we wait?"
+          ],
+          "answer": 3,
+          "evidence": "How long do we wait",
+          "explain_vi": "\"How long …?\" hỏi khoảng thời gian."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Anna warns you, \"Careful!\" What do you say?",
+          "options": [
+            "Be quiet.",
+            "It is easy.",
+            "Stop looking.",
+            "Thanks. I'll be careful."
+          ],
+          "answer": 3,
+          "evidence": "Thanks. Now I put it in the pot",
+          "explain_vi": "Cảm ơn lời nhắc là phản hồi tự nhiên."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "taste",
+          "vi": "nếm"
+        },
+        {
+          "word": "salt",
+          "vi": "muối"
+        },
+        {
+          "word": "sugar",
+          "vi": "đường"
+        },
+        {
+          "word": "jar",
+          "vi": "hũ"
+        },
+        {
+          "word": "stove",
+          "vi": "bếp"
+        },
+        {
+          "word": "wet",
+          "vi": "ướt"
+        },
+        {
+          "word": "spoon",
+          "vi": "cái muỗng"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Roleplay: cooking pasta",
+      "title_vi": "Nhập vai: nấu mì ý với bạn",
+      "kind": "roleplay",
+      "speakers": [
+        "Anna",
+        "You"
+      ],
+      "speak": {
+        "q": "Think of a dish you cook or like to cook. Tell a friend how you make it in simple steps.",
+        "q_vi": "Nghĩ về một món bạn nấu hoặc thích nấu. Kể cho bạn các bước làm đơn giản.",
+        "sample": "I like to cook fried eggs with rice. First, I heat the pan. Then I add oil and two eggs. After three minutes, I put them on the rice.",
+        "sample_vi": "Tôi thích làm cơm trứng chiên. Trước tiên tôi làm nóng chảo. Rồi cho dầu và hai quả trứng. Sau ba phút, tôi cho trứng lên cơm."
+      },
+      "sentences": [
+        {
+          "text": "Hi! I'm so glad you came to my house today. Are you hungry?",
+          "vi": "Chào! Mình mừng là bạn đến. Bạn đói chưa?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Yes, very hungry. The kitchen smells so nice! What are we cooking today?",
+          "vi": "Đói lắm. Hôm nay mình nấu gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "Pasta with tomato sauce. First, we need hot water in the pot.",
+          "vi": "Mì ý sốt cà chua. Trước tiên cần nước nóng trong nồi.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Okay. Could you pass me the pot, please?",
+          "vi": "Được. Bạn đưa giúp mình cái nồi nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Here you go. Now put a little salt in the water.",
+          "vi": "Của bạn đây. Giờ cho chút muối vào nước.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Sure. How much salt should I put in?",
+          "vi": "Được. Mình nên cho bao nhiêu muối?",
+          "speaker": "You"
+        },
+        {
+          "text": "Just one spoon. Then we wait for the water to boil.",
+          "vi": "Chỉ một muỗng. Rồi chờ nước sôi.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "How long should I cook the pasta?",
+          "vi": "Mình nên nấu mì bao lâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "About ten minutes. I'll make the sauce with the tomatoes.",
+          "vi": "Khoảng mười phút. Mình làm sốt với cà chua.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Can I help you with the sauce? Should I cut the onion?",
+          "vi": "Mình giúp làm sốt được không? Mình cắt hành nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, please. Cut it into small pieces and put them in a bowl.",
+          "vi": "Được. Bạn cắt nhỏ ra nhé.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Done. Could you stir the sauce while I watch the pasta?",
+          "vi": "Xong rồi. Bạn khuấy sốt giúp trong lúc mình canh mì nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. Oh, the pasta is ready! Turn off the stove.",
+          "vi": "Được. Ôi, mì xong rồi! Tắt bếp đi.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Okay, it's off. The kitchen smells wonderful!",
+          "vi": "Được, tắt rồi. Bếp thơm tuyệt!",
+          "speaker": "You"
+        },
+        {
+          "text": "Let's eat while it is hot. Do you like it?",
+          "vi": "Ăn thôi. Bạn thấy sao?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "It tastes delicious! Could I have the recipe?",
+          "vi": "Ngon quá! Cho mình xin công thức nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. I'll send it to your phone tonight, with the photos.",
+          "vi": "Dĩ nhiên. Tối nay mình gửi vào điện thoại bạn.",
+          "speaker": "Anna"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to help with the sauce. What do you say?",
+          "options": [
+            "The sauce is far.",
+            "Do not cook.",
+            "I am a sauce.",
+            "Can I help you with the sauce?"
+          ],
+          "answer": 3,
+          "evidence": "Can I help you with the sauce",
+          "explain_vi": "Đề nghị giúp là cách thân thiện khi vào bếp bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"We wait for the water to boil.\" What are you waiting for?",
+          "options": [
+            "The pasta to sleep.",
+            "The sauce to cool.",
+            "The water to get very hot.",
+            "The pot to leave."
+          ],
+          "answer": 2,
+          "evidence": "we wait for the water to boil",
+          "explain_vi": "\"Boil\" là sôi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want your friend to stir. Which is more natural?",
+          "options": [
+            "Stir now.",
+            "Could you stir the sauce while I watch the pasta?",
+            "Do it quick.",
+            "You do it."
+          ],
+          "answer": 1,
+          "evidence": "Could you stir the sauce while I watch the pasta",
+          "explain_vi": "Nêu lý do (\"while I …\") làm lời nhờ dễ nghe hơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the cooking time. What do you ask?",
+          "options": [
+            "When is a pasta?",
+            "What is a minute?",
+            "Pasta is long.",
+            "How long should I cook the pasta?"
+          ],
+          "answer": 3,
+          "evidence": "How long should I cook the pasta",
+          "explain_vi": "Hỏi thời gian nấu bằng \"How long\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"Turn off the stove.\" What do you do?",
+          "options": [
+            "Turn the stove on.",
+            "Stop the fire.",
+            "Wash the stove.",
+            "Move the stove."
+          ],
+          "answer": 1,
+          "evidence": "Turn off the stove",
+          "explain_vi": "\"Turn off\" nghĩa là tắt."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You loved the food. What do you say?",
+          "options": [
+            "It is fine.",
+            "It tastes delicious! Could I have the recipe?",
+            "Not enough salt.",
+            "Next time, I cook."
+          ],
+          "answer": 1,
+          "evidence": "It tastes delicious! Could I have the recipe",
+          "explain_vi": "Khen và xin công thức là cách cảm ơn đẹp."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "pasta",
+          "vi": "mì ý"
+        },
+        {
+          "word": "boil",
+          "vi": "sôi"
+        },
+        {
+          "word": "onion",
+          "vi": "hành tây"
+        },
+        {
+          "word": "sauce",
+          "vi": "nước sốt"
+        },
+        {
+          "word": "recipe",
+          "vi": "công thức"
+        },
+        {
+          "word": "turn off",
+          "vi": "tắt"
+        },
+        {
+          "word": "tomatoes",
+          "vi": "cà chua"
+        }
+      ],
+      "roleplay": {
+        "partner": "Anna",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you are very hungry and ask what you are cooking.",
+            "hint_vi": "Nói bạn rất đói và hỏi nấu gì. Gợi ý: What are we cooking today?"
+          },
+          {
+            "line": 3,
+            "hint": "Ask your friend to pass you the pot.",
+            "hint_vi": "Nhờ bạn đưa nồi. Gợi ý: Could you pass me …, please?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask how much salt to add.",
+            "hint_vi": "Hỏi cho bao nhiêu muối. Gợi ý: How much … should I put in?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask how long to cook the pasta.",
+            "hint_vi": "Hỏi nấu mì bao lâu. Gợi ý: How long should I cook …?"
+          },
+          {
+            "line": 9,
+            "hint": "Offer to help with the sauce.",
+            "hint_vi": "Đề nghị giúp làm sốt. Gợi ý: Can I help you with …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask your friend to stir the sauce.",
+            "hint_vi": "Nhờ bạn khuấy sốt. Gợi ý: Could you stir … while I …?"
+          },
+          {
+            "line": 13,
+            "hint": "Check that the stove is off.",
+            "hint_vi": "Xác nhận đã tắt bếp. Gợi ý: Okay, it's off."
+          },
+          {
+            "line": 15,
+            "hint": "Praise the food and ask for the recipe.",
+            "hint_vi": "Khen món và xin công thức. Gợi ý: It tastes delicious!"
+          }
+        ]
+      },
+      "est_minutes": 20
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Can you pass me the salt, please?",
+      "vi": "Bạn đưa giúp tôi lọ muối được không?"
+    },
+    {
+      "text": "What should I do first?",
+      "vi": "Tôi nên làm gì trước?"
+    },
+    {
+      "text": "How do you cook this?",
+      "vi": "Món này nấu thế nào?"
+    },
+    {
+      "text": "Do I cut it into small pieces?",
+      "vi": "Tôi cắt nhỏ ra đúng không?"
+    },
+    {
+      "text": "How long should I cook it?",
+      "vi": "Tôi nên nấu bao lâu?"
+    },
+    {
+      "text": "Is it ready yet?",
+      "vi": "Món xong chưa?"
+    },
+    {
+      "text": "Could you stir the soup for me?",
+      "vi": "Bạn khuấy giúp tôi nồi súp được không?"
+    },
+    {
+      "text": "I think it needs more salt.",
+      "vi": "Tôi nghĩ cần thêm muối."
+    },
+    {
+      "text": "This tastes delicious!",
+      "vi": "Món này ngon quá!"
+    },
+    {
+      "text": "Could I have the recipe?",
+      "vi": "Cho tôi xin công thức được không?"
+    },
+    {
+      "text": "Hi, Mai! Come in. Today we are making vegetable soup.",
+      "vi": "Chào Mai! Vào đi. Hôm nay mình nấu súp rau."
+    },
+    {
+      "text": "Great! I'm happy to help. What should I do first?",
+      "vi": "Tuyệt! Mình sẵn lòng giúp. Mình nên làm gì trước?"
+    },
+    {
+      "text": "First, wash the carrots and potatoes in the sink.",
+      "vi": "Trước tiên, rửa cà rốt và khoai tây ở bồn."
+    },
+    {
+      "text": "Okay. Do I cut them into small pieces after that?",
+      "vi": "Được. Rửa xong mình cắt nhỏ ra đúng không?"
+    },
+    {
+      "text": "Yes, please. Here is a knife and a cutting board.",
+      "vi": "Đúng rồi. Đây là con dao và cái thớt."
+    },
+    {
+      "text": "Thanks. Could you pass me the big bowl, please?",
+      "vi": "Cảm ơn. Bạn đưa giúp mình cái tô lớn nhé?"
+    },
+    {
+      "text": "Sure, here you go. Then I put everything in the pot.",
+      "vi": "Được, đây nè. Rồi mình cho tất cả vào nồi."
+    },
+    {
+      "text": "How long should we cook it? Is twenty minutes enough?",
+      "vi": "Mình nên nấu bao lâu? Hai mươi phút đủ không?"
+    },
+    {
+      "text": "About thirty minutes, and we stir it sometimes.",
+      "vi": "Khoảng ba mươi phút, và thỉnh thoảng khuấy."
+    },
+    {
+      "text": "Perfect. I'll watch the pot while you set the table.",
+      "vi": "Hoàn hảo. Mình canh nồi trong lúc bạn dọn bàn."
+    },
+    {
+      "text": "Thanks. It will be ready in about thirty minutes. Please sit and drink some tea.",
+      "vi": "Khoảng ba mươi phút. Bạn ngồi uống trà đi."
+    },
+    {
+      "text": "Thank you, Anna. I am happy to cook with you today.",
+      "vi": "Cảm ơn Anna. Mình vui được nấu với bạn hôm nay."
+    },
+    {
+      "text": "Tom, the soup is almost ready. Can you taste it?",
+      "vi": "Tom, súp sắp xong rồi. Bạn nếm thử được không?"
+    },
+    {
+      "text": "Sure. Hmm, it needs a little more salt, I think.",
+      "vi": "Được. Hmm, mình nghĩ cần thêm chút muối."
+    },
+    {
+      "text": "Okay, the salt is next to the stove.",
+      "vi": "Được, muối ở cạnh bếp."
+    },
+    {
+      "text": "I can't find it. Is it the white jar or the blue jar?",
+      "vi": "Mình không thấy. Là hũ trắng hay hũ xanh?"
+    },
+    {
+      "text": "The blue jar. The white jar is sugar.",
+      "vi": "Hũ xanh. Hũ trắng là đường."
+    },
+    {
+      "text": "Thanks! Oh no, I put too much salt in the soup.",
+      "vi": "Cảm ơn! Ôi không, mình cho muối nhiều quá vào súp."
+    },
+    {
+      "text": "Don't worry. We can add some water and a potato.",
+      "vi": "Đừng lo. Mình thêm ít nước và một củ khoai tây."
+    },
+    {
+      "text": "Really? How does a potato help?",
+      "vi": "Thật sao? Khoai tây giúp thế nào?"
+    },
+    {
+      "text": "It takes some salt away. Cut it in half, please.",
+      "vi": "Nó hút bớt muối. Bạn cắt đôi nó nhé."
+    },
+    {
+      "text": "Okay. Could you hold the potato for me? The knife is wet.",
+      "vi": "Được. Bạn giữ củ khoai giúp mình nhé? Con dao ướt."
+    },
+    {
+      "text": "Careful! Use the cutting board, and keep your fingers back.",
+      "vi": "Cẩn thận! Dùng cái thớt và giữ ngón tay lùi ra."
+    },
+    {
+      "text": "Thanks. Now I put it in the pot. How long do we wait?",
+      "vi": "Cảm ơn. Giờ mình cho vào nồi. Chờ bao lâu?"
+    },
+    {
+      "text": "Ten minutes. Then we taste it again.",
+      "vi": "Mười phút. Rồi mình nếm lại."
+    },
+    {
+      "text": "Good idea. Let's set the table while we wait.",
+      "vi": "Ý hay. Mình dọn bàn trong lúc chờ nhé."
+    },
+    {
+      "text": "Yes. Please bring the plates and the spoons.",
+      "vi": "Ừ. Bạn mang đĩa và muỗng nhé."
+    },
+    {
+      "text": "Sure. The soup smells wonderful now.",
+      "vi": "Được. Giờ súp thơm tuyệt."
+    },
+    {
+      "text": "Thank you. I think we saved dinner!",
+      "vi": "Cảm ơn. Mình nghĩ ta đã cứu bữa tối rồi!"
+    },
+    {
+      "text": "Hmm, the soup smells good. I am very hungry now, so let's hurry.",
+      "vi": "Hmm, súp thơm quá. Giờ mình đói lắm nên nhanh lên."
+    },
+    {
+      "text": "Yes, I'm hungry too. Let me wash my hands first.",
+      "vi": "Ừ, mình cũng đói. Để mình rửa tay trước."
+    },
+    {
+      "text": "Hi! I'm so glad you came to my house today. Are you hungry?",
+      "vi": "Chào! Mình mừng là bạn đến. Bạn đói chưa?"
+    },
+    {
+      "text": "Yes, very hungry. The kitchen smells so nice! What are we cooking today?",
+      "vi": "Đói lắm. Hôm nay mình nấu gì?"
+    },
+    {
+      "text": "Pasta with tomato sauce. First, we need hot water in the pot.",
+      "vi": "Mì ý sốt cà chua. Trước tiên cần nước nóng trong nồi."
+    },
+    {
+      "text": "Okay. Could you pass me the pot, please?",
+      "vi": "Được. Bạn đưa giúp mình cái nồi nhé?"
+    },
+    {
+      "text": "Here you go. Now put a little salt in the water.",
+      "vi": "Của bạn đây. Giờ cho chút muối vào nước."
+    },
+    {
+      "text": "Sure. How much salt should I put in?",
+      "vi": "Được. Mình nên cho bao nhiêu muối?"
+    },
+    {
+      "text": "Just one spoon. Then we wait for the water to boil.",
+      "vi": "Chỉ một muỗng. Rồi chờ nước sôi."
+    },
+    {
+      "text": "How long should I cook the pasta?",
+      "vi": "Mình nên nấu mì bao lâu?"
+    },
+    {
+      "text": "About ten minutes. I'll make the sauce with the tomatoes.",
+      "vi": "Khoảng mười phút. Mình làm sốt với cà chua."
+    },
+    {
+      "text": "Can I help you with the sauce? Should I cut the onion?",
+      "vi": "Mình giúp làm sốt được không? Mình cắt hành nhé?"
+    },
+    {
+      "text": "Yes, please. Cut it into small pieces and put them in a bowl.",
+      "vi": "Được. Bạn cắt nhỏ ra nhé."
+    },
+    {
+      "text": "Done. Could you stir the sauce while I watch the pasta?",
+      "vi": "Xong rồi. Bạn khuấy sốt giúp trong lúc mình canh mì nhé?"
+    },
+    {
+      "text": "Sure. Oh, the pasta is ready! Turn off the stove.",
+      "vi": "Được. Ôi, mì xong rồi! Tắt bếp đi."
+    },
+    {
+      "text": "Okay, it's off. The kitchen smells wonderful!",
+      "vi": "Được, tắt rồi. Bếp thơm tuyệt!"
+    },
+    {
+      "text": "Let's eat while it is hot. Do you like it?",
+      "vi": "Ăn thôi. Bạn thấy sao?"
+    },
+    {
+      "text": "It tastes delicious! Could I have the recipe?",
+      "vi": "Ngon quá! Cho mình xin công thức nhé?"
+    },
+    {
+      "text": "Of course. I'll send it to your phone tonight, with the photos.",
+      "vi": "Dĩ nhiên. Tối nay mình gửi vào điện thoại bạn."
+    }
+  ]
+}
