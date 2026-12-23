@@ -19,6 +19,19 @@ Vai: performance
 - [ ] Sửa 2–3 điểm nặng nhất (bundle, ảnh, render thừa)
 - [ ] Đo lại ở máy (build production), ghi bảng sau
 
+### Handoff
+Trạng thái 2026-12-23 09:30: **chờ env**, chưa đo, chưa sửa code (không bước nào tick).
+- Mọi màn cần đo (Hôm nay, Từ vựng, Ngữ pháp, Cài đặt, Hướng dẫn) chuyển về `/login` khi chưa đăng nhập (curl PROD: 307) → Lighthouse/INP không đo được nếu không có người dùng thử.
+- `tools/prod-speed.mjs` cần `SUPABASE_ACCESS_TOKEN` (PROD) hoặc `--local` + `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` + Supabase local (docker). Máy này: không có `apps/web/.env.local`, không có `node_modules`, không có image Supabase.
+- Tối ưu khi chưa có số đo là việc playbook cấm (vai Performance) nên không sửa mù.
+- Bước tiếp theo (cần owner): đặt `apps/web/.env.local` + `SUPABASE_ACCESS_TOKEN`, rồi chạy `node tools/prod-speed.mjs --runs 3 --lighthouse --only today,vocab,grammar,settings,guide --json out.json`; sửa màn thấp nhất trước (gợi ý từ [speed-8](2026-12-03-speed-8.md): tách từ điển i18n theo màn, hoãn hydrate bộ lọc Từ vựng).
+
+### Kết quả
+- Chưa đạt: không có số đo nên chưa sửa. Lý do và cách chạy tiếp ở `### Handoff`.
+- Sổ lời khách: `grep` không có dòng khớp Performance/exam-prep-web.
+- Kinh nghiệm: kế hoạch đo hiệu năng trên màn có đăng nhập phải ghi sẵn nguồn khoá/env trong Input, nếu không worker không đo được.
+- Đã dọn: không chạy tiến trình nào.
+
 ## Mục: Giao diện APK
 Vai: dev
 Phụ thuộc: Tốc độ
