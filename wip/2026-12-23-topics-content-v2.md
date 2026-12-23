@@ -45,6 +45,11 @@ Vai: ba
 ## Mục: Mockup
 Vai: designer
 Phụ thuộc: Nội dung mẫu
+
+### Handoff
+- Đã làm (2026-12-23): code mockup xong nhưng CHƯA chạy thử, CHƯA chụp ảnh. File: `docs/specs/design/demo/data/daily-topics-v2.js` (3 bài mẫu), `docs/specs/design/demo/js/screens/topics.js` (4 bước Đọc · Luyện · Trắc nghiệm · Kết quả, seed qua query `step/at/qi/sel/pick/full/vi/play/mode`; 11 route mới trong `screens`), `docs/specs/design/demo/css/topics.css` (cuối file, class `tp-*`).
+- Bước tiếp: (1) mở demo bằng playwright, sửa lỗi JS/tràn ngang; (2) cần `playwright-core` (chưa thấy trong worktree: đặt `PW_CORE=` hoặc `npm i` ở thư mục tạm), chạy `node tools/mockup-shots.mjs --module topics --out docs/specs/design/screenshots/topics-v3`; (3) `bash tools/check-tokens.sh`; (4) cập nhật `docs/specs/design/screens/topics.md` (mô tả v3); (5) ghi `### Kết quả` (link GitHub từng ảnh chính `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>`, đã đáp ứng dòng sổ khách "nội dung ngắn"), `### MR` (Title + Summary/Impact/Note), đặt hàng index `✅ xong`, tick các bước.
+- Lưu ý: ảnh cũ topics-v2 giữ nguyên; seed `full=1` ở ordering-coffee, `pick=1` ở at-the-office để các màn không đè nhau.
 - [ ] Mockup dùng 3 chủ đề mẫu: màn đọc/nghe cả đoạn (tô câu đang đọc), luyện Nghe → Nhắc lại → Nói từng câu, màn trắc nghiệm (đúng/sai, giải thích), kết quả chủ đề
 - [ ] Giữ các phần v2 đã có (tiến độ, "Tiếp tục hôm nay", lọc trạng thái); tiến độ tính cả trắc nghiệm
 - [ ] Chụp ảnh 1440/768/390 px sáng + tối vào `docs/specs/design/screenshots/topics-v3/`; ghi trong Kết quả link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` cho từng ảnh chính (owner bấm được)
