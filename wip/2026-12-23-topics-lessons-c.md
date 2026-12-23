@@ -20,9 +20,41 @@ Lịch: ba → designer
 
 ## Mục: Nội dung mẫu
 Vai: ba
-- [ ] Sửa spec: chủ đề → `lessons[]` (2–3 bài), số từ/câu/câu hỏi/phút mỗi bài, phần "Nói về bạn"
-- [ ] Viết lại 3 chủ đề mẫu (01, 06, 18) theo C; chủ đề 1 theo hướng bản dài ở Context
-- [ ] Đếm bằng script (từ, câu, câu hỏi, phút theo công thức đợt trước), `answer`/`evidence` hợp lệ; bảng v2 / C vào `### Kết quả`
+- [x] Sửa spec: chủ đề → `lessons[]` (2–3 bài), số từ/câu/câu hỏi/phút mỗi bài, phần "Nói về bạn"
+- [x] Viết lại 3 chủ đề mẫu (01, 06, 18) theo C; chủ đề 1 theo hướng bản dài ở Context
+- [x] Đếm bằng script (từ, câu, câu hỏi, phút theo công thức đợt trước), `answer`/`evidence` hợp lệ; bảng v2 / C vào `### Kết quả`
+
+### Kết quả
+Đã sửa [spec](../docs/specs/daily-topics-v2.md) (giữ tên file, nội dung v3) và viết lại 3 mẫu trong `content/seed/daily-topics-v2-samples/` (cấu trúc `lessons[]`, `sentences` cấp chủ đề = ghép các bài cho app cũ).
+
+Đếm bằng script (từ, câu, câu hỏi, từ vựng; phút theo công thức v2; `answer`/`evidence` hợp lệ, đủ 3 skill: tất cả OK):
+
+| Chủ đề | Bài (kiểu: từ · câu · hỏi · phút) | Tổng |
+| --- | --- | --- |
+| 01 morning-routine | 1 đoạn văn 205·19·6·21 / 2 hội thoại 166·19·6·21 / 3 đoạn văn 202·17·6·20 + "Nói về bạn" | 573 từ, 55 câu, 18 hỏi, 62 phút |
+| 06 ordering-coffee | 1 hội thoại 169·20·6·21 / 2 đoạn văn 207·17·6·20 / 3 hội thoại 188·18·6·21 + "Nói về bạn" | 564 từ, 55 câu, 18 hỏi, 62 phút |
+| 18 at-the-office | 1 tình huống 180·17·6·20 / 2 đoạn văn 211·17·6·20 / 3 tình huống 162·16·6·19 + "Nói về bạn" | 553 từ, 50 câu, 18 hỏi, 59 phút |
+
+| | v2 (đợt trước) | C (đợt này) |
+| --- | --- | --- |
+| Bài mỗi chủ đề | 1 | 3 |
+| Từ mỗi chủ đề | 142–165 | 553–573 |
+| Câu nghe/nói | 12–16 | 50–55 |
+| Trắc nghiệm | 6–7 | 18 |
+| Từ vựng | 8 | 24 |
+| Phút | 19–20 | 59–62 (~20 mỗi bài) |
+
+**Quyết định tự chọn (BA):**
+- Hội thoại/tình huống: 160–250 từ (lượt nói ngắn); đoạn văn 200–250. Lý do: hội thoại 17–20 lượt chỉ đạt ~8–10 từ/lượt; ép 200 sẽ thành lượt nói dài, không tự nhiên.
+- Cả 3 mẫu dùng 3 bài (không phải 2): 2 bài cho 323–330 từ, dưới mức 500 của owner. Chủ đề 01 theo hướng bản dài: bài 1 đoạn văn buổi sáng, bài 2 hội thoại "Hurry up!", bài 3 đoạn văn cuối tuần + "Nói về bạn" (thay vì "Nói về bạn" đứng riêng thành bài).
+- `evidence` đếm theo câu trong bài đó; mp3 giữ quy tắc cũ, index đếm xuyên các bài.
+- Khoá/mở bài để mặc định "mở hết", Designer có thể đề xuất khác.
+- Mockup cũ (`docs/specs/design/demo/data/daily-topics-v2.js`) có dữ liệu riêng, không đụng.
+
+Customer feedback ("quá ít câu từ", "mỗi chủ đề vẫn ngắn quá"): đáp ứng bằng 553–573 từ/chủ đề (gấp ~3,5 lần), 3 kiểu luyện nghe/nói/trắc nghiệm mỗi bài.
+Kinh nghiệm: hội thoại ngắn lượt → đặt ngưỡng từ riêng cho hội thoại; đếm bằng script từ đầu để khỏi viết lại.
+Còn lại: checker v3 (code) và viết 54 chủ đề chưa làm (ngoài phạm vi). Đã dọn: không có tiến trình nền; /tmp/ep-gen xoá.
+
 
 ## Mục: Mockup
 Vai: designer

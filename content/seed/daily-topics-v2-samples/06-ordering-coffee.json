@@ -3,45 +3,922 @@
   "title_vi": "Gọi cà phê",
   "cefr": "A2",
   "topic": "daily-life",
-  "kind": "dialogue",
-  "speakers": ["Barista", "Customer"],
-  "est_minutes": 20,
+  "lessons": [
+    {
+      "title": "At the counter",
+      "title_vi": "Tại quầy",
+      "kind": "dialogue",
+      "speakers": [
+        "Barista",
+        "Customer"
+      ],
+      "est_minutes": 21,
+      "sentences": [
+        {
+          "speaker": "Barista",
+          "text": "Good morning! What can I get for you today?",
+          "vi": "Chào buổi sáng! Hôm nay bạn muốn dùng gì?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "Hi. I'd like a medium latte, please.",
+          "vi": "Chào bạn. Cho tôi một ly latte cỡ vừa."
+        },
+        {
+          "speaker": "Barista",
+          "text": "Sure. Would you like it hot or iced?",
+          "vi": "Vâng. Bạn muốn nóng hay đá?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "Iced, please. It is very hot outside.",
+          "vi": "Đá nhé. Ngoài trời nóng quá."
+        },
+        {
+          "speaker": "Barista",
+          "text": "Would you like any sugar or syrup?",
+          "vi": "Bạn có muốn thêm đường hoặc siro không?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "No sugar, thanks. But can I have oat milk instead of regular milk?",
+          "vi": "Không đường, cảm ơn. Nhưng cho tôi sữa yến mạch thay sữa thường được không?"
+        },
+        {
+          "speaker": "Barista",
+          "text": "Of course. Oat milk costs fifty cents extra.",
+          "vi": "Được chứ. Sữa yến mạch tính thêm năm mươi xu."
+        },
+        {
+          "speaker": "Customer",
+          "text": "That is fine. Do you have anything to eat?",
+          "vi": "Không sao. Quán có món gì để ăn không?"
+        },
+        {
+          "speaker": "Barista",
+          "text": "Yes. We have croissants, muffins, and sandwiches.",
+          "vi": "Có. Chúng tôi có bánh sừng bò, bánh nướng xốp và bánh mì kẹp."
+        },
+        {
+          "speaker": "Customer",
+          "text": "What kind of muffins do you have?",
+          "vi": "Bánh nướng xốp có vị gì vậy?"
+        },
+        {
+          "speaker": "Barista",
+          "text": "Blueberry and chocolate. The blueberry ones are fresh this morning.",
+          "vi": "Việt quất và sô-cô-la. Bánh việt quất mới làm sáng nay."
+        },
+        {
+          "speaker": "Customer",
+          "text": "Great. I'll take one blueberry muffin.",
+          "vi": "Tuyệt. Cho tôi một bánh việt quất."
+        },
+        {
+          "speaker": "Barista",
+          "text": "Is that everything?",
+          "vi": "Hết rồi phải không ạ?"
+        },
+        {
+          "speaker": "Customer",
+          "text": "Yes, that's all. How much is it?",
+          "vi": "Vâng, hết rồi. Tổng cộng bao nhiêu?"
+        },
+        {
+          "speaker": "Barista",
+          "text": "That will be nine dollars and fifty cents.",
+          "vi": "Tổng cộng chín đô la năm mươi xu."
+        },
+        {
+          "speaker": "Customer",
+          "text": "Can I pay by card?",
+          "vi": "Tôi trả bằng thẻ được không?"
+        },
+        {
+          "speaker": "Barista",
+          "text": "Yes. Just tap it here. Your drink will be ready in three minutes.",
+          "vi": "Được ạ. Bạn chạm thẻ ở đây. Đồ uống sẽ xong sau ba phút."
+        },
+        {
+          "speaker": "Customer",
+          "text": "Thank you. Where can I sit while I wait?",
+          "vi": "Cảm ơn. Tôi ngồi ở đâu trong lúc chờ?"
+        },
+        {
+          "speaker": "Barista",
+          "text": "Anywhere you like. There are seats by the window, and the Wi-Fi password is on the wall.",
+          "vi": "Chỗ nào cũng được. Có ghế cạnh cửa sổ, và mật khẩu Wi-Fi ở trên tường."
+        },
+        {
+          "speaker": "Customer",
+          "text": "Perfect. I need to answer some emails before work.",
+          "vi": "Tuyệt. Tôi cần trả lời vài email trước giờ làm."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What size is the customer's latte?",
+          "options": [
+            "Small",
+            "Medium",
+            "Large",
+            "Extra large"
+          ],
+          "answer": 1,
+          "evidence": 1,
+          "explain_vi": "Câu 2: \"a medium latte\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does the customer choose iced coffee?",
+          "options": [
+            "It is cheaper",
+            "It is very hot outside",
+            "The barista suggests it",
+            "The customer has no time"
+          ],
+          "answer": 1,
+          "evidence": 3,
+          "explain_vi": "Câu 4: ngoài trời nóng quá."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "How much extra is oat milk?",
+          "options": [
+            "Twenty cents",
+            "Fifty cents",
+            "One dollar",
+            "Nothing"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "Câu 7: thêm năm mươi xu."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "Which muffins are fresh this morning?",
+          "options": [
+            "Chocolate",
+            "Banana",
+            "Blueberry",
+            "Lemon"
+          ],
+          "answer": 2,
+          "evidence": 10,
+          "explain_vi": "Câu 11: bánh việt quất mới làm sáng nay."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "\"Extra\" in sentence 7 means:",
+          "options": [
+            "less",
+            "more, added",
+            "free",
+            "special"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "extra = thêm, tính thêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "How does the customer pay?",
+          "options": [
+            "By cash",
+            "By card",
+            "By phone",
+            "Does not pay"
+          ],
+          "answer": 1,
+          "evidence": 15,
+          "explain_vi": "Câu 16: hỏi trả bằng thẻ; barista bảo chạm thẻ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "medium",
+          "vi": "cỡ vừa"
+        },
+        {
+          "word": "iced",
+          "vi": "có đá"
+        },
+        {
+          "word": "syrup",
+          "vi": "siro"
+        },
+        {
+          "word": "oat milk",
+          "vi": "sữa yến mạch"
+        },
+        {
+          "word": "extra",
+          "vi": "thêm"
+        },
+        {
+          "word": "croissant",
+          "vi": "bánh sừng bò"
+        },
+        {
+          "word": "pay by card",
+          "vi": "trả bằng thẻ"
+        },
+        {
+          "word": "tap",
+          "vi": "chạm (thẻ)"
+        }
+      ]
+    },
+    {
+      "title": "My favourite café",
+      "title_vi": "Quán cà phê yêu thích",
+      "kind": "passage",
+      "est_minutes": 20,
+      "sentences": [
+        {
+          "text": "My favourite café is on a quiet street near my house.",
+          "vi": "Quán cà phê yêu thích của tôi ở một con phố yên tĩnh gần nhà."
+        },
+        {
+          "text": "It is small, but it has a warm and friendly feeling.",
+          "vi": "Quán nhỏ, nhưng có cảm giác ấm áp và thân thiện."
+        },
+        {
+          "text": "I go there every Saturday morning with my best friend, Lan.",
+          "vi": "Sáng thứ Bảy nào tôi cũng đến đó với bạn thân, Lan."
+        },
+        {
+          "text": "We always sit by the window because we like to watch people walk by.",
+          "vi": "Chúng tôi luôn ngồi cạnh cửa sổ vì thích nhìn người qua lại."
+        },
+        {
+          "text": "The owner knows us well and says hello with a big smile.",
+          "vi": "Chủ quán biết chúng tôi rõ và chào với nụ cười thật tươi."
+        },
+        {
+          "text": "Lan orders a cappuccino, but I prefer a cup of hot chocolate.",
+          "vi": "Lan gọi cappuccino, còn tôi thích một cốc sô-cô-la nóng hơn."
+        },
+        {
+          "text": "I do not drink much coffee, because it keeps me awake at night.",
+          "vi": "Tôi không uống nhiều cà phê, vì nó làm tôi mất ngủ ban đêm."
+        },
+        {
+          "text": "Sometimes we share a piece of chocolate cake.",
+          "vi": "Đôi khi chúng tôi chia nhau một miếng bánh sô-cô-la."
+        },
+        {
+          "text": "The cake is soft and not too sweet, so we finish it quickly.",
+          "vi": "Bánh mềm và không quá ngọt, nên chúng tôi ăn hết rất nhanh."
+        },
+        {
+          "text": "While we eat, we talk about our week, our jobs, and our plans.",
+          "vi": "Vừa ăn, chúng tôi vừa nói về tuần qua, công việc và kế hoạch."
+        },
+        {
+          "text": "The café also has a small shelf with books, and anyone can read them.",
+          "vi": "Quán còn có một kệ sách nhỏ, ai cũng có thể đọc."
+        },
+        {
+          "text": "Last week, I borrowed a novel and finished it in three days.",
+          "vi": "Tuần trước, tôi mượn một cuốn tiểu thuyết và đọc xong trong ba ngày."
+        },
+        {
+          "text": "The prices are a little high, but the coffee is always fresh.",
+          "vi": "Giá hơi cao, nhưng cà phê luôn mới pha."
+        },
+        {
+          "text": "I think it is worth the money because the place makes me feel relaxed.",
+          "vi": "Tôi nghĩ đáng tiền vì nơi này làm tôi thấy thư giãn."
+        },
+        {
+          "text": "We usually stay for two hours, and then we walk to the market together.",
+          "vi": "Chúng tôi thường ở lại hai tiếng, rồi cùng đi bộ ra chợ."
+        },
+        {
+          "text": "Next month, we want to invite our other friends to come with us.",
+          "vi": "Tháng sau, chúng tôi muốn mời các bạn khác đi cùng."
+        },
+        {
+          "text": "I hope this little café stays open for many years.",
+          "vi": "Tôi hy vọng quán nhỏ này mở cửa thêm nhiều năm nữa."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "When does the writer go to the café?",
+          "options": [
+            "Every morning",
+            "Every Saturday morning",
+            "Every Sunday evening",
+            "Every Friday night"
+          ],
+          "answer": 1,
+          "evidence": 2,
+          "explain_vi": "Câu 3: sáng thứ Bảy hằng tuần."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "Why do they sit by the window?",
+          "options": [
+            "It is quiet",
+            "The seats are soft",
+            "They like to watch people walk by",
+            "It is cooler"
+          ],
+          "answer": 2,
+          "evidence": 3,
+          "explain_vi": "Câu 4: thích nhìn người qua lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why doesn't the writer drink much coffee?",
+          "options": [
+            "It is too expensive",
+            "It keeps the writer awake at night",
+            "It tastes bitter",
+            "The doctor said no"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "Câu 7: cà phê làm mất ngủ ban đêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "In sentence 11, \"shelf\" means:",
+          "options": [
+            "a kind of table",
+            "a flat board for books",
+            "a window",
+            "a menu"
+          ],
+          "answer": 1,
+          "evidence": 10,
+          "explain_vi": "shelf = kệ, giá để sách."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "What does the writer think about the prices?",
+          "options": [
+            "Too high, so never goes back",
+            "A little high but worth it",
+            "Very cheap",
+            "Not important"
+          ],
+          "answer": 1,
+          "evidence": 13,
+          "explain_vi": "Câu 13–14: giá hơi cao nhưng đáng tiền."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What do they do after the café?",
+          "options": [
+            "Go home",
+            "Go to work",
+            "Walk to the market",
+            "Take a bus"
+          ],
+          "answer": 2,
+          "evidence": 14,
+          "explain_vi": "Câu 15: cùng đi bộ ra chợ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "quiet",
+          "vi": "yên tĩnh"
+        },
+        {
+          "word": "owner",
+          "vi": "chủ quán"
+        },
+        {
+          "word": "prefer",
+          "vi": "thích hơn"
+        },
+        {
+          "word": "keep awake",
+          "vi": "làm tỉnh, mất ngủ"
+        },
+        {
+          "word": "share",
+          "vi": "chia sẻ, chia nhau"
+        },
+        {
+          "word": "shelf",
+          "vi": "kệ"
+        },
+        {
+          "word": "borrow",
+          "vi": "mượn"
+        },
+        {
+          "word": "worth the money",
+          "vi": "đáng tiền"
+        }
+      ]
+    },
+    {
+      "title": "A wrong order",
+      "title_vi": "Nhầm món",
+      "kind": "dialogue",
+      "speakers": [
+        "Waiter",
+        "Anna"
+      ],
+      "est_minutes": 21,
+      "sentences": [
+        {
+          "speaker": "Anna",
+          "text": "Excuse me, I think there is a mistake with my order.",
+          "vi": "Xin lỗi, tôi nghĩ món của tôi bị nhầm."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "I am sorry. What did you order?",
+          "vi": "Tôi xin lỗi. Bạn đã gọi gì?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "I ordered a hot chocolate, but this is a black coffee.",
+          "vi": "Tôi gọi sô-cô-la nóng, nhưng đây là cà phê đen."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "Oh, I see. Let me check the order. One moment, please.",
+          "vi": "À, tôi hiểu. Để tôi kiểm tra đơn. Xin chờ một chút."
+        },
+        {
+          "speaker": "Anna",
+          "text": "Of course. I am not in a hurry.",
+          "vi": "Dĩ nhiên. Tôi không vội."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "You are right. It was our mistake. I will bring you a hot chocolate now.",
+          "vi": "Bạn nói đúng. Đó là lỗi của chúng tôi. Tôi sẽ mang sô-cô-la nóng ngay."
+        },
+        {
+          "speaker": "Anna",
+          "text": "Thank you. Could you also take this coffee away?",
+          "vi": "Cảm ơn. Bạn mang cốc cà phê này đi giúp tôi được không?"
+        },
+        {
+          "speaker": "Waiter",
+          "text": "Sure. And the hot chocolate is free today, because of the mistake.",
+          "vi": "Được ạ. Và sô-cô-la nóng miễn phí hôm nay, vì nhầm lẫn."
+        },
+        {
+          "speaker": "Anna",
+          "text": "That is very kind of you, but you do not have to do that.",
+          "vi": "Bạn tốt quá, nhưng bạn không cần làm vậy."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "We want you to be happy. Would you like some cream on top?",
+          "vi": "Chúng tôi muốn bạn hài lòng. Bạn có muốn thêm kem lên trên không?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "Yes, please. And can I have a glass of water too?",
+          "vi": "Vâng. Cho tôi thêm một ly nước nữa được không?"
+        },
+        {
+          "speaker": "Waiter",
+          "text": "Of course. I will bring both in two minutes.",
+          "vi": "Tất nhiên. Tôi sẽ mang cả hai sau hai phút."
+        },
+        {
+          "speaker": "Anna",
+          "text": "Great. By the way, how late are you open today?",
+          "vi": "Tuyệt. À này, hôm nay quán mở đến mấy giờ?"
+        },
+        {
+          "speaker": "Waiter",
+          "text": "We close at nine o'clock in the evening.",
+          "vi": "Chúng tôi đóng cửa lúc chín giờ tối."
+        },
+        {
+          "speaker": "Anna",
+          "text": "Good. My friends will join me at six, and we will stay a while.",
+          "vi": "Tốt. Bạn tôi sẽ đến lúc sáu giờ, và chúng tôi sẽ ngồi lâu một chút."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "No problem. Please take your time and enjoy your evening.",
+          "vi": "Không sao. Cứ thong thả và tận hưởng buổi tối nhé."
+        },
+        {
+          "speaker": "Anna",
+          "text": "Thanks. This café is really nice.",
+          "vi": "Cảm ơn. Quán này thật dễ chịu."
+        },
+        {
+          "speaker": "Waiter",
+          "text": "Thank you! We hope to see you again soon.",
+          "vi": "Cảm ơn bạn! Hy vọng sớm gặp lại bạn."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What did Anna order?",
+          "options": [
+            "A black coffee",
+            "A hot chocolate",
+            "A tea",
+            "A juice"
+          ],
+          "answer": 1,
+          "evidence": 2,
+          "explain_vi": "Câu 3: cô gọi sô-cô-la nóng."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What did the waiter bring by mistake?",
+          "options": [
+            "A black coffee",
+            "A latte",
+            "A cake",
+            "Water"
+          ],
+          "answer": 0,
+          "evidence": 2,
+          "explain_vi": "Câu 3: cốc đưa nhầm là cà phê đen."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why is the hot chocolate free?",
+          "options": [
+            "It is Anna's birthday",
+            "Because of the mistake",
+            "Anna is a regular",
+            "It is cheap"
+          ],
+          "answer": 1,
+          "evidence": 7,
+          "explain_vi": "Câu 8: miễn phí vì nhầm lẫn."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "\"Mistake\" in sentence 1 means:",
+          "options": [
+            "something wrong that was done by accident",
+            "a gift",
+            "a free drink",
+            "a long wait"
+          ],
+          "answer": 0,
+          "evidence": 0,
+          "explain_vi": "mistake = lỗi, sự nhầm lẫn."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What time does the café close?",
+          "options": [
+            "Six",
+            "Eight",
+            "Nine",
+            "Ten"
+          ],
+          "answer": 2,
+          "evidence": 13,
+          "explain_vi": "Câu 14: đóng cửa lúc chín giờ tối."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "How does Anna feel about the café at the end?",
+          "options": [
+            "She likes it",
+            "She is angry",
+            "She is bored",
+            "She wants to leave"
+          ],
+          "answer": 0,
+          "evidence": 16,
+          "explain_vi": "Câu 17: \"This café is really nice\"."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "mistake",
+          "vi": "lỗi, nhầm lẫn"
+        },
+        {
+          "word": "order",
+          "vi": "gọi món; đơn gọi món"
+        },
+        {
+          "word": "black coffee",
+          "vi": "cà phê đen"
+        },
+        {
+          "word": "in a hurry",
+          "vi": "vội"
+        },
+        {
+          "word": "take away",
+          "vi": "mang đi"
+        },
+        {
+          "word": "free",
+          "vi": "miễn phí"
+        },
+        {
+          "word": "cream",
+          "vi": "kem"
+        },
+        {
+          "word": "take your time",
+          "vi": "cứ thong thả"
+        }
+      ],
+      "speak": {
+        "q": "Talk about you: Do you drink coffee or tea? Where do you like to go with friends? What do you usually order?",
+        "q_vi": "Nói về bạn: Bạn uống cà phê hay trà? Bạn thích đi đâu với bạn bè? Bạn thường gọi món gì?",
+        "sample": "I drink tea more than coffee. I like to go to a small café with my friends. I usually order iced tea and a cake.",
+        "sample_vi": "Tôi uống trà nhiều hơn cà phê. Tôi thích đến quán nhỏ với bạn bè. Tôi thường gọi trà đá và một cái bánh."
+      }
+    }
+  ],
   "sentences": [
-    { "speaker": "Barista", "text": "Good morning! What can I get for you today?", "vi": "Chào buổi sáng! Hôm nay bạn muốn dùng gì?" },
-    { "speaker": "Customer", "text": "Hi. I'd like a medium latte, please.", "vi": "Chào bạn. Cho tôi một ly latte cỡ vừa." },
-    { "speaker": "Barista", "text": "Sure. Would you like it hot or iced?", "vi": "Vâng. Bạn muốn nóng hay đá?" },
-    { "speaker": "Customer", "text": "Iced, please. It is very hot outside.", "vi": "Đá nhé. Ngoài trời rất nóng." },
-    { "speaker": "Barista", "text": "No problem. Do you want any sugar or syrup?", "vi": "Được ạ. Bạn có muốn thêm đường hay siro không?" },
-    { "speaker": "Customer", "text": "No sugar, but can I have an extra shot of coffee?", "vi": "Không đường, nhưng cho tôi thêm một shot cà phê được không?" },
-    { "speaker": "Barista", "text": "Of course. That is fifty cents more.", "vi": "Tất nhiên. Thêm năm mươi xu." },
-    { "speaker": "Customer", "text": "That is fine. Do you have anything to eat?", "vi": "Được. Quán có món gì để ăn không?" },
-    { "speaker": "Barista", "text": "We have sandwiches, cookies, and banana cake. The cake is fresh from the oven.", "vi": "Chúng tôi có bánh mì kẹp, bánh quy và bánh chuối. Bánh chuối vừa ra lò." },
-    { "speaker": "Customer", "text": "Great. I'll take one slice of banana cake.", "vi": "Tuyệt. Cho tôi một miếng bánh chuối." },
-    { "speaker": "Barista", "text": "Is that for here or to go?", "vi": "Bạn dùng tại quán hay mang đi?" },
-    { "speaker": "Customer", "text": "To go, please. I have a meeting in ten minutes.", "vi": "Mang đi nhé. Mười phút nữa tôi có một cuộc họp." },
-    { "speaker": "Barista", "text": "Okay. Your total is six dollars and fifty cents.", "vi": "Vâng. Tổng cộng là sáu đô năm mươi xu." },
-    { "speaker": "Customer", "text": "Can I pay by card?", "vi": "Tôi trả bằng thẻ được không?" },
-    { "speaker": "Barista", "text": "Yes, please tap your card here. Your drink will be ready in two minutes.", "vi": "Được ạ, bạn chạm thẻ ở đây. Đồ uống sẽ xong trong hai phút." },
-    { "speaker": "Customer", "text": "Thank you very much. Have a nice day!", "vi": "Cảm ơn bạn nhiều. Chúc một ngày tốt lành!" }
-  ],
-  "questions": [
-    { "type": "mcq", "skill": "detail", "q": "What drink does the customer order?", "options": ["A small hot tea", "A medium iced latte", "A large hot coffee", "A medium hot latte"], "answer": 1, "evidence": 3, "explain_vi": "Câu 2 chọn latte cỡ vừa, câu 4 chọn đá (iced)." },
-    { "type": "mcq", "skill": "inference", "q": "Why does the customer choose an iced drink?", "options": ["It is cheaper", "It is very hot outside", "The barista says so", "The customer is in a hurry"], "answer": 1, "evidence": 3, "explain_vi": "Câu 4: \"It is very hot outside\"." },
-    { "type": "mcq", "skill": "detail", "q": "How much is the extra shot of coffee?", "options": ["Free", "Fifty cents", "One dollar", "Six dollars"], "answer": 1, "evidence": 6, "explain_vi": "Câu 7: \"fifty cents more\"." },
-    { "type": "mcq", "skill": "detail", "q": "What does the customer eat?", "options": ["A sandwich", "A cookie", "A slice of banana cake", "Nothing"], "answer": 2, "evidence": 9, "explain_vi": "Câu 10: \"one slice of banana cake\"." },
-    { "type": "mcq", "skill": "vocab", "q": "\"To go\" means:", "options": ["eat at the café", "take the food and drink away", "pay later", "wait for two minutes"], "answer": 1, "evidence": 11, "explain_vi": "to go = mang đi. Ngược lại \"for here\" = dùng tại quán." },
-    { "type": "mcq", "skill": "detail", "q": "Why does the customer want it to go?", "options": ["The café is full", "The customer has a meeting soon", "The customer likes walking", "The cake is too hot"], "answer": 1, "evidence": 11, "explain_vi": "Câu 12: \"I have a meeting in ten minutes\"." },
-    { "type": "mcq", "skill": "detail", "q": "How does the customer pay?", "options": ["In cash", "By card", "By phone", "The customer does not pay"], "answer": 1, "evidence": 14, "explain_vi": "Câu 14–15: trả bằng thẻ, chạm thẻ (tap your card)." }
-  ],
-  "vocab": [
-    { "word": "I'd like ...", "vi": "Tôi muốn ... (cách gọi món lịch sự)" },
-    { "word": "iced", "vi": "có đá, lạnh" },
-    { "word": "an extra shot", "vi": "thêm một shot (cà phê)" },
-    { "word": "syrup", "vi": "siro" },
-    { "word": "a slice of cake", "vi": "một miếng bánh" },
-    { "word": "for here or to go", "vi": "dùng tại quán hay mang đi" },
-    { "word": "total", "vi": "tổng cộng" },
-    { "word": "tap your card", "vi": "chạm thẻ (thanh toán không tiếp xúc)" },
-    { "word": "Have a nice day!", "vi": "Chúc một ngày tốt lành!" }
+    {
+      "speaker": "Barista",
+      "text": "Good morning! What can I get for you today?",
+      "vi": "Chào buổi sáng! Hôm nay bạn muốn dùng gì?"
+    },
+    {
+      "speaker": "Customer",
+      "text": "Hi. I'd like a medium latte, please.",
+      "vi": "Chào bạn. Cho tôi một ly latte cỡ vừa."
+    },
+    {
+      "speaker": "Barista",
+      "text": "Sure. Would you like it hot or iced?",
+      "vi": "Vâng. Bạn muốn nóng hay đá?"
+    },
+    {
+      "speaker": "Customer",
+      "text": "Iced, please. It is very hot outside.",
+      "vi": "Đá nhé. Ngoài trời nóng quá."
+    },
+    {
+      "speaker": "Barista",
+      "text": "Would you like any sugar or syrup?",
+      "vi": "Bạn có muốn thêm đường hoặc siro không?"
+    },
+    {
+      "speaker": "Customer",
+      "text": "No sugar, thanks. But can I have oat milk instead of regular milk?",
+      "vi": "Không đường, cảm ơn. Nhưng cho tôi sữa yến mạch thay sữa thường được không?"
+    },
+    {
+      "speaker": "Barista",
+      "text": "Of course. Oat milk costs fifty cents extra.",
+      "vi": "Được chứ. Sữa yến mạch tính thêm năm mươi xu."
+    },
+    {
+      "speaker": "Customer",
+      "text": "That is fine. Do you have anything to eat?",
+      "vi": "Không sao. Quán có món gì để ăn không?"
+    },
+    {
+      "speaker": "Barista",
+      "text": "Yes. We have croissants, muffins, and sandwiches.",
+      "vi": "Có. Chúng tôi có bánh sừng bò, bánh nướng xốp và bánh mì kẹp."
+    },
+    {
+      "speaker": "Customer",
+      "text": "What kind of muffins do you have?",
+      "vi": "Bánh nướng xốp có vị gì vậy?"
+    },
+    {
+      "speaker": "Barista",
+      "text": "Blueberry and chocolate. The blueberry ones are fresh this morning.",
+      "vi": "Việt quất và sô-cô-la. Bánh việt quất mới làm sáng nay."
+    },
+    {
+      "speaker": "Customer",
+      "text": "Great. I'll take one blueberry muffin.",
+      "vi": "Tuyệt. Cho tôi một bánh việt quất."
+    },
+    {
+      "speaker": "Barista",
+      "text": "Is that everything?",
+      "vi": "Hết rồi phải không ạ?"
+    },
+    {
+      "speaker": "Customer",
+      "text": "Yes, that's all. How much is it?",
+      "vi": "Vâng, hết rồi. Tổng cộng bao nhiêu?"
+    },
+    {
+      "speaker": "Barista",
+      "text": "That will be nine dollars and fifty cents.",
+      "vi": "Tổng cộng chín đô la năm mươi xu."
+    },
+    {
+      "speaker": "Customer",
+      "text": "Can I pay by card?",
+      "vi": "Tôi trả bằng thẻ được không?"
+    },
+    {
+      "speaker": "Barista",
+      "text": "Yes. Just tap it here. Your drink will be ready in three minutes.",
+      "vi": "Được ạ. Bạn chạm thẻ ở đây. Đồ uống sẽ xong sau ba phút."
+    },
+    {
+      "speaker": "Customer",
+      "text": "Thank you. Where can I sit while I wait?",
+      "vi": "Cảm ơn. Tôi ngồi ở đâu trong lúc chờ?"
+    },
+    {
+      "speaker": "Barista",
+      "text": "Anywhere you like. There are seats by the window, and the Wi-Fi password is on the wall.",
+      "vi": "Chỗ nào cũng được. Có ghế cạnh cửa sổ, và mật khẩu Wi-Fi ở trên tường."
+    },
+    {
+      "speaker": "Customer",
+      "text": "Perfect. I need to answer some emails before work.",
+      "vi": "Tuyệt. Tôi cần trả lời vài email trước giờ làm."
+    },
+    {
+      "text": "My favourite café is on a quiet street near my house.",
+      "vi": "Quán cà phê yêu thích của tôi ở một con phố yên tĩnh gần nhà."
+    },
+    {
+      "text": "It is small, but it has a warm and friendly feeling.",
+      "vi": "Quán nhỏ, nhưng có cảm giác ấm áp và thân thiện."
+    },
+    {
+      "text": "I go there every Saturday morning with my best friend, Lan.",
+      "vi": "Sáng thứ Bảy nào tôi cũng đến đó với bạn thân, Lan."
+    },
+    {
+      "text": "We always sit by the window because we like to watch people walk by.",
+      "vi": "Chúng tôi luôn ngồi cạnh cửa sổ vì thích nhìn người qua lại."
+    },
+    {
+      "text": "The owner knows us well and says hello with a big smile.",
+      "vi": "Chủ quán biết chúng tôi rõ và chào với nụ cười thật tươi."
+    },
+    {
+      "text": "Lan orders a cappuccino, but I prefer a cup of hot chocolate.",
+      "vi": "Lan gọi cappuccino, còn tôi thích một cốc sô-cô-la nóng hơn."
+    },
+    {
+      "text": "I do not drink much coffee, because it keeps me awake at night.",
+      "vi": "Tôi không uống nhiều cà phê, vì nó làm tôi mất ngủ ban đêm."
+    },
+    {
+      "text": "Sometimes we share a piece of chocolate cake.",
+      "vi": "Đôi khi chúng tôi chia nhau một miếng bánh sô-cô-la."
+    },
+    {
+      "text": "The cake is soft and not too sweet, so we finish it quickly.",
+      "vi": "Bánh mềm và không quá ngọt, nên chúng tôi ăn hết rất nhanh."
+    },
+    {
+      "text": "While we eat, we talk about our week, our jobs, and our plans.",
+      "vi": "Vừa ăn, chúng tôi vừa nói về tuần qua, công việc và kế hoạch."
+    },
+    {
+      "text": "The café also has a small shelf with books, and anyone can read them.",
+      "vi": "Quán còn có một kệ sách nhỏ, ai cũng có thể đọc."
+    },
+    {
+      "text": "Last week, I borrowed a novel and finished it in three days.",
+      "vi": "Tuần trước, tôi mượn một cuốn tiểu thuyết và đọc xong trong ba ngày."
+    },
+    {
+      "text": "The prices are a little high, but the coffee is always fresh.",
+      "vi": "Giá hơi cao, nhưng cà phê luôn mới pha."
+    },
+    {
+      "text": "I think it is worth the money because the place makes me feel relaxed.",
+      "vi": "Tôi nghĩ đáng tiền vì nơi này làm tôi thấy thư giãn."
+    },
+    {
+      "text": "We usually stay for two hours, and then we walk to the market together.",
+      "vi": "Chúng tôi thường ở lại hai tiếng, rồi cùng đi bộ ra chợ."
+    },
+    {
+      "text": "Next month, we want to invite our other friends to come with us.",
+      "vi": "Tháng sau, chúng tôi muốn mời các bạn khác đi cùng."
+    },
+    {
+      "text": "I hope this little café stays open for many years.",
+      "vi": "Tôi hy vọng quán nhỏ này mở cửa thêm nhiều năm nữa."
+    },
+    {
+      "speaker": "Anna",
+      "text": "Excuse me, I think there is a mistake with my order.",
+      "vi": "Xin lỗi, tôi nghĩ món của tôi bị nhầm."
+    },
+    {
+      "speaker": "Waiter",
+      "text": "I am sorry. What did you order?",
+      "vi": "Tôi xin lỗi. Bạn đã gọi gì?"
+    },
+    {
+      "speaker": "Anna",
+      "text": "I ordered a hot chocolate, but this is a black coffee.",
+      "vi": "Tôi gọi sô-cô-la nóng, nhưng đây là cà phê đen."
+    },
+    {
+      "speaker": "Waiter",
+      "text": "Oh, I see. Let me check the order. One moment, please.",
+      "vi": "À, tôi hiểu. Để tôi kiểm tra đơn. Xin chờ một chút."
+    },
+    {
+      "speaker": "Anna",
+      "text": "Of course. I am not in a hurry.",
+      "vi": "Dĩ nhiên. Tôi không vội."
+    },
+    {
+      "speaker": "Waiter",
+      "text": "You are right. It was our mistake. I will bring you a hot chocolate now.",
+      "vi": "Bạn nói đúng. Đó là lỗi của chúng tôi. Tôi sẽ mang sô-cô-la nóng ngay."
+    },
+    {
+      "speaker": "Anna",
+      "text": "Thank you. Could you also take this coffee away?",
+      "vi": "Cảm ơn. Bạn mang cốc cà phê này đi giúp tôi được không?"
+    },
+    {
+      "speaker": "Waiter",
+      "text": "Sure. And the hot chocolate is free today, because of the mistake.",
+      "vi": "Được ạ. Và sô-cô-la nóng miễn phí hôm nay, vì nhầm lẫn."
+    },
+    {
+      "speaker": "Anna",
+      "text": "That is very kind of you, but you do not have to do that.",
+      "vi": "Bạn tốt quá, nhưng bạn không cần làm vậy."
+    },
+    {
+      "speaker": "Waiter",
+      "text": "We want you to be happy. Would you like some cream on top?",
+      "vi": "Chúng tôi muốn bạn hài lòng. Bạn có muốn thêm kem lên trên không?"
+    },
+    {
+      "speaker": "Anna",
+      "text": "Yes, please. And can I have a glass of water too?",
+      "vi": "Vâng. Cho tôi thêm một ly nước nữa được không?"
+    },
+    {
+      "speaker": "Waiter",
+      "text": "Of course. I will bring both in two minutes.",
+      "vi": "Tất nhiên. Tôi sẽ mang cả hai sau hai phút."
+    },
+    {
+      "speaker": "Anna",
+      "text": "Great. By the way, how late are you open today?",
+      "vi": "Tuyệt. À này, hôm nay quán mở đến mấy giờ?"
+    },
+    {
+      "speaker": "Waiter",
+      "text": "We close at nine o'clock in the evening.",
+      "vi": "Chúng tôi đóng cửa lúc chín giờ tối."
+    },
+    {
+      "speaker": "Anna",
+      "text": "Good. My friends will join me at six, and we will stay a while.",
+      "vi": "Tốt. Bạn tôi sẽ đến lúc sáu giờ, và chúng tôi sẽ ngồi lâu một chút."
+    },
+    {
+      "speaker": "Waiter",
+      "text": "No problem. Please take your time and enjoy your evening.",
+      "vi": "Không sao. Cứ thong thả và tận hưởng buổi tối nhé."
+    },
+    {
+      "speaker": "Anna",
+      "text": "Thanks. This café is really nice.",
+      "vi": "Cảm ơn. Quán này thật dễ chịu."
+    },
+    {
+      "speaker": "Waiter",
+      "text": "Thank you! We hope to see you again soon.",
+      "vi": "Cảm ơn bạn! Hy vọng sớm gặp lại bạn."
+    }
   ]
 }
