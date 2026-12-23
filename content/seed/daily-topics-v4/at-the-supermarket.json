@@ -1,0 +1,943 @@
+{
+ "title": "At the supermarket",
+ "title_vi": "Tìm hàng ở siêu thị",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Hỏi nhân viên hàng nằm ở quầy nào",
+  "Hỏi còn hàng không và khi nào có lại",
+  "Hỏi về khuyến mãi và giá"
+ ],
+ "lessons": [
+  {
+   "title": "Words for the supermarket",
+   "title_vi": "Mẫu câu hỏi quầy hàng, còn hàng, khuyến mãi",
+   "kind": "phrases",
+   "speakers": [
+    "Staff",
+    "You"
+   ],
+   "phrases": [
+    {
+     "text": "Excuse me, where can I find the rice, please?",
+     "vi": "Xin lỗi, tôi tìm gạo ở đâu ạ?",
+     "use_vi": "Hỏi vị trí hàng.",
+     "register": "polite"
+    },
+    {
+     "text": "Is it in aisle three, next to the cooking oil?",
+     "vi": "Có phải ở dãy ba, cạnh dầu ăn không?",
+     "use_vi": "Xác nhận vị trí.",
+     "register": "neutral"
+    },
+    {
+     "text": "Do you have any fresh milk today? I cannot see it.",
+     "vi": "Hôm nay còn sữa tươi không? Tôi không thấy.",
+     "use_vi": "Hỏi còn hàng.",
+     "register": "neutral"
+    },
+    {
+     "text": "Sorry, it is sold out. We will have more tomorrow.",
+     "vi": "Xin lỗi, hết rồi. Ngày mai sẽ có thêm.",
+     "use_vi": "Nghe nhân viên báo hết hàng.",
+     "register": "neutral"
+    },
+    {
+     "text": "Is there a special offer on this coffee this week?",
+     "vi": "Tuần này cà phê này có khuyến mãi không?",
+     "use_vi": "Hỏi khuyến mãi.",
+     "register": "neutral"
+    },
+    {
+     "text": "Buy two, get one free. It is only for this weekend.",
+     "vi": "Mua hai tặng một. Chỉ cuối tuần này thôi.",
+     "use_vi": "Nghe thông tin khuyến mãi.",
+     "register": "neutral"
+    },
+    {
+     "text": "How much is this per kilo? There is no price tag.",
+     "vi": "Cái này bao nhiêu một ký? Không có nhãn giá.",
+     "use_vi": "Hỏi giá khi thiếu nhãn.",
+     "register": "neutral"
+    },
+    {
+     "text": "Could you check the price for me, please?",
+     "vi": "Bạn kiểm tra giá giúp tôi được không?",
+     "use_vi": "Nhờ kiểm tra giá.",
+     "register": "polite"
+    },
+    {
+     "text": "Thank you so much for your help. That was very kind.",
+     "vi": "Cảm ơn bạn rất nhiều. Bạn thật tốt bụng.",
+     "use_vi": "Cảm ơn nhân viên.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me, where can I find the eggs, please?",
+     "vi": "Xin lỗi, tôi tìm trứng ở đâu ạ?",
+     "speaker": "You"
+    },
+    {
+     "text": "They are in aisle five, near the milk and cheese.",
+     "vi": "Ở dãy năm, gần sữa và phô mai.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Thank you. Is there a special offer on eggs this week?",
+     "vi": "Cảm ơn. Tuần này trứng có khuyến mãi không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, ten eggs for two dollars, only until Sunday.",
+     "vi": "Có, mười quả hai đô, chỉ đến Chủ nhật.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "That is a good price. Do you have more boxes in the back?",
+     "vi": "Giá tốt đấy. Phía sau còn thêm hộp nữa không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Let me check. Yes, we have plenty. I will bring some.",
+     "vi": "Để tôi xem. Có, còn nhiều. Tôi sẽ mang ra.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Thank you so much for your help. That was very kind.",
+     "vi": "Cảm ơn bạn rất nhiều. Bạn thật tốt bụng.",
+     "speaker": "You"
+    },
+    {
+     "text": "You are welcome. Have a nice day!",
+     "vi": "Không có gì. Chúc bạn một ngày vui!",
+     "speaker": "Staff"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You cannot find the rice. What do you ask a worker?",
+     "options": [
+      "Rice is here?",
+      "Give me rice now.",
+      "Excuse me, where can I find the rice, please?",
+      "Why is rice hidden?"
+     ],
+     "answer": 2,
+     "evidence": "Excuse me, where can I find the rice, please?",
+     "explain_vi": "'Where can I find ...?' là câu hỏi vị trí quen thuộc."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know if there is a discount. What do you say?",
+     "options": [
+      "Is coffee cheap?",
+      "Your coffee is bad.",
+      "Free coffee, please.",
+      "Is there a special offer on this coffee this week?"
+     ],
+     "answer": 3,
+     "evidence": "Is there a special offer on this coffee this week?",
+     "explain_vi": "'Special offer' là khuyến mãi."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "There is no price tag. What is polite?",
+     "options": [
+      "Could you check the price for me, please?",
+      "Tell me the price now!",
+      "Your shop is wrong.",
+      "Price?"
+     ],
+     "answer": 0,
+     "evidence": "Could you check the price for me, please?",
+     "explain_vi": "'Could you ... please?' là lời nhờ lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Sorry, it is sold out.\" What does it mean?",
+     "options": [
+      "It is very cheap.",
+      "There is no more of that item.",
+      "It is on sale.",
+      "It is old."
+     ],
+     "answer": 1,
+     "evidence": "Sorry, it is sold out. We will have more tomorrow.",
+     "explain_vi": "'Sold out' nghĩa là hết hàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Buy two, get one free.\" How many do you pay for if you take three?",
+     "options": [
+      "Three.",
+      "One.",
+      "Two.",
+      "Zero."
+     ],
+     "answer": 2,
+     "evidence": "Buy two, get one free.",
+     "explain_vi": "Mua hai trả tiền hai, được thêm một."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "A worker helps you. What do you say at the end?",
+     "options": [
+      "Finally.",
+      "Okay.",
+      "You are slow.",
+      "Thank you so much for your help. That was very kind."
+     ],
+     "answer": 3,
+     "evidence": "Thank you so much for your help.",
+     "explain_vi": "Cảm ơn rõ ràng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "aisle",
+     "vi": "dãy hàng"
+    },
+    {
+     "word": "fresh",
+     "vi": "tươi"
+    },
+    {
+     "word": "sold out",
+     "vi": "hết hàng"
+    },
+    {
+     "word": "special offer",
+     "vi": "khuyến mãi"
+    },
+    {
+     "word": "price tag",
+     "vi": "nhãn giá"
+    },
+    {
+     "word": "kilo",
+     "vi": "ký"
+    },
+    {
+     "word": "free",
+     "vi": "miễn phí"
+    },
+    {
+     "word": "weekend",
+     "vi": "cuối tuần"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Out of stock",
+   "title_vi": "Hết hàng, hỏi khi nào có lại",
+   "kind": "dialogue",
+   "speakers": [
+    "Staff",
+    "Customer"
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me, I'm looking for brown bread. Is it in this aisle?",
+     "vi": "Xin lỗi, tôi tìm bánh mì nâu. Có ở dãy này không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "The bread is in aisle two, on the right-hand side.",
+     "vi": "Bánh mì ở dãy hai, bên tay phải.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "I looked there, but I only see white bread.",
+     "vi": "Tôi tìm ở đó rồi, nhưng chỉ thấy bánh mì trắng.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Oh, I am sorry. The brown bread is sold out today.",
+     "vi": "Ồ, xin lỗi. Hôm nay bánh mì nâu hết rồi.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "What a pity. When will you have more in stock?",
+     "vi": "Tiếc quá. Khi nào bên bạn có hàng lại?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "We usually get fresh bread at nine tomorrow morning.",
+     "vi": "Chúng tôi thường nhận bánh mì tươi lúc chín giờ sáng mai.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Sorry, did you say nine or nineteen?",
+     "vi": "Xin lỗi, bạn nói chín hay mười chín?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Nine o'clock in the morning, not the evening.",
+     "vi": "Chín giờ sáng, không phải buổi tối.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Got it. Is there another shop nearby that sells brown bread?",
+     "vi": "Hiểu rồi. Gần đây có cửa hàng nào bán bánh mì nâu không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "The bakery across the street might have some.",
+     "vi": "Tiệm bánh bên kia đường có thể còn.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Thanks. Also, are the oranges on sale today?",
+     "vi": "Cảm ơn. Còn nữa, hôm nay cam có giảm giá không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Yes, oranges are twenty percent off until tonight.",
+     "vi": "Có, cam giảm hai mươi phần trăm đến tối nay.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Great. How much is it per kilo after the discount?",
+     "vi": "Tuyệt. Sau giảm thì bao nhiêu một ký?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "It is three dollars a kilo. The sign is over there.",
+     "vi": "Ba đô một ký. Bảng giá ở đằng kia.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "I see it. I will take two kilos, please.",
+     "vi": "Tôi thấy rồi. Cho tôi hai ký.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Please take a bag and weigh them at the machine.",
+     "vi": "Xin lấy túi và cân ở máy cân.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Thank you for your help. I appreciate it.",
+     "vi": "Cảm ơn bạn đã giúp. Tôi rất biết ơn.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "My pleasure. Enjoy your shopping!",
+     "vi": "Rất vui được giúp. Chúc bạn mua sắm vui!",
+     "speaker": "Staff"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The bread is sold out. You ask when there will be more. What do you say?",
+     "options": [
+      "Why is there no bread?",
+      "Where is your boss?",
+      "When will you have more in stock?",
+      "Bread is bad."
+     ],
+     "answer": 2,
+     "evidence": "When will you have more in stock?",
+     "explain_vi": "'In stock' nghĩa là còn hàng trong kho."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Nine or nineteen?\" The worker says...",
+     "options": [
+      "Nineteen o'clock.",
+      "Nine at night.",
+      "Nine tomorrow night.",
+      "Nine o'clock in the morning."
+     ],
+     "answer": 3,
+     "evidence": "Nine o'clock in the morning, not the evening.",
+     "explain_vi": "Nghe kỹ số và buổi trong ngày."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know if another shop sells it. What do you say?",
+     "options": [
+      "Is there another shop nearby that sells brown bread?",
+      "Where is the end?",
+      "I hate this shop.",
+      "Do you sell shops?"
+     ],
+     "answer": 0,
+     "evidence": "Is there another shop nearby that sells brown bread?",
+     "explain_vi": "Hỏi cửa hàng khác khi hết hàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "How much are the oranges after the discount?",
+     "options": [
+      "Twenty dollars.",
+      "Three dollars a kilo.",
+      "Two dollars a kilo.",
+      "Free."
+     ],
+     "answer": 1,
+     "evidence": "It is three dollars a kilo.",
+     "explain_vi": "Nghe giá mỗi ký."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "What does \"twenty percent off\" mean?",
+     "options": [
+      "The price is higher.",
+      "The price is free.",
+      "The price is lower by twenty percent.",
+      "The shop is closed."
+     ],
+     "answer": 2,
+     "evidence": "oranges are twenty percent off until tonight",
+     "explain_vi": "'Off' là giảm giá."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The worker helps you a lot. What do you say?",
+     "options": [
+      "It is your job.",
+      "Okay, bye.",
+      "Why so slow?",
+      "Thank you for your help. I appreciate it."
+     ],
+     "answer": 3,
+     "evidence": "Thank you for your help. I appreciate it.",
+     "explain_vi": "Cảm ơn thật lòng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "brown bread",
+     "vi": "bánh mì nâu"
+    },
+    {
+     "word": "in stock",
+     "vi": "còn hàng"
+    },
+    {
+     "word": "bakery",
+     "vi": "tiệm bánh"
+    },
+    {
+     "word": "oranges",
+     "vi": "cam"
+    },
+    {
+     "word": "discount",
+     "vi": "giảm giá"
+    },
+    {
+     "word": "percent",
+     "vi": "phần trăm"
+    },
+    {
+     "word": "kilo",
+     "vi": "ký"
+    },
+    {
+     "word": "sign",
+     "vi": "bảng"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Find things in a supermarket",
+   "title_vi": "Nhập vai: tìm hàng, hỏi khuyến mãi",
+   "kind": "roleplay",
+   "speakers": [
+    "Staff",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hello! Can I help you find anything today?",
+     "vi": "Xin chào! Tôi có thể giúp bạn tìm gì hôm nay?",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Yes, please. Where can I find the cooking oil?",
+     "vi": "Vâng. Tôi tìm dầu ăn ở đâu ạ?",
+     "speaker": "You"
+    },
+    {
+     "text": "It is in aisle four, next to the rice and sugar.",
+     "vi": "Ở dãy bốn, cạnh gạo và đường.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Thank you. Do you have any fresh fish today?",
+     "vi": "Cảm ơn. Hôm nay có cá tươi không?",
+     "speaker": "You"
+    },
+    {
+     "text": "I'm sorry, the fish is sold out. We get more on Friday.",
+     "vi": "Xin lỗi, cá hết rồi. Thứ Sáu có thêm.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Sorry, did you say Friday or Thursday?",
+     "vi": "Xin lỗi, bạn nói thứ Sáu hay thứ Năm?",
+     "speaker": "You"
+    },
+    {
+     "text": "Friday, in the morning. Come before ten for the best fish.",
+     "vi": "Thứ Sáu, buổi sáng. Hãy đến trước mười giờ để có cá ngon nhất.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Okay. Is there a special offer on chicken this week?",
+     "vi": "Được. Tuần này gà có khuyến mãi không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, chicken is buy one, get one free until Sunday.",
+     "vi": "Có, gà mua một tặng một đến Chủ nhật.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "That is great. How much is it per kilo?",
+     "vi": "Tuyệt quá. Bao nhiêu một ký vậy?",
+     "speaker": "You"
+    },
+    {
+     "text": "It is six dollars a kilo. The price is on the sign.",
+     "vi": "Sáu đô một ký. Giá ở trên bảng.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "I can't see the sign. Could you check for me, please?",
+     "vi": "Tôi không thấy bảng. Bạn kiểm tra giúp tôi được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. Yes, it is six dollars. Anything else?",
+     "vi": "Dĩ nhiên. Vâng, sáu đô. Còn gì nữa không?",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Yes, where are the plastic bags for vegetables?",
+     "vi": "Có, túi nilon đựng rau ở đâu?",
+     "speaker": "You"
+    },
+    {
+     "text": "They are near the door, on the left side.",
+     "vi": "Ở gần cửa, bên trái.",
+     "speaker": "Staff"
+    },
+    {
+     "text": "Thank you so much for your help. That was very kind.",
+     "vi": "Cảm ơn bạn rất nhiều. Bạn thật tốt bụng.",
+     "speaker": "You"
+    },
+    {
+     "text": "You are welcome. Have a lovely day!",
+     "vi": "Không có gì. Chúc bạn một ngày tốt lành!",
+     "speaker": "Staff"
+    }
+   ],
+   "roleplay": {
+    "partner": "Staff",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Ask where the cooking oil is.",
+      "hint_vi": "Hỏi dầu ăn ở đâu. Gợi ý: Where can I find the …?"
+     },
+     {
+      "line": 3,
+      "hint": "Ask if there is fresh fish.",
+      "hint_vi": "Hỏi có cá tươi không. Gợi ý: Do you have any … today?"
+     },
+     {
+      "line": 5,
+      "hint": "Ask Friday or Thursday again.",
+      "hint_vi": "Hỏi lại thứ Sáu hay thứ Năm. Gợi ý: Sorry, did you say … or …?"
+     },
+     {
+      "line": 7,
+      "hint": "Ask about a special offer on chicken.",
+      "hint_vi": "Hỏi khuyến mãi gà. Gợi ý: Is there a special offer on … this week?"
+     },
+     {
+      "line": 9,
+      "hint": "Ask the price per kilo.",
+      "hint_vi": "Hỏi giá một ký. Gợi ý: How much is it per …?"
+     },
+     {
+      "line": 11,
+      "hint": "Ask them to check the sign.",
+      "hint_vi": "Nhờ kiểm tra bảng giá. Gợi ý: I can't see the sign. Could you … for me, please?"
+     },
+     {
+      "line": 13,
+      "hint": "Ask where the plastic bags are.",
+      "hint_vi": "Hỏi túi nilon ở đâu. Gợi ý: Where are the … for vegetables?"
+     },
+     {
+      "line": 15,
+      "hint": "Thank the worker.",
+      "hint_vi": "Cảm ơn nhân viên. Gợi ý: Thank you so much for your …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You need cooking oil. What do you ask?",
+     "options": [
+      "Do you eat oil?",
+      "Oil is here?",
+      "Where can I find the cooking oil?",
+      "I want oil now."
+     ],
+     "answer": 2,
+     "evidence": "Where can I find the cooking oil?",
+     "explain_vi": "Hỏi vị trí hàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know about a discount. What do you say?",
+     "options": [
+      "Chicken is cheap?",
+      "Give me chicken.",
+      "Why chicken?",
+      "Is there a special offer on chicken this week?"
+     ],
+     "answer": 3,
+     "evidence": "Is there a special offer on chicken this week?",
+     "explain_vi": "Hỏi khuyến mãi."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You cannot see the sign. What do you say?",
+     "options": [
+      "Could you check for me, please?",
+      "Do it now.",
+      "You are lazy.",
+      "Where is the sign?"
+     ],
+     "answer": 0,
+     "evidence": "Could you check for me, please?",
+     "explain_vi": "Nhờ giúp lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "When does the shop get more fish?",
+     "options": [
+      "On Thursday night.",
+      "On Friday morning.",
+      "Tomorrow noon.",
+      "Never."
+     ],
+     "answer": 1,
+     "evidence": "We get more on Friday.",
+     "explain_vi": "Nghe ngày và buổi."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Buy one, get one free.\" What do you get?",
+     "options": [
+      "One free chicken only.",
+      "Three chickens.",
+      "Two chickens for the price of one.",
+      "No chicken."
+     ],
+     "answer": 2,
+     "evidence": "buy one, get one free",
+     "explain_vi": "Mua một được hai."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "A worker helps you find everything. What do you say?",
+     "options": [
+      "Fine.",
+      "Why so long?",
+      "Bye.",
+      "Thank you so much for your help. That was very kind."
+     ],
+     "answer": 3,
+     "evidence": "Thank you so much for your help.",
+     "explain_vi": "Cảm ơn lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "cooking oil",
+     "vi": "dầu ăn"
+    },
+    {
+     "word": "fresh fish",
+     "vi": "cá tươi"
+    },
+    {
+     "word": "chicken",
+     "vi": "gà"
+    },
+    {
+     "word": "special offer",
+     "vi": "khuyến mãi"
+    },
+    {
+     "word": "price",
+     "vi": "giá"
+    },
+    {
+     "word": "sign",
+     "vi": "bảng"
+    },
+    {
+     "word": "plastic bags",
+     "vi": "túi nilon"
+    },
+    {
+     "word": "vegetables",
+     "vi": "rau"
+    }
+   ],
+   "speak": {
+    "q": "Imagine you are in a supermarket. Ask where to find something, ask if it is in stock, and ask about the price.",
+    "q_vi": "Hãy tưởng tượng bạn ở siêu thị. Hỏi chỗ để món hàng, hỏi còn hàng không và hỏi giá.",
+    "sample": "Excuse me, where can I find the milk? Do you have any today? Is there a special offer? How much is it?",
+    "sample_vi": "Xin lỗi, tôi tìm sữa ở đâu? Hôm nay còn không? Có khuyến mãi không? Giá bao nhiêu?"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Excuse me, where can I find the rice, please?",
+   "vi": "Xin lỗi, tôi tìm gạo ở đâu ạ?"
+  },
+  {
+   "text": "Is it in aisle three, next to the cooking oil?",
+   "vi": "Có phải ở dãy ba, cạnh dầu ăn không?"
+  },
+  {
+   "text": "Do you have any fresh milk today? I cannot see it.",
+   "vi": "Hôm nay còn sữa tươi không? Tôi không thấy."
+  },
+  {
+   "text": "Sorry, it is sold out. We will have more tomorrow.",
+   "vi": "Xin lỗi, hết rồi. Ngày mai sẽ có thêm."
+  },
+  {
+   "text": "Is there a special offer on this coffee this week?",
+   "vi": "Tuần này cà phê này có khuyến mãi không?"
+  },
+  {
+   "text": "Buy two, get one free. It is only for this weekend.",
+   "vi": "Mua hai tặng một. Chỉ cuối tuần này thôi."
+  },
+  {
+   "text": "How much is this per kilo? There is no price tag.",
+   "vi": "Cái này bao nhiêu một ký? Không có nhãn giá."
+  },
+  {
+   "text": "Could you check the price for me, please?",
+   "vi": "Bạn kiểm tra giá giúp tôi được không?"
+  },
+  {
+   "text": "Thank you so much for your help. That was very kind.",
+   "vi": "Cảm ơn bạn rất nhiều. Bạn thật tốt bụng."
+  },
+  {
+   "text": "Excuse me, where can I find the eggs, please?",
+   "vi": "Xin lỗi, tôi tìm trứng ở đâu ạ?"
+  },
+  {
+   "text": "They are in aisle five, near the milk and cheese.",
+   "vi": "Ở dãy năm, gần sữa và phô mai."
+  },
+  {
+   "text": "Thank you. Is there a special offer on eggs this week?",
+   "vi": "Cảm ơn. Tuần này trứng có khuyến mãi không?"
+  },
+  {
+   "text": "Yes, ten eggs for two dollars, only until Sunday.",
+   "vi": "Có, mười quả hai đô, chỉ đến Chủ nhật."
+  },
+  {
+   "text": "That is a good price. Do you have more boxes in the back?",
+   "vi": "Giá tốt đấy. Phía sau còn thêm hộp nữa không?"
+  },
+  {
+   "text": "Let me check. Yes, we have plenty. I will bring some.",
+   "vi": "Để tôi xem. Có, còn nhiều. Tôi sẽ mang ra."
+  },
+  {
+   "text": "Thank you so much for your help. That was very kind.",
+   "vi": "Cảm ơn bạn rất nhiều. Bạn thật tốt bụng."
+  },
+  {
+   "text": "You are welcome. Have a nice day!",
+   "vi": "Không có gì. Chúc bạn một ngày vui!"
+  },
+  {
+   "text": "Excuse me, I'm looking for brown bread. Is it in this aisle?",
+   "vi": "Xin lỗi, tôi tìm bánh mì nâu. Có ở dãy này không?"
+  },
+  {
+   "text": "The bread is in aisle two, on the right-hand side.",
+   "vi": "Bánh mì ở dãy hai, bên tay phải."
+  },
+  {
+   "text": "I looked there, but I only see white bread.",
+   "vi": "Tôi tìm ở đó rồi, nhưng chỉ thấy bánh mì trắng."
+  },
+  {
+   "text": "Oh, I am sorry. The brown bread is sold out today.",
+   "vi": "Ồ, xin lỗi. Hôm nay bánh mì nâu hết rồi."
+  },
+  {
+   "text": "What a pity. When will you have more in stock?",
+   "vi": "Tiếc quá. Khi nào bên bạn có hàng lại?"
+  },
+  {
+   "text": "We usually get fresh bread at nine tomorrow morning.",
+   "vi": "Chúng tôi thường nhận bánh mì tươi lúc chín giờ sáng mai."
+  },
+  {
+   "text": "Sorry, did you say nine or nineteen?",
+   "vi": "Xin lỗi, bạn nói chín hay mười chín?"
+  },
+  {
+   "text": "Nine o'clock in the morning, not the evening.",
+   "vi": "Chín giờ sáng, không phải buổi tối."
+  },
+  {
+   "text": "Got it. Is there another shop nearby that sells brown bread?",
+   "vi": "Hiểu rồi. Gần đây có cửa hàng nào bán bánh mì nâu không?"
+  },
+  {
+   "text": "The bakery across the street might have some.",
+   "vi": "Tiệm bánh bên kia đường có thể còn."
+  },
+  {
+   "text": "Thanks. Also, are the oranges on sale today?",
+   "vi": "Cảm ơn. Còn nữa, hôm nay cam có giảm giá không?"
+  },
+  {
+   "text": "Yes, oranges are twenty percent off until tonight.",
+   "vi": "Có, cam giảm hai mươi phần trăm đến tối nay."
+  },
+  {
+   "text": "Great. How much is it per kilo after the discount?",
+   "vi": "Tuyệt. Sau giảm thì bao nhiêu một ký?"
+  },
+  {
+   "text": "It is three dollars a kilo. The sign is over there.",
+   "vi": "Ba đô một ký. Bảng giá ở đằng kia."
+  },
+  {
+   "text": "I see it. I will take two kilos, please.",
+   "vi": "Tôi thấy rồi. Cho tôi hai ký."
+  },
+  {
+   "text": "Please take a bag and weigh them at the machine.",
+   "vi": "Xin lấy túi và cân ở máy cân."
+  },
+  {
+   "text": "Thank you for your help. I appreciate it.",
+   "vi": "Cảm ơn bạn đã giúp. Tôi rất biết ơn."
+  },
+  {
+   "text": "My pleasure. Enjoy your shopping!",
+   "vi": "Rất vui được giúp. Chúc bạn mua sắm vui!"
+  },
+  {
+   "text": "Hello! Can I help you find anything today?",
+   "vi": "Xin chào! Tôi có thể giúp bạn tìm gì hôm nay?"
+  },
+  {
+   "text": "Yes, please. Where can I find the cooking oil?",
+   "vi": "Vâng. Tôi tìm dầu ăn ở đâu ạ?"
+  },
+  {
+   "text": "It is in aisle four, next to the rice and sugar.",
+   "vi": "Ở dãy bốn, cạnh gạo và đường."
+  },
+  {
+   "text": "Thank you. Do you have any fresh fish today?",
+   "vi": "Cảm ơn. Hôm nay có cá tươi không?"
+  },
+  {
+   "text": "I'm sorry, the fish is sold out. We get more on Friday.",
+   "vi": "Xin lỗi, cá hết rồi. Thứ Sáu có thêm."
+  },
+  {
+   "text": "Sorry, did you say Friday or Thursday?",
+   "vi": "Xin lỗi, bạn nói thứ Sáu hay thứ Năm?"
+  },
+  {
+   "text": "Friday, in the morning. Come before ten for the best fish.",
+   "vi": "Thứ Sáu, buổi sáng. Hãy đến trước mười giờ để có cá ngon nhất."
+  },
+  {
+   "text": "Okay. Is there a special offer on chicken this week?",
+   "vi": "Được. Tuần này gà có khuyến mãi không?"
+  },
+  {
+   "text": "Yes, chicken is buy one, get one free until Sunday.",
+   "vi": "Có, gà mua một tặng một đến Chủ nhật."
+  },
+  {
+   "text": "That is great. How much is it per kilo?",
+   "vi": "Tuyệt quá. Bao nhiêu một ký vậy?"
+  },
+  {
+   "text": "It is six dollars a kilo. The price is on the sign.",
+   "vi": "Sáu đô một ký. Giá ở trên bảng."
+  },
+  {
+   "text": "I can't see the sign. Could you check for me, please?",
+   "vi": "Tôi không thấy bảng. Bạn kiểm tra giúp tôi được không?"
+  },
+  {
+   "text": "Of course. Yes, it is six dollars. Anything else?",
+   "vi": "Dĩ nhiên. Vâng, sáu đô. Còn gì nữa không?"
+  },
+  {
+   "text": "Yes, where are the plastic bags for vegetables?",
+   "vi": "Có, túi nilon đựng rau ở đâu?"
+  },
+  {
+   "text": "They are near the door, on the left side.",
+   "vi": "Ở gần cửa, bên trái."
+  },
+  {
+   "text": "Thank you so much for your help. That was very kind.",
+   "vi": "Cảm ơn bạn rất nhiều. Bạn thật tốt bụng."
+  },
+  {
+   "text": "You are welcome. Have a lovely day!",
+   "vi": "Không có gì. Chúc bạn một ngày tốt lành!"
+  }
+ ]
+}
