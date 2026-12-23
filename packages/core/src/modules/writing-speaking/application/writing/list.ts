@@ -1,4 +1,4 @@
-import { listOf, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, listOf, type ListSpec } from "@exam-prep/shared";
 import { aiQuota } from "../grading";
 import { writingTests } from "../prompts";
 import type { WritingPorts } from "./writing-ports";
@@ -7,7 +7,7 @@ export type WritingListItem = { name: string; topic: string | null; task1: { typ
 
 export const WRITING_LIST: ListSpec<WritingListItem> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (x) => x.name,
   filters: { topic: (x) => x.topic, type: (x) => [x.task1.type, x.task2.type] },
 };

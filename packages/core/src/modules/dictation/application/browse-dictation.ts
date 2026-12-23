@@ -1,4 +1,4 @@
-import { listOf, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, listOf, type ListSpec } from "@exam-prep/shared";
 import { dictationPieces } from "../../study";
 import { boxPositions, estimatedSeconds, type DictationMode } from "../domain/dictation";
 import type { DictationPorts } from "./practice-dictation";
@@ -25,7 +25,7 @@ export async function listDictation({ content, attempts }: DictationPorts) {
 
 export const DICTATION_LIST: ListSpec<Awaited<ReturnType<typeof listDictation>>[number]> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (item) => `${item.title} ${item.titleVi ?? ""} ${item.topic ?? ""}`,
   filters: { level: (item) => item.cefr, topic: (item) => item.topic },
 };

@@ -1,5 +1,5 @@
 import { sampleNotes, type Locale, type SampleNotes } from "@exam-prep/i18n";
-import { foldText, listOf, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, foldText, listOf, type ListSpec } from "@exam-prep/shared";
 import { SPEAKING_SAMPLES } from "./data/speaking";
 import { WRITING_SAMPLES } from "./data/writing";
 import type { Sample, SpeakingPart, SpeakingSample, SpeakingSampleBase, WritingSample, WritingSampleBase, WritingType } from "./types";
@@ -54,7 +54,7 @@ export const countSamples = (kind: "writing" | "speaking"): number => BASE_SAMPL
 
 export const SAMPLE_LIST: ListSpec<Sample> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (s) => `${s.title} ${s.keywords.join(" ")}`,
   filters: { type: (s) => (s.kind === "writing" ? s.type : null), part: (s) => (s.kind === "speaking" ? String(s.part) : null) },
 };

@@ -26,6 +26,7 @@ shared: kiểu, schema, hằng số dùng chung mọi tầng
 - Cùng một đoạn xuất hiện lần thứ 3 → gom thành hàm/hook/component dùng chung. Hai lần thì chấp nhận.
 - Kiểu và schema zod khai báo một nơi (`packages/shared`), API và web cùng import.
 - Chữ hiển thị chỉ nằm trong i18n (quyết định 2026-11-04); không lặp chữ giữa các file i18n.
+- Số dùng chung giữa API và web (vd cỡ trang `LIST_PAGE_SIZE`) khai báo 1 lần ở `packages/shared`.
 - Không DRY những thứ chỉ giống bề ngoài nhưng đổi vì lý do khác nhau.
 
 ## 4. KISS · YAGNI · xoá trước khi thêm

@@ -8,9 +8,9 @@ import { frameStateOf, type SearchParams } from "@/shared/lib";
 import { getProfile } from "@/shared/server";
 import { fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
+import { LIST_PAGE_SIZE } from "@exam-prep/shared";
 import { cn } from "@/shared/lib";
 
-const PAGE_SIZE = 12;
 
 export async function SamplesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
@@ -82,9 +82,9 @@ export async function SamplesPage({ searchParams }: { searchParams: Promise<Sear
         placeholder={tr("samples.searchPlaceholder")}
         filters={filters}
         facets={result.facets}
-        state={frameStateOf(result, PAGE_SIZE)}
+        state={frameStateOf(result, LIST_PAGE_SIZE)}
         total={result.total}
-        defaultSize={PAGE_SIZE}
+        defaultSize={LIST_PAGE_SIZE}
       >
         <ListGrid>
           {result.items.map((s) => (

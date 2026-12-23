@@ -1,4 +1,4 @@
-import { listOf, parseListParams, runList, type ListResult, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, listOf, parseListParams, runList, type ListResult, type ListSpec } from "@exam-prep/shared";
 import type { VocabularyPorts } from "../vocabulary-ports";
 import { vocabToday } from "../vocab/my-words";
 import { accuracyOf, nextGroupOf, type GroupRow } from "../../domain/group-rows";
@@ -89,7 +89,7 @@ export async function listGroupPage(ports: VocabularyPorts, raw: Record<string, 
 
 export const GROUP_LIST: ListSpec<GroupCard> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (g) => `${g.titleVi} ${g.titleEn}`,
   filters: {
     type: (g) => g.type,
@@ -102,7 +102,7 @@ export const GROUP_LIST: ListSpec<GroupCard> = {
 
 export const ROOT_LIST: ListSpec<RootCard> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (r) => `${r.form} ${r.alt} ${r.meaningVi}`,
   filters: {
     cefr: (r) => r.cefr,
