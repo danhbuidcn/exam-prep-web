@@ -1,0 +1,957 @@
+{
+ "title": "Staying healthy",
+ "title_vi": "Rủ nhau sống khoẻ",
+ "group": "Sức khoẻ",
+ "cefr": "A2",
+ "topic": "health",
+ "goals": [
+  "Rủ bạn đi tập thể dục hoặc đi bộ",
+  "Từ chối đồ ngọt một cách lịch sự",
+  "Kể thói quen ăn uống và ngủ nghỉ của mình"
+ ],
+ "lessons": [
+  {
+   "title": "Words for a healthy life",
+   "title_vi": "Mẫu câu rủ tập, ăn uống, ngủ nghỉ",
+   "kind": "phrases",
+   "speakers": [
+    "Lan",
+    "Tom"
+   ],
+   "phrases": [
+    {
+     "text": "Do you want to go for a walk with me after work?",
+     "vi": "Bạn muốn đi bộ với mình sau giờ làm không?",
+     "use_vi": "Rủ bạn đi tập.",
+     "register": "neutral"
+    },
+    {
+     "text": "I go to the gym three times a week, usually in the morning.",
+     "vi": "Mình đến phòng tập ba lần một tuần, thường là buổi sáng.",
+     "use_vi": "Kể thói quen tập.",
+     "register": "neutral"
+    },
+    {
+     "text": "Let's try to run together on Saturday morning, okay?",
+     "vi": "Thử chạy cùng nhau sáng thứ Bảy nhé, được không?",
+     "use_vi": "Hẹn tập cùng.",
+     "register": "neutral"
+    },
+    {
+     "text": "No, thank you. I'm trying to eat less sugar these days.",
+     "vi": "Không, cảm ơn. Dạo này mình đang cố ăn ít đường.",
+     "use_vi": "Từ chối đồ ngọt lịch sự.",
+     "register": "polite"
+    },
+    {
+     "text": "Just a small piece, please. I don't want too much cake.",
+     "vi": "Cho mình một miếng nhỏ thôi. Mình không muốn nhiều bánh.",
+     "use_vi": "Nhận một ít thôi.",
+     "register": "polite"
+    },
+    {
+     "text": "I try to eat vegetables and fruit with every meal each day.",
+     "vi": "Mình cố ăn rau và trái cây trong mỗi bữa mỗi ngày.",
+     "use_vi": "Kể thói quen ăn.",
+     "register": "neutral"
+    },
+    {
+     "text": "I usually go to bed at eleven and get up at six.",
+     "vi": "Mình thường đi ngủ lúc mười một giờ và dậy lúc sáu giờ.",
+     "use_vi": "Kể giờ ngủ.",
+     "register": "neutral"
+    },
+    {
+     "text": "I drink about two litres of water every day to stay healthy.",
+     "vi": "Mình uống khoảng hai lít nước mỗi ngày để giữ sức khoẻ.",
+     "use_vi": "Kể thói quen uống nước.",
+     "register": "neutral"
+    },
+    {
+     "text": "That sounds great! Thanks for inviting me to join you.",
+     "vi": "Nghe hay quá! Cảm ơn bạn đã rủ mình cùng tham gia.",
+     "use_vi": "Nhận lời rủ.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hi Tom, do you want to go for a walk after work?",
+     "vi": "Chào Tom, bạn muốn đi bộ sau giờ làm không?",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Sure, Lan! I need more exercise because I sit all day.",
+     "vi": "Được chứ Lan! Mình cần tập nhiều hơn vì ngồi cả ngày.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "I walk in the park three times a week, usually at six.",
+     "vi": "Mình đi bộ ở công viên ba lần một tuần, thường lúc sáu giờ.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "That sounds great. Can I join you this Friday evening?",
+     "vi": "Nghe hay quá. Mình tham gia với bạn tối thứ Sáu này được không?",
+     "speaker": "Tom"
+    },
+    {
+     "text": "Of course! We can also eat some fruit after the walk.",
+     "vi": "Dĩ nhiên! Sau khi đi bộ ta cũng có thể ăn ít trái cây.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Good idea. I'm trying to eat less sugar these days.",
+     "vi": "Ý hay. Dạo này mình đang cố ăn ít đường.",
+     "speaker": "Tom"
+    },
+    {
+     "text": "Me too. I drink water instead of juice with my lunch.",
+     "vi": "Mình cũng vậy. Mình uống nước thay vì nước ép vào bữa trưa.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Great, see you on Friday at six in front of the park.",
+     "vi": "Tuyệt, hẹn gặp thứ Sáu lúc sáu giờ trước công viên.",
+     "speaker": "Tom"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want a friend to walk with you after work. What do you say?",
+     "options": [
+      "Do you want to go for a walk with me after work?",
+      "Do you work every day?",
+      "Why do you walk so slowly?",
+      "I do not like parks."
+     ],
+     "answer": 0,
+     "evidence": "Do you want to go for a walk with me after work?",
+     "explain_vi": "Dùng 'Do you want to ... with me?' để rủ bạn."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Someone offers you cake, but you eat less sugar. What do you say?",
+     "options": [
+      "Cake is bad. Go away.",
+      "No, thank you. I'm trying to eat less sugar these days.",
+      "Give me all the cake.",
+      "I don't know cake."
+     ],
+     "answer": 1,
+     "evidence": "No, thank you. I'm trying to eat less sugar these days.",
+     "explain_vi": "Nói lý do ngắn, lịch sự để từ chối."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want only a little cake. Which is polite?",
+     "options": [
+      "Too big! Take it back.",
+      "Cut it for me now.",
+      "Just a small piece, please. I don't want too much cake.",
+      "I hate this cake."
+     ],
+     "answer": 2,
+     "evidence": "Just a small piece, please.",
+     "explain_vi": "'Just a small piece, please' vừa lịch sự vừa rõ."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"I go to the gym three times a week.\" How often is that?",
+     "options": [
+      "Every day.",
+      "Once a month.",
+      "Three times a day.",
+      "Three days in each week."
+     ],
+     "answer": 3,
+     "evidence": "I go to the gym three times a week",
+     "explain_vi": "'Three times a week' nghĩa là ba lần mỗi tuần."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "When does the speaker usually go to bed?",
+     "options": [
+      "At eleven.",
+      "At six.",
+      "At nine.",
+      "At midnight."
+     ],
+     "answer": 0,
+     "evidence": "I usually go to bed at eleven and get up at six.",
+     "explain_vi": "Đi ngủ lúc mười một giờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "A friend invites you to join. How do you accept?",
+     "options": [
+      "Okay, maybe.",
+      "That sounds great! Thanks for inviting me to join you.",
+      "Whatever you want.",
+      "I will see."
+     ],
+     "answer": 1,
+     "evidence": "That sounds great! Thanks for inviting me to join you.",
+     "explain_vi": "Cảm ơn khi được rủ là lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "exercise",
+     "vi": "tập thể dục"
+    },
+    {
+     "word": "gym",
+     "vi": "phòng tập"
+    },
+    {
+     "word": "sugar",
+     "vi": "đường"
+    },
+    {
+     "word": "vegetables",
+     "vi": "rau"
+    },
+    {
+     "word": "fruit",
+     "vi": "trái cây"
+    },
+    {
+     "word": "healthy",
+     "vi": "khoẻ mạnh"
+    },
+    {
+     "word": "water",
+     "vi": "nước"
+    },
+    {
+     "word": "join",
+     "vi": "tham gia"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Saying no to sweets",
+   "title_vi": "Từ chối bánh ngọt ở văn phòng",
+   "kind": "dialogue",
+   "speakers": [
+    "Mai",
+    "Ben"
+   ],
+   "sentences": [
+    {
+     "text": "Ben, it is Anna's birthday. Would you like some chocolate cake?",
+     "vi": "Ben, hôm nay là sinh nhật Anna. Bạn muốn ăn bánh sô-cô-la không?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "It looks delicious, but no, thank you. I'm trying to eat less sugar.",
+     "vi": "Trông ngon lắm, nhưng không, cảm ơn. Mình đang cố ăn ít đường.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Oh, really? Are you on a diet or something?",
+     "vi": "Ồ, thật à? Bạn đang ăn kiêng hay sao?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Not exactly. My doctor said I should eat healthier food this year.",
+     "vi": "Không hẳn. Bác sĩ bảo năm nay mình nên ăn lành mạnh hơn.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "I see. What do you usually eat for breakfast, then?",
+     "vi": "Mình hiểu. Vậy bạn thường ăn gì vào bữa sáng?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "I have eggs, bread, and some fruit, and a cup of green tea.",
+     "vi": "Mình ăn trứng, bánh mì, ít trái cây và một tách trà xanh.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "That sounds healthy. Do you also exercise every day?",
+     "vi": "Nghe lành mạnh đấy. Bạn có tập thể dục mỗi ngày không?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Not every day. I run for thirty minutes, three days a week.",
+     "vi": "Không phải mỗi ngày. Mình chạy ba mươi phút, ba ngày một tuần.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Sorry, did you say thirty or thirteen minutes?",
+     "vi": "Xin lỗi, bạn nói ba mươi hay mười ba phút?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Thirty. Three, zero. It is not too long, so it is easy.",
+     "vi": "Ba mươi. Ba, không. Không quá dài nên dễ làm.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Maybe I can join you. I never exercise after work.",
+     "vi": "Có lẽ mình tham gia với bạn được. Mình chưa từng tập sau giờ làm.",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Please do! We start at six on Monday, near the river.",
+     "vi": "Cứ đến nhé! Chúng mình bắt đầu lúc sáu giờ thứ Hai, gần bờ sông.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Okay, I will bring water. What about sleep? Do you sleep well?",
+     "vi": "Được, mình sẽ mang nước. Còn ngủ thì sao? Bạn ngủ ngon không?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "I try to sleep eight hours, but sometimes I go to bed late.",
+     "vi": "Mình cố ngủ tám tiếng, nhưng đôi khi mình đi ngủ muộn.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Me too. I check my phone for too long every night.",
+     "vi": "Mình cũng vậy. Tối nào mình cũng xem điện thoại quá lâu.",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Let's both try to turn off our phones at ten tonight.",
+     "vi": "Cả hai ta thử tắt điện thoại lúc mười giờ tối nay nhé.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Deal! Maybe I will take just a very small piece of cake.",
+     "vi": "Chốt! Có lẽ mình sẽ lấy một miếng bánh thật nhỏ thôi.",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Ha ha, okay. A small piece is fine for a birthday!",
+     "vi": "Ha ha, được. Một miếng nhỏ cũng ổn cho ngày sinh nhật!",
+     "speaker": "Ben"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "A coworker offers cake. You eat less sugar. What do you say?",
+     "options": [
+      "It looks delicious, but no, thank you. I'm trying to eat less sugar.",
+      "Cake is terrible.",
+      "Why do you bring cake?",
+      "Give me two pieces."
+     ],
+     "answer": 0,
+     "evidence": "It looks delicious, but no, thank you.",
+     "explain_vi": "Khen trước, từ chối sau cho lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Thirty or thirteen minutes?\" Why does she ask?",
+     "options": [
+      "She does not like running.",
+      "The two numbers sound alike.",
+      "She is late.",
+      "She has no watch."
+     ],
+     "answer": 1,
+     "evidence": "Sorry, did you say thirty or thirteen minutes?",
+     "explain_vi": "Hai số nghe gần giống nhau nên hỏi lại."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to say how often you run. What do you say?",
+     "options": [
+      "I run in the moon.",
+      "I run when I am sad.",
+      "I run for thirty minutes, three days a week.",
+      "I never know."
+     ],
+     "answer": 2,
+     "evidence": "I run for thirty minutes, three days a week.",
+     "explain_vi": "Nói thời gian và số ngày mỗi tuần."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Why does Ben avoid sugar?",
+     "options": [
+      "He hates cake.",
+      "He has no money.",
+      "He is late.",
+      "His doctor said to eat healthier food."
+     ],
+     "answer": 3,
+     "evidence": "My doctor said I should eat healthier food this year.",
+     "explain_vi": "Lý do là lời khuyên của bác sĩ."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "What do they plan to do at ten tonight?",
+     "options": [
+      "Turn off their phones.",
+      "Run by the river.",
+      "Eat cake.",
+      "Go shopping."
+     ],
+     "answer": 0,
+     "evidence": "Let's both try to turn off our phones at ten tonight.",
+     "explain_vi": "Họ hẹn tắt điện thoại để ngủ sớm."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You accept a friend's idea. What do you say?",
+     "options": [
+      "No, you are wrong.",
+      "Deal! Maybe I will take just a very small piece of cake.",
+      "I do not care.",
+      "Do it yourself."
+     ],
+     "answer": 1,
+     "evidence": "Deal!",
+     "explain_vi": "'Deal!' là cách vui để đồng ý."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "birthday",
+     "vi": "sinh nhật"
+    },
+    {
+     "word": "delicious",
+     "vi": "ngon"
+    },
+    {
+     "word": "diet",
+     "vi": "ăn kiêng"
+    },
+    {
+     "word": "breakfast",
+     "vi": "bữa sáng"
+    },
+    {
+     "word": "exercise",
+     "vi": "tập thể dục"
+    },
+    {
+     "word": "sleep",
+     "vi": "ngủ"
+    },
+    {
+     "word": "phone",
+     "vi": "điện thoại"
+    },
+    {
+     "word": "river",
+     "vi": "sông"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "Invite a friend to exercise",
+   "title_vi": "Nhập vai: rủ bạn tập và kể thói quen",
+   "kind": "roleplay",
+   "speakers": [
+    "Friend",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hi! You look full of energy today. What is your secret?",
+     "vi": "Chào! Hôm nay bạn trông đầy năng lượng. Bí quyết là gì?",
+     "speaker": "Friend"
+    },
+    {
+     "text": "I started to exercise every morning, and I feel much better.",
+     "vi": "Mình bắt đầu tập mỗi sáng và thấy khoẻ hơn nhiều.",
+     "speaker": "You"
+    },
+    {
+     "text": "Really? What do you do, and how often do you go?",
+     "vi": "Thật à? Bạn tập gì, và bao lâu một lần?",
+     "speaker": "Friend"
+    },
+    {
+     "text": "I go for a walk three times a week, for thirty minutes.",
+     "vi": "Mình đi bộ ba lần một tuần, mỗi lần ba mươi phút.",
+     "speaker": "You"
+    },
+    {
+     "text": "That is nice. I never exercise because I am always tired.",
+     "vi": "Hay đấy. Mình không bao giờ tập vì lúc nào cũng mệt.",
+     "speaker": "Friend"
+    },
+    {
+     "text": "Why don't you come with me on Saturday morning?",
+     "vi": "Sao bạn không đi cùng mình sáng thứ Bảy?",
+     "speaker": "You"
+    },
+    {
+     "text": "Okay, maybe I will. What time do you start walking?",
+     "vi": "Được, có lẽ mình sẽ đi. Bạn bắt đầu đi lúc mấy giờ?",
+     "speaker": "Friend"
+    },
+    {
+     "text": "We start at six, in front of the park. It is cool then.",
+     "vi": "Ta bắt đầu lúc sáu giờ, trước công viên. Lúc đó trời mát.",
+     "speaker": "You"
+    },
+    {
+     "text": "Six is early! Let me bring some cake for after the walk.",
+     "vi": "Sáu giờ sớm quá! Để mình mang ít bánh cho sau khi đi bộ.",
+     "speaker": "Friend"
+    },
+    {
+     "text": "No, thank you. I'm trying to eat less sugar these days.",
+     "vi": "Không, cảm ơn. Dạo này mình đang cố ăn ít đường.",
+     "speaker": "You"
+    },
+    {
+     "text": "Oh, sorry. What do you eat for breakfast, then?",
+     "vi": "Ồ, xin lỗi. Vậy bạn ăn sáng món gì?",
+     "speaker": "Friend"
+    },
+    {
+     "text": "I usually have eggs, bread, and fruit with a cup of tea.",
+     "vi": "Mình thường ăn trứng, bánh mì, trái cây và uống một tách trà.",
+     "speaker": "You"
+    },
+    {
+     "text": "Healthy! And what time do you go to bed at night?",
+     "vi": "Lành mạnh quá! Còn buổi tối bạn đi ngủ lúc mấy giờ?",
+     "speaker": "Friend"
+    },
+    {
+     "text": "I usually go to bed at eleven and get up at six.",
+     "vi": "Mình thường đi ngủ lúc mười một giờ và dậy lúc sáu giờ.",
+     "speaker": "You"
+    },
+    {
+     "text": "Okay, I will try to sleep earlier. See you on Saturday!",
+     "vi": "Được, mình sẽ cố ngủ sớm hơn. Hẹn gặp thứ Bảy!",
+     "speaker": "Friend"
+    },
+    {
+     "text": "Great! Thanks for coming. It will be fun together.",
+     "vi": "Tuyệt! Cảm ơn bạn đã đi cùng. Đi chung sẽ vui.",
+     "speaker": "You"
+    },
+    {
+     "text": "I will bring my water bottle and a hat for the sun.",
+     "vi": "Mình sẽ mang bình nước và mũ che nắng.",
+     "speaker": "Friend"
+    },
+    {
+     "text": "Good idea. Drinking water is very important, so bring a lot.",
+     "vi": "Ý hay. Uống nước rất quan trọng, nên mang nhiều nhé.",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Friend",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say you now exercise every morning.",
+      "hint_vi": "Nói bạn tập mỗi sáng. Gợi ý: I started to exercise every …"
+     },
+     {
+      "line": 3,
+      "hint": "Say how often you walk.",
+      "hint_vi": "Nói số lần đi bộ. Gợi ý: I go for a walk … times a week …"
+     },
+     {
+      "line": 5,
+      "hint": "Invite your friend for Saturday.",
+      "hint_vi": "Rủ bạn thứ Bảy. Gợi ý: Why don't you come with me on …?"
+     },
+     {
+      "line": 7,
+      "hint": "Say the time and place.",
+      "hint_vi": "Nói giờ và chỗ. Gợi ý: We start at …, in front of …"
+     },
+     {
+      "line": 9,
+      "hint": "Refuse the cake politely.",
+      "hint_vi": "Từ chối bánh lịch sự. Gợi ý: No, thank you. I'm trying to eat less …"
+     },
+     {
+      "line": 11,
+      "hint": "Say what you eat for breakfast.",
+      "hint_vi": "Kể bữa sáng. Gợi ý: I usually have eggs, bread, and …"
+     },
+     {
+      "line": 13,
+      "hint": "Say your sleep times.",
+      "hint_vi": "Kể giờ ngủ. Gợi ý: I usually go to bed at … and get up at …"
+     },
+     {
+      "line": 15,
+      "hint": "Thank your friend for coming.",
+      "hint_vi": "Cảm ơn bạn đã đi cùng. Gợi ý: Great! Thanks for … It will be fun …"
+     },
+     {
+      "line": 17,
+      "hint": "Say water is important.",
+      "hint_vi": "Nói uống nước quan trọng. Gợi ý: Good idea. Drinking water is very …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to invite your friend to exercise. What do you say?",
+     "options": [
+      "Why don't you come with me on Saturday morning?",
+      "You must come now.",
+      "I do not want to go.",
+      "Exercise is boring."
+     ],
+     "answer": 0,
+     "evidence": "Why don't you come with me on Saturday morning?",
+     "explain_vi": "'Why don't you ...?' là lời rủ nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Friend offers cake. You avoid sugar. What do you say?",
+     "options": [
+      "I hate your cake.",
+      "No, thank you. I'm trying to eat less sugar these days.",
+      "Cake is stupid.",
+      "Give it to me."
+     ],
+     "answer": 1,
+     "evidence": "No, thank you. I'm trying to eat less sugar these days.",
+     "explain_vi": "Từ chối kèm lý do ngắn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Your friend agrees to come. What do you say?",
+     "options": [
+      "Finally.",
+      "Do not be late.",
+      "Great! Thanks for coming. It will be fun together.",
+      "Whatever."
+     ],
+     "answer": 2,
+     "evidence": "Thanks for coming.",
+     "explain_vi": "Cảm ơn khi bạn nhận lời."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "When do they start walking on Saturday?",
+     "options": [
+      "At eleven at home.",
+      "At night.",
+      "At noon.",
+      "At six, in front of the park."
+     ],
+     "answer": 3,
+     "evidence": "We start at six, in front of the park.",
+     "explain_vi": "Giờ và chỗ hẹn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"I usually go to bed at eleven.\" What does 'usually' mean?",
+     "options": [
+      "Most days, not every day.",
+      "Never.",
+      "Only once.",
+      "Just today."
+     ],
+     "answer": 0,
+     "evidence": "I usually go to bed at eleven and get up at six.",
+     "explain_vi": "'Usually' nghĩa là thường."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Your friend says sorry about the cake. What do you say?",
+     "options": [
+      "It is your fault.",
+      "It is okay. Thanks for asking.",
+      "Never again.",
+      "I am angry."
+     ],
+     "answer": 1,
+     "evidence": "No, thank you.",
+     "explain_vi": "Trả lời nhẹ nhàng giữ không khí tốt."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "energy",
+     "vi": "năng lượng"
+    },
+    {
+     "word": "secret",
+     "vi": "bí quyết"
+    },
+    {
+     "word": "exercise",
+     "vi": "tập thể dục"
+    },
+    {
+     "word": "tired",
+     "vi": "mệt"
+    },
+    {
+     "word": "park",
+     "vi": "công viên"
+    },
+    {
+     "word": "cool",
+     "vi": "mát"
+    },
+    {
+     "word": "breakfast",
+     "vi": "bữa sáng"
+    },
+    {
+     "word": "healthy",
+     "vi": "lành mạnh"
+    }
+   ],
+   "speak": {
+    "q": "Tell a friend about your healthy habits: how you exercise, what you eat, and when you sleep.",
+    "q_vi": "Kể với bạn về thói quen sống khoẻ của bạn: tập thế nào, ăn gì, ngủ lúc nào.",
+    "sample": "I walk three times a week. I eat vegetables every day. I try to eat less sugar. I go to bed at eleven. Do you want to walk with me on Saturday?",
+    "sample_vi": "Mình đi bộ ba lần một tuần. Mình ăn rau mỗi ngày. Mình cố ăn ít đường. Mình đi ngủ lúc mười một giờ. Bạn muốn đi bộ với mình thứ Bảy không?"
+   },
+   "est_minutes": 21
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Do you want to go for a walk with me after work?",
+   "vi": "Bạn muốn đi bộ với mình sau giờ làm không?"
+  },
+  {
+   "text": "I go to the gym three times a week, usually in the morning.",
+   "vi": "Mình đến phòng tập ba lần một tuần, thường là buổi sáng."
+  },
+  {
+   "text": "Let's try to run together on Saturday morning, okay?",
+   "vi": "Thử chạy cùng nhau sáng thứ Bảy nhé, được không?"
+  },
+  {
+   "text": "No, thank you. I'm trying to eat less sugar these days.",
+   "vi": "Không, cảm ơn. Dạo này mình đang cố ăn ít đường."
+  },
+  {
+   "text": "Just a small piece, please. I don't want too much cake.",
+   "vi": "Cho mình một miếng nhỏ thôi. Mình không muốn nhiều bánh."
+  },
+  {
+   "text": "I try to eat vegetables and fruit with every meal each day.",
+   "vi": "Mình cố ăn rau và trái cây trong mỗi bữa mỗi ngày."
+  },
+  {
+   "text": "I usually go to bed at eleven and get up at six.",
+   "vi": "Mình thường đi ngủ lúc mười một giờ và dậy lúc sáu giờ."
+  },
+  {
+   "text": "I drink about two litres of water every day to stay healthy.",
+   "vi": "Mình uống khoảng hai lít nước mỗi ngày để giữ sức khoẻ."
+  },
+  {
+   "text": "That sounds great! Thanks for inviting me to join you.",
+   "vi": "Nghe hay quá! Cảm ơn bạn đã rủ mình cùng tham gia."
+  },
+  {
+   "text": "Hi Tom, do you want to go for a walk after work?",
+   "vi": "Chào Tom, bạn muốn đi bộ sau giờ làm không?"
+  },
+  {
+   "text": "Sure, Lan! I need more exercise because I sit all day.",
+   "vi": "Được chứ Lan! Mình cần tập nhiều hơn vì ngồi cả ngày."
+  },
+  {
+   "text": "I walk in the park three times a week, usually at six.",
+   "vi": "Mình đi bộ ở công viên ba lần một tuần, thường lúc sáu giờ."
+  },
+  {
+   "text": "That sounds great. Can I join you this Friday evening?",
+   "vi": "Nghe hay quá. Mình tham gia với bạn tối thứ Sáu này được không?"
+  },
+  {
+   "text": "Of course! We can also eat some fruit after the walk.",
+   "vi": "Dĩ nhiên! Sau khi đi bộ ta cũng có thể ăn ít trái cây."
+  },
+  {
+   "text": "Good idea. I'm trying to eat less sugar these days.",
+   "vi": "Ý hay. Dạo này mình đang cố ăn ít đường."
+  },
+  {
+   "text": "Me too. I drink water instead of juice with my lunch.",
+   "vi": "Mình cũng vậy. Mình uống nước thay vì nước ép vào bữa trưa."
+  },
+  {
+   "text": "Great, see you on Friday at six in front of the park.",
+   "vi": "Tuyệt, hẹn gặp thứ Sáu lúc sáu giờ trước công viên."
+  },
+  {
+   "text": "Ben, it is Anna's birthday. Would you like some chocolate cake?",
+   "vi": "Ben, hôm nay là sinh nhật Anna. Bạn muốn ăn bánh sô-cô-la không?"
+  },
+  {
+   "text": "It looks delicious, but no, thank you. I'm trying to eat less sugar.",
+   "vi": "Trông ngon lắm, nhưng không, cảm ơn. Mình đang cố ăn ít đường."
+  },
+  {
+   "text": "Oh, really? Are you on a diet or something?",
+   "vi": "Ồ, thật à? Bạn đang ăn kiêng hay sao?"
+  },
+  {
+   "text": "Not exactly. My doctor said I should eat healthier food this year.",
+   "vi": "Không hẳn. Bác sĩ bảo năm nay mình nên ăn lành mạnh hơn."
+  },
+  {
+   "text": "I see. What do you usually eat for breakfast, then?",
+   "vi": "Mình hiểu. Vậy bạn thường ăn gì vào bữa sáng?"
+  },
+  {
+   "text": "I have eggs, bread, and some fruit, and a cup of green tea.",
+   "vi": "Mình ăn trứng, bánh mì, ít trái cây và một tách trà xanh."
+  },
+  {
+   "text": "That sounds healthy. Do you also exercise every day?",
+   "vi": "Nghe lành mạnh đấy. Bạn có tập thể dục mỗi ngày không?"
+  },
+  {
+   "text": "Not every day. I run for thirty minutes, three days a week.",
+   "vi": "Không phải mỗi ngày. Mình chạy ba mươi phút, ba ngày một tuần."
+  },
+  {
+   "text": "Sorry, did you say thirty or thirteen minutes?",
+   "vi": "Xin lỗi, bạn nói ba mươi hay mười ba phút?"
+  },
+  {
+   "text": "Thirty. Three, zero. It is not too long, so it is easy.",
+   "vi": "Ba mươi. Ba, không. Không quá dài nên dễ làm."
+  },
+  {
+   "text": "Maybe I can join you. I never exercise after work.",
+   "vi": "Có lẽ mình tham gia với bạn được. Mình chưa từng tập sau giờ làm."
+  },
+  {
+   "text": "Please do! We start at six on Monday, near the river.",
+   "vi": "Cứ đến nhé! Chúng mình bắt đầu lúc sáu giờ thứ Hai, gần bờ sông."
+  },
+  {
+   "text": "Okay, I will bring water. What about sleep? Do you sleep well?",
+   "vi": "Được, mình sẽ mang nước. Còn ngủ thì sao? Bạn ngủ ngon không?"
+  },
+  {
+   "text": "I try to sleep eight hours, but sometimes I go to bed late.",
+   "vi": "Mình cố ngủ tám tiếng, nhưng đôi khi mình đi ngủ muộn."
+  },
+  {
+   "text": "Me too. I check my phone for too long every night.",
+   "vi": "Mình cũng vậy. Tối nào mình cũng xem điện thoại quá lâu."
+  },
+  {
+   "text": "Let's both try to turn off our phones at ten tonight.",
+   "vi": "Cả hai ta thử tắt điện thoại lúc mười giờ tối nay nhé."
+  },
+  {
+   "text": "Deal! Maybe I will take just a very small piece of cake.",
+   "vi": "Chốt! Có lẽ mình sẽ lấy một miếng bánh thật nhỏ thôi."
+  },
+  {
+   "text": "Ha ha, okay. A small piece is fine for a birthday!",
+   "vi": "Ha ha, được. Một miếng nhỏ cũng ổn cho ngày sinh nhật!"
+  },
+  {
+   "text": "Hi! You look full of energy today. What is your secret?",
+   "vi": "Chào! Hôm nay bạn trông đầy năng lượng. Bí quyết là gì?"
+  },
+  {
+   "text": "I started to exercise every morning, and I feel much better.",
+   "vi": "Mình bắt đầu tập mỗi sáng và thấy khoẻ hơn nhiều."
+  },
+  {
+   "text": "Really? What do you do, and how often do you go?",
+   "vi": "Thật à? Bạn tập gì, và bao lâu một lần?"
+  },
+  {
+   "text": "I go for a walk three times a week, for thirty minutes.",
+   "vi": "Mình đi bộ ba lần một tuần, mỗi lần ba mươi phút."
+  },
+  {
+   "text": "That is nice. I never exercise because I am always tired.",
+   "vi": "Hay đấy. Mình không bao giờ tập vì lúc nào cũng mệt."
+  },
+  {
+   "text": "Why don't you come with me on Saturday morning?",
+   "vi": "Sao bạn không đi cùng mình sáng thứ Bảy?"
+  },
+  {
+   "text": "Okay, maybe I will. What time do you start walking?",
+   "vi": "Được, có lẽ mình sẽ đi. Bạn bắt đầu đi lúc mấy giờ?"
+  },
+  {
+   "text": "We start at six, in front of the park. It is cool then.",
+   "vi": "Ta bắt đầu lúc sáu giờ, trước công viên. Lúc đó trời mát."
+  },
+  {
+   "text": "Six is early! Let me bring some cake for after the walk.",
+   "vi": "Sáu giờ sớm quá! Để mình mang ít bánh cho sau khi đi bộ."
+  },
+  {
+   "text": "No, thank you. I'm trying to eat less sugar these days.",
+   "vi": "Không, cảm ơn. Dạo này mình đang cố ăn ít đường."
+  },
+  {
+   "text": "Oh, sorry. What do you eat for breakfast, then?",
+   "vi": "Ồ, xin lỗi. Vậy bạn ăn sáng món gì?"
+  },
+  {
+   "text": "I usually have eggs, bread, and fruit with a cup of tea.",
+   "vi": "Mình thường ăn trứng, bánh mì, trái cây và uống một tách trà."
+  },
+  {
+   "text": "Healthy! And what time do you go to bed at night?",
+   "vi": "Lành mạnh quá! Còn buổi tối bạn đi ngủ lúc mấy giờ?"
+  },
+  {
+   "text": "I usually go to bed at eleven and get up at six.",
+   "vi": "Mình thường đi ngủ lúc mười một giờ và dậy lúc sáu giờ."
+  },
+  {
+   "text": "Okay, I will try to sleep earlier. See you on Saturday!",
+   "vi": "Được, mình sẽ cố ngủ sớm hơn. Hẹn gặp thứ Bảy!"
+  },
+  {
+   "text": "Great! Thanks for coming. It will be fun together.",
+   "vi": "Tuyệt! Cảm ơn bạn đã đi cùng. Đi chung sẽ vui."
+  },
+  {
+   "text": "I will bring my water bottle and a hat for the sun.",
+   "vi": "Mình sẽ mang bình nước và mũ che nắng."
+  },
+  {
+   "text": "Good idea. Drinking water is very important, so bring a lot.",
+   "vi": "Ý hay. Uống nước rất quan trọng, nên mang nhiều nhé."
+  }
+ ]
+}
