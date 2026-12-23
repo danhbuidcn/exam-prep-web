@@ -27,9 +27,9 @@ export function listen({ lang = "en-US", seconds, onPartial }: { lang?: string; 
   const onEvent = (e: Event) => {
     const d = (e as CustomEvent<Detail>).detail;
     if (!d || d.id !== id) return;
-    if (d.type === "partial") onPartial?.(d.text);
+    if (d.type === "error") end({ error: d.reason });
     else if (d.type === "final") end({ text: d.text });
-    else end({ error: d.reason });
+    else onPartial?.(d.text);
   };
   const timer = setTimeout(() => {
     send({ type: "stop" });

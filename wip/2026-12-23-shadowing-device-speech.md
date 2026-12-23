@@ -32,10 +32,17 @@ Vai: architect
 ## Mục: Làm
 Vai: dev
 Phụ thuộc: Thiết kế
-- [ ] Vỏ mobile: thêm `expo-speech-recognition` (plugin + quyền mic), cầu nối gửi chữ tạm/chữ cuối sang WebView
-- [ ] Web: phát hiện đang trong app, shadowing/nhắc lại câu dùng chữ từ vỏ thay vì gửi audio; ngoài app giữ cũ
-- [ ] Trạng thái: đang nghe / không nghe được / bị từ chối mic (dùng kiểu sẵn có, i18n vi+en)
-- [ ] Test đơn vị (cầu nối, so chữ, fallback) + tsc + lint xanh
+- [x] Vỏ mobile: thêm `expo-speech-recognition` (plugin + quyền mic), cầu nối gửi chữ tạm/chữ cuối sang WebView
+- [x] Web: phát hiện đang trong app, shadowing/nhắc lại câu dùng chữ từ vỏ thay vì gửi audio; ngoài app giữ cũ
+- [x] Trạng thái: đang nghe / không nghe được / bị từ chối mic (dùng kiểu sẵn có, i18n vi+en)
+- [x] Test đơn vị (cầu nối, so chữ, fallback) + tsc + lint xanh
+
+### Kết quả
+- Vỏ: `expo-speech-recognition@58.2.0` + plugin trong `app.config.ts`; [speech-bridge.ts](../apps/mobile/src/features/web/speech-bridge.ts) (phần thuần, chỉ nhận tin từ đúng host `config.apiUrl`, `v:1`, `lang` en-US); [useDeviceSpeech.ts](../apps/mobile/src/features/web/useDeviceSpeech.ts) (xin mic khi nhận `start`, gửi partial/final/error, `abort` khi trang điều hướng); `WebShell.tsx` chèn cờ `__EXAM_APP__` (chỉ khi máy có dịch vụ nhận giọng).
+- Web: [app-speech.ts](../apps/web/src/shared/lib/app-speech.ts) + `use-shadow-recording.ts` (trong app: chữ từ vỏ → `scoreShadowAction`; ngoài app giữ cũ; cleanup khi rời màn). Nút ghi/dừng dùng lại `recorder.recording/stop` nên UI không đổi; lỗi dùng ghi chú sẵn có (`micDenied/silent/noSpeech`) → không thêm i18n.
+- Kiểm: mobile `tsc` + `jest` 21/21 + `expo lint` 0 lỗi; web `tsc` + `vitest` 210/210 + eslint sạch. Chưa chạy trên máy thật (owner chưa build APK).
+- Quyết định tự chọn: bỏ timer tự dừng ở vỏ (web đã có timer `seconds+5` s gửi `stop`, Android tự dừng khi im lặng); mở cổng chỉ cho `en-US`.
+- Còn lại: bản `version/versionCode` chưa tăng (theo release). Phiên bản thư viện 58.2.0 (peer `expo: *`) cần xác nhận khi `expo prebuild`. Kinh nghiệm: không có gì mới. Đã dọn: không có tiến trình/tmp.
 
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
