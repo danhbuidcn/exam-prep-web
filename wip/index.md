@@ -4,8 +4,9 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Google "Exam Prep": điền thương hiệu trên Google Cloud (sau v0.7.0) | ⏳ chờ | [google-brand-publish](2026-12-23-google-brand-publish.md) |
+| 2026-12-23 | Google "Exam Prep": điền thương hiệu trên Google Cloud (sau v0.7.0) | ❌ đã bỏ (làm giống Daynest) | [google-brand-publish](2026-12-23-google-brand-publish.md) |
 | 2026-12-23 | Google hiện "Exam Prep" khi đăng nhập (xác minh thương hiệu) | ✅ xong | [google-brand-verify](2026-12-23-google-brand-verify.md) |
+| 2026-12-23 | APK: đăng nhập Google bằng bảng chọn tài khoản Android (giống Daynest) | 🔄 worker | [mobile-google-native](2026-12-23-mobile-google-native.md) |
 | 2026-12-23 | APK: đăng nhập Google chọn tài khoản có sẵn trên máy | 🔄 worker | [mobile-google-login](2026-12-23-mobile-google-login.md) |
 | 2026-12-23 | Release v0.7.0: deploy web + APK + tag (chờ 5 việc xong) | ⏳ chờ | [release-v0.7.0](2026-12-23-release-v0.7.0.md) |
 | 2026-12-23 | Chủ đề v4: viết 51 chủ đề + làm màn thật | 🔄 worker | [topics-v4-build](2026-12-23-topics-v4-build.md) |

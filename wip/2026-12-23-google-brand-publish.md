@@ -1,6 +1,8 @@
 # Google hiện "Exam Prep": điền thương hiệu trên Google Cloud + kiểm PROD
 
 ## Input
+**Đã bỏ** (2026-12-23): owner chọn "làm giống Daynest, bỏ xác minh" → xem [mobile-google-native](2026-12-23-mobile-google-native.md). Trạng thái: skipped
+
 Phần sau của [google-brand-verify](2026-12-23-google-brand-verify.md) (đọc Context ở đó: tài khoản Google qua Chrome profile "Văn Thượng" cách C, không đổi client ID/secret/redirect URI, không xoá gì, không in secret). Chạy khi release v0.7.0 đã deploy (main có tính năng chờ `db push`) và trang chủ công khai đã merge.
 
 Phụ thuộc cứng: 2026-12-23-google-brand-verify.md, 2026-12-23-release-v0.7.0.md
