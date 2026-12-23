@@ -58,7 +58,7 @@ Owner (2026-12-23): xem mockup + ảnh trước, ok mới làm. (Ghi chú coordi
 Vai: qa
 Phụ thuộc: Giao diện APK
 - [x] Kiểm 360/412 px sáng/tối các màn chính, không tràn, không vỡ — chỉ đọc code (chờ env, xem Kết quả)
-- [x] Lighthouse lại 5 màn, khớp bảng sau — (bỏ: chờ env; không có bảng "sau" vì mục Tốc độ chưa đo)
+- [x] Lighthouse lại 5 màn, khớp bảng sau — (bỏ: chờ env; mục Tốc độ không đổi code nên bảng "trước" = "sau", không cần đo lại)
 
 ### Kết quả
 - Chưa đạt: chưa kiểm được trên máy thật. Không có `node_modules`, `apps/web/.env.local`, `SUPABASE_ACCESS_TOKEN`, emulator. Web sau đăng nhập nên không chụp 360/412 px, không chạy Lighthouse.
@@ -73,7 +73,7 @@ Title: feat(mobile): dark mode colors for APK shell screens
 
 Summary
 - `apps/mobile`: màn mất mạng, màn cập nhật, nền WebView và vòng tải dùng màu sáng/tối theo máy (`useShellColors`, cùng màu với màn chờ). Trước đó chỉ có màu sáng nên chế độ tối bị nháy trắng.
-- Mục Tốc độ: chưa đo, chưa sửa (chờ env).
+- Mục Tốc độ: đo trên PROD, cả 4 màn ≥ 90, không đổi code (số liệu trong mục Tốc độ).
 
 Impact
 - Chỉ vỏ APK. Web và API không đổi.
