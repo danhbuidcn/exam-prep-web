@@ -21,6 +21,12 @@ Vai: devops
 - [ ] Lấy SHA-1 của `~/.android/debug.keystore`; tạo OAuth client loại Android (package + SHA-1) trong project `897940022687`; ghi client ID (không phải secret) vào `### Kết quả`
 - [ ] Supabase PROD › Auth › Google: thêm client ID Android vào Authorized Client IDs nếu Google Sign-In yêu cầu (chỉ thêm); ghi trước/sau
 
+### Handoff
+Dừng: Chrome đang chạy (9 tiến trình `chrome`, profile `~/.config/google-chrome`, do tiến trình `node /tmp/hrchk/s/d.js` của phiên khác mở). Theo luật, không đóng hộ → **cần owner đóng Chrome**, rồi chạy lại mục này.
+- SHA-1 đã lấy (không phải secret): `19:2E:7A:01:09:E5:95:2C:EC:92:37:F2:2F:08:42:1E:87:21:86:6F` (`~/.android/debug.keystore`, alias `androiddebugkey`; keytool: `/home/thuongbv/development/jdk-17/bin/keytool`).
+- Bước còn lại: Google Cloud project `897940022687` › Credentials › Create OAuth client › Android, package `com.danhbuidcn.examprep` + SHA-1 trên; rồi Supabase PROD › Auth › Google › Authorized Client IDs: thêm client ID Android (chỉ thêm).
+- Mục "Làm" vẫn viết code được (chỉ cần `webClientId` của client web); Android client ID chỉ cần khi chạy thật trên máy.
+
 ## Mục: Làm
 Vai: mobile-dev
 - [ ] APK: nút "Đăng nhập bằng Google" trong WebView → bảng chọn tài khoản Android (`@react-native-google-signin/google-signin`, `webClientId` = client web) → `idToken` → web tạo phiên → vào app; huỷ → ở lại màn đăng nhập; lỗi bảng chọn → dùng đường mở Chrome cũ
