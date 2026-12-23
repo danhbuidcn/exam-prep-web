@@ -61,6 +61,7 @@ Title: feat(design): add-key and change-model as pop up in API key mockup
 
 ### Note
 - Tested: `node tools/mockup-shots.mjs --module topics --match "Cài đặt"` at 3 sizes × light/dark: no horizontal overflow, no console error; screenshots checked by eye.
+- Key field is always masked; no show/hide-key button (saved key shows only `•••• abcd`). `topics.js` drops `tp:show`.
 - Waiting for owner approval of the screenshots before changing the real app.
 
 
@@ -82,5 +83,14 @@ Kinh nghiệm: không có gì mới.
 Owner (2026-12-23): "không có button hiện key, thêm rồi thì chỉ lưu dạng mã hóa thôi". Mockup hiện có nút "Hiện key"/"Ẩn key" (`docs/specs/design/demo/js/screens/topics.js:229`, act `tp:show`); app thật cũng có nút tương tự (`apps/web/src/_pages/account/ai-keys/ui/ai-keys-manager.tsx`) — app sửa ở plan DEV sau khi owner ok.
 Ô key luôn che (`type=password`), không có cách xem lại. Sau khi lưu chỉ hiện `•••• ` + 4 ký tự cuối (máy chủ đã lưu mã hoá, không trả key về trình duyệt).
 Vai: designer
-- [ ] Bỏ nút "Hiện key"/"Ẩn key" + act `tp:show` khỏi mockup; ô key luôn che; key đã lưu hiện `•••• abcd`
-- [ ] Chụp lại ảnh `ai-keys-v3/` (ghi đè) các trạng thái có pop up, ghi link GitHub ảnh điện thoại vào `### Kết quả`
+- [x] Bỏ nút "Hiện key"/"Ẩn key" + act `tp:show` khỏi mockup; ô key luôn che; key đã lưu hiện `•••• abcd`
+- [x] Chụp lại ảnh `ai-keys-v3/` (ghi đè) các trạng thái có pop up, ghi link GitHub ảnh điện thoại vào `### Kết quả`
+
+### Kết quả
+- [topics.js](../docs/specs/design/demo/js/screens/topics.js): bỏ nút "Hiện key"/"Ẩn key", act `tp:show`, cờ `UI.show`. Ô key luôn `type=password`; key đã lưu hiện `•••• abcd` (đã có sẵn). `node --check` OK.
+- Chụp lại 36 ảnh `ai-keys-v3/` (ghi đè). `mockup-shots`: OK, không tràn ngang, không lỗi console. Đã xem ảnh 390 (nhập tay): chỉ còn nút Lưu key / Huỷ.
+- Ảnh điện thoại: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/3-nhap-tay-mobile-light.png · lỗi: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/5-loi-mobile-light.png
+- App thật (`ai-keys-manager.tsx`) chưa sửa: chờ owner ok, plan DEV sau.
+- Quyết định tự chọn: chạy shots bằng `PW_CORE` trỏ playwright-core trong cache npx (worktree không có node_modules).
+- Đã dọn: xoá /tmp/akv3.
+Kinh nghiệm: không có gì mới.
