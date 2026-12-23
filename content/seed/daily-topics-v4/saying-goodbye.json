@@ -1,0 +1,1014 @@
+{
+ "title": "Saying goodbye",
+ "title_vi": "Tạm biệt và hẹn gặp lại",
+ "group": "Chào hỏi & làm quen",
+ "cefr": "A2",
+ "topic": "social",
+ "goals": [
+  "Chia tay lịch sự khi rời buổi gặp hay cuộc gọi",
+  "Hẹn gặp lại và hỏi lại thời gian",
+  "Chúc người khác đi đường bình an",
+  "Đáp lại lời chia tay tự nhiên"
+ ],
+ "lessons": [
+  {
+   "title": "Ways to say goodbye",
+   "title_vi": "Mẫu câu chia tay và hẹn lại",
+   "kind": "phrases",
+   "speakers": [
+    "Ben",
+    "Linh"
+   ],
+   "phrases": [
+    {
+     "text": "It was really nice to see you today.",
+     "vi": "Hôm nay gặp bạn thật vui.",
+     "use_vi": "Kết thúc buổi gặp thân mật.",
+     "register": "neutral"
+    },
+    {
+     "text": "I have to go now. I have a meeting at three.",
+     "vi": "Tôi phải đi bây giờ. Tôi có cuộc họp lúc ba giờ.",
+     "use_vi": "Giải thích vì sao phải đi.",
+     "register": "polite"
+    },
+    {
+     "text": "Let's keep in touch. I'll send you a message.",
+     "vi": "Mình giữ liên lạc nhé. Tôi sẽ nhắn bạn.",
+     "use_vi": "Hứa giữ liên lạc.",
+     "register": "casual"
+    },
+    {
+     "text": "See you tomorrow at the same time!",
+     "vi": "Mai gặp lại giờ này nhé!",
+     "use_vi": "Hẹn lại ngày mai.",
+     "register": "casual"
+    },
+    {
+     "text": "Can we meet again next week?",
+     "vi": "Tuần sau mình gặp lại được không?",
+     "use_vi": "Hỏi để hẹn lại.",
+     "register": "polite"
+    },
+    {
+     "text": "Take care, and have a safe trip home.",
+     "vi": "Bạn bảo trọng, chúc về nhà bình an.",
+     "use_vi": "Chúc người đi đường.",
+     "register": "polite"
+    },
+    {
+     "text": "Say hello to your family for me.",
+     "vi": "Cho tôi gửi lời hỏi thăm gia đình bạn.",
+     "use_vi": "Gửi lời hỏi thăm.",
+     "register": "polite"
+    },
+    {
+     "text": "Thank you for the lovely evening.",
+     "vi": "Cảm ơn bạn vì buổi tối tuyệt vời.",
+     "use_vi": "Cảm ơn khi rời bữa tiệc.",
+     "register": "polite"
+    },
+    {
+     "text": "Goodbye! Talk to you soon.",
+     "vi": "Tạm biệt! Mình nói chuyện sớm nhé.",
+     "use_vi": "Chào tạm biệt cuối cuộc gọi.",
+     "register": "casual"
+    },
+    {
+     "text": "Sorry, I didn't catch that. What time did you say?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói mấy giờ?",
+     "use_vi": "Hỏi lại giờ hẹn.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Linh, it is already nine. I should get going.",
+     "vi": "Linh à, đã chín giờ rồi. Tôi nên đi thôi.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Already? Time goes so fast when we are talking.",
+     "vi": "Rồi sao? Nói chuyện thì thời gian trôi nhanh thật.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "I know. I have to be at work early tomorrow.",
+     "vi": "Tôi biết. Mai tôi phải đi làm sớm.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Of course. Thank you for coming, Ben.",
+     "vi": "Dĩ nhiên rồi. Cảm ơn bạn đã đến, Ben.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Thank you for dinner. The soup was delicious.",
+     "vi": "Cảm ơn bữa tối. Món canh ngon lắm.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "I am glad you liked it. Let's meet again soon.",
+     "vi": "Tôi vui vì bạn thích. Sớm gặp lại nhé.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Yes! Are you free next Saturday afternoon?",
+     "vi": "Vâng! Chiều thứ Bảy tuần sau bạn rảnh không?",
+     "speaker": "Ben"
+    },
+    {
+     "text": "I think so. I'll message you on Friday to confirm.",
+     "vi": "Chắc là được. Tôi sẽ nhắn thứ Sáu để xác nhận.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Great. Take care, and say hello to your parents.",
+     "vi": "Tuyệt. Bạn bảo trọng và gửi lời hỏi thăm bố mẹ nhé.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "I will. Thanks again, Ben. Have a safe trip home!",
+     "vi": "Tôi sẽ gửi. Cảm ơn lần nữa, Ben. Chúc bạn về nhà bình an!",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Goodbye, Linh. Talk to you on Friday!",
+     "vi": "Tạm biệt, Linh. Thứ Sáu mình nói chuyện nhé!",
+     "speaker": "Ben"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You must leave a friend's house. What do you say?",
+     "options": [
+      "Go away now.",
+      "I am bored.",
+      "I have to go now. Thank you for the lovely evening.",
+      "Where is my coat?"
+     ],
+     "answer": 2,
+     "evidence": "Thank you for the lovely evening.",
+     "explain_vi": "Giải thích ngắn và cảm ơn là cách rời đi lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to meet a friend again. What do you say?",
+     "options": [
+      "You must come again.",
+      "Never see you.",
+      "Where do you live?",
+      "Can we meet again next week?"
+     ],
+     "answer": 3,
+     "evidence": "Can we meet again next week?",
+     "explain_vi": "'Can we …?' là cách hẹn lại nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "A friend is going on a long trip. Which wish is better?",
+     "options": [
+      "Take care, and have a safe trip home.",
+      "Do not be late.",
+      "Whatever.",
+      "Bye, finally."
+     ],
+     "answer": 0,
+     "evidence": "Take care, and have a safe trip home.",
+     "explain_vi": "Chúc bình an là lời chia tay ấm áp."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Linh says, \"I'll message you on Friday to confirm.\" What will she do on Friday?",
+     "options": [
+      "Cook dinner.",
+      "Send a message about the plan.",
+      "Visit Ben.",
+      "Go to work early."
+     ],
+     "answer": 1,
+     "evidence": "I'll message you on Friday to confirm.",
+     "explain_vi": "'To confirm' nghĩa là để xác nhận lịch hẹn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Ben says, \"I have to be at work early tomorrow.\" Why does he leave?",
+     "options": [
+      "He is angry.",
+      "He is sick.",
+      "He has to wake up early for work.",
+      "He lost his key."
+     ],
+     "answer": 2,
+     "evidence": "I have to be at work early tomorrow.",
+     "explain_vi": "Anh ấy phải đi làm sớm nên cần về."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to send kind words to a friend's family. What do you say?",
+     "options": [
+      "Tell your parents to call me.",
+      "Your parents are old.",
+      "Where are your parents?",
+      "Say hello to your parents for me."
+     ],
+     "answer": 3,
+     "evidence": "say hello to your parents",
+     "explain_vi": "Gửi lời hỏi thăm gia đình là phép lịch sự khi chào."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "meeting",
+     "vi": "cuộc họp"
+    },
+    {
+     "word": "keep in touch",
+     "vi": "giữ liên lạc"
+    },
+    {
+     "word": "next week",
+     "vi": "tuần sau"
+    },
+    {
+     "word": "safe trip",
+     "vi": "chuyến đi an toàn"
+    },
+    {
+     "word": "take care",
+     "vi": "bảo trọng"
+    },
+    {
+     "word": "confirm",
+     "vi": "xác nhận"
+    },
+    {
+     "word": "delicious",
+     "vi": "ngon"
+    }
+   ],
+   "est_minutes": 22
+  },
+  {
+   "title": "Ending a phone call",
+   "title_vi": "Kết thúc cuộc gọi, nghe không rõ giờ hẹn",
+   "kind": "dialogue",
+   "speakers": [
+    "Ana",
+    "Quan"
+   ],
+   "sentences": [
+    {
+     "text": "Quan, thanks for calling me back. I have good news.",
+     "vi": "Quân, cảm ơn bạn gọi lại. Tôi có tin vui.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "Great! Tell me. I am on the bus, so it is a bit noisy.",
+     "vi": "Tuyệt! Kể đi. Tôi đang trên xe buýt nên hơi ồn.",
+     "speaker": "Quan"
+    },
+    {
+     "text": "We can meet on Sunday at ten in the morning.",
+     "vi": "Mình gặp nhau Chủ nhật lúc mười giờ sáng nhé.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "Sorry, did you say ten or two? The bus is loud.",
+     "vi": "Xin lỗi, bạn nói mười giờ hay hai giờ? Xe ồn quá.",
+     "speaker": "Quan"
+    },
+    {
+     "text": "Ten in the morning, at the cafe near the park.",
+     "vi": "Mười giờ sáng, ở quán cà phê gần công viên.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "Ten in the morning. Got it. I will write it down.",
+     "vi": "Mười giờ sáng. Tôi hiểu rồi. Tôi sẽ ghi lại.",
+     "speaker": "Quan"
+    },
+    {
+     "text": "Perfect. Can you bring the photos you showed me?",
+     "vi": "Tuyệt. Bạn mang theo những tấm ảnh hôm trước nhé?",
+     "speaker": "Ana"
+    },
+    {
+     "text": "Sure. I'll print them tonight, so they are ready.",
+     "vi": "Được. Tối nay tôi sẽ in, nên sẽ sẵn sàng.",
+     "speaker": "Quan"
+    },
+    {
+     "text": "Thank you so much. I have to go now, my bus stop is next.",
+     "vi": "Cảm ơn bạn nhiều. Tôi phải đi đây, trạm xe của tôi sắp tới.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "No problem. Do you need a ride home after that?",
+     "vi": "Không có gì. Sau đó bạn có cần đi nhờ về nhà không?",
+     "speaker": "Quan"
+    },
+    {
+     "text": "No, thanks. I'll walk. The weather is lovely today.",
+     "vi": "Không, cảm ơn. Tôi sẽ đi bộ. Hôm nay thời tiết đẹp.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "All right. Have a good evening and see you on Sunday!",
+     "vi": "Được rồi. Chúc buổi tối vui vẻ và hẹn gặp Chủ nhật!",
+     "speaker": "Quan"
+    },
+    {
+     "text": "You too. Take care on your way home.",
+     "vi": "Bạn cũng vậy. Về nhà cẩn thận nhé.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "Thanks. Talk to you soon. Goodbye!",
+     "vi": "Cảm ơn. Nói chuyện sớm nhé. Tạm biệt!",
+     "speaker": "Quan"
+    },
+    {
+     "text": "Goodbye, Quan. Don't forget the photos!",
+     "vi": "Tạm biệt, Quân. Đừng quên mang ảnh!",
+     "speaker": "Ana"
+    },
+    {
+     "text": "I won't forget them. See you Sunday!",
+     "vi": "Tôi sẽ không quên. Chủ nhật gặp!",
+     "speaker": "Quan"
+    },
+    {
+     "text": "Wonderful. I am so happy we can meet again.",
+     "vi": "Tuyệt quá. Tôi rất vui vì mình sẽ gặp lại.",
+     "speaker": "Ana"
+    },
+    {
+     "text": "Me too. Enjoy the rest of your day, Ana!",
+     "vi": "Tôi cũng vậy. Chúc bạn một ngày vui, Ana!",
+     "speaker": "Quan"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Quan says, \"Did you say ten or two?\" What is his problem?",
+     "options": [
+      "He does not want to meet.",
+      "He forgot the cafe.",
+      "He could not hear the time clearly.",
+      "He is late."
+     ],
+     "answer": 2,
+     "evidence": "Sorry, did you say ten or two?",
+     "explain_vi": "Xe buýt ồn nên anh ấy hỏi lại để chắc giờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You did not hear a time on the phone. What do you say?",
+     "options": [
+      "Say it louder now.",
+      "What is wrong with you?",
+      "I do not care.",
+      "Sorry, did you say ten or two?"
+     ],
+     "answer": 3,
+     "evidence": "Sorry, did you say ten or two?",
+     "explain_vi": "Nêu hai lựa chọn giúp người kia trả lời nhanh."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You have to end a phone call. Which is better?",
+     "options": [
+      "I have to go now. Talk to you soon.",
+      "Stop talking.",
+      "I am bored.",
+      "Bye, finally."
+     ],
+     "answer": 0,
+     "evidence": "Talk to you soon.",
+     "explain_vi": "Nói lý do ngắn và hẹn nói chuyện lại là cách kết thúc nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Ana asks Quan to bring something. What is it?",
+     "options": [
+      "A cake.",
+      "The photos.",
+      "A bike.",
+      "A coat."
+     ],
+     "answer": 1,
+     "evidence": "Can you bring the photos you showed me?",
+     "explain_vi": "Ana nhờ Quân mang ảnh."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your friend invites you for a ride, but you want to walk. What do you say?",
+     "options": [
+      "No, go away.",
+      "I hate cars.",
+      "No, thanks. I'll walk.",
+      "Maybe I swim."
+     ],
+     "answer": 2,
+     "evidence": "No, thanks. I'll walk.",
+     "explain_vi": "Từ chối nhẹ nhàng, kèm lý do ngắn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "A friend is going home. Which wish is better?",
+     "options": [
+      "Do not call me.",
+      "Go quickly.",
+      "Why are you here?",
+      "Take care on your way home."
+     ],
+     "answer": 3,
+     "evidence": "Take care on your way home.",
+     "explain_vi": "Chúc đi đường cẩn thận là lời chia tay ân cần."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "call",
+     "vi": "cuộc gọi"
+    },
+    {
+     "word": "morning",
+     "vi": "buổi sáng"
+    },
+    {
+     "word": "noisy",
+     "vi": "ồn ào"
+    },
+    {
+     "word": "write it down",
+     "vi": "ghi lại"
+    },
+    {
+     "word": "photos",
+     "vi": "ảnh"
+    },
+    {
+     "word": "ride",
+     "vi": "đi nhờ xe"
+    },
+    {
+     "word": "weather",
+     "vi": "thời tiết"
+    },
+    {
+     "word": "bus stop",
+     "vi": "trạm xe buýt"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Leaving a party",
+   "title_vi": "Nhập vai: chia tay ở bữa tiệc",
+   "kind": "roleplay",
+   "speakers": [
+    "Rosa",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Are you leaving already? The party is still fun.",
+     "vi": "Bạn về rồi à? Bữa tiệc vẫn vui mà.",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "Yes, I have to go. I have an early class tomorrow.",
+     "vi": "Vâng, tôi phải đi. Mai tôi có lớp sớm.",
+     "speaker": "You"
+    },
+    {
+     "text": "That is a pity. Did you enjoy the food?",
+     "vi": "Tiếc quá. Bạn thích đồ ăn chứ?",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "Yes, the cake was great. Thank you for inviting me.",
+     "vi": "Có, bánh rất tuyệt. Cảm ơn bạn đã mời tôi.",
+     "speaker": "You"
+    },
+    {
+     "text": "You are welcome. How will you get home?",
+     "vi": "Không có gì. Bạn về nhà bằng gì?",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "I'll take a taxi. My house is not far from here.",
+     "vi": "Tôi sẽ đi taxi. Nhà tôi không xa đây.",
+     "speaker": "You"
+    },
+    {
+     "text": "Is it safe at night? I can drive you home if you like.",
+     "vi": "Ban đêm có an toàn không? Tôi có thể chở bạn về nếu bạn muốn.",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "Thanks, but a taxi is fine. I will be home in ten minutes.",
+     "vi": "Cảm ơn, nhưng đi taxi được rồi. Mười phút nữa tôi sẽ về đến nhà.",
+     "speaker": "You"
+    },
+    {
+     "text": "I made this cake myself. Would you like a piece to take home?",
+     "vi": "Tôi tự làm bánh này. Bạn có muốn mang một miếng về không?",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "That is so kind of you. Yes, please, my sister loves cake.",
+     "vi": "Bạn tốt quá. Vâng, làm ơn, chị tôi rất thích bánh.",
+     "speaker": "You"
+    },
+    {
+     "text": "Please text me when you get home safely.",
+     "vi": "Về đến nhà nhớ nhắn tôi để tôi yên tâm nhé.",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "I will. Can we meet for coffee next week?",
+     "vi": "Tôi sẽ nhắn. Tuần sau mình đi uống cà phê nhé?",
+     "speaker": "You"
+    },
+    {
+     "text": "Sure! Which day is good for you?",
+     "vi": "Được chứ! Ngày nào thuận tiện cho bạn?",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "How about Wednesday afternoon, around four o'clock?",
+     "vi": "Chiều thứ Tư thì sao, khoảng bốn giờ?",
+     "speaker": "You"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Four or five?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Bốn hay năm giờ?",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "Four o'clock. The cafe near the station.",
+     "vi": "Bốn giờ. Quán cà phê gần nhà ga.",
+     "speaker": "You"
+    },
+    {
+     "text": "Perfect. I'll see you there. Say hello to your sister.",
+     "vi": "Hay đấy. Hẹn gặp ở đó. Gửi lời hỏi thăm chị bạn nhé.",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "I will. Thanks again, and have a great night!",
+     "vi": "Tôi sẽ gửi. Cảm ơn lần nữa và chúc bạn một đêm vui!",
+     "speaker": "You"
+    },
+    {
+     "text": "You too. Get home safe! Goodbye!",
+     "vi": "Bạn cũng vậy. Về nhà an toàn nhé! Tạm biệt!",
+     "speaker": "Rosa"
+    },
+    {
+     "text": "Goodbye, Rosa! See you on Wednesday!",
+     "vi": "Tạm biệt, Rosa! Thứ Tư gặp!",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Rosa",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say you have to go and why.",
+      "hint_vi": "Nói bạn phải đi và vì sao. Gợi ý: Yes, I have to go. I have …"
+     },
+     {
+      "line": 3,
+      "hint": "Thank her for inviting you.",
+      "hint_vi": "Cảm ơn cô ấy đã mời. Gợi ý: Thank you for inviting me."
+     },
+     {
+      "line": 5,
+      "hint": "Say how you will get home.",
+      "hint_vi": "Nói bạn về bằng gì. Gợi ý: I'll take a …"
+     },
+     {
+      "line": 7,
+      "hint": "Refuse the ride politely and say the time.",
+      "hint_vi": "Từ chối lịch sự và nói thời gian. Gợi ý: Thanks, but … I will be home in …"
+     },
+     {
+      "line": 9,
+      "hint": "Accept the cake kindly and say why.",
+      "hint_vi": "Nhận bánh lịch sự và nói lý do. Gợi ý: That is so kind. Yes, please, my … loves …"
+     },
+     {
+      "line": 11,
+      "hint": "Promise to text, and ask to meet.",
+      "hint_vi": "Hứa nhắn tin và hẹn gặp. Gợi ý: I will. Can we meet …?"
+     },
+     {
+      "line": 13,
+      "hint": "Suggest a day and time.",
+      "hint_vi": "Gợi ý ngày giờ. Gợi ý: How about … around … o'clock?"
+     },
+     {
+      "line": 15,
+      "hint": "Repeat the time and place.",
+      "hint_vi": "Nhắc lại giờ và nơi. Gợi ý: … o'clock. The cafe near …"
+     },
+     {
+      "line": 17,
+      "hint": "Say thanks and wish her a good night.",
+      "hint_vi": "Cảm ơn và chúc cô ấy ngủ ngon. Gợi ý: Thanks again, and have a great …"
+     },
+     {
+      "line": 19,
+      "hint": "Say goodbye and the day you will meet.",
+      "hint_vi": "Chào tạm biệt và nhắc ngày hẹn. Gợi ý: Goodbye, Rosa! See you on …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You must leave a party early. What do you say?",
+     "options": [
+      "This party is boring.",
+      "Give me my coat.",
+      "I have to go. I have an early class tomorrow.",
+      "I hate parties."
+     ],
+     "answer": 2,
+     "evidence": "I have to go. I have an early class tomorrow.",
+     "explain_vi": "Nói lý do ngắn giúp việc rời đi lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You are leaving a party. What do you say to the host?",
+     "options": [
+      "It was too loud.",
+      "Why did you invite me?",
+      "I want to go home.",
+      "Thank you for inviting me."
+     ],
+     "answer": 3,
+     "evidence": "Thank you for inviting me.",
+     "explain_vi": "Cảm ơn chủ nhà khi ra về là phép lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Rosa says, \"Please text me when you get home safely.\" What does she want?",
+     "options": [
+      "A message when you are home.",
+      "A taxi for her.",
+      "A gift for her.",
+      "Your phone number."
+     ],
+     "answer": 0,
+     "evidence": "Please text me when you get home safely.",
+     "explain_vi": "Cô ấy muốn biết bạn về nhà an toàn."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to set a time for coffee. What do you say?",
+     "options": [
+      "Wednesday is a bad day.",
+      "How about Wednesday afternoon, around four o'clock?",
+      "Give me the time.",
+      "You tell me the day."
+     ],
+     "answer": 1,
+     "evidence": "How about Wednesday afternoon, around four o'clock?",
+     "explain_vi": "'How about …?' dùng để gợi ý giờ hẹn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Rosa asks, \"Four or five?\" What does she need?",
+     "options": [
+      "She wants more cake.",
+      "She wants a ride.",
+      "She needs to confirm the time.",
+      "She wants to leave."
+     ],
+     "answer": 2,
+     "evidence": "Four or five?",
+     "explain_vi": "Cô ấy nghe chưa rõ nên hỏi lại giờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Rosa says goodbye. Which reply is better?",
+     "options": [
+      "Okay.",
+      "Hurry up.",
+      "Why do you say that?",
+      "You too. Get home safe!"
+     ],
+     "answer": 3,
+     "evidence": "Goodbye, Rosa! See you on Wednesday!",
+     "explain_vi": "Chúc lại và hẹn ngày là chia tay thân thiện."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "party",
+     "vi": "bữa tiệc"
+    },
+    {
+     "word": "inviting",
+     "vi": "mời"
+    },
+    {
+     "word": "taxi",
+     "vi": "taxi"
+    },
+    {
+     "word": "text",
+     "vi": "nhắn tin"
+    },
+    {
+     "word": "afternoon",
+     "vi": "buổi chiều"
+    },
+    {
+     "word": "station",
+     "vi": "nhà ga"
+    },
+    {
+     "word": "class",
+     "vi": "lớp học"
+    },
+    {
+     "word": "pity",
+     "vi": "điều đáng tiếc"
+    }
+   ],
+   "speak": {
+    "q": "Imagine you leave a friend's party. Say why you must go, thank your friend, and plan to meet again.",
+    "q_vi": "Hãy tưởng tượng bạn rời bữa tiệc của bạn. Nói vì sao phải đi, cảm ơn và hẹn gặp lại.",
+    "sample": "I have to go now because I work early tomorrow. Thank you for the lovely evening. Can we meet next Saturday? Take care!",
+    "sample_vi": "Tôi phải đi vì mai làm sớm. Cảm ơn bạn vì buổi tối tuyệt vời. Thứ Bảy tuần sau mình gặp nhé? Bạn bảo trọng!"
+   },
+   "est_minutes": 21
+  }
+ ],
+ "sentences": [
+  {
+   "text": "It was really nice to see you today.",
+   "vi": "Hôm nay gặp bạn thật vui."
+  },
+  {
+   "text": "I have to go now. I have a meeting at three.",
+   "vi": "Tôi phải đi bây giờ. Tôi có cuộc họp lúc ba giờ."
+  },
+  {
+   "text": "Let's keep in touch. I'll send you a message.",
+   "vi": "Mình giữ liên lạc nhé. Tôi sẽ nhắn bạn."
+  },
+  {
+   "text": "See you tomorrow at the same time!",
+   "vi": "Mai gặp lại giờ này nhé!"
+  },
+  {
+   "text": "Can we meet again next week?",
+   "vi": "Tuần sau mình gặp lại được không?"
+  },
+  {
+   "text": "Take care, and have a safe trip home.",
+   "vi": "Bạn bảo trọng, chúc về nhà bình an."
+  },
+  {
+   "text": "Say hello to your family for me.",
+   "vi": "Cho tôi gửi lời hỏi thăm gia đình bạn."
+  },
+  {
+   "text": "Thank you for the lovely evening.",
+   "vi": "Cảm ơn bạn vì buổi tối tuyệt vời."
+  },
+  {
+   "text": "Goodbye! Talk to you soon.",
+   "vi": "Tạm biệt! Mình nói chuyện sớm nhé."
+  },
+  {
+   "text": "Sorry, I didn't catch that. What time did you say?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói mấy giờ?"
+  },
+  {
+   "text": "Linh, it is already nine. I should get going.",
+   "vi": "Linh à, đã chín giờ rồi. Tôi nên đi thôi."
+  },
+  {
+   "text": "Already? Time goes so fast when we are talking.",
+   "vi": "Rồi sao? Nói chuyện thì thời gian trôi nhanh thật."
+  },
+  {
+   "text": "I know. I have to be at work early tomorrow.",
+   "vi": "Tôi biết. Mai tôi phải đi làm sớm."
+  },
+  {
+   "text": "Of course. Thank you for coming, Ben.",
+   "vi": "Dĩ nhiên rồi. Cảm ơn bạn đã đến, Ben."
+  },
+  {
+   "text": "Thank you for dinner. The soup was delicious.",
+   "vi": "Cảm ơn bữa tối. Món canh ngon lắm."
+  },
+  {
+   "text": "I am glad you liked it. Let's meet again soon.",
+   "vi": "Tôi vui vì bạn thích. Sớm gặp lại nhé."
+  },
+  {
+   "text": "Yes! Are you free next Saturday afternoon?",
+   "vi": "Vâng! Chiều thứ Bảy tuần sau bạn rảnh không?"
+  },
+  {
+   "text": "I think so. I'll message you on Friday to confirm.",
+   "vi": "Chắc là được. Tôi sẽ nhắn thứ Sáu để xác nhận."
+  },
+  {
+   "text": "Great. Take care, and say hello to your parents.",
+   "vi": "Tuyệt. Bạn bảo trọng và gửi lời hỏi thăm bố mẹ nhé."
+  },
+  {
+   "text": "I will. Thanks again, Ben. Have a safe trip home!",
+   "vi": "Tôi sẽ gửi. Cảm ơn lần nữa, Ben. Chúc bạn về nhà bình an!"
+  },
+  {
+   "text": "Goodbye, Linh. Talk to you on Friday!",
+   "vi": "Tạm biệt, Linh. Thứ Sáu mình nói chuyện nhé!"
+  },
+  {
+   "text": "Quan, thanks for calling me back. I have good news.",
+   "vi": "Quân, cảm ơn bạn gọi lại. Tôi có tin vui."
+  },
+  {
+   "text": "Great! Tell me. I am on the bus, so it is a bit noisy.",
+   "vi": "Tuyệt! Kể đi. Tôi đang trên xe buýt nên hơi ồn."
+  },
+  {
+   "text": "We can meet on Sunday at ten in the morning.",
+   "vi": "Mình gặp nhau Chủ nhật lúc mười giờ sáng nhé."
+  },
+  {
+   "text": "Sorry, did you say ten or two? The bus is loud.",
+   "vi": "Xin lỗi, bạn nói mười giờ hay hai giờ? Xe ồn quá."
+  },
+  {
+   "text": "Ten in the morning, at the cafe near the park.",
+   "vi": "Mười giờ sáng, ở quán cà phê gần công viên."
+  },
+  {
+   "text": "Ten in the morning. Got it. I will write it down.",
+   "vi": "Mười giờ sáng. Tôi hiểu rồi. Tôi sẽ ghi lại."
+  },
+  {
+   "text": "Perfect. Can you bring the photos you showed me?",
+   "vi": "Tuyệt. Bạn mang theo những tấm ảnh hôm trước nhé?"
+  },
+  {
+   "text": "Sure. I'll print them tonight, so they are ready.",
+   "vi": "Được. Tối nay tôi sẽ in, nên sẽ sẵn sàng."
+  },
+  {
+   "text": "Thank you so much. I have to go now, my bus stop is next.",
+   "vi": "Cảm ơn bạn nhiều. Tôi phải đi đây, trạm xe của tôi sắp tới."
+  },
+  {
+   "text": "No problem. Do you need a ride home after that?",
+   "vi": "Không có gì. Sau đó bạn có cần đi nhờ về nhà không?"
+  },
+  {
+   "text": "No, thanks. I'll walk. The weather is lovely today.",
+   "vi": "Không, cảm ơn. Tôi sẽ đi bộ. Hôm nay thời tiết đẹp."
+  },
+  {
+   "text": "All right. Have a good evening and see you on Sunday!",
+   "vi": "Được rồi. Chúc buổi tối vui vẻ và hẹn gặp Chủ nhật!"
+  },
+  {
+   "text": "You too. Take care on your way home.",
+   "vi": "Bạn cũng vậy. Về nhà cẩn thận nhé."
+  },
+  {
+   "text": "Thanks. Talk to you soon. Goodbye!",
+   "vi": "Cảm ơn. Nói chuyện sớm nhé. Tạm biệt!"
+  },
+  {
+   "text": "Goodbye, Quan. Don't forget the photos!",
+   "vi": "Tạm biệt, Quân. Đừng quên mang ảnh!"
+  },
+  {
+   "text": "I won't forget them. See you Sunday!",
+   "vi": "Tôi sẽ không quên. Chủ nhật gặp!"
+  },
+  {
+   "text": "Wonderful. I am so happy we can meet again.",
+   "vi": "Tuyệt quá. Tôi rất vui vì mình sẽ gặp lại."
+  },
+  {
+   "text": "Me too. Enjoy the rest of your day, Ana!",
+   "vi": "Tôi cũng vậy. Chúc bạn một ngày vui, Ana!"
+  },
+  {
+   "text": "Are you leaving already? The party is still fun.",
+   "vi": "Bạn về rồi à? Bữa tiệc vẫn vui mà."
+  },
+  {
+   "text": "Yes, I have to go. I have an early class tomorrow.",
+   "vi": "Vâng, tôi phải đi. Mai tôi có lớp sớm."
+  },
+  {
+   "text": "That is a pity. Did you enjoy the food?",
+   "vi": "Tiếc quá. Bạn thích đồ ăn chứ?"
+  },
+  {
+   "text": "Yes, the cake was great. Thank you for inviting me.",
+   "vi": "Có, bánh rất tuyệt. Cảm ơn bạn đã mời tôi."
+  },
+  {
+   "text": "You are welcome. How will you get home?",
+   "vi": "Không có gì. Bạn về nhà bằng gì?"
+  },
+  {
+   "text": "I'll take a taxi. My house is not far from here.",
+   "vi": "Tôi sẽ đi taxi. Nhà tôi không xa đây."
+  },
+  {
+   "text": "Is it safe at night? I can drive you home if you like.",
+   "vi": "Ban đêm có an toàn không? Tôi có thể chở bạn về nếu bạn muốn."
+  },
+  {
+   "text": "Thanks, but a taxi is fine. I will be home in ten minutes.",
+   "vi": "Cảm ơn, nhưng đi taxi được rồi. Mười phút nữa tôi sẽ về đến nhà."
+  },
+  {
+   "text": "I made this cake myself. Would you like a piece to take home?",
+   "vi": "Tôi tự làm bánh này. Bạn có muốn mang một miếng về không?"
+  },
+  {
+   "text": "That is so kind of you. Yes, please, my sister loves cake.",
+   "vi": "Bạn tốt quá. Vâng, làm ơn, chị tôi rất thích bánh."
+  },
+  {
+   "text": "Please text me when you get home safely.",
+   "vi": "Về đến nhà nhớ nhắn tôi để tôi yên tâm nhé."
+  },
+  {
+   "text": "I will. Can we meet for coffee next week?",
+   "vi": "Tôi sẽ nhắn. Tuần sau mình đi uống cà phê nhé?"
+  },
+  {
+   "text": "Sure! Which day is good for you?",
+   "vi": "Được chứ! Ngày nào thuận tiện cho bạn?"
+  },
+  {
+   "text": "How about Wednesday afternoon, around four o'clock?",
+   "vi": "Chiều thứ Tư thì sao, khoảng bốn giờ?"
+  },
+  {
+   "text": "Sorry, I didn't catch that. Four or five?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Bốn hay năm giờ?"
+  },
+  {
+   "text": "Four o'clock. The cafe near the station.",
+   "vi": "Bốn giờ. Quán cà phê gần nhà ga."
+  },
+  {
+   "text": "Perfect. I'll see you there. Say hello to your sister.",
+   "vi": "Hay đấy. Hẹn gặp ở đó. Gửi lời hỏi thăm chị bạn nhé."
+  },
+  {
+   "text": "I will. Thanks again, and have a great night!",
+   "vi": "Tôi sẽ gửi. Cảm ơn lần nữa và chúc bạn một đêm vui!"
+  },
+  {
+   "text": "You too. Get home safe! Goodbye!",
+   "vi": "Bạn cũng vậy. Về nhà an toàn nhé! Tạm biệt!"
+  },
+  {
+   "text": "Goodbye, Rosa! See you on Wednesday!",
+   "vi": "Tạm biệt, Rosa! Thứ Tư gặp!"
+  }
+ ]
+}
