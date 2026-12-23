@@ -1,0 +1,974 @@
+{
+  "title": "Renting a room",
+  "title_vi": "Thuê phòng, thuê nhà",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "housing",
+  "goals": [
+    "Hỏi giá thuê và tiền cọc",
+    "Hỏi điện, nước, wifi có tính riêng không",
+    "Hỏi quy định: khách đến chơi, giờ giấc, thú cưng",
+    "Xác nhận ngày dọn vào và cách trả tiền"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for renting",
+      "title_vi": "Mẫu câu hỏi thuê phòng",
+      "kind": "phrases",
+      "speakers": [
+        "Owner",
+        "Phuong"
+      ],
+      "phrases": [
+        {
+          "text": "I'm looking for a room to rent.",
+          "vi": "Tôi đang tìm phòng thuê.",
+          "use_vi": "Mở đầu khi gọi hoặc gặp chủ nhà.",
+          "register": "neutral"
+        },
+        {
+          "text": "How much is the rent per month?",
+          "vi": "Tiền thuê mỗi tháng là bao nhiêu?",
+          "use_vi": "Hỏi giá thuê.",
+          "register": "neutral"
+        },
+        {
+          "text": "How much is the deposit?",
+          "vi": "Tiền cọc là bao nhiêu?",
+          "use_vi": "Hỏi tiền đặt cọc.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is electricity included in the rent?",
+          "vi": "Tiền điện có tính trong giá thuê không?",
+          "use_vi": "Hỏi điện có gộp không.",
+          "register": "neutral"
+        },
+        {
+          "text": "How much do I pay for water and wifi?",
+          "vi": "Tiền nước và wifi tôi trả bao nhiêu?",
+          "use_vi": "Hỏi chi phí thêm.",
+          "register": "neutral"
+        },
+        {
+          "text": "Can I see the room, please?",
+          "vi": "Cho tôi xem phòng được không?",
+          "use_vi": "Xin xem phòng, lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "Are friends allowed to visit?",
+          "vi": "Bạn bè có được đến chơi không?",
+          "use_vi": "Hỏi quy định khách.",
+          "register": "polite"
+        },
+        {
+          "text": "Is there a curfew at night?",
+          "vi": "Có giờ giới nghiêm buổi tối không?",
+          "use_vi": "Hỏi giờ về tối.",
+          "register": "neutral"
+        },
+        {
+          "text": "When can I move in?",
+          "vi": "Khi nào tôi dọn vào được?",
+          "use_vi": "Hỏi ngày dọn vào.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'd like to take the room.",
+          "vi": "Tôi muốn thuê phòng này.",
+          "use_vi": "Chốt thuê.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello, this is Mr. Hung. Are you calling about the room?",
+          "vi": "Chào, tôi là ông Hùng. Bạn gọi về phòng thuê phải không?",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Yes, I'm looking for a room to rent. How much is it per month?",
+          "vi": "Vâng, tôi đang tìm phòng thuê. Một tháng bao nhiêu tiền?",
+          "speaker": "Phuong"
+        },
+        {
+          "text": "It's three million dong per month, with a small balcony.",
+          "vi": "Ba triệu đồng một tháng, có ban công nhỏ.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Is electricity included in the rent?",
+          "vi": "Tiền điện có tính trong giá thuê không?",
+          "speaker": "Phuong"
+        },
+        {
+          "text": "No, you pay by the meter. Water is one hundred thousand a month.",
+          "vi": "Không, bạn trả theo số điện. Nước là một trăm nghìn mỗi tháng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "I see. And how much is the deposit?",
+          "vi": "Tôi hiểu. Còn tiền cọc là bao nhiêu?",
+          "speaker": "Phuong"
+        },
+        {
+          "text": "One month's rent, so three million. I give it back when you leave.",
+          "vi": "Một tháng tiền thuê, tức ba triệu. Tôi trả lại khi bạn dọn đi.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Can I see the room this afternoon, please?",
+          "vi": "Chiều nay cho tôi xem phòng được không?",
+          "speaker": "Phuong"
+        },
+        {
+          "text": "Of course. Come at four. Please bring your ID card.",
+          "vi": "Được. Bạn đến lúc bốn giờ. Nhớ mang căn cước.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Thank you very much. I'll see you at four o'clock this afternoon.",
+          "vi": "Cảm ơn ông nhiều. Chiều nay bốn giờ tôi sẽ đến.",
+          "speaker": "Phuong"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the price of a room. What do you ask?",
+          "options": [
+            "How big is your month?",
+            "What color is the rent?",
+            "How much is the rent per month?",
+            "Is the room a month?"
+          ],
+          "answer": 2,
+          "evidence": "How much is the rent per month?",
+          "explain_vi": "\"Rent per month\" = tiền thuê mỗi tháng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The owner says the rent is three million. You want to know about electricity. What do you ask?",
+          "options": [
+            "Is electricity my friend?",
+            "Do you like electricity?",
+            "Where is your light?",
+            "Is electricity included in the rent?"
+          ],
+          "answer": 3,
+          "evidence": "Is electricity included in the rent?",
+          "explain_vi": "\"Included\" = đã gộp trong giá."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The owner says, \"You pay by the meter.\" What does it mean?",
+          "options": [
+            "You pay for the electricity you use",
+            "The room is small",
+            "The rent is free",
+            "You pay once a year"
+          ],
+          "answer": 0,
+          "evidence": "you pay by the meter",
+          "explain_vi": "Trả theo số điện = dùng bao nhiêu trả bấy nhiêu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The owner says, \"One month's rent, so three million. I give it back when you leave.\" What is this?",
+          "options": [
+            "The monthly rent",
+            "The deposit you get back",
+            "A fine",
+            "A gift"
+          ],
+          "answer": 1,
+          "evidence": "I give it back when you leave",
+          "explain_vi": "Tiền cọc được trả lại khi trả phòng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence is better to ask for a visit?",
+          "options": [
+            "Show me the room now.",
+            "I will come. Be ready.",
+            "Can I see the room this afternoon, please?",
+            "Your room is surely bad."
+          ],
+          "answer": 2,
+          "evidence": "Can I see the room",
+          "explain_vi": "Có \"please\" và hỏi xin phép nên lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You like the room and want it. What do you say?",
+          "options": [
+            "I'd like to take your house away.",
+            "The room is nice, bye.",
+            "Maybe you take me.",
+            "I'd like to take the room."
+          ],
+          "answer": 3,
+          "evidence": "I'd like to take the room.",
+          "explain_vi": "Câu chốt thuê rõ ràng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "rent",
+          "vi": "tiền thuê"
+        },
+        {
+          "word": "deposit",
+          "vi": "tiền cọc"
+        },
+        {
+          "word": "balcony",
+          "vi": "ban công"
+        },
+        {
+          "word": "electricity",
+          "vi": "điện"
+        },
+        {
+          "word": "included",
+          "vi": "đã gộp"
+        },
+        {
+          "word": "meter",
+          "vi": "công tơ"
+        },
+        {
+          "word": "ID card",
+          "vi": "căn cước"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Rules and problems with the room",
+      "title_vi": "Hỏi quy định, giá cao, nghe không rõ",
+      "kind": "dialogue",
+      "speakers": [
+        "Landlady",
+        "Long"
+      ],
+      "sentences": [
+        {
+          "text": "Good afternoon. I called earlier about the room on the second floor.",
+          "vi": "Chào bà. Lúc nãy tôi gọi về phòng ở tầng hai.",
+          "speaker": "Long"
+        },
+        {
+          "text": "Yes, come in. Here is the room. It has a bed and a desk.",
+          "vi": "Vâng, mời vào. Đây là phòng. Có giường và bàn.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "It's nice. How much is the rent per month?",
+          "vi": "Đẹp đấy. Tiền thuê một tháng là bao nhiêu?",
+          "speaker": "Long"
+        },
+        {
+          "text": "Four million, and the deposit is also four million.",
+          "vi": "Bốn triệu, và tiền cọc cũng bốn triệu.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Sorry, did you say fourteen million or four million?",
+          "vi": "Xin lỗi, bà nói mười bốn triệu hay bốn triệu?",
+          "speaker": "Long"
+        },
+        {
+          "text": "Four million. Not fourteen. Sorry for the confusion.",
+          "vi": "Bốn triệu. Không phải mười bốn. Xin lỗi vì nhầm lẫn.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "That's a little expensive for me. Can you lower the price?",
+          "vi": "Hơi đắt với tôi. Bà giảm giá được không?",
+          "speaker": "Long"
+        },
+        {
+          "text": "I can do three million five hundred if you stay one year.",
+          "vi": "Tôi có thể nhận ba triệu rưỡi nếu bạn ở một năm.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Thank you. Are friends allowed to visit the room?",
+          "vi": "Cảm ơn bà. Bạn bè có được đến phòng chơi không?",
+          "speaker": "Long"
+        },
+        {
+          "text": "Yes, but not after ten at night. Neighbors need to sleep.",
+          "vi": "Được, nhưng không sau mười giờ đêm. Hàng xóm cần ngủ.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "I understand. Can I cook in the room?",
+          "vi": "Tôi hiểu. Tôi nấu ăn trong phòng được không?",
+          "speaker": "Long"
+        },
+        {
+          "text": "You can use the shared kitchen downstairs, not the room.",
+          "vi": "Bạn dùng bếp chung ở tầng dưới, không nấu trong phòng.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "That's fine. Is there a curfew at night?",
+          "vi": "Được ạ. Có giờ giới nghiêm buổi tối không?",
+          "speaker": "Long"
+        },
+        {
+          "text": "The front door closes at eleven. I'll give you a key.",
+          "vi": "Cửa trước đóng lúc mười một giờ. Tôi sẽ đưa bạn chìa khoá.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Good. When can I move in?",
+          "vi": "Tốt. Khi nào tôi dọn vào được?",
+          "speaker": "Long"
+        },
+        {
+          "text": "Next Monday, after you pay the deposit.",
+          "vi": "Thứ Hai tới, sau khi bạn trả tiền cọc.",
+          "speaker": "Landlady"
+        },
+        {
+          "text": "Okay. I'll bring the deposit on Sunday evening.",
+          "vi": "Vâng. Tôi sẽ mang tiền cọc tối Chủ nhật.",
+          "speaker": "Long"
+        },
+        {
+          "text": "Perfect. We'll sign the contract then.",
+          "vi": "Tuyệt. Lúc đó ta ký hợp đồng.",
+          "speaker": "Landlady"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The landlady says, \"Four million.\" You are not sure it was fourteen. What do you ask?",
+          "options": [
+            "Sorry, did you say fourteen million or four million?",
+            "Is it fourteen?",
+            "I hear nothing.",
+            "Four is a bad number."
+          ],
+          "answer": 0,
+          "evidence": "did you say fourteen million or four million",
+          "explain_vi": "Hỏi lại ngay khi nghe số dễ nhầm."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The rent is high for you. What do you say?",
+          "options": [
+            "Your room is ugly.",
+            "That's a little expensive for me. Can you lower the price?",
+            "This house is a joke.",
+            "I pay nothing, thanks."
+          ],
+          "answer": 1,
+          "evidence": "That's a little expensive for me.",
+          "explain_vi": "Nói giá cao so với mình, rồi xin giảm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"Not after ten at night.\" What is the rule?",
+          "options": [
+            "Friends must come after ten",
+            "Nobody can live here",
+            "Friends cannot stay after ten",
+            "You cannot sleep"
+          ],
+          "answer": 2,
+          "evidence": "not after ten at night",
+          "explain_vi": "Khách phải về trước mười giờ đêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "\"The front door closes at eleven.\" What does it mean for you?",
+          "options": [
+            "You must open the door",
+            "You cannot go out",
+            "You must leave at eleven",
+            "You must be home before eleven"
+          ],
+          "answer": 3,
+          "evidence": "The front door closes at eleven.",
+          "explain_vi": "Cửa đóng lúc 11 giờ nên phải về trước."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which question is better about cooking?",
+          "options": [
+            "Can I cook in the room?",
+            "I will cook here, okay?",
+            "Is your kitchen bad?",
+            "Cooking is my right."
+          ],
+          "answer": 0,
+          "evidence": "Can I cook in the room?",
+          "explain_vi": "\"Can I …?\" hỏi xin phép lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You agree to move in next Monday. What do you say?",
+          "options": [
+            "I don't move.",
+            "Okay. I'll bring the deposit on Sunday evening.",
+            "Moving is a door.",
+            "I will bring my dog's deposit."
+          ],
+          "answer": 1,
+          "evidence": "I'll bring the deposit on Sunday evening.",
+          "explain_vi": "Chốt ngày và việc cần làm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "floor",
+          "vi": "tầng"
+        },
+        {
+          "word": "desk",
+          "vi": "bàn học"
+        },
+        {
+          "word": "lower",
+          "vi": "giảm"
+        },
+        {
+          "word": "neighbor",
+          "vi": "hàng xóm"
+        },
+        {
+          "word": "shared kitchen",
+          "vi": "bếp chung"
+        },
+        {
+          "word": "key",
+          "vi": "chìa khoá"
+        },
+        {
+          "word": "contract",
+          "vi": "hợp đồng"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Visiting a room to rent",
+      "title_vi": "Nhập vai: xem phòng và hỏi chủ nhà",
+      "kind": "roleplay",
+      "speakers": [
+        "Owner",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Owner",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask the monthly rent.",
+            "hint_vi": "Hỏi tiền thuê mỗi tháng. Gợi ý: How much is the rent?"
+          },
+          {
+            "line": 3,
+            "hint": "Ask if electricity is included.",
+            "hint_vi": "Hỏi điện có gộp không. Gợi ý: Is … included?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask her to repeat the price.",
+            "hint_vi": "Nhờ nhắc lại giá. Gợi ý: Sorry, how much …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask about the deposit.",
+            "hint_vi": "Hỏi tiền cọc. Gợi ý: How much is the deposit?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask about visitors.",
+            "hint_vi": "Hỏi khách đến chơi. Gợi ý: Are friends allowed to …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask how you can pay.",
+            "hint_vi": "Hỏi cách trả tiền. Gợi ý: Can I pay by …?"
+          },
+          {
+            "line": 13,
+            "hint": "Say you take it and ask the date.",
+            "hint_vi": "Chốt thuê và hỏi ngày. Gợi ý: I'd like to take it. When …?"
+          },
+          {
+            "line": 15,
+            "hint": "Ask what to bring.",
+            "hint_vi": "Hỏi cần mang gì. Gợi ý: Should I bring …?"
+          },
+          {
+            "line": 17,
+            "hint": "Thank her and say goodbye.",
+            "hint_vi": "Cảm ơn và chào. Gợi ý: Thank you. See you on …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hello! Welcome. Please come in and look at the room.",
+          "vi": "Chào bạn! Mời vào xem phòng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Thank you. It's nice and bright. How much is the rent?",
+          "vi": "Cảm ơn bà. Phòng đẹp và sáng. Tiền thuê bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "It's two and a half million dong per month.",
+          "vi": "Hai triệu rưỡi đồng một tháng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "I see. Is electricity included in the rent?",
+          "vi": "Tôi hiểu. Tiền điện có gộp trong giá không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No. You pay four thousand dong for each unit.",
+          "vi": "Không. Bạn trả bốn nghìn đồng cho mỗi số điện.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Sorry, how much is it for each unit?",
+          "vi": "Xin lỗi, mỗi số điện là bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "Four thousand. Water and wifi are two hundred thousand together.",
+          "vi": "Bốn nghìn. Nước và wifi hai trăm nghìn cả hai.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Okay. How much is the deposit?",
+          "vi": "Được. Tiền cọc là bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "One month's rent. I return it when you leave the room.",
+          "vi": "Một tháng tiền thuê. Tôi trả lại khi bạn trả phòng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Are friends allowed to visit the room?",
+          "vi": "Bạn bè có được đến phòng chơi không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, but please ask them to leave before ten at night, because the neighbors sleep early.",
+          "vi": "Được, nhưng nhờ họ về trước mười giờ đêm, vì hàng xóm ngủ sớm.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "That's fine. Can I pay the rent by bank transfer?",
+          "vi": "Được ạ. Tôi trả tiền thuê bằng chuyển khoản được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, please pay before the fifth of each month.",
+          "vi": "Được, nhờ bạn trả trước ngày mồng năm mỗi tháng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Good. I'd like to take the room. When can I move in?",
+          "vi": "Tốt. Tôi muốn thuê phòng này. Khi nào tôi dọn vào được?",
+          "speaker": "You"
+        },
+        {
+          "text": "You can move in this Saturday after you pay the deposit and sign the contract.",
+          "vi": "Bạn dọn vào thứ Bảy này sau khi trả cọc và ký hợp đồng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Of course. Should I bring my ID card too?",
+          "vi": "Được ạ. Tôi có cần mang căn cước không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, please. And bring a copy of it.",
+          "vi": "Có, nhờ bạn mang theo bản sao nữa.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Thank you very much. See you on Saturday!",
+          "vi": "Cảm ơn bà nhiều. Hẹn gặp thứ Bảy!",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The owner says, \"Four thousand per unit.\" You didn't hear the price well. What do you say?",
+          "options": [
+            "I don't listen.",
+            "Please sing it.",
+            "Sorry, how much is it for each unit?",
+            "What is your age?"
+          ],
+          "answer": 2,
+          "evidence": "Sorry, how much is it for each unit?",
+          "explain_vi": "Hỏi lại giá khi chưa nghe rõ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "\"I return it when you leave the room.\" What is she talking about?",
+          "options": [
+            "The rent",
+            "The wifi",
+            "The key",
+            "The deposit"
+          ],
+          "answer": 3,
+          "evidence": "I return it when you leave the room.",
+          "explain_vi": "Tiền cọc được trả khi trả phòng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know if friends can come. What do you ask?",
+          "options": [
+            "Are friends allowed to visit the room?",
+            "Is a friend a room?",
+            "Can the room visit friends?",
+            "Why do I have friends?"
+          ],
+          "answer": 0,
+          "evidence": "Are friends allowed to visit the room?",
+          "explain_vi": "\"Allowed to\" = được phép."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "\"Please pay before the fifth of each month.\" When must you pay?",
+          "options": [
+            "On the 15th",
+            "Before the 5th of every month",
+            "Once a year",
+            "Only on Saturday"
+          ],
+          "answer": 1,
+          "evidence": "before the fifth of each month",
+          "explain_vi": "Trả trước mồng 5 mỗi tháng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "How do you ask to pay by bank transfer?",
+          "options": [
+            "I pay by my way.",
+            "You must take my bank.",
+            "Can I pay the rent by bank transfer?",
+            "Pay is not important."
+          ],
+          "answer": 2,
+          "evidence": "Can I pay the rent by bank transfer?",
+          "explain_vi": "Hỏi xin phép về cách trả."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You decide to take the room. What do you say?",
+          "options": [
+            "Room is okay maybe.",
+            "Take me home.",
+            "The room is yours.",
+            "I'd like to take the room. When can I move in?"
+          ],
+          "answer": 3,
+          "evidence": "I'd like to take the room.",
+          "explain_vi": "Chốt thuê và hỏi ngày dọn vào."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "bright",
+          "vi": "sáng sủa"
+        },
+        {
+          "word": "unit",
+          "vi": "số điện"
+        },
+        {
+          "word": "bank transfer",
+          "vi": "chuyển khoản"
+        },
+        {
+          "word": "month",
+          "vi": "tháng"
+        },
+        {
+          "word": "leave",
+          "vi": "rời đi, trả phòng"
+        },
+        {
+          "word": "pay",
+          "vi": "trả tiền"
+        },
+        {
+          "word": "move in",
+          "vi": "dọn vào"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Describe your home or room to a friend: how much it costs, what is nearby, and what you like.",
+        "q_vi": "Tả nhà hoặc phòng của bạn cho một người bạn: giá bao nhiêu, gần đó có gì, bạn thích gì.",
+        "sample": "I rent a small room near my office. The rent is three million dong per month. There is a market and a bus stop nearby. I like it because it is quiet.",
+        "sample_vi": "Tôi thuê một phòng nhỏ gần chỗ làm. Tiền thuê ba triệu đồng một tháng. Gần đó có chợ và trạm xe buýt. Tôi thích vì nơi này yên tĩnh."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'm looking for a room to rent.",
+      "vi": "Tôi đang tìm phòng thuê."
+    },
+    {
+      "text": "How much is the rent per month?",
+      "vi": "Tiền thuê mỗi tháng là bao nhiêu?"
+    },
+    {
+      "text": "How much is the deposit?",
+      "vi": "Tiền cọc là bao nhiêu?"
+    },
+    {
+      "text": "Is electricity included in the rent?",
+      "vi": "Tiền điện có tính trong giá thuê không?"
+    },
+    {
+      "text": "How much do I pay for water and wifi?",
+      "vi": "Tiền nước và wifi tôi trả bao nhiêu?"
+    },
+    {
+      "text": "Can I see the room, please?",
+      "vi": "Cho tôi xem phòng được không?"
+    },
+    {
+      "text": "Are friends allowed to visit?",
+      "vi": "Bạn bè có được đến chơi không?"
+    },
+    {
+      "text": "Is there a curfew at night?",
+      "vi": "Có giờ giới nghiêm buổi tối không?"
+    },
+    {
+      "text": "When can I move in?",
+      "vi": "Khi nào tôi dọn vào được?"
+    },
+    {
+      "text": "I'd like to take the room.",
+      "vi": "Tôi muốn thuê phòng này."
+    },
+    {
+      "text": "Hello, this is Mr. Hung. Are you calling about the room?",
+      "vi": "Chào, tôi là ông Hùng. Bạn gọi về phòng thuê phải không?"
+    },
+    {
+      "text": "Yes, I'm looking for a room to rent. How much is it per month?",
+      "vi": "Vâng, tôi đang tìm phòng thuê. Một tháng bao nhiêu tiền?"
+    },
+    {
+      "text": "It's three million dong per month, with a small balcony.",
+      "vi": "Ba triệu đồng một tháng, có ban công nhỏ."
+    },
+    {
+      "text": "Is electricity included in the rent?",
+      "vi": "Tiền điện có tính trong giá thuê không?"
+    },
+    {
+      "text": "No, you pay by the meter. Water is one hundred thousand a month.",
+      "vi": "Không, bạn trả theo số điện. Nước là một trăm nghìn mỗi tháng."
+    },
+    {
+      "text": "I see. And how much is the deposit?",
+      "vi": "Tôi hiểu. Còn tiền cọc là bao nhiêu?"
+    },
+    {
+      "text": "One month's rent, so three million. I give it back when you leave.",
+      "vi": "Một tháng tiền thuê, tức ba triệu. Tôi trả lại khi bạn dọn đi."
+    },
+    {
+      "text": "Can I see the room this afternoon, please?",
+      "vi": "Chiều nay cho tôi xem phòng được không?"
+    },
+    {
+      "text": "Of course. Come at four. Please bring your ID card.",
+      "vi": "Được. Bạn đến lúc bốn giờ. Nhớ mang căn cước."
+    },
+    {
+      "text": "Thank you very much. I'll see you at four o'clock this afternoon.",
+      "vi": "Cảm ơn ông nhiều. Chiều nay bốn giờ tôi sẽ đến."
+    },
+    {
+      "text": "Good afternoon. I called earlier about the room on the second floor.",
+      "vi": "Chào bà. Lúc nãy tôi gọi về phòng ở tầng hai."
+    },
+    {
+      "text": "Yes, come in. Here is the room. It has a bed and a desk.",
+      "vi": "Vâng, mời vào. Đây là phòng. Có giường và bàn."
+    },
+    {
+      "text": "It's nice. How much is the rent per month?",
+      "vi": "Đẹp đấy. Tiền thuê một tháng là bao nhiêu?"
+    },
+    {
+      "text": "Four million, and the deposit is also four million.",
+      "vi": "Bốn triệu, và tiền cọc cũng bốn triệu."
+    },
+    {
+      "text": "Sorry, did you say fourteen million or four million?",
+      "vi": "Xin lỗi, bà nói mười bốn triệu hay bốn triệu?"
+    },
+    {
+      "text": "Four million. Not fourteen. Sorry for the confusion.",
+      "vi": "Bốn triệu. Không phải mười bốn. Xin lỗi vì nhầm lẫn."
+    },
+    {
+      "text": "That's a little expensive for me. Can you lower the price?",
+      "vi": "Hơi đắt với tôi. Bà giảm giá được không?"
+    },
+    {
+      "text": "I can do three million five hundred if you stay one year.",
+      "vi": "Tôi có thể nhận ba triệu rưỡi nếu bạn ở một năm."
+    },
+    {
+      "text": "Thank you. Are friends allowed to visit the room?",
+      "vi": "Cảm ơn bà. Bạn bè có được đến phòng chơi không?"
+    },
+    {
+      "text": "Yes, but not after ten at night. Neighbors need to sleep.",
+      "vi": "Được, nhưng không sau mười giờ đêm. Hàng xóm cần ngủ."
+    },
+    {
+      "text": "I understand. Can I cook in the room?",
+      "vi": "Tôi hiểu. Tôi nấu ăn trong phòng được không?"
+    },
+    {
+      "text": "You can use the shared kitchen downstairs, not the room.",
+      "vi": "Bạn dùng bếp chung ở tầng dưới, không nấu trong phòng."
+    },
+    {
+      "text": "That's fine. Is there a curfew at night?",
+      "vi": "Được ạ. Có giờ giới nghiêm buổi tối không?"
+    },
+    {
+      "text": "The front door closes at eleven. I'll give you a key.",
+      "vi": "Cửa trước đóng lúc mười một giờ. Tôi sẽ đưa bạn chìa khoá."
+    },
+    {
+      "text": "Good. When can I move in?",
+      "vi": "Tốt. Khi nào tôi dọn vào được?"
+    },
+    {
+      "text": "Next Monday, after you pay the deposit.",
+      "vi": "Thứ Hai tới, sau khi bạn trả tiền cọc."
+    },
+    {
+      "text": "Okay. I'll bring the deposit on Sunday evening.",
+      "vi": "Vâng. Tôi sẽ mang tiền cọc tối Chủ nhật."
+    },
+    {
+      "text": "Perfect. We'll sign the contract then.",
+      "vi": "Tuyệt. Lúc đó ta ký hợp đồng."
+    },
+    {
+      "text": "Hello! Welcome. Please come in and look at the room.",
+      "vi": "Chào bạn! Mời vào xem phòng."
+    },
+    {
+      "text": "Thank you. It's nice and bright. How much is the rent?",
+      "vi": "Cảm ơn bà. Phòng đẹp và sáng. Tiền thuê bao nhiêu?"
+    },
+    {
+      "text": "It's two and a half million dong per month.",
+      "vi": "Hai triệu rưỡi đồng một tháng."
+    },
+    {
+      "text": "I see. Is electricity included in the rent?",
+      "vi": "Tôi hiểu. Tiền điện có gộp trong giá không?"
+    },
+    {
+      "text": "No. You pay four thousand dong for each unit.",
+      "vi": "Không. Bạn trả bốn nghìn đồng cho mỗi số điện."
+    },
+    {
+      "text": "Sorry, how much is it for each unit?",
+      "vi": "Xin lỗi, mỗi số điện là bao nhiêu?"
+    },
+    {
+      "text": "Four thousand. Water and wifi are two hundred thousand together.",
+      "vi": "Bốn nghìn. Nước và wifi hai trăm nghìn cả hai."
+    },
+    {
+      "text": "Okay. How much is the deposit?",
+      "vi": "Được. Tiền cọc là bao nhiêu?"
+    },
+    {
+      "text": "One month's rent. I return it when you leave the room.",
+      "vi": "Một tháng tiền thuê. Tôi trả lại khi bạn trả phòng."
+    },
+    {
+      "text": "Are friends allowed to visit the room?",
+      "vi": "Bạn bè có được đến phòng chơi không?"
+    },
+    {
+      "text": "Yes, but please ask them to leave before ten at night, because the neighbors sleep early.",
+      "vi": "Được, nhưng nhờ họ về trước mười giờ đêm, vì hàng xóm ngủ sớm."
+    },
+    {
+      "text": "That's fine. Can I pay the rent by bank transfer?",
+      "vi": "Được ạ. Tôi trả tiền thuê bằng chuyển khoản được không?"
+    },
+    {
+      "text": "Yes, please pay before the fifth of each month.",
+      "vi": "Được, nhờ bạn trả trước ngày mồng năm mỗi tháng."
+    },
+    {
+      "text": "Good. I'd like to take the room. When can I move in?",
+      "vi": "Tốt. Tôi muốn thuê phòng này. Khi nào tôi dọn vào được?"
+    },
+    {
+      "text": "You can move in this Saturday after you pay the deposit and sign the contract.",
+      "vi": "Bạn dọn vào thứ Bảy này sau khi trả cọc và ký hợp đồng."
+    },
+    {
+      "text": "Of course. Should I bring my ID card too?",
+      "vi": "Được ạ. Tôi có cần mang căn cước không?"
+    },
+    {
+      "text": "Yes, please. And bring a copy of it.",
+      "vi": "Có, nhờ bạn mang theo bản sao nữa."
+    },
+    {
+      "text": "Thank you very much. See you on Saturday!",
+      "vi": "Cảm ơn bà nhiều. Hẹn gặp thứ Bảy!"
+    }
+  ]
+}

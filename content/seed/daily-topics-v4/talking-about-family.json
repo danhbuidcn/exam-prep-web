@@ -126,6 +126,16 @@
      "text": "He is a driver, and my mother works in a small shop.",
      "vi": "Bố tôi là tài xế, còn mẹ tôi làm ở một cửa hàng nhỏ.",
      "speaker": "Nam"
+    },
+    {
+     "text": "My family is small, but we have dinner together every night.",
+     "vi": "Gia đình tôi nhỏ nhưng tối nào chúng tôi cũng ăn cơm cùng nhau.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "That is a nice habit. I would like that too.",
+     "vi": "Thói quen hay đấy. Tôi cũng muốn như vậy.",
+     "speaker": "Nam"
     }
    ],
    "questions": [
@@ -248,7 +258,7 @@
      "vi": "gia đình"
     }
    ],
-   "est_minutes": 20
+   "est_minutes": 22
   },
   {
    "title": "Showing a family photo",
@@ -418,7 +428,7 @@
       "We are very far."
      ],
      "answer": 0,
-     "evidence": "We are very close.",
+     "evidence": "we are very close",
      "explain_vi": "'Close' ở đây nghĩa là thân thiết."
     },
     {
@@ -508,6 +518,16 @@
      "speaker": "You"
     },
     {
+     "text": "What does she teach at her school?",
+     "vi": "Chị dạy môn gì ở trường?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "She teaches English to young children, and they love her.",
+     "vi": "Chị dạy tiếng Anh cho trẻ nhỏ và các em rất quý chị.",
+     "speaker": "You"
+    },
+    {
      "text": "That is a good job. Do you live near her?",
      "vi": "Công việc tốt đấy. Bạn có sống gần chị không?",
      "speaker": "Sophie"
@@ -589,31 +609,36 @@
      },
      {
       "line": 7,
+      "hint": "Say what she teaches.",
+      "hint_vi": "Nói chị dạy môn gì. Gợi ý: She teaches …"
+     },
+     {
+      "line": 9,
       "hint": "Say you live near her.",
       "hint_vi": "Nói bạn sống gần chị. Gợi ý: Yes, we live in the same city…"
      },
      {
-      "line": 9,
+      "line": 11,
       "hint": "Answer how far.",
       "hint_vi": "Trả lời cách bao xa. Gợi ý: About … minutes by …"
      },
      {
-      "line": 11,
+      "line": 13,
       "hint": "Say where your parents live.",
       "hint_vi": "Nói bố mẹ sống ở đâu. Gợi ý: They live in …"
      },
      {
-      "line": 13,
+      "line": 15,
       "hint": "Say how often you visit.",
       "hint_vi": "Nói bạn về thăm bao lâu một lần. Gợi ý: I visit them once a …"
      },
      {
-      "line": 15,
+      "line": 17,
       "hint": "Say your parents have a pet.",
       "hint_vi": "Nói bố mẹ có thú cưng. Gợi ý: Yes, my parents have a …"
      },
      {
-      "line": 17,
+      "line": 19,
       "hint": "Ask her back about her family.",
       "hint_vi": "Hỏi lại về gia đình của cô ấy. Gợi ý: Do you have a … too?"
      }
@@ -741,7 +766,7 @@
     "sample": "There are four people in my family. My father is a driver and my mother is a nurse. My sister is a student. We live in Ha Noi.",
     "sample_vi": "Gia đình tôi có bốn người. Bố tôi là tài xế và mẹ là y tá. Em gái là học sinh. Chúng tôi sống ở Hà Nội."
    },
-   "est_minutes": 20
+   "est_minutes": 21
   }
  ],
  "sentences": [
@@ -820,6 +845,14 @@
   {
    "text": "He is a driver, and my mother works in a small shop.",
    "vi": "Bố tôi là tài xế, còn mẹ tôi làm ở một cửa hàng nhỏ."
+  },
+  {
+   "text": "My family is small, but we have dinner together every night.",
+   "vi": "Gia đình tôi nhỏ nhưng tối nào chúng tôi cũng ăn cơm cùng nhau."
+  },
+  {
+   "text": "That is a nice habit. I would like that too.",
+   "vi": "Thói quen hay đấy. Tôi cũng muốn như vậy."
   },
   {
    "text": "Is this a photo of your family, Hung?",
@@ -916,6 +949,14 @@
   {
    "text": "She is a teacher at a primary school.",
    "vi": "Chị tôi là giáo viên ở một trường tiểu học."
+  },
+  {
+   "text": "What does she teach at her school?",
+   "vi": "Chị dạy môn gì ở trường?"
+  },
+  {
+   "text": "She teaches English to young children, and they love her.",
+   "vi": "Chị dạy tiếng Anh cho trẻ nhỏ và các em rất quý chị."
   },
   {
    "text": "That is a good job. Do you live near her?",
