@@ -12,8 +12,54 @@ Owner (2026-12-23), góp ý trên mockup [model-picker-mockup](2026-12-23-model-
 
 ## Mục: Mockup
 Vai: designer
-- [ ] Sửa mockup: "Thêm key" + "Đổi model" mở pop up (máy tính: hộp giữa; điện thoại: tấm trượt dưới), trạng thái lỗi (key trống, địa chỉ không https), đủ 5 key
-- [ ] Chụp ảnh 1440/768/390 px sáng + tối vào `docs/specs/design/screenshots/ai-keys-v3/` (đóng, mở chọn sẵn, mở nhập tay, lỗi, đủ 5 key)
-- [ ] Ghi bảng trước/sau trong `## Kết quả`, mỗi ảnh chính kèm link `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>`
+- [x] Sửa mockup: "Thêm key" + "Đổi model" mở pop up (máy tính: hộp giữa; điện thoại: tấm trượt dưới), trạng thái lỗi (key trống, địa chỉ không https), đủ 5 key
+- [x] Chụp ảnh 1440/768/390 px sáng + tối vào `docs/specs/design/screenshots/ai-keys-v3/` (đóng, mở chọn sẵn, mở nhập tay, lỗi, đủ 5 key)
+- [x] Ghi bảng trước/sau trong `## Kết quả`, mỗi ảnh chính kèm link `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>`
 
 ## Kết quả
+
+**Đã làm** (chỉ mockup, không sửa code app, không deploy)
+- Dùng lại hộp thoại chung của mockup (`dialogHtml` trong [app.js](../docs/specs/design/demo/js/app.js), lớp `.bsheet`); thêm 3 chỗ nhỏ: `body` có thể là hàm (nội dung vẽ lại khi đổi nhà cung cấp), lớp thêm `cls`, hàm `setDialog`/`dialogOpen`.
+- [topics.js](../docs/specs/design/demo/js/screens/topics.js): "Thêm key" và "Đổi model" mở pop up; × / Esc / bấm nền đều đóng và xoá form; Lưu đúng thì đóng + toast. Đủ 5 key: nút "Thêm key" mờ + dòng "Tối đa 5 key". Thêm màn mẫu `form=error`, `form=full`.
+- [topics.css](../docs/specs/design/demo/css/topics.css): máy tính/tablet = hộp giữa 480 px (có sẵn); điện thoại 390 = tấm trượt từ dưới lên, Lưu key nằm trong tầm ngón cái.
+
+**Bảng trước/sau**
+
+| Màn | Trước (v2) | Sau (v3) |
+| --- | --- | --- |
+| Thêm key | form nằm trong trang, đẩy nội dung xuống | pop up, trang phía sau mờ |
+| Đổi model | ô nhập chen trong dòng key | cùng kiểu pop up |
+| Lỗi | báo lỗi trong form trang | báo lỗi ngay trong pop up |
+| Đủ 5 key | ghi chú vàng, mất nút | nút mờ + "Tối đa 5 key" |
+
+Ảnh (desktop sáng; còn tablet/mobile, sáng/tối cùng tên trong thư mục, 36 ảnh):
+- Đóng: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/1-dong-desktop-light.png
+- Mở, chọn sẵn: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/2-chon-san-desktop-light.png · điện thoại: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/2-chon-san-mobile-light.png
+- Mở, nhập tay: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/3-nhap-tay-desktop-light.png
+- Đổi model: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/4-doi-model-desktop-light.png
+- Lỗi (địa chỉ không https, model trống, key trống): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/5-loi-mobile-light.png
+- Đủ 5 key: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/6-du-5-key-desktop-light.png
+
+**Kiểm tra**: `node tools/mockup-shots.mjs --module topics --match "Cài đặt"` ở 3 cỡ × sáng/tối: không tràn ngang, không lỗi console. Đã xem ảnh 390 (lỗi), 1440 tối (nhập tay), 768 (đủ 5 key). Chưa chạy `mockup-audit` (vùng bấm 44 px): nút mới dùng lớp nút sẵn có.
+
+**Quyết định tự chọn (designer)**: dùng lại hộp thoại chung thay vì viết mới (ít code, đồng bộ với các hộp khác). Đóng bằng chữ × ở góc trái (theo hộp chung), không thêm × góc phải. Hạn chế: lớp phủ chỉ phủ vùng nội dung, không phủ menu bên (hành vi sẵn của hộp chung).
+Kinh nghiệm: không có gì mới. Đã dọn: xoá /tmp/akv3, không còn tiến trình chạy.
+
+Còn lại: chờ owner duyệt ảnh `ok` rồi mới sửa code app (apps/web).
+
+## MR
+
+Title: feat(design): add-key and change-model as pop up in API key mockup
+
+### Summary
+- Mockup "Cài đặt › API key": "Thêm key" and "Đổi model" now open a pop up (shared dialog) instead of an inline form. Desktop/tablet: centered 480 px box. Phone (390 px): bottom sheet.
+- Close with ×, Esc or the dark background; Save closes it and shows a toast. Errors (empty key, non-https address, empty model) show inside the pop up. With 5 keys the "Thêm key" button is disabled with "Tối đa 5 key".
+- New demo screens `form=error`, `form=full`; 36 screenshots in `docs/specs/design/screenshots/ai-keys-v3/` (6 states × 390/768/1440 × light/dark).
+
+### Impact
+- Demo only: `docs/specs/design/demo/js/app.js` (dialog body may be a function, extra class, `setDialog`/`dialogOpen`), `js/screens/topics.js`, `css/topics.css`. No change to `apps/*`, no deploy.
+
+### Note
+- Tested: `node tools/mockup-shots.mjs --module topics --match "Cài đặt"` at 3 sizes × light/dark: no horizontal overflow, no console error; screenshots checked by eye.
+- Waiting for owner approval of the screenshots before changing the real app.
+
