@@ -1,0 +1,992 @@
+{
+  "title": "Giving compliments",
+  "title_vi": "Khen và đáp lời khen",
+  "group": "Quan hệ & xã giao",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Khen đồ vật, món ăn và tiếng Anh",
+    "Nhận lời khen không ngại",
+    "Hỏi thêm sau khi khen",
+    "Khen đúng lúc, đúng chỗ"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for compliments",
+      "title_vi": "Mẫu câu khen và đáp",
+      "kind": "phrases",
+      "speakers": [
+        "Ann",
+        "Binh"
+      ],
+      "phrases": [
+        {
+          "text": "I like your shirt. The colour is nice.",
+          "vi": "Tôi thích áo bạn. Màu đẹp quá.",
+          "use_vi": "Khen đồ mặc.",
+          "register": "casual"
+        },
+        {
+          "text": "That looks great on you!",
+          "vi": "Cái đó hợp với bạn lắm!",
+          "use_vi": "Khen vẻ ngoài.",
+          "register": "casual"
+        },
+        {
+          "text": "This soup is delicious!",
+          "vi": "Món súp này ngon quá!",
+          "use_vi": "Khen món ăn.",
+          "register": "casual"
+        },
+        {
+          "text": "Your English is really good.",
+          "vi": "Tiếng Anh của bạn rất tốt.",
+          "use_vi": "Khen tiếng Anh.",
+          "register": "polite"
+        },
+        {
+          "text": "You speak very clearly.",
+          "vi": "Bạn nói rất rõ.",
+          "use_vi": "Khen cách nói.",
+          "register": "polite"
+        },
+        {
+          "text": "Thank you! That's very kind of you.",
+          "vi": "Cảm ơn! Bạn thật tốt.",
+          "use_vi": "Nhận lời khen.",
+          "register": "polite"
+        },
+        {
+          "text": "Thanks, I got it last week.",
+          "vi": "Cảm ơn, tôi mới mua tuần trước.",
+          "use_vi": "Nhận và kể thêm.",
+          "register": "casual"
+        },
+        {
+          "text": "Really? Thank you, I'm still learning.",
+          "vi": "Thật sao? Cảm ơn, tôi vẫn đang học.",
+          "use_vi": "Nhận lời khen khiêm tốn.",
+          "register": "polite"
+        },
+        {
+          "text": "Where did you buy it?",
+          "vi": "Bạn mua nó ở đâu?",
+          "use_vi": "Hỏi thêm sau khi khen.",
+          "register": "neutral"
+        },
+        {
+          "text": "Can you tell me how you made it?",
+          "vi": "Bạn nói cho tôi cách nấu được không?",
+          "use_vi": "Hỏi cách làm.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Binh! I like your shirt. The colour is nice.",
+          "vi": "Chào Bình! Tôi thích áo bạn. Màu đẹp quá.",
+          "speaker": "Ann"
+        },
+        {
+          "text": "Thank you! That's very kind of you.",
+          "vi": "Cảm ơn bạn! Bạn thật tốt.",
+          "speaker": "Binh"
+        },
+        {
+          "text": "It looks great on you. Where did you buy it?",
+          "vi": "Nó hợp với bạn lắm. Bạn mua ở đâu?",
+          "speaker": "Ann"
+        },
+        {
+          "text": "Thanks, I got it last week at the night market.",
+          "vi": "Cảm ơn, tôi mua tuần trước ở chợ đêm.",
+          "speaker": "Binh"
+        },
+        {
+          "text": "How much was it, if you don't mind me asking?",
+          "vi": "Nó giá bao nhiêu, nếu bạn không phiền tôi hỏi?",
+          "speaker": "Ann"
+        },
+        {
+          "text": "Only two hundred thousand dong. It was on sale.",
+          "vi": "Chỉ hai trăm nghìn đồng. Đang giảm giá.",
+          "speaker": "Binh"
+        },
+        {
+          "text": "What a good price! I will go there this weekend.",
+          "vi": "Giá tốt quá! Cuối tuần này tôi sẽ đến đó.",
+          "speaker": "Ann"
+        },
+        {
+          "text": "You should. Also, your bag is lovely. Is it new?",
+          "vi": "Bạn nên đi. Với lại túi của bạn đẹp quá. Mới à?",
+          "speaker": "Binh"
+        },
+        {
+          "text": "Really? Thank you. My mother gave it to me.",
+          "vi": "Thật sao? Cảm ơn bạn. Mẹ tôi tặng tôi.",
+          "speaker": "Ann"
+        },
+        {
+          "text": "She has good taste. You two have the same style.",
+          "vi": "Mẹ bạn có gu tốt. Hai người cùng phong cách.",
+          "speaker": "Binh"
+        },
+        {
+          "text": "That's very sweet. Shall we have lunch together now?",
+          "vi": "Bạn dễ thương quá. Giờ mình ăn trưa cùng nhau nhé?",
+          "speaker": "Ann"
+        },
+        {
+          "text": "I'd love to. Let's go to the cafe near the school.",
+          "vi": "Tôi rất muốn. Mình đến quán gần trường nhé.",
+          "speaker": "Binh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your friend wears a nice shirt. What do you say?",
+          "options": [
+            "Your shirt is old.",
+            "Shirt is a colour.",
+            "I take your shirt.",
+            "I like your shirt. The colour is nice."
+          ],
+          "answer": 3,
+          "evidence": "I like your shirt. The colour is nice.",
+          "explain_vi": "Khen cụ thể: \"I like your …\""
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Someone says your shirt is nice. What do you answer?",
+          "options": [
+            "Thank you! That's very kind of you.",
+            "No, it is ugly.",
+            "Shirt is mine only.",
+            "You are wrong."
+          ],
+          "answer": 0,
+          "evidence": "Thank you! That's very kind of you.",
+          "explain_vi": "Nhận lời khen: cảm ơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where did Binh buy the shirt?",
+          "options": [
+            "At a mall",
+            "At the night market",
+            "Online",
+            "From his mother"
+          ],
+          "answer": 1,
+          "evidence": "at the night market",
+          "explain_vi": "Nghe nơi mua: night market."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much was the shirt?",
+          "options": [
+            "Twenty thousand dong",
+            "Two million dong",
+            "Two hundred thousand dong",
+            "Two thousand dong"
+          ],
+          "answer": 2,
+          "evidence": "Only two hundred thousand dong.",
+          "explain_vi": "Nghe giá: 200.000."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which question is polite about price?",
+          "options": [
+            "How much is your life?",
+            "Price is the thing.",
+            "Tell me the price now.",
+            "How much was it, if you don't mind me asking?"
+          ],
+          "answer": 3,
+          "evidence": "if you don't mind me asking",
+          "explain_vi": "Hỏi giá nhẹ nhàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know where it was bought. What do you ask?",
+          "options": [
+            "Where did you buy it?",
+            "Who is the shirt?",
+            "Where is a market?",
+            "Buy is a shop."
+          ],
+          "answer": 0,
+          "evidence": "Where did you buy it?",
+          "explain_vi": "Hỏi thêm sau khi khen."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "colour",
+          "vi": "màu"
+        },
+        {
+          "word": "market",
+          "vi": "chợ"
+        },
+        {
+          "word": "price",
+          "vi": "giá"
+        },
+        {
+          "word": "sale",
+          "vi": "giảm giá"
+        },
+        {
+          "word": "lovely",
+          "vi": "đáng yêu, đẹp"
+        },
+        {
+          "word": "taste",
+          "vi": "gu"
+        },
+        {
+          "word": "style",
+          "vi": "phong cách"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "Praising a dinner",
+      "title_vi": "Khen bữa tối và tiếng Anh",
+      "kind": "dialogue",
+      "speakers": [
+        "Host",
+        "Hoa"
+      ],
+      "sentences": [
+        {
+          "text": "Please, sit down here. Dinner is ready now. I hope you really like it.",
+          "vi": "Mời bạn ngồi. Bữa tối xong rồi. Mong bạn thích.",
+          "speaker": "Host"
+        },
+        {
+          "text": "It smells wonderful. This soup is delicious!",
+          "vi": "Thơm quá. Món súp này ngon quá!",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Thank you so much! It's my grandmother's recipe.",
+          "vi": "Cảm ơn bạn nhiều! Đó là công thức của bà tôi.",
+          "speaker": "Host"
+        },
+        {
+          "text": "Can you tell me how you made it? I want to try at home.",
+          "vi": "Bạn nói cho tôi cách nấu được không? Tôi muốn thử ở nhà.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Of course. First you cook the onions, then add the chicken.",
+          "vi": "Tất nhiên. Trước tiên xào hành, rồi thêm gà.",
+          "speaker": "Host"
+        },
+        {
+          "text": "That sounds simple. And the salad is so fresh!",
+          "vi": "Nghe đơn giản. Và món salad tươi quá!",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Thanks, I grew the tomatoes myself in the garden.",
+          "vi": "Cảm ơn, tôi tự trồng cà chua trong vườn.",
+          "speaker": "Host"
+        },
+        {
+          "text": "Really? You are very talented. I can't grow anything.",
+          "vi": "Thật sao? Bạn rất giỏi. Tôi chẳng trồng được gì.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "By the way, your English is really good, Hoa.",
+          "vi": "Nhân tiện, tiếng Anh của bạn rất tốt, Hoa.",
+          "speaker": "Host"
+        },
+        {
+          "text": "Really? Thank you, I'm still learning every day.",
+          "vi": "Thật sao? Cảm ơn, tôi vẫn đang học mỗi ngày.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "You speak very clearly. I understand everything you say.",
+          "vi": "Bạn nói rất rõ. Tôi hiểu mọi điều bạn nói.",
+          "speaker": "Host"
+        },
+        {
+          "text": "That makes me happy. I practice with a podcast every morning.",
+          "vi": "Nghe vậy tôi vui. Sáng nào tôi cũng luyện với podcast.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "That is a very good habit. Would you like some more soup?",
+          "vi": "Thói quen tốt đấy. Bạn có muốn thêm súp không?",
+          "speaker": "Host"
+        },
+        {
+          "text": "Yes, please. Just a small bowl, thank you.",
+          "vi": "Có, cảm ơn. Chỉ một bát nhỏ thôi.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Here you go. Please tell me if you want anything else.",
+          "vi": "Của bạn đây. Cần gì nữa cứ nói tôi.",
+          "speaker": "Host"
+        },
+        {
+          "text": "Everything is perfect. You are a great cook!",
+          "vi": "Mọi thứ đều hoàn hảo. Bạn là đầu bếp giỏi!",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "You are too kind. Next time, you'll cook for me!",
+          "vi": "Bạn quá tốt. Lần sau bạn nấu cho tôi nhé!",
+          "speaker": "Host"
+        },
+        {
+          "text": "Deal! I will make my favorite noodles for you next month.",
+          "vi": "Chốt! Tháng sau tôi sẽ nấu món mì tôi thích nhất cho bạn.",
+          "speaker": "Hoa"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The soup tastes very good. What do you say?",
+          "options": [
+            "This soup is a bowl.",
+            "This soup is delicious!",
+            "The soup is quiet.",
+            "Soup, I hate."
+          ],
+          "answer": 1,
+          "evidence": "This soup is delicious!",
+          "explain_vi": "Khen món ăn đơn giản."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Whose recipe is the soup?",
+          "options": [
+            "Her mother's",
+            "A restaurant's",
+            "Her grandmother's",
+            "A book's"
+          ],
+          "answer": 2,
+          "evidence": "It's my grandmother's recipe.",
+          "explain_vi": "Nghe: grandmother's."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where did the tomatoes come from?",
+          "options": [
+            "A shop",
+            "A market",
+            "A friend",
+            "Her garden"
+          ],
+          "answer": 3,
+          "evidence": "I grew the tomatoes myself in the garden.",
+          "explain_vi": "Tự trồng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Someone praises your English. What do you say?",
+          "options": [
+            "Really? Thank you, I'm still learning every day.",
+            "No, my English is bad, bye.",
+            "English is a day.",
+            "I speak all."
+          ],
+          "answer": 0,
+          "evidence": "Really? Thank you, I'm still learning every day.",
+          "explain_vi": "Nhận khiêm tốn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to learn the recipe. What do you ask?",
+          "options": [
+            "Can you cook me?",
+            "Can you tell me how you made it?",
+            "Soup is a recipe?",
+            "How a chicken is?"
+          ],
+          "answer": 1,
+          "evidence": "Can you tell me how you made it?",
+          "explain_vi": "Hỏi cách làm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want a little more soup. What do you say?",
+          "options": [
+            "More soup, now.",
+            "I want all the soup.",
+            "Yes, please. Just a small bowl, thank you.",
+            "Soup is mine."
+          ],
+          "answer": 2,
+          "evidence": "Yes, please. Just a small bowl, thank you.",
+          "explain_vi": "Dùng \"please\" khi nhận thêm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "recipe",
+          "vi": "công thức"
+        },
+        {
+          "word": "onion",
+          "vi": "hành"
+        },
+        {
+          "word": "chicken",
+          "vi": "thịt gà"
+        },
+        {
+          "word": "salad",
+          "vi": "salad"
+        },
+        {
+          "word": "tomato",
+          "vi": "cà chua"
+        },
+        {
+          "word": "talented",
+          "vi": "giỏi, có tài"
+        },
+        {
+          "word": "habit",
+          "vi": "thói quen"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Complimenting a colleague",
+      "title_vi": "Nhập vai: khen đồng nghiệp",
+      "kind": "roleplay",
+      "speakers": [
+        "Colleague",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Colleague",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Compliment the new haircut.",
+            "hint_vi": "Khen kiểu tóc. Gợi ý: I like your …"
+          },
+          {
+            "line": 3,
+            "hint": "Ask where she went.",
+            "hint_vi": "Hỏi tiệm nào. Gợi ý: Where did you …?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask for the address.",
+            "hint_vi": "Xin địa chỉ. Gợi ý: Could you give me …?"
+          },
+          {
+            "line": 7,
+            "hint": "Accept the compliment and add a detail.",
+            "hint_vi": "Nhận lời khen và kể thêm. Gợi ý: Thank you, I …"
+          },
+          {
+            "line": 9,
+            "hint": "Return a compliment.",
+            "hint_vi": "Khen lại. Gợi ý: Your … was good too."
+          },
+          {
+            "line": 11,
+            "hint": "Ask how she made the charts.",
+            "hint_vi": "Hỏi cách làm. Gợi ý: How did you …?"
+          },
+          {
+            "line": 13,
+            "hint": "Invite her to lunch.",
+            "hint_vi": "Mời ăn trưa. Gợi ý: Shall we …?"
+          },
+          {
+            "line": 15,
+            "hint": "Thank her warmly.",
+            "hint_vi": "Cảm ơn ấm áp. Gợi ý: Thanks for the …"
+          },
+          {
+            "line": 17,
+            "hint": "Say goodbye for now.",
+            "hint_vi": "Chào tạm biệt. Gợi ý: Have a good …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Good morning! Did you have a nice weekend?",
+          "vi": "Chào buổi sáng! Cuối tuần bạn vui không?",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Yes, thanks. I like your new haircut. It looks great on you!",
+          "vi": "Vâng, cảm ơn. Tôi thích kiểu tóc mới của bạn. Hợp với bạn lắm!",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you! That's very kind of you. I was a bit nervous.",
+          "vi": "Cảm ơn bạn! Bạn thật tốt. Tôi hơi lo.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Why nervous? It's really stylish. Where did you go?",
+          "vi": "Sao lo? Nó rất sành điệu. Bạn đến tiệm nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "A small salon near the station. The stylist is very friendly.",
+          "vi": "Một tiệm nhỏ gần ga. Thợ rất thân thiện.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "I need a new style too. Could you give me the address?",
+          "vi": "Tôi cũng cần kiểu mới. Bạn cho tôi địa chỉ được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure, I'll send it to you. By the way, great presentation yesterday!",
+          "vi": "Được, tôi sẽ gửi bạn. Nhân tiện, bài thuyết trình hôm qua tuyệt lắm!",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Really? Thank you, I practiced a lot at home.",
+          "vi": "Thật sao? Cảm ơn, tôi đã luyện nhiều ở nhà.",
+          "speaker": "You"
+        },
+        {
+          "text": "It shows. Your slides were clear and your English is excellent.",
+          "vi": "Rõ ràng đấy. Slide của bạn dễ hiểu và tiếng Anh rất xuất sắc.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "That means a lot. Your report last week was good too.",
+          "vi": "Nghe vậy tôi rất vui. Báo cáo tuần trước của bạn cũng hay.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thanks! I worked on it for three days.",
+          "vi": "Cảm ơn! Tôi làm nó ba ngày.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "The charts were very easy to read. How did you make them?",
+          "vi": "Các biểu đồ rất dễ đọc. Bạn làm sao vậy?",
+          "speaker": "You"
+        },
+        {
+          "text": "I used a free program. I can show you after lunch.",
+          "vi": "Tôi dùng một phần mềm miễn phí. Sau trưa tôi chỉ bạn.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "That would be wonderful. Shall we have lunch together?",
+          "vi": "Vậy thì tuyệt quá. Mình ăn trưa cùng nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, let's go at twelve. The new noodle place is good.",
+          "vi": "Được, mình đi lúc mười hai giờ. Quán mì mới ngon lắm.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "Sounds great. Thanks for the help, and the lovely compliments.",
+          "vi": "Nghe hay đó. Cảm ơn sự giúp đỡ và những lời khen đáng yêu.",
+          "speaker": "You"
+        },
+        {
+          "text": "Anytime! See you at noon.",
+          "vi": "Lúc nào cũng được! Trưa gặp nhé.",
+          "speaker": "Colleague"
+        },
+        {
+          "text": "See you at noon. Have a good morning!",
+          "vi": "Trưa gặp nhé. Chúc bạn buổi sáng tốt lành!",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your colleague has a new haircut. What do you say?",
+          "options": [
+            "Your haircut is far.",
+            "Hair is a colleague.",
+            "I cut you.",
+            "I like your new haircut. It looks great on you!"
+          ],
+          "answer": 3,
+          "evidence": "It looks great on you!",
+          "explain_vi": "Khen: \"It looks great on you!\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Where did the colleague get her haircut?",
+          "options": [
+            "A small salon near the station",
+            "A big mall",
+            "At home",
+            "Abroad"
+          ],
+          "answer": 0,
+          "evidence": "A small salon near the station.",
+          "explain_vi": "Nghe nơi: near the station."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want the address of the salon. What do you ask?",
+          "options": [
+            "Give me, salon.",
+            "Could you give me the address?",
+            "Address is a style.",
+            "Where is she?"
+          ],
+          "answer": 1,
+          "evidence": "Could you give me the address?",
+          "explain_vi": "Nhờ lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does the colleague praise about the presentation?",
+          "options": [
+            "Short time",
+            "Funny jokes",
+            "Clear slides and good English",
+            "Nothing"
+          ],
+          "answer": 2,
+          "evidence": "Your slides were clear and your English is excellent.",
+          "explain_vi": "Nghe lời khen."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You receive a compliment. Which answer is humble and friendly?",
+          "options": [
+            "Of course, I am the best.",
+            "It is nothing, stop.",
+            "Why do you say it?",
+            "Thank you, I practiced a lot at home."
+          ],
+          "answer": 3,
+          "evidence": "Thank you, I practiced a lot at home.",
+          "explain_vi": "Cảm ơn và kể thêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence returns a compliment?",
+          "options": [
+            "Your report last week was good too.",
+            "Your report is the worst.",
+            "Report is my day.",
+            "I don't read."
+          ],
+          "answer": 0,
+          "evidence": "Your report last week was good too.",
+          "explain_vi": "Khen lại để cân bằng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "haircut",
+          "vi": "kiểu tóc"
+        },
+        {
+          "word": "stylish",
+          "vi": "sành điệu"
+        },
+        {
+          "word": "presentation",
+          "vi": "bài thuyết trình"
+        },
+        {
+          "word": "report",
+          "vi": "báo cáo"
+        },
+        {
+          "word": "slide",
+          "vi": "slide"
+        },
+        {
+          "word": "chart",
+          "vi": "biểu đồ"
+        },
+        {
+          "word": "program",
+          "vi": "phần mềm"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about a compliment you gave or got.",
+        "q_vi": "Kể cho bạn nghe một lời khen bạn đã nói hoặc nhận.",
+        "sample": "Yesterday my friend said my English is good. I said thank you and told her I practice every day. Then I told her I liked her new bag. She smiled and told me where she bought it.",
+        "sample_vi": "Hôm qua bạn tôi nói tiếng Anh của tôi tốt. Tôi cảm ơn và nói tôi luyện mỗi ngày. Rồi tôi khen cái túi mới của cô ấy. Cô ấy cười và nói mua ở đâu."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I like your shirt. The colour is nice.",
+      "vi": "Tôi thích áo bạn. Màu đẹp quá."
+    },
+    {
+      "text": "That looks great on you!",
+      "vi": "Cái đó hợp với bạn lắm!"
+    },
+    {
+      "text": "This soup is delicious!",
+      "vi": "Món súp này ngon quá!"
+    },
+    {
+      "text": "Your English is really good.",
+      "vi": "Tiếng Anh của bạn rất tốt."
+    },
+    {
+      "text": "You speak very clearly.",
+      "vi": "Bạn nói rất rõ."
+    },
+    {
+      "text": "Thank you! That's very kind of you.",
+      "vi": "Cảm ơn! Bạn thật tốt."
+    },
+    {
+      "text": "Thanks, I got it last week.",
+      "vi": "Cảm ơn, tôi mới mua tuần trước."
+    },
+    {
+      "text": "Really? Thank you, I'm still learning.",
+      "vi": "Thật sao? Cảm ơn, tôi vẫn đang học."
+    },
+    {
+      "text": "Where did you buy it?",
+      "vi": "Bạn mua nó ở đâu?"
+    },
+    {
+      "text": "Can you tell me how you made it?",
+      "vi": "Bạn nói cho tôi cách nấu được không?"
+    },
+    {
+      "text": "Hi, Binh! I like your shirt. The colour is nice.",
+      "vi": "Chào Bình! Tôi thích áo bạn. Màu đẹp quá."
+    },
+    {
+      "text": "Thank you! That's very kind of you.",
+      "vi": "Cảm ơn bạn! Bạn thật tốt."
+    },
+    {
+      "text": "It looks great on you. Where did you buy it?",
+      "vi": "Nó hợp với bạn lắm. Bạn mua ở đâu?"
+    },
+    {
+      "text": "Thanks, I got it last week at the night market.",
+      "vi": "Cảm ơn, tôi mua tuần trước ở chợ đêm."
+    },
+    {
+      "text": "How much was it, if you don't mind me asking?",
+      "vi": "Nó giá bao nhiêu, nếu bạn không phiền tôi hỏi?"
+    },
+    {
+      "text": "Only two hundred thousand dong. It was on sale.",
+      "vi": "Chỉ hai trăm nghìn đồng. Đang giảm giá."
+    },
+    {
+      "text": "What a good price! I will go there this weekend.",
+      "vi": "Giá tốt quá! Cuối tuần này tôi sẽ đến đó."
+    },
+    {
+      "text": "You should. Also, your bag is lovely. Is it new?",
+      "vi": "Bạn nên đi. Với lại túi của bạn đẹp quá. Mới à?"
+    },
+    {
+      "text": "Really? Thank you. My mother gave it to me.",
+      "vi": "Thật sao? Cảm ơn bạn. Mẹ tôi tặng tôi."
+    },
+    {
+      "text": "She has good taste. You two have the same style.",
+      "vi": "Mẹ bạn có gu tốt. Hai người cùng phong cách."
+    },
+    {
+      "text": "That's very sweet. Shall we have lunch together now?",
+      "vi": "Bạn dễ thương quá. Giờ mình ăn trưa cùng nhau nhé?"
+    },
+    {
+      "text": "I'd love to. Let's go to the cafe near the school.",
+      "vi": "Tôi rất muốn. Mình đến quán gần trường nhé."
+    },
+    {
+      "text": "Please, sit down here. Dinner is ready now. I hope you really like it.",
+      "vi": "Mời bạn ngồi. Bữa tối xong rồi. Mong bạn thích."
+    },
+    {
+      "text": "It smells wonderful. This soup is delicious!",
+      "vi": "Thơm quá. Món súp này ngon quá!"
+    },
+    {
+      "text": "Thank you so much! It's my grandmother's recipe.",
+      "vi": "Cảm ơn bạn nhiều! Đó là công thức của bà tôi."
+    },
+    {
+      "text": "Can you tell me how you made it? I want to try at home.",
+      "vi": "Bạn nói cho tôi cách nấu được không? Tôi muốn thử ở nhà."
+    },
+    {
+      "text": "Of course. First you cook the onions, then add the chicken.",
+      "vi": "Tất nhiên. Trước tiên xào hành, rồi thêm gà."
+    },
+    {
+      "text": "That sounds simple. And the salad is so fresh!",
+      "vi": "Nghe đơn giản. Và món salad tươi quá!"
+    },
+    {
+      "text": "Thanks, I grew the tomatoes myself in the garden.",
+      "vi": "Cảm ơn, tôi tự trồng cà chua trong vườn."
+    },
+    {
+      "text": "Really? You are very talented. I can't grow anything.",
+      "vi": "Thật sao? Bạn rất giỏi. Tôi chẳng trồng được gì."
+    },
+    {
+      "text": "By the way, your English is really good, Hoa.",
+      "vi": "Nhân tiện, tiếng Anh của bạn rất tốt, Hoa."
+    },
+    {
+      "text": "Really? Thank you, I'm still learning every day.",
+      "vi": "Thật sao? Cảm ơn, tôi vẫn đang học mỗi ngày."
+    },
+    {
+      "text": "You speak very clearly. I understand everything you say.",
+      "vi": "Bạn nói rất rõ. Tôi hiểu mọi điều bạn nói."
+    },
+    {
+      "text": "That makes me happy. I practice with a podcast every morning.",
+      "vi": "Nghe vậy tôi vui. Sáng nào tôi cũng luyện với podcast."
+    },
+    {
+      "text": "That is a very good habit. Would you like some more soup?",
+      "vi": "Thói quen tốt đấy. Bạn có muốn thêm súp không?"
+    },
+    {
+      "text": "Yes, please. Just a small bowl, thank you.",
+      "vi": "Có, cảm ơn. Chỉ một bát nhỏ thôi."
+    },
+    {
+      "text": "Here you go. Please tell me if you want anything else.",
+      "vi": "Của bạn đây. Cần gì nữa cứ nói tôi."
+    },
+    {
+      "text": "Everything is perfect. You are a great cook!",
+      "vi": "Mọi thứ đều hoàn hảo. Bạn là đầu bếp giỏi!"
+    },
+    {
+      "text": "You are too kind. Next time, you'll cook for me!",
+      "vi": "Bạn quá tốt. Lần sau bạn nấu cho tôi nhé!"
+    },
+    {
+      "text": "Deal! I will make my favorite noodles for you next month.",
+      "vi": "Chốt! Tháng sau tôi sẽ nấu món mì tôi thích nhất cho bạn."
+    },
+    {
+      "text": "Good morning! Did you have a nice weekend?",
+      "vi": "Chào buổi sáng! Cuối tuần bạn vui không?"
+    },
+    {
+      "text": "Yes, thanks. I like your new haircut. It looks great on you!",
+      "vi": "Vâng, cảm ơn. Tôi thích kiểu tóc mới của bạn. Hợp với bạn lắm!"
+    },
+    {
+      "text": "Thank you! That's very kind of you. I was a bit nervous.",
+      "vi": "Cảm ơn bạn! Bạn thật tốt. Tôi hơi lo."
+    },
+    {
+      "text": "Why nervous? It's really stylish. Where did you go?",
+      "vi": "Sao lo? Nó rất sành điệu. Bạn đến tiệm nào?"
+    },
+    {
+      "text": "A small salon near the station. The stylist is very friendly.",
+      "vi": "Một tiệm nhỏ gần ga. Thợ rất thân thiện."
+    },
+    {
+      "text": "I need a new style too. Could you give me the address?",
+      "vi": "Tôi cũng cần kiểu mới. Bạn cho tôi địa chỉ được không?"
+    },
+    {
+      "text": "Sure, I'll send it to you. By the way, great presentation yesterday!",
+      "vi": "Được, tôi sẽ gửi bạn. Nhân tiện, bài thuyết trình hôm qua tuyệt lắm!"
+    },
+    {
+      "text": "Really? Thank you, I practiced a lot at home.",
+      "vi": "Thật sao? Cảm ơn, tôi đã luyện nhiều ở nhà."
+    },
+    {
+      "text": "It shows. Your slides were clear and your English is excellent.",
+      "vi": "Rõ ràng đấy. Slide của bạn dễ hiểu và tiếng Anh rất xuất sắc."
+    },
+    {
+      "text": "That means a lot. Your report last week was good too.",
+      "vi": "Nghe vậy tôi rất vui. Báo cáo tuần trước của bạn cũng hay."
+    },
+    {
+      "text": "Thanks! I worked on it for three days.",
+      "vi": "Cảm ơn! Tôi làm nó ba ngày."
+    },
+    {
+      "text": "The charts were very easy to read. How did you make them?",
+      "vi": "Các biểu đồ rất dễ đọc. Bạn làm sao vậy?"
+    },
+    {
+      "text": "I used a free program. I can show you after lunch.",
+      "vi": "Tôi dùng một phần mềm miễn phí. Sau trưa tôi chỉ bạn."
+    },
+    {
+      "text": "That would be wonderful. Shall we have lunch together?",
+      "vi": "Vậy thì tuyệt quá. Mình ăn trưa cùng nhé?"
+    },
+    {
+      "text": "Yes, let's go at twelve. The new noodle place is good.",
+      "vi": "Được, mình đi lúc mười hai giờ. Quán mì mới ngon lắm."
+    },
+    {
+      "text": "Sounds great. Thanks for the help, and the lovely compliments.",
+      "vi": "Nghe hay đó. Cảm ơn sự giúp đỡ và những lời khen đáng yêu."
+    },
+    {
+      "text": "Anytime! See you at noon.",
+      "vi": "Lúc nào cũng được! Trưa gặp nhé."
+    },
+    {
+      "text": "See you at noon. Have a good morning!",
+      "vi": "Trưa gặp nhé. Chúc bạn buổi sáng tốt lành!"
+    }
+  ]
+}

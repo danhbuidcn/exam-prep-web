@@ -1,0 +1,992 @@
+{
+  "title": "Inviting and declining",
+  "title_vi": "Mời và từ chối lịch sự",
+  "group": "Quan hệ & xã giao",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Mời bạn đi chơi hoặc đi ăn",
+    "Nhận lời hoặc từ chối mà không phật ý",
+    "Nêu lý do ngắn gọn",
+    "Hẹn lại lần sau"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for invitations",
+      "title_vi": "Mẫu câu mời và từ chối",
+      "kind": "phrases",
+      "speakers": [
+        "Sara",
+        "Vy"
+      ],
+      "phrases": [
+        {
+          "text": "Would you like to come to the cinema with me?",
+          "vi": "Bạn có muốn đi xem phim với tôi không?",
+          "use_vi": "Mời đi chơi.",
+          "register": "polite"
+        },
+        {
+          "text": "Are you free on Saturday?",
+          "vi": "Thứ bảy bạn rảnh không?",
+          "use_vi": "Hỏi lịch rảnh.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'd love to!",
+          "vi": "Tôi rất muốn!",
+          "use_vi": "Nhận lời.",
+          "register": "casual"
+        },
+        {
+          "text": "That sounds great.",
+          "vi": "Nghe hay đấy.",
+          "use_vi": "Nhận lời vui vẻ.",
+          "register": "casual"
+        },
+        {
+          "text": "I'm sorry, I can't make it.",
+          "vi": "Xin lỗi, tôi không đi được.",
+          "use_vi": "Từ chối lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "I already have plans that day.",
+          "vi": "Hôm đó tôi đã có kế hoạch.",
+          "use_vi": "Nêu lý do ngắn.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thanks for inviting me.",
+          "vi": "Cảm ơn đã mời tôi.",
+          "use_vi": "Cảm ơn lời mời.",
+          "register": "polite"
+        },
+        {
+          "text": "Maybe another time?",
+          "vi": "Có thể lần khác nhé?",
+          "use_vi": "Hẹn lại.",
+          "register": "casual"
+        },
+        {
+          "text": "How about next weekend instead?",
+          "vi": "Cuối tuần sau thì sao?",
+          "use_vi": "Đề nghị ngày khác.",
+          "register": "neutral"
+        },
+        {
+          "text": "Let me check my schedule first.",
+          "vi": "Để tôi xem lịch trước.",
+          "use_vi": "Chưa chắc, cần xem lại.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Vy! Are you free on Saturday evening?",
+          "vi": "Chào Vy! Tối thứ bảy bạn rảnh không?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "I think so. Why do you ask?",
+          "vi": "Chắc là rảnh. Sao bạn hỏi vậy?",
+          "speaker": "Vy"
+        },
+        {
+          "text": "Would you like to come to the cinema with me?",
+          "vi": "Bạn có muốn đi xem phim với tôi không?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "That sounds great. What movie do you want to see?",
+          "vi": "Nghe hay đấy. Bạn muốn xem phim gì?",
+          "speaker": "Vy"
+        },
+        {
+          "text": "A new comedy. The show starts at seven thirty.",
+          "vi": "Một phim hài mới. Suất chiếu bắt đầu lúc bảy giờ rưỡi.",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Let me check my schedule first. I may have a class.",
+          "vi": "Để tôi xem lịch trước. Có thể tôi có lớp học.",
+          "speaker": "Vy"
+        },
+        {
+          "text": "Sure, take your time. I can wait until tomorrow.",
+          "vi": "Được, cứ từ từ. Tôi chờ đến mai cũng được.",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Oh, my class ends at six. I'd love to come!",
+          "vi": "Ồ, lớp tôi hết lúc sáu giờ. Tôi rất muốn đi!",
+          "speaker": "Vy"
+        },
+        {
+          "text": "Great! Shall we meet in front of the cinema at seven?",
+          "vi": "Tuyệt! Mình gặp trước rạp lúc bảy giờ nhé?",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Seven is perfect. Thanks for inviting me, Sara.",
+          "vi": "Bảy giờ thì hoàn hảo. Cảm ơn đã mời tôi, Sara.",
+          "speaker": "Vy"
+        },
+        {
+          "text": "You're welcome. I'll buy the tickets online tonight.",
+          "vi": "Không có gì. Tối nay tôi sẽ mua vé trên mạng.",
+          "speaker": "Sara"
+        },
+        {
+          "text": "Then I'll buy the popcorn. See you on Saturday!",
+          "vi": "Vậy tôi sẽ mua bắp rang. Thứ bảy gặp nhé!",
+          "speaker": "Vy"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You invite a friend to see a film. What do you say?",
+          "options": [
+            "Cinema is my friend.",
+            "Come, you must.",
+            "Would you like to come to the cinema with me?",
+            "I like film you."
+          ],
+          "answer": 2,
+          "evidence": "Would you like to come to the cinema with me?",
+          "explain_vi": "Mời bằng \"Would you like to …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend invites you and you want to say yes. What do you say?",
+          "options": [
+            "That sounds like a cat.",
+            "Great is a day.",
+            "No sound here.",
+            "That sounds great."
+          ],
+          "answer": 3,
+          "evidence": "That sounds great.",
+          "explain_vi": "Nhận lời vui vẻ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time does the show start?",
+          "options": [
+            "Seven thirty",
+            "Seven",
+            "Six",
+            "Eight thirty"
+          ],
+          "answer": 0,
+          "evidence": "The show starts at seven thirty.",
+          "explain_vi": "Nghe giờ: seven thirty."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why does Vy want to check her schedule?",
+          "options": [
+            "She is sick",
+            "She may have a class",
+            "She hates comedy",
+            "She has no money"
+          ],
+          "answer": 1,
+          "evidence": "I may have a class",
+          "explain_vi": "Vy có thể có lớp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks for an invitation?",
+          "options": [
+            "Finally you asked me.",
+            "Invite is a ticket.",
+            "Thanks for inviting me, Sara.",
+            "I paid for it."
+          ],
+          "answer": 2,
+          "evidence": "Thanks for inviting me, Sara.",
+          "explain_vi": "Cảm ơn lời mời."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are not sure about the date. What do you say?",
+          "options": [
+            "My schedule is a movie.",
+            "I don't have time, ever.",
+            "Schedule is a day.",
+            "Let me check my schedule first."
+          ],
+          "answer": 3,
+          "evidence": "Let me check my schedule first.",
+          "explain_vi": "Chưa chắc thì xin xem lịch."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "cinema",
+          "vi": "rạp phim"
+        },
+        {
+          "word": "free",
+          "vi": "rảnh"
+        },
+        {
+          "word": "schedule",
+          "vi": "lịch"
+        },
+        {
+          "word": "comedy",
+          "vi": "phim hài"
+        },
+        {
+          "word": "ticket",
+          "vi": "vé"
+        },
+        {
+          "word": "online",
+          "vi": "trên mạng"
+        },
+        {
+          "word": "popcorn",
+          "vi": "bắp rang"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A polite no",
+      "title_vi": "Từ chối lịch sự và hẹn lại",
+      "kind": "dialogue",
+      "speakers": [
+        "Jun",
+        "Nga"
+      ],
+      "sentences": [
+        {
+          "text": "Nga, we're having a small barbecue on Sunday. Would you like to come?",
+          "vi": "Nga, Chủ nhật bọn mình nướng thịt nhỏ. Bạn đến không?",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Oh, thank you for asking. What time is it?",
+          "vi": "Ồ, cảm ơn bạn đã mời. Mấy giờ vậy?",
+          "speaker": "Nga"
+        },
+        {
+          "text": "From noon to about four. We'll be in the garden.",
+          "vi": "Từ trưa đến khoảng bốn giờ. Bọn mình ở ngoài vườn.",
+          "speaker": "Jun"
+        },
+        {
+          "text": "I'm sorry, I can't make it. I already have plans that day.",
+          "vi": "Xin lỗi, tôi không đi được. Hôm đó tôi đã có kế hoạch.",
+          "speaker": "Nga"
+        },
+        {
+          "text": "Oh, that's a real pity. Is it something fun or special?",
+          "vi": "Ôi tiếc quá. Có gì vui không?",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Not really. I'm visiting my grandmother, who lives far away.",
+          "vi": "Cũng không hẳn. Tôi thăm bà, bà sống rất xa.",
+          "speaker": "Nga"
+        },
+        {
+          "text": "I see. Family comes first, of course.",
+          "vi": "Tôi hiểu. Gia đình là trên hết mà.",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Thanks for understanding. I would really like to come another time.",
+          "vi": "Cảm ơn bạn thông cảm. Tôi rất muốn đến vào lần khác.",
+          "speaker": "Nga"
+        },
+        {
+          "text": "Maybe next time. We plan another one next month.",
+          "vi": "Có thể lần sau. Tháng sau bọn mình tổ chức nữa.",
+          "speaker": "Jun"
+        },
+        {
+          "text": "That sounds good. How about a picnic next weekend instead?",
+          "vi": "Nghe hay đó. Cuối tuần sau đi dã ngoại thì sao?",
+          "speaker": "Nga"
+        },
+        {
+          "text": "Next weekend? Let me check my schedule first, please.",
+          "vi": "Cuối tuần sau à? Để tôi xem lịch trước.",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Take your time. I'll bring sandwiches if you can come.",
+          "vi": "Cứ từ từ. Nếu bạn đi được, tôi sẽ mang bánh mì kẹp.",
+          "speaker": "Nga"
+        },
+        {
+          "text": "I'm free on Saturday afternoon. That works for me.",
+          "vi": "Chiều thứ bảy tôi rảnh. Vậy là được.",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Wonderful! Let's meet at the park gate at two.",
+          "vi": "Tuyệt! Mình gặp ở cổng công viên lúc hai giờ nhé.",
+          "speaker": "Nga"
+        },
+        {
+          "text": "Perfect. I'll bring some orange juice and a big blanket.",
+          "vi": "Hoàn hảo. Tôi sẽ mang nước ép và một cái chăn.",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Great idea. And thank you again for the invitation.",
+          "vi": "Ý hay đó. Và cảm ơn bạn lần nữa vì lời mời.",
+          "speaker": "Nga"
+        },
+        {
+          "text": "Anytime, Nga. Have a good trip to your grandmother's!",
+          "vi": "Lúc nào cũng được, Nga. Chúc bạn có chuyến thăm bà vui vẻ!",
+          "speaker": "Jun"
+        },
+        {
+          "text": "Thanks, Jun. Say hello to everyone at the barbecue for me!",
+          "vi": "Cảm ơn Jun. Gửi lời chào mọi người ở buổi nướng giúp mình nhé!",
+          "speaker": "Nga"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is Jun inviting Nga to?",
+          "options": [
+            "A barbecue",
+            "A film",
+            "A class",
+            "A wedding"
+          ],
+          "answer": 0,
+          "evidence": "we're having a small barbecue on Sunday",
+          "explain_vi": "Mời tiệc nướng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You can't go because of other plans. What do you say?",
+          "options": [
+            "No, I hate barbecue.",
+            "I'm sorry, I can't make it. I already have plans that day.",
+            "Plans are a day.",
+            "You are wrong."
+          ],
+          "answer": 1,
+          "evidence": "I'm sorry, I can't make it. I already have plans that day.",
+          "explain_vi": "Từ chối + lý do ngắn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why does Nga say no?",
+          "options": [
+            "She is sick",
+            "She has a class",
+            "She visits her grandmother",
+            "She dislikes meat"
+          ],
+          "answer": 2,
+          "evidence": "I'm visiting my grandmother",
+          "explain_vi": "Nga đi thăm bà."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to meet another time. What do you suggest?",
+          "options": [
+            "How about a picnic now?",
+            "Weekend is a food.",
+            "Never again, ok?",
+            "How about a picnic next weekend instead?"
+          ],
+          "answer": 3,
+          "evidence": "How about a picnic next weekend instead?",
+          "explain_vi": "Đề nghị lịch khác: \"How about … instead?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When and where will they meet?",
+          "options": [
+            "Saturday at two, at the park gate",
+            "Sunday at noon, at home",
+            "Friday at six, at the cinema",
+            "Monday at one, at work"
+          ],
+          "answer": 0,
+          "evidence": "Let's meet at the park gate at two.",
+          "explain_vi": "Nghe giờ và nơi hẹn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence ends the call kindly?",
+          "options": [
+            "Okay, bye now.",
+            "Thank you again for the invitation.",
+            "Your party is not good.",
+            "Don't invite me again."
+          ],
+          "answer": 1,
+          "evidence": "Thank you again for the invitation.",
+          "explain_vi": "Cảm ơn lần nữa."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "barbecue",
+          "vi": "tiệc nướng"
+        },
+        {
+          "word": "pity",
+          "vi": "đáng tiếc"
+        },
+        {
+          "word": "grandmother",
+          "vi": "bà"
+        },
+        {
+          "word": "picnic",
+          "vi": "dã ngoại"
+        },
+        {
+          "word": "sandwich",
+          "vi": "bánh mì kẹp"
+        },
+        {
+          "word": "blanket",
+          "vi": "chăn"
+        },
+        {
+          "word": "gate",
+          "vi": "cổng"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Invite a friend for coffee",
+      "title_vi": "Nhập vai: mời bạn đi uống cà phê",
+      "kind": "roleplay",
+      "speakers": [
+        "Friend",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Friend",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask if the friend is free.",
+            "hint_vi": "Hỏi bạn có rảnh không. Gợi ý: Are you free …?"
+          },
+          {
+            "line": 3,
+            "hint": "Invite the friend for coffee.",
+            "hint_vi": "Mời uống cà phê. Gợi ý: Would you like to …?"
+          },
+          {
+            "line": 5,
+            "hint": "Suggest a later time.",
+            "hint_vi": "Đề nghị giờ khác. Gợi ý: How about … instead?"
+          },
+          {
+            "line": 7,
+            "hint": "Name the place.",
+            "hint_vi": "Nói địa điểm. Gợi ý: At the cafe …"
+          },
+          {
+            "line": 9,
+            "hint": "Welcome the sister.",
+            "hint_vi": "Chào đón em gái. Gợi ý: Of course …"
+          },
+          {
+            "line": 11,
+            "hint": "Say it's fine to wait.",
+            "hint_vi": "Nói chờ được. Gợi ý: That's fine …"
+          },
+          {
+            "line": 13,
+            "hint": "Say you will check the weather.",
+            "hint_vi": "Nói sẽ xem thời tiết. Gợi ý: Let me check …"
+          },
+          {
+            "line": 15,
+            "hint": "Thank the friend for accepting.",
+            "hint_vi": "Cảm ơn đã nhận lời. Gợi ý: Thanks for saying yes …"
+          },
+          {
+            "line": 17,
+            "hint": "Say goodbye warmly.",
+            "hint_vi": "Chào tạm biệt. Gợi ý: Have a great …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hey! Long time no see. How are you?",
+          "vi": "Chào! Lâu quá không gặp. Bạn khoẻ không?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I'm good, thanks. Are you free this Friday evening?",
+          "vi": "Tôi khoẻ, cảm ơn. Tối thứ sáu này bạn rảnh không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Hmm, maybe. Why? What's the plan?",
+          "vi": "Ừm, có thể. Sao vậy? Có kế hoạch gì?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Would you like to have coffee with me near the lake?",
+          "vi": "Bạn có muốn uống cà phê với tôi gần hồ không?",
+          "speaker": "You"
+        },
+        {
+          "text": "That sounds nice, but I have a meeting until six thirty.",
+          "vi": "Nghe hay đó, nhưng tôi họp đến sáu giờ rưỡi.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "No problem. How about seven o'clock instead?",
+          "vi": "Không sao. Bảy giờ thì sao?",
+          "speaker": "You"
+        },
+        {
+          "text": "Seven works for me. Where exactly do you want to meet?",
+          "vi": "Bảy giờ được. Bạn muốn gặp chính xác ở đâu?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "At the small cafe on Lake Street, next to the bookshop.",
+          "vi": "Ở quán nhỏ trên phố Hồ, cạnh hiệu sách.",
+          "speaker": "You"
+        },
+        {
+          "text": "I know it. Can I bring my sister too?",
+          "vi": "Tôi biết quán đó. Tôi dẫn em gái theo được không?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Of course! The more, the merrier. I'd love to meet her.",
+          "vi": "Tất nhiên! Càng đông càng vui. Tôi rất muốn gặp cô ấy.",
+          "speaker": "You"
+        },
+        {
+          "text": "Great. She might be late, though. She works until seven.",
+          "vi": "Tuyệt. Nhưng cô ấy có thể đến trễ. Cô ấy làm đến bảy giờ.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "That's fine. We'll order and wait for her.",
+          "vi": "Không sao. Mình gọi nước và chờ cô ấy.",
+          "speaker": "You"
+        },
+        {
+          "text": "Okay. Oh, wait. What if it rains on Friday?",
+          "vi": "Được. Khoan. Nếu thứ sáu mưa thì sao?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Then we can meet inside. Let me check the weather first.",
+          "vi": "Vậy mình gặp trong quán. Để tôi xem thời tiết trước.",
+          "speaker": "You"
+        },
+        {
+          "text": "Good idea. Send me a message tomorrow, please.",
+          "vi": "Ý hay. Mai nhắn tin cho tôi nhé.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I will. Thanks for saying yes, I'm really happy.",
+          "vi": "Tôi sẽ nhắn. Cảm ơn bạn đã nhận lời, tôi rất vui.",
+          "speaker": "You"
+        },
+        {
+          "text": "Me too! See you on Friday at seven.",
+          "vi": "Tôi cũng vậy! Thứ sáu bảy giờ gặp nhé.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "See you! Have a great week until then.",
+          "vi": "Hẹn gặp! Chúc bạn một tuần tốt lành.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask if a friend is free. What do you say?",
+          "options": [
+            "Is Friday a free?",
+            "Evening is your friend.",
+            "Are you free this Friday evening?",
+            "I am Friday."
+          ],
+          "answer": 2,
+          "evidence": "Are you free this Friday evening?",
+          "explain_vi": "Hỏi lịch bằng \"Are you free …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why can't the friend meet at six?",
+          "options": [
+            "She is on holiday",
+            "She is asleep",
+            "She forgot",
+            "She has a meeting until six thirty"
+          ],
+          "answer": 3,
+          "evidence": "I have a meeting until six thirty",
+          "explain_vi": "Họp đến 6 giờ 30."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The time doesn't work. What do you suggest?",
+          "options": [
+            "How about seven o'clock instead?",
+            "Time is not good, bye.",
+            "Seven is a color.",
+            "Instead is a clock."
+          ],
+          "answer": 0,
+          "evidence": "How about seven o'clock instead?",
+          "explain_vi": "Đề nghị giờ khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why might the sister be late?",
+          "options": [
+            "She doesn't like coffee",
+            "She works until seven",
+            "She lives far away",
+            "She lost her way"
+          ],
+          "answer": 1,
+          "evidence": "She works until seven",
+          "explain_vi": "Nghe lý do: works until seven."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The friend wants to bring her sister. What do you say?",
+          "options": [
+            "No, you are alone.",
+            "Sister is a cafe.",
+            "Of course! The more, the merrier.",
+            "More is less."
+          ],
+          "answer": 2,
+          "evidence": "Of course! The more, the merrier.",
+          "explain_vi": "Chào đón: càng đông càng vui."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the friend for accepting?",
+          "options": [
+            "Finally, you said yes.",
+            "You had no choice.",
+            "Yes is a word.",
+            "Thanks for saying yes, I'm really happy."
+          ],
+          "answer": 3,
+          "evidence": "Thanks for saying yes, I'm really happy.",
+          "explain_vi": "Cảm ơn khi bạn nhận lời."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "lake",
+          "vi": "hồ"
+        },
+        {
+          "word": "meeting",
+          "vi": "cuộc họp"
+        },
+        {
+          "word": "bookshop",
+          "vi": "hiệu sách"
+        },
+        {
+          "word": "sister",
+          "vi": "chị/em gái"
+        },
+        {
+          "word": "exactly",
+          "vi": "chính xác"
+        },
+        {
+          "word": "weather",
+          "vi": "thời tiết"
+        },
+        {
+          "word": "message",
+          "vi": "tin nhắn"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend how you invite people to your home.",
+        "q_vi": "Kể cho bạn nghe bạn mời người khác đến nhà như thế nào.",
+        "sample": "I usually send a message two days before. I ask if they are free on Saturday evening. If they can't come, I say it's okay and suggest another day. I always say thank you for answering.",
+        "sample_vi": "Tôi thường nhắn tin trước hai ngày. Tôi hỏi họ có rảnh tối thứ bảy không. Nếu họ không đến được, tôi nói không sao và đề nghị ngày khác. Tôi luôn cảm ơn vì họ đã trả lời."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Would you like to come to the cinema with me?",
+      "vi": "Bạn có muốn đi xem phim với tôi không?"
+    },
+    {
+      "text": "Are you free on Saturday?",
+      "vi": "Thứ bảy bạn rảnh không?"
+    },
+    {
+      "text": "I'd love to!",
+      "vi": "Tôi rất muốn!"
+    },
+    {
+      "text": "That sounds great.",
+      "vi": "Nghe hay đấy."
+    },
+    {
+      "text": "I'm sorry, I can't make it.",
+      "vi": "Xin lỗi, tôi không đi được."
+    },
+    {
+      "text": "I already have plans that day.",
+      "vi": "Hôm đó tôi đã có kế hoạch."
+    },
+    {
+      "text": "Thanks for inviting me.",
+      "vi": "Cảm ơn đã mời tôi."
+    },
+    {
+      "text": "Maybe another time?",
+      "vi": "Có thể lần khác nhé?"
+    },
+    {
+      "text": "How about next weekend instead?",
+      "vi": "Cuối tuần sau thì sao?"
+    },
+    {
+      "text": "Let me check my schedule first.",
+      "vi": "Để tôi xem lịch trước."
+    },
+    {
+      "text": "Hi, Vy! Are you free on Saturday evening?",
+      "vi": "Chào Vy! Tối thứ bảy bạn rảnh không?"
+    },
+    {
+      "text": "I think so. Why do you ask?",
+      "vi": "Chắc là rảnh. Sao bạn hỏi vậy?"
+    },
+    {
+      "text": "Would you like to come to the cinema with me?",
+      "vi": "Bạn có muốn đi xem phim với tôi không?"
+    },
+    {
+      "text": "That sounds great. What movie do you want to see?",
+      "vi": "Nghe hay đấy. Bạn muốn xem phim gì?"
+    },
+    {
+      "text": "A new comedy. The show starts at seven thirty.",
+      "vi": "Một phim hài mới. Suất chiếu bắt đầu lúc bảy giờ rưỡi."
+    },
+    {
+      "text": "Let me check my schedule first. I may have a class.",
+      "vi": "Để tôi xem lịch trước. Có thể tôi có lớp học."
+    },
+    {
+      "text": "Sure, take your time. I can wait until tomorrow.",
+      "vi": "Được, cứ từ từ. Tôi chờ đến mai cũng được."
+    },
+    {
+      "text": "Oh, my class ends at six. I'd love to come!",
+      "vi": "Ồ, lớp tôi hết lúc sáu giờ. Tôi rất muốn đi!"
+    },
+    {
+      "text": "Great! Shall we meet in front of the cinema at seven?",
+      "vi": "Tuyệt! Mình gặp trước rạp lúc bảy giờ nhé?"
+    },
+    {
+      "text": "Seven is perfect. Thanks for inviting me, Sara.",
+      "vi": "Bảy giờ thì hoàn hảo. Cảm ơn đã mời tôi, Sara."
+    },
+    {
+      "text": "You're welcome. I'll buy the tickets online tonight.",
+      "vi": "Không có gì. Tối nay tôi sẽ mua vé trên mạng."
+    },
+    {
+      "text": "Then I'll buy the popcorn. See you on Saturday!",
+      "vi": "Vậy tôi sẽ mua bắp rang. Thứ bảy gặp nhé!"
+    },
+    {
+      "text": "Nga, we're having a small barbecue on Sunday. Would you like to come?",
+      "vi": "Nga, Chủ nhật bọn mình nướng thịt nhỏ. Bạn đến không?"
+    },
+    {
+      "text": "Oh, thank you for asking. What time is it?",
+      "vi": "Ồ, cảm ơn bạn đã mời. Mấy giờ vậy?"
+    },
+    {
+      "text": "From noon to about four. We'll be in the garden.",
+      "vi": "Từ trưa đến khoảng bốn giờ. Bọn mình ở ngoài vườn."
+    },
+    {
+      "text": "I'm sorry, I can't make it. I already have plans that day.",
+      "vi": "Xin lỗi, tôi không đi được. Hôm đó tôi đã có kế hoạch."
+    },
+    {
+      "text": "Oh, that's a real pity. Is it something fun or special?",
+      "vi": "Ôi tiếc quá. Có gì vui không?"
+    },
+    {
+      "text": "Not really. I'm visiting my grandmother, who lives far away.",
+      "vi": "Cũng không hẳn. Tôi thăm bà, bà sống rất xa."
+    },
+    {
+      "text": "I see. Family comes first, of course.",
+      "vi": "Tôi hiểu. Gia đình là trên hết mà."
+    },
+    {
+      "text": "Thanks for understanding. I would really like to come another time.",
+      "vi": "Cảm ơn bạn thông cảm. Tôi rất muốn đến vào lần khác."
+    },
+    {
+      "text": "Maybe next time. We plan another one next month.",
+      "vi": "Có thể lần sau. Tháng sau bọn mình tổ chức nữa."
+    },
+    {
+      "text": "That sounds good. How about a picnic next weekend instead?",
+      "vi": "Nghe hay đó. Cuối tuần sau đi dã ngoại thì sao?"
+    },
+    {
+      "text": "Next weekend? Let me check my schedule first, please.",
+      "vi": "Cuối tuần sau à? Để tôi xem lịch trước."
+    },
+    {
+      "text": "Take your time. I'll bring sandwiches if you can come.",
+      "vi": "Cứ từ từ. Nếu bạn đi được, tôi sẽ mang bánh mì kẹp."
+    },
+    {
+      "text": "I'm free on Saturday afternoon. That works for me.",
+      "vi": "Chiều thứ bảy tôi rảnh. Vậy là được."
+    },
+    {
+      "text": "Wonderful! Let's meet at the park gate at two.",
+      "vi": "Tuyệt! Mình gặp ở cổng công viên lúc hai giờ nhé."
+    },
+    {
+      "text": "Perfect. I'll bring some orange juice and a big blanket.",
+      "vi": "Hoàn hảo. Tôi sẽ mang nước ép và một cái chăn."
+    },
+    {
+      "text": "Great idea. And thank you again for the invitation.",
+      "vi": "Ý hay đó. Và cảm ơn bạn lần nữa vì lời mời."
+    },
+    {
+      "text": "Anytime, Nga. Have a good trip to your grandmother's!",
+      "vi": "Lúc nào cũng được, Nga. Chúc bạn có chuyến thăm bà vui vẻ!"
+    },
+    {
+      "text": "Thanks, Jun. Say hello to everyone at the barbecue for me!",
+      "vi": "Cảm ơn Jun. Gửi lời chào mọi người ở buổi nướng giúp mình nhé!"
+    },
+    {
+      "text": "Hey! Long time no see. How are you?",
+      "vi": "Chào! Lâu quá không gặp. Bạn khoẻ không?"
+    },
+    {
+      "text": "I'm good, thanks. Are you free this Friday evening?",
+      "vi": "Tôi khoẻ, cảm ơn. Tối thứ sáu này bạn rảnh không?"
+    },
+    {
+      "text": "Hmm, maybe. Why? What's the plan?",
+      "vi": "Ừm, có thể. Sao vậy? Có kế hoạch gì?"
+    },
+    {
+      "text": "Would you like to have coffee with me near the lake?",
+      "vi": "Bạn có muốn uống cà phê với tôi gần hồ không?"
+    },
+    {
+      "text": "That sounds nice, but I have a meeting until six thirty.",
+      "vi": "Nghe hay đó, nhưng tôi họp đến sáu giờ rưỡi."
+    },
+    {
+      "text": "No problem. How about seven o'clock instead?",
+      "vi": "Không sao. Bảy giờ thì sao?"
+    },
+    {
+      "text": "Seven works for me. Where exactly do you want to meet?",
+      "vi": "Bảy giờ được. Bạn muốn gặp chính xác ở đâu?"
+    },
+    {
+      "text": "At the small cafe on Lake Street, next to the bookshop.",
+      "vi": "Ở quán nhỏ trên phố Hồ, cạnh hiệu sách."
+    },
+    {
+      "text": "I know it. Can I bring my sister too?",
+      "vi": "Tôi biết quán đó. Tôi dẫn em gái theo được không?"
+    },
+    {
+      "text": "Of course! The more, the merrier. I'd love to meet her.",
+      "vi": "Tất nhiên! Càng đông càng vui. Tôi rất muốn gặp cô ấy."
+    },
+    {
+      "text": "Great. She might be late, though. She works until seven.",
+      "vi": "Tuyệt. Nhưng cô ấy có thể đến trễ. Cô ấy làm đến bảy giờ."
+    },
+    {
+      "text": "That's fine. We'll order and wait for her.",
+      "vi": "Không sao. Mình gọi nước và chờ cô ấy."
+    },
+    {
+      "text": "Okay. Oh, wait. What if it rains on Friday?",
+      "vi": "Được. Khoan. Nếu thứ sáu mưa thì sao?"
+    },
+    {
+      "text": "Then we can meet inside. Let me check the weather first.",
+      "vi": "Vậy mình gặp trong quán. Để tôi xem thời tiết trước."
+    },
+    {
+      "text": "Good idea. Send me a message tomorrow, please.",
+      "vi": "Ý hay. Mai nhắn tin cho tôi nhé."
+    },
+    {
+      "text": "I will. Thanks for saying yes, I'm really happy.",
+      "vi": "Tôi sẽ nhắn. Cảm ơn bạn đã nhận lời, tôi rất vui."
+    },
+    {
+      "text": "Me too! See you on Friday at seven.",
+      "vi": "Tôi cũng vậy! Thứ sáu bảy giờ gặp nhé."
+    },
+    {
+      "text": "See you! Have a great week until then.",
+      "vi": "Hẹn gặp! Chúc bạn một tuần tốt lành."
+    }
+  ]
+}

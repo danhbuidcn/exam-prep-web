@@ -54,7 +54,10 @@ Vai: ba
 ## Mục: Viết nhóm 3
 Vai: ba
 
-### Handoff
+### Handoff (2026-12-23, hết context lần 2)
+- Cập nhật: xong thêm #40–#48 (at-the-bank, at-the-post-office, doing-the-laundry, haircut-and-salon, with-neighbors, apologizing-and-thanking, inviting-and-declining, giving-compliments, making-plans), đã commit. Còn 6: #49 celebrating-birthday-tet, 50 small-talk-weather, 51 visiting-a-friend, 52 watching-a-movie, 53 playing-sports, 54 talking-about-hobbies.
+- Push lên main bị từ chối (non-fast-forward); worker không pull/rebase, để runner xử lý.
+- Mẹo thêm: lesson 2 cần ≥18 dòng hội thoại hoặc ~180 từ mới đủ est_minutes ≥20; evidence phải khớp nguyên văn; vocab phải có trong bài (kể cả dạng chữ chính xác).
 - Phạm vi nhóm 3 = chủ đề #35–#54 trong `docs/specs/daily-topics-list.md` (20 chủ đề; nhóm 1 = #1–17, nhóm 2 = #18–34).
 - Xong (5, đã commit, qua script đủ giới hạn): talking-about-my-job (35), phone-and-email (36), giving-opinions-at-work (37), renting-a-room (38), reporting-a-problem (39).
 - Còn 15: #40 at-the-bank, 41 at-the-post-office, 42 doing-the-laundry, 43 haircut-and-salon, 44 with-neighbors, 45 apologizing-and-thanking, 46 inviting-and-declining, 47 giving-compliments, 48 making-plans, 49 celebrating-birthday-tet, 50 small-talk-weather, 51 visiting-a-friend, 52 watching-a-movie, 53 playing-sports, 54 talking-about-hobbies.
