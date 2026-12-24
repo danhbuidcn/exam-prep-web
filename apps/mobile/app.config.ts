@@ -5,14 +5,14 @@ const config: ExpoConfig = {
   name: 'Exam Prep',
   slug: 'exam-prep',
   scheme: 'examprep',
-  version: '0.7.3',
+  version: '1.0.0',
   orientation: 'default',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
   ios: { bundleIdentifier: 'com.danhbuidcn.examprep', supportsTablet: true },
   android: {
     package: 'com.danhbuidcn.examprep',
-    versionCode: 13,
+    versionCode: 14,
     // WebView getUserMedia (speaking recorder) needs both in the manifest.
     permissions: ['android.permission.RECORD_AUDIO', 'android.permission.MODIFY_AUDIO_SETTINGS'],
     adaptiveIcon: {
