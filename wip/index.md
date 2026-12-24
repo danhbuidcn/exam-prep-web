@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-24 | Mockup khổ điện thoại giống code thật | ⏳ chờ đợt 2 giao diện | [mockup-mobile-sync](2026-12-24-mockup-mobile-sync.md) |
 | 2026-12-24 | Giao diện điện thoại đợt 2: rà + sửa mọi màn sau đăng nhập (Supabase local) | 🔄 worker | [mobile-ui-fixes-2](2026-12-24-mobile-ui-fixes-2.md) |
 | 2026-12-24 | Build lại APK 0.7.2 (file cũ mất) | ✅ xong | [apk-0.7.2-rebuild](2026-12-24-apk-0.7.2-rebuild.md) |
 | 2026-12-24 | Sửa giao diện khổ điện thoại + Gia sư AI (web giữ chạy) | ⏸ mới sửa Gia sư AI (nút đóng 44px, vùng an toàn); chưa rà màn khác: thiếu tài khoản thử → đợt 2 | [mobile-ui-fixes](2026-12-24-mobile-ui-fixes.md) |
