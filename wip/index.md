@@ -7,7 +7,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-24 | Đọc, kiểm tra, cải thiện UI/UX khổ điện thoại | ⏳ chờ góp ý owner xong | [mobile-ux-pass](2026-12-24-mobile-ux-pass.md) |
 | 2026-12-24 | Góp ý owner 4 ảnh điện thoại (Gia sư AI toàn màn, bỏ thanh trên, phân trang Hằng ngày, Lộ trình lệch, Tôi + phiên bản, thông báo đã đọc) | ⏳ chờ đợt 2 | [owner-mobile-feedback](2026-12-24-owner-mobile-feedback.md) |
 | 2026-12-24 | Mockup khổ điện thoại giống code thật | ⏳ chờ đợt 2 giao diện | [mockup-mobile-sync](2026-12-24-mockup-mobile-sync.md) |
-| 2026-12-24 | Giao diện điện thoại đợt 2: rà + sửa mọi màn sau đăng nhập (Supabase local) | 🔄 worker | [mobile-ui-fixes-2](2026-12-24-mobile-ui-fixes-2.md) |
+| 2026-12-24 | Giao diện điện thoại đợt 2: rà + sửa mọi màn sau đăng nhập (Supabase local) | ✅ rà xong: 6 lỗi (ảnh `docs/reviews/2026-12-24-mobile/`); sửa code dừng — owner: duyệt mockup trước | [mobile-ui-fixes-2](2026-12-24-mobile-ui-fixes-2.md) |
 | 2026-12-24 | Build lại APK 0.7.2 (file cũ mất) | ✅ xong | [apk-0.7.2-rebuild](2026-12-24-apk-0.7.2-rebuild.md) |
 | 2026-12-24 | Sửa giao diện khổ điện thoại + Gia sư AI (web giữ chạy) | ⏸ mới sửa Gia sư AI (nút đóng 44px, vùng an toàn); chưa rà màn khác: thiếu tài khoản thử → đợt 2 | [mobile-ui-fixes](2026-12-24-mobile-ui-fixes.md) |
 | 2026-12-24 | APK: bấm ghi âm không ghi được | ✅ xong (PR #24, APK 0.7.2) · chưa thử máy thật | [apk-mic-fix](2026-12-24-apk-mic-fix.md) |
