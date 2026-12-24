@@ -17,10 +17,21 @@ Lịch: devops → qa → dev → qa
 
 ## Mục: Dựng môi trường thử
 Vai: devops
-- [ ] `docker compose up -d`, nạp migration + seed + nội dung vào DB local, tạo tài khoản thử local; dev server :3002 đăng nhập được
-- [ ] Ghi các bước + tài khoản thử (chỉ local) vào `### Kết quả` để QA dùng lại
+- [x] `docker compose up -d`, nạp migration + seed + nội dung vào DB local, tạo tài khoản thử local; dev server :3002 đăng nhập được
+- [x] Ghi các bước + tài khoản thử (chỉ local) vào `### Kết quả` để QA dùng lại
 
 ### Kết quả
+Môi trường chạy: web http://127.0.0.1:3002, Supabase local :54421 (DB :54422). Đã đăng nhập thật bằng trình duyệt: `/login` → `/`.
+- Tài khoản thử (chỉ local): `owner@example.com` / `examprep123` (từ `supabase/seed.sql`, đã onboard). Còn `qa-me@example.test` từ lần trước.
+- Nội dung: volume DB local đã có sẵn từ trước, không cần nạp lại (words 8848, word_groups 1032, grammar_lessons 89, dictation 84, pronunciation 498, speaking_prompts 41, tests 21).
+- Các bước đã làm:
+  1. `docker compose up supabase` (áp migration + seed).
+  2. Tạo `apps/web/.env.local` (git bỏ qua) từ `.env.example`: khoá anon/service lấy từ `docker compose run --rm supabase npx supabase status -o env` (khoá local mặc định), `AI_KEYS_SECRET`/`CRON_TOKEN` giả, bỏ token PROD. Không có khoá PROD.
+  3. Chạy web KHÔNG dùng Turbopack: `docker compose up -d web` lỗi 500 ở `/login` vì `apps/web/app/favicon.ico` là PNG RGB (Turbopack đòi RGBA). Dùng file ghi đè ngoài repo: `docker compose -f docker-compose.yml -f /tmp/ep-override/web.yml up -d web` (file đó chạy `npm run dev -w apps/web -- -H 127.0.0.1 -p 3002`). Không sửa repo. Bản build/APK dùng webpack nên không ảnh hưởng.
+- Quyết định tự chọn: giữ stack đang chạy cho QA (QA cần ngay). Mục cuối (hoặc QA khi xong) phải tắt: `docker compose -f docker-compose.yml -f /tmp/ep-override/web.yml down` rồi `docker compose run --rm supabase npx supabase stop`. RAM trống chỉ ≈ 3 GiB.
+- Gợi ý (chưa làm): đổi `favicon.ico` sang RGBA nếu muốn dùng Turbopack.
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: đóng trình duyệt, xoá `.playwright-mcp`; stack docker cố ý để chạy (xem trên).
 
 ## Mục: Rà lỗi
 Vai: qa
