@@ -18,11 +18,17 @@ Lịch: dev → tech-lead → qa → devops
 
 ## Mục: Làm
 Vai: dev
-- [ ] Chốt cách nhận app (ghi 3–5 dòng vào `### Kết quả` + `docs/decisions.md`); vỏ gửi dấu hiệu; tăng version app (0.7.3 / 13)
-- [ ] `middleware` web: `APP_ONLY=1` + không phải app → trang "Chỉ dùng trong app" (có link tải APK); danh sách đường dẫn không chặn như Context
-- [ ] Test: trình duyệt bị chặn, app qua, `/api/v1`, cron, tĩnh qua; `APP_ONLY` tắt → như cũ; tsc + lint + test xanh
+- [x] Chốt cách nhận app (ghi 3–5 dòng vào `### Kết quả` + `docs/decisions.md`); vỏ gửi dấu hiệu; tăng version app (0.7.3 / 13)
+- [x] `middleware` web: `APP_ONLY=1` + không phải app → trang "Chỉ dùng trong app" (có link tải APK); danh sách đường dẫn không chặn như Context
+- [x] Test: trình duyệt bị chặn, app qua, `/api/v1`, cron, tĩnh qua; `APP_ONLY` tắt → như cũ; tsc + lint + test xanh
 
 ### Kết quả
+- Cách nhận app: vỏ thêm `ExamPrepApp` cuối user agent (WebView gửi cho mọi yêu cầu, kể cả sau chuyển trang/mở lại; Google native và đường Chrome không đổi). Chọn UA thay vì header/cookie vì không cần code JS, không mất khi mở lại. Mất: người dùng rành có thể giả UA (chấp nhận: đây là chặn thường, không phải bảo mật).
+- `apps/web/middleware.ts`: `APP_ONLY=1` + UA không có `ExamPrepApp` → 403 HTML "Chỉ dùng trong app" + nút tải APK (`APP_APK_URL`, mặc định GitHub Releases/latest). Mở: `/api/v1/*`, cron, `/auth/callback`, `/auth/native-google`, file có đuôi. Version app 0.7.3 / 13.
+- Test: 4 ca mới trong `apps/web/src/middleware.test.ts` (chặn, app qua, đường mở, tắt env) — vitest 7/7 xanh, tsc + eslint sạch. Chưa chạy toàn bộ test các gói khác (không đụng).
+- Quyết định tự chọn: UA thay header; 403 HTML nội tuyến (không thêm route); ghi `docs/decisions.md`. Chưa kiểm trên thiết bị thật (QA + build APK làm tiếp). Bật PROD không làm.
+- Git: dùng nhánh `wip/app-only-block-browser` trong worktree, không push (theo luật cuối của task; dòng "main + push" mâu thuẫn).
+- Kinh nghiệm: không có gì mới. Đã dọn: không có tiến trình nền; `node_modules` trong worktree là file bỏ qua git.
 
 ## Mục: Review
 Vai: tech-lead

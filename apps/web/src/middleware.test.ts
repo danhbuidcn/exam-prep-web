@@ -21,3 +21,46 @@ describe("middleware for a logged-out visitor", () => {
     expect((await run("/settings")).headers.get("location")).toBe("http://localhost/login?next=%2Fsettings");
   });
 });
+
+describe("middleware with APP_ONLY=1", () => {
+  const BROWSER = "Mozilla/5.0 (Linux; Android 14) Chrome/130.0.0.0 Mobile Safari/537.36";
+  const call = (path: string, headers: Record<string, string> = {}) =>
+    middleware(new NextRequest(`http://localhost${path}`, { headers }));
+  const withEnv = async (value: string | undefined, fn: () => Promise<void>) => {
+    const old = process.env.APP_ONLY;
+    if (value === undefined) delete process.env.APP_ONLY;
+    else process.env.APP_ONLY = value;
+    try {
+      await fn();
+    } finally {
+      if (old === undefined) delete process.env.APP_ONLY;
+      else process.env.APP_ONLY = old;
+    }
+  };
+
+  it("blocks a normal browser with the app-only page and an APK link", () =>
+    withEnv("1", async () => {
+      const res = await call("/ielts/plan/today", { "user-agent": BROWSER });
+      expect(res.status).toBe(403);
+      expect(await res.text()).toContain("releases/latest");
+    }));
+  it("lets the app through (UA token), also on a deep page", () =>
+    withEnv("1", async () => {
+      const res = await call("/settings", { "user-agent": `${BROWSER} ExamPrepApp` });
+      expect(res.status).toBe(307); // normal logged-out redirect to /login, not blocked
+    }));
+  it("keeps /api/v1, cron, static files and Google callbacks open to a browser", () =>
+    withEnv("1", async () => {
+      for (const [path, h] of [
+        ["/api/v1/me", {}],
+        ["/api/ai/run", { "x-cron-token": "t" }],
+        ["/icon-192.png", {}],
+        ["/auth/callback?code=x", {}],
+      ] as const)
+        expect((await call(path, { "user-agent": BROWSER, ...h })).status).not.toBe(403);
+    }));
+  it("does nothing when APP_ONLY is off", () =>
+    withEnv(undefined, async () => {
+      expect((await call("/settings", { "user-agent": BROWSER })).status).not.toBe(403);
+    }));
+});
