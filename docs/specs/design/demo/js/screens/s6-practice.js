@@ -103,6 +103,12 @@
       '<span class="s6-ct"><b>' + esc(x.name) + '</b><small>' + x.n + ' câu · ' + esc(x.cat) + '</small></span></a>' +
       '<button type="button" class="s6-heart' + (on ? ' on' : '') + '" data-act="s6:sh-save" data-v="' + x.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Bỏ lưu' : 'Lưu') + ' bài ' + esc(x.name) + '">' + ic('bookmark', 18) + '</button></article>';
   }
+  // Tab strip shared by Chính tả / Shadowing / Phát âm (as in the app): EP.listenTabs('dictation'|'shadowing'|'pronunciation')
+  EP.listenTabs = function (on) {
+    return '<span class="seg lt-tabs" role="tablist">' + [['dictation', 'Chính tả'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']].map(function (t) {
+      return '<a class="segb' + (t[0] === on ? ' on' : '') + '" role="tab" aria-selected="' + (t[0] === on) + '" href="#/ielts/' + t[0] + '">' + t[1] + '</a>';
+    }).join('') + '</span>';
+  };
   function tabsHtml(q) {
     var kind = q.kind || 'all', sv = savedIds(), n = {};
     SH.forEach(function (x) { n[x.kind] = (n[x.kind] || 0) + 1; });
@@ -143,7 +149,7 @@
       else body = A.ui.empty({ icon: 'search', title: 'Chưa có bài khớp bộ lọc', action: btn('Bỏ lọc', { kind: 'out', href: url('shadowing', {}), act: 's6:sh-clear' }) });
     }
     var addBtn = kind === 'user' && (list.length || proc) ? '<div>' + btn('Thêm bài', { kind: 'pri', icon: 'plus', href: url('shadowing', { kind: 'user', add: 1 }) }) + '</div>' : '';
-    return page(title('Shadowing', 'Nghe từng câu, đọc theo, ghi âm để chấm — mỗi câu đạt từ 50% nhận +10 XP.') +
+    return page(EP.listenTabs('shadowing') + '<p class="desc s6-lead">Nghe từng câu, đọc theo, ghi âm để chấm — mỗi câu đạt từ 50% nhận +10 XP.</p>' +
       '<div class="s6-search"><label class="s6-sf">' + ic('search', 18) + '<input class="inp" id="s6-q" type="search" placeholder="Tìm bài theo tên…" value="' + esc(q.q || '') + '" aria-label="Tìm bài theo tên"></label></div>' +
       tabsHtml(q) + libFilters(q) + addBtn + proc + state(q, body));
   }
@@ -899,12 +905,18 @@
   ];
   function tool(id) { return TOOLS.filter(function (x) { return x.id === id; })[0]; }
   var BANDC = [['band-total', 'Band tổng', 'target'], ['band-listening', 'Listening', 'headphones'], ['band-reading', 'Reading', 'bookopen'], ['band-writing', 'Writing', 'pen'], ['band-speaking', 'Speaking', 'mic']];
+  // Tab strip Bài mẫu · Công cụ (as in the app)
+  function toolTabs(on) {
+    return '<span class="seg lt-tabs" role="tablist">' + [['samples', 'Bài mẫu'], ['tools', 'Công cụ']].map(function (t) {
+      return '<a class="segb' + (t[0] === on ? ' on' : '') + '" role="tab" aria-selected="' + (t[0] === on) + '" href="#/ielts/' + t[0] + '">' + t[1] + '</a>';
+    }).join('') + '</span>';
+  }
   function tcard(x) { return '<a class="s6-tool card" href="' + url('tools/' + x.id) + '"><span class="s6-actic">' + ic(x.ic, 18) + '</span><span class="s6-tt"><b>' + esc(x.name) + '</b><small>' + esc(x.d) + '</small></span>' + chip(x.m === 'check' ? 'Chấm' : 'Mẫu', x.m === 'check' ? 'sk-w' : 'sk-r') + '</a>'; }
   function toolsHub(q) {
     var calc = '<div class="s6-tgrid">' + BANDC.map(function (c) { return '<a class="s6-tool card" href="' + url('tools/' + c[0]) + '"><span class="s6-actic">' + ic(c[2], 18) + '</span><span class="s6-tt"><b>' + c[1] + '</b><small>Tính band ngay</small></span>' + ic('chev', 16) + '</a>'; }).join('') + '</div>';
     var body = '<section class="s6-grp"><h2>Máy tính band</h2>' + calc + '</section><section class="s6-grp"><h2>Công cụ Viết</h2><div class="s6-tgrid">' + TOOLS.filter(function (x) { return x.g === 'w'; }).map(tcard).join('') + '</div></section>' +
       '<section class="s6-grp"><h2>Công cụ Nói</h2><div class="s6-tgrid">' + TOOLS.filter(function (x) { return x.g === 's'; }).map(tcard).join('') + '</div></section>';
-    return page(title('Công cụ', null) + '<div class="s6-btns">' + btn('Lịch sử', { kind: 'out', sm: true, icon: 'clock', href: url('tools/history') }) + '</div>' + state(q, body));
+    return page(toolTabs('tools') + title('Công cụ', null) + '<div class="s6-btns">' + btn('Lịch sử', { kind: 'out', sm: true, icon: 'clock', href: url('tools/history') }) + '</div>' + state(q, body));
   }
   var BASE_SENT = 'Many people believe that remote work benefits both employers and employees because it saves time and reduces costs. ';
   function fillWords(n) { var w = [], t = BASE_SENT.trim().split(/\s+/); while (w.length < n) w = w.concat(t); return w.slice(0, n).join(' ') + '.'; }
@@ -1040,7 +1052,7 @@
     var flt = '<div class="s6-scr"><span class="s6-lvs">' + (sk === 'w' ? [['', 'Tất cả'], ['t2', 'Task 2'], ['a1', 'Academic Task 1'], ['g1', 'General Task 1']].map(function (f) { return '<a class="s6-lv' + ((q.type || '') === f[0] ? ' on' : '') + '" href="' + url('samples', { skill: 'w', type: f[0], q: q.q }) + '">' + f[1] + '</a>'; }).join('') : [['', 'Tất cả'], ['1', 'Part 1'], ['2', 'Part 2'], ['3', 'Part 3']].map(function (f) { return '<a class="s6-lv' + ((q.part || '') === f[0] ? ' on' : '') + '" href="' + url('samples', { skill: 's', part: f[0], q: q.q }) + '">' + f[1] + '</a>'; }).join('')) + '</span></div>';
     var cta = sk === 'w' ? btn('Chấm bài của bạn', { kind: 'out', sm: true, icon: 'pen', href: url('tools/wt2-check') }) : btn('Luyện đề Nói', { kind: 'out', sm: true, icon: 'mic', href: url('speaking') });
     var body = list.length ? '<div class="s6-sgrid2">' + list.map(samCard).join('') + '</div>' : A.ui.empty({ icon: 'search', title: 'Không có bài mẫu khớp "' + esc(q.q || '') + '"', action: btn('Xoá tìm kiếm', { kind: 'out', href: url('samples', { skill: sk }) }) });
-    return page(title('Bài mẫu band 9', null) + '<div class="s6-search"><label class="s6-sf">' + ic('search', 18) + '<input class="inp" id="s6-sq" type="search" placeholder="Tìm theo tiêu đề hoặc từ khoá…" value="' + esc(q.q || '') + '" aria-label="Tìm bài mẫu"></label></div>' + tabs + flt + '<div>' + cta + '</div>' + state(q, body));
+    return page(toolTabs('samples') + title('Bài mẫu band 9', null) + '<div class="s6-search"><label class="s6-sf">' + ic('search', 18) + '<input class="inp" id="s6-sq" type="search" placeholder="Tìm theo tiêu đề hoặc từ khoá…" value="' + esc(q.q || '') + '" aria-label="Tìm bài mẫu"></label></div>' + tabs + flt + '<div>' + cta + '</div>' + state(q, body));
   }
   CHANGE['s6-sq'] = function (el) { goHere({ q: el.value.trim() }); };
   var PHR = [['a permanent feature of', 'một phần cố định của…', 'Remote work is now a permanent feature of many industries.'], ['reinvest … in', 'dành lại (thời gian, tiền) cho…', 'She reinvests the saved hours in her studies.'], ['a talent pool', 'nguồn nhân lực để tuyển dụng', 'Firms can reach a much wider talent pool.'], ['outweigh', 'lớn hơn, vượt trội hơn', 'The benefits outweigh the costs.'], ['mitigate', 'giảm nhẹ', 'Regular meetings can mitigate this problem.'], ['provided that', 'với điều kiện là', 'It works, provided that staff stay in touch.']];

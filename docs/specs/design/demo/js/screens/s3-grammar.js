@@ -408,11 +408,16 @@
     var lv = q.lv || ui.lv || 'all', tpc = q.tp || ui.tp || 'all';
     var list = DICT.filter(function (d) { return (lv === 'all' || d.lv === lv) && (tpc === 'all' || d.tp === tpc); });
     var tpOpts = [['all', 'Tất cả chủ đề']].concat(TOPICS.map(function (t) { return [t, t]; }));
-    var filt = '<div class="s3g-dfilt">' + A.ui.seg([['all', 'Tất cả cấp'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']], lv, 's3g:dlv') + dropdown('topic', 'Chủ đề', tpOpts, tpc, A) + '</div>';
+    var lvOpts = [['all', 'Tất cả · ' + DICT.length], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']];
+    tpOpts[0][1] = 'Tất cả · ' + DICT.length;
+    var filt = EP.listenTabs('dictation') + '<label class="s3g-dsearch">' + ic('search', 18) + '<input class="inp" type="search" data-s3g="dsearch" placeholder="Tìm tên bài hoặc chủ đề" aria-label="Tìm tên bài hoặc chủ đề"></label>' +
+      '<div class="s3g-dfilt"><div class="s3g-dfld"><span class="hint">Cấp</span>' + dropdown('lvl', 'Cấp', lvOpts, lv, A) + '</div><div class="s3g-dfld"><span class="hint">Chủ đề</span>' + dropdown('topic', 'Chủ đề', tpOpts, tpc, A) + '</div></div>' +
+      '<p class="hint" id="s3g-dcount">' + list.length + ' kết quả</p>';
     var cards = list.map(function (d) {
       var pg0 = A.engine.progress.get('dictation', d.id), at = prog[d.id] != null ? prog[d.id] : d.done, started = at > 0 && at < d.n; d.last = pg0 ? pg0.score : d.last;
-      return '<article class="card s3g-deck"><div class="s3g-dh"><b>' + esc(d.name) + '</b><span class="chip">' + d.lv + '</span></div><span class="hint">' + d.n + ' câu · ' + Math.floor(d.dur / 60) + ':' + ('0' + d.dur % 60).slice(-2) + ' · Chép câu · Điền từ</span>' + bar3(at, d.n) +
-        '<span class="hint">' + at + '/' + d.n + ' câu' + (d.last ? ' · lần trước ' + d.last + '%' : '') + '</span><div class="s3g-btns">' + A.ui.btn(started ? 'Tiếp tục' : 'Bắt đầu', { kind: started ? 'pri' : 'out', sm: true, href: '#/ielts/dictation/' + d.id + '?mode=full' }) + '</div></article>';
+      return '<article class="card s3g-deck" data-name="' + esc((d.name + ' ' + d.tp).toLowerCase()) + '"><div class="s3g-dh"><b>' + esc(d.name) + '</b><span class="chip">' + d.lv + '</span></div><span class="hint">' + d.n + ' câu · ' + Math.floor(d.dur / 60) + ':' + ('0' + d.dur % 60).slice(-2) + ' · ' + esc(d.tp) + '</span>' + bar3(at, d.n) +
+        '<span class="hint">' + at + '/' + d.n + ' câu' + (d.last ? ' · lần trước ' + d.last + '%' : '') + '</span><div class="s3g-dact"><span class="seg" role="radiogroup" aria-label="Kiểu bài"><button type="button" role="radio" aria-checked="true" class="on" data-act="s3g:dcm" data-v="full">Chép câu</button><button type="button" role="radio" aria-checked="false" data-act="s3g:dcm" data-v="blanks">Điền từ</button></span>' +
+        A.ui.btn(started ? 'Tiếp tục' : 'Bắt đầu', { kind: started ? 'pri' : 'out', sm: true, href: '#/ielts/dictation/' + d.id + '?mode=full' }) + '</div></article>';
     }).join('');
     return page('s3g-dict-list', 'Chính tả', '', filt + (cards ? '<div class="s3g-grid s3g-dgrid">' + cards + '</div>' : A.ui.empty({ icon: 'search', title: 'Không có bài nào khớp', action: A.ui.btn('Xoá bộ lọc', { kind: 'out', act: 's3g:dclear' }) })));
   }
@@ -774,6 +779,7 @@
     if (a === 'chkpick' && c) { c.ans[c.i] = +v; return A.render(); }
     if (a === 'chknext') { if (!c || q.tierdone || c.i >= CHECK.length) return A.go('/ielts/grammar/check/result'); if (c.ans[c.i] === undefined) return; c.i++; return A.render(); }
     // Chính tả
+    if (a === 'dcm') { var cd = el.closest('.s3g-deck'); cd.querySelectorAll('.seg button').forEach(function (b) { var on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); var go = cd.querySelector('a.btn'); go.setAttribute('href', go.getAttribute('href').replace(/mode=\w+/, 'mode=' + v)); return; }
     if (a === 'dlv') { ui.lv = v; return A.go('/ielts/dictation' + (v === 'all' ? '' : '?lv=' + v)); }
     if (a === 'dclear') { ui.lv = 'all'; ui.tp = 'all'; return A.go('/ielts/dictation'); }
     if (a === 'dmode') { var pa = A.parse(); return A.go(pa.path + '?mode=' + v + roadQ(q)); }
@@ -800,6 +806,7 @@
       var k = el.dataset.k; ui.dd = null;
       if (k === 'speed' && t) t.speed = v;
       else if (k === 'replay') { var d2 = dset(); d2.replay = v; store().set('dictSet', d2); }
+      else if (k === 'lvl') { ui.lv = v; return A.go('/ielts/dictation' + (v === 'all' ? '' : '?lv=' + v)); }
       else if (k === 'topic') { ui.tp = v; return A.go('/ielts/dictation' + (v === 'all' ? '' : '?tp=' + encodeURIComponent(v))); }
       return A.render();
     }
@@ -812,6 +819,11 @@
     var el = ev.target;
     if (!el || !el.dataset) return;
     if (el.dataset.s3g === 'gp' && ui.gp) { ui.gp.val = el.value; var b = document.querySelector('[data-act="s3g:gcheck"]'); if (b) b.disabled = !el.value.trim(); }
+    else if (el.dataset.s3g === 'dsearch') {
+      var qs = el.value.trim().toLowerCase(), shown = 0;
+      document.querySelectorAll('.s3g-deck').forEach(function (c) { var ok = c.dataset.name.indexOf(qs) >= 0; c.hidden = !ok; if (ok) shown++; });
+      var ct = document.getElementById('s3g-dcount'); if (ct) ct.textContent = shown + ' kết quả';
+    }
     else if (el.dataset.s3g === 'd' && ui.dt) {
       ui.dt.vals[el.dataset.j] = el.value; if (ui.dt.playing) { stopPlay(); setPlaying(false); }
       var f = document.getElementById('s3g-filled'); if (f) f.textContent = 'Đã điền ' + Object.keys(ui.dt.vals).filter(function (k) { return ui.dt.vals[k]; }).length + '/' + document.querySelectorAll('[data-s3g="d"]').length + ' từ';
