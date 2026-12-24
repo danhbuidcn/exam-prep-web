@@ -34,12 +34,12 @@ Vai: dev
 ### MR
 Title: fix(mobile): raise small practice controls to 44px
 
-## Summary
+#### Summary
 - Add `max-md:` min height 44px to five controls: word page button, irregular-verb audio button, band calculator reset and choice buttons, grammar check tier tabs.
 
-## Impact
+#### Impact
 - Phone width (<768px) only; desktop unchanged. No behavior change.
 
-## Note
+#### Note
 - Tested: `tsc --noEmit`, eslint on touched folders, vitest on vocabulary/grammar/pronunciation/writing-speaking (21 tests pass).
 - Not done: Grammar lesson tabs, Vocabulary filter button, in-page band calculation (new features, not in the change table).
