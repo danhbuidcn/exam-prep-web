@@ -82,18 +82,18 @@ Phụ thuộc cứng: Kiểm
 ### MR
 Title: feat: app-only mode blocks plain browsers (APP_ONLY=1), bump app to 0.7.3
 
-## Summary
+**Summary**
 - Web `middleware.ts`: with `APP_ONLY=1`, requests whose user agent lacks `ExamPrepApp` get a 403 "Chỉ dùng trong app" page with an APK download button (`APP_APK_URL`, default GitHub Releases latest).
 - Always open: `/api/v1/*`, cron (`/api/ai/run`), `/auth/callback`, `/auth/native-google`, static files.
 - App shell appends `ExamPrepApp` to the WebView user agent; version 0.7.3 (build 13).
 - Decision logged in `docs/decisions.md`: web is used only through the app.
 
-## Impact
+**Impact**
 - `APP_ONLY` unset → behaviour unchanged (local dev, Playwright, QA still work in a browser).
 - APK 0.7.2 and older have no token: they are blocked once `APP_ONLY=1` is on PROD.
 - Built APK: `exam-prep-0.7.3-13.apk` (aapt: versionCode 13, versionName 0.7.3), debug-signed with the same key as 0.7.x.
 
-## Note
+**Note**
 Tested: vitest middleware 7/7, tsc and eslint clean; QA with `next dev` + curl + Playwright 390px (browser blocked, app UA passes, API/sw/manifest/callback/cron open, env off = as before). Real Google login in the APK not yet tested on a device.
 Owner steps to turn it on PROD (not done here), in this order:
 1. Install `exam-prep-0.7.3-13.apk`; test Google login and email login.
