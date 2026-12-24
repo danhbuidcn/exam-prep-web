@@ -421,12 +421,12 @@
     if (q.view === 'history') return stateOf(q, 'Lịch sử làm bài', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('history') + '</div>') || page('Lịch sử làm bài', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('history') + '</div>' + historyView(q));
     if (q.view === 'topic') return stateOf(q, 'Luyện theo chủ đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('topic') + '</div>') || page('Luyện theo chủ đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('topic') + '</div>' + topicView());
     if (q.view === 'type') return stateOf(q, 'Luyện theo dạng đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('type') + '</div>') || page('Luyện theo dạng đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('type') + '</div>' + typeView(kind));
-    var head = '<p class="hint">Luyện từng đề lẻ ở dưới. "Chế độ thi": Nghe + Đọc liền một mạch, tính giờ như thi thật.</p><div class="s2-bar">' + tabs + hubNav('mock') + '</div>';
-    if ((st = stateOf(q, 'Đề thi thử', EXAM_BTN, head))) return st;
+    var head = '<p class="hint">Luyện từng đề lẻ ở dưới. "Chế độ thi": Nghe + Đọc liền một mạch, tính giờ như thi thật.</p>' + UI.btn('Chế độ thi', { kind: 'pri', href: '#/ielts/exam' }) + '<div class="s2-bar">' + tabs + hubNav('mock') + '</div>';
+    if ((st = stateOf(q, 'Đề thi thử', '', head))) return st;
     var mod = get('module', 'academic'), tkind = kind === 'L' ? 'L' : (mod === 'general' ? 'G' : 'R');
     var tests = RT ? realList(kind, mod).map(function (e) { return { id: e.id, set: e.src.series, n: e.src.no, topic: (e.src.topics || []).slice(0, 2).join(' · '), title: e.src.title }; }) : T.TESTS(tkind), p = get('progress', null), srcs = [];
     tests.forEach(function (t) { var f = srcs.filter(function (x) { return x[0] === t.set; })[0]; if (f) f[1]++; else srcs.push([t.set, 1]); });
-    if (q.empty === '1') return page('Đề thi thử', EXAM_BTN, head + UI.card(UI.empty({ icon: 'inbox', title: 'Chưa có đề nào', desc: 'Loại đề này đang được bổ sung. Thử loại khác nhé.', action: UI.btn('Đổi sang ' + (mod === 'general' ? 'Academic' : 'General'), { kind: 'out', act: 's2:module', data: { v: mod === 'general' ? 'academic' : 'general' } }) }), { cls: 's2-c' }));
+    if (q.empty === '1') return page('Đề thi thử', '', head + UI.card(UI.empty({ icon: 'inbox', title: 'Chưa có đề nào', desc: 'Loại đề này đang được bổ sung. Thử loại khác nhé.', action: UI.btn('Đổi sang ' + (mod === 'general' ? 'Academic' : 'General'), { kind: 'out', act: 's2:module', data: { v: mod === 'general' ? 'academic' : 'general' } }) }), { cls: 's2-c' }));
     var prog = p && p.skill === kind && entryOf(p.test) ? sec('Đang làm dở',
       '<div class="s2-prog"><div><b>' + esc(testName(p.test)) + '</b><span class="hint">Đã làm ' + p.done + '/' + p.total + ' câu</span></div>' +
       '<div class="s2-pa">' + UI.btn('Tiếp tục', { kind: 'pri', sm: true, href: '#/ielts/' + skPath(kind) + '/' + p.test + (p.parts ? '?parts=' + p.parts.join(',') + '&feedback=end' : '') }) + UI.btn('Làm lại', { kind: 'out', sm: true, href: '#' + here({ redo: 1 }) }) + '</div></div>') : '';
@@ -436,14 +436,16 @@
     var filt = '<div class="s2-chips" role="group" aria-label="Nguồn đề"><button type="button" class="s2-fchip' + (src === 'all' ? ' on' : '') + '" data-act="s2:src" data-v="all">Tất cả (' + tests.length + ')</button>' +
       srcs.map(function (x) { return '<button type="button" class="s2-fchip' + (src === x[0] ? ' on' : '') + '" data-act="s2:src" data-v="' + x[0] + '">' + x[0] + ' (' + x[1] + ')</button>'; }).join('') + '</div>';
     var mine = attemptsReal();
-    var pg = paged(tests.filter(function (t) { return src === 'all' || t.set === src; }), 'tests:' + tab + mod + src);
+    var qs = (u.q || '').toLowerCase().trim(), shown = tests.filter(function (t) { return (src === 'all' || t.set === src) && (!qs || ((t.title || (t.set + ' Test ' + t.n)) + ' ' + t.topic).toLowerCase().indexOf(qs) >= 0); });
+    var search = '<label class="s2-search">' + ic('search', 16) + '<input type="search" class="s2-q" placeholder="Tìm tên đề hoặc chủ đề" value="' + esc(u.q || '') + '" aria-label="Tìm đề"></label>';
+    var pg = paged(shown, 'tests:' + tab + mod + src + qs);
     var cards = pg.items.map(function (t) {
       var tm = mine.filter(function (a) { return a.test === t.id; }), best = tm.reduce(function (m, a) { return a.band != null && (m == null || a.band > m) ? a.band : m; }, null);
       var lab = p && p.skill === kind && t.id === p.test ? UI.chip('Đang làm dở', 'warn') : tm.length ? UI.chip('Đã làm ' + tm.length + ' lần' + (best != null ? ' · band cao nhất ' + fb(best) : ''), 'ok') : UI.chip('Mới', '');
       return '<a class="card s2-test" href="#' + here({ scope: t.id }) + '"><span class="s2-tk s2-sk' + kind + '">' + ic(kind === 'L' ? 'headphones' : 'bookopen', 18) + '</span>' +
         '<div class="s2-tb"><b>' + esc(t.title || (t.set + ' · Test ' + t.n)) + '</b><span class="hint">' + (kind === 'L' ? '40 câu · 32 phút' : '40 câu · 60 phút') + '</span><span class="hint">' + esc(t.topic) + '</span>' + lab + '</div></a>';
     }).join('');
-    return page('Đề thi thử', EXAM_BTN, head + '<div class="s2-bar">' + modLine + rand + '</div>' + prog + filt + '<div class="s2-grid3">' + cards + '</div>' + pg.bar);
+    return page('Đề thi thử', '', head + '<div class="s2-bar">' + modLine + rand + '</div>' + prog + search + filt + '<p class="hint">' + shown.length + ' kết quả</p>' + (cards ? '<div class="s2-grid3">' + cards + '</div>' : UI.card(UI.empty({ icon: 'inbox', title: 'Không có đề khớp', desc: 'Thử từ khoá khác.' }), { cls: 's2-c' })) + pg.bar);
   }
   function topicView() {
     var pg = paged(T.TOPICS.map(function (n, i) { return [n, i]; }), 'topic');
@@ -1057,6 +1059,8 @@
     A = api;
     var st0 = u.take, r0 = A.parse();
     if (st0 && st0.real && !st0.timerH && st0.left > 0 && !r0.q.time && !r0.q.state && r0.parts[3] !== 'result' && document.querySelector('.s2-split') && !document.querySelector('.s2-dlg-open, [role="dialog"]')) startClock(st0);
+    var sq = A.$('.s2-q', A.frame);
+    if (sq) { sq.oninput = function () { u.q = sq.value; u.page = 1; var pos = sq.selectionStart; A.render(); var n = A.$('.s2-q', A.frame); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }; }
     var g = A.$('.ex-q .qgrid', A.frame), c = g && g.querySelector('.qn.cur');
     if (g && c) g.scrollLeft = Math.max(0, c.offsetLeft - g.clientWidth / 2 + c.offsetWidth / 2);
   }
