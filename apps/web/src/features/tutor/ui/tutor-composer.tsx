@@ -7,7 +7,7 @@ import { Button } from "@/shared/ui";
 import { cn } from "@/shared/lib";
 
 export const MAX_CHARS = 2000;
-const INPUT_MAX_HEIGHT = 144;
+const INPUT_MAX_HEIGHT = 96;
 
 const sendClass =
   "flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/80";

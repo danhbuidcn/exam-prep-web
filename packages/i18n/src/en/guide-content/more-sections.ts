@@ -80,7 +80,6 @@ export const guideMoreSectionsEn: GuideSection[] = [
     steps: [
       "Press the tutor button in the corner of the screen, or open AI Tutor in the menu.",
       "The tutor knows your target band, so its answers stay close to what you are studying.",
-      'You can turn on "Read answers aloud" to hear the tutor speak.',
       "Press clear to start over. The messages are only removed from your device.",
     ],
     tip: 'A specific question gets a better answer, for example "Why does this sentence use the present perfect?".',

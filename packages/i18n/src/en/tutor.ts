@@ -35,7 +35,6 @@ export const tutorEn = {
     helpful: "Helpful",
     notHelpful: "Not helpful",
     readAloud: "Read aloud",
-    autoRead: "Read answers aloud",
     mic: "Speak to type",
     micStop: "Stop speaking",
     deleteMsg: "Delete message",

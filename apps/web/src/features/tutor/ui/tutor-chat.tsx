@@ -39,7 +39,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   const { messages, busy, noai } = chat;
   const lastMessage = messages[messages.length - 1];
   const waiting = busy && lastMessage?.role === "model" && lastMessage.text === "";
-  const { autoRead, wide, toggleWide, toggleAutoRead } = useTutorFlags({ busy, lastMessage, locale });
+  const { wide, toggleWide } = useTutorFlags();
 
   useEffect(() => {
     const el = scroller.current;
@@ -101,11 +101,9 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
         goal={goal}
         panel={panel}
         wide={wide}
-        autoRead={autoRead}
         canClear={messages.length > 0}
         panelActions={panelActions}
         toggleWide={toggleWide}
-        toggleAutoRead={toggleAutoRead}
         onClear={() => setConfirmClear(true)}
       />
       <TutorLog

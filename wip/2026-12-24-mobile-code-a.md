@@ -17,9 +17,32 @@ Lịch: dev
 
 ## Mục: Làm
 Vai: dev
-- [ ] Khung: bỏ thanh trên ở mọi màn điện thoại; tab dưới 5 tab + icon như mockup; nút nổi Gia sư AI (icon như app) không che nút/hàng cuối — khoảng đệm dưới vừa đủ, không thừa (owner: khoảng trống dưới phân trang quá nhiều, ảnh `6-topics-gap.png`)
-- [ ] Gia sư AI: toàn màn hình trên điện thoại; bỏ loa tiêu đề; ô nhập ≤ 96px; kiểm loa từng câu trong WebView (`speechSynthesis` câm → ghi `Cần PO:`/việc sau dùng `expo-speech`, không đổi vỏ ở đây)
-- [ ] Hôm nay: chuỗi 🔥 ở đầu; bỏ đoạn "26 chữ…/khảo sát" + khối "Tuần này"; còn lại như mockup
-- [ ] tsc + lint + test xanh
+- [x] Khung: bỏ thanh trên ở mọi màn điện thoại; tab dưới 5 tab + icon như mockup; nút nổi Gia sư AI (icon như app) không che nút/hàng cuối — khoảng đệm dưới vừa đủ, không thừa (owner: khoảng trống dưới phân trang quá nhiều, ảnh `6-topics-gap.png`)
+- [x] Gia sư AI: toàn màn hình trên điện thoại; bỏ loa tiêu đề; ô nhập ≤ 96px; kiểm loa từng câu trong WebView (`speechSynthesis` câm → ghi `Cần PO:`/việc sau dùng `expo-speech`, không đổi vỏ ở đây)
+- [x] Hôm nay: chuỗi 🔥 ở đầu; bỏ đoạn "26 chữ…/khảo sát" + khối "Tuần này"; còn lại như mockup
+- [x] tsc + lint + test xanh
 
 ### Kết quả
+- Khung: bỏ `TopBar` (xoá file + test + export + dòng trong layout). Tab dưới đã có 5 tab + icon (`menuFor`), nút nổi đã dùng icon lấp lánh → giữ. Khoảng đệm cuối `pb-24` → `pb-[88px]` (đúng mockup).
+- Gia sư: panel đã toàn màn hình < 768px (giữ). Bỏ loa tiêu đề cùng tính năng "Tự đọc" (không còn nút bật → code chết): xoá khỏi `use-tutor-flags`, `tutor-header`, `tutor-chat`, khoá i18n `tutor.autoRead`, câu hướng dẫn trong guide (vi + en). Ô nhập tối đa 144 → 96px.
+- Hôm nay: chuỗi 🔥 (kể cả 0) nằm cạnh tab Hôm nay/Lộ trình; xoá dòng mục tiêu (`plan.goal`), dòng khảo sát (`Why`), khối "Tuần này" (`DayWeekDots`). Test cập nhật.
+- Kiểm: tsc sạch, eslint sạch, vitest `_pages/road`, `_app`, `features/tutor` 43 pass, `packages/i18n` pass. Không chạy app/WebView (không dev server).
+- Quyết định tự chọn: xoá hẳn "Tự đọc" thay vì giữ cờ ẩn. Cột phải (desktop) vẫn hiện chuỗi + tuần.
+- Cần PO / việc sau: kiểm loa từng câu (`speechSynthesis`) trong WebView thật chưa làm được (không có máy/emulator); nếu câm → dùng `expo-speech` ở vỏ app. Cần QA cuối chụp so mockup. Git: làm trên nhánh `wip/mobile-code-a` trong worktree, không push (runner lo).
+- Đã dọn: không có tiến trình/thư mục tạm (`node_modules` của worktree do `npm ci`, đã gitignore).
+
+### MR
+Title: feat(mobile): remove top bar, simplify Today, tidy AI tutor to match mockup
+
+## Summary
+- Remove the mobile top bar (streak/band/tasks/AI button) from the `(app)` layout; bottom padding of `main` is now 88px so the floating tutor button covers no last row.
+- Today: streak chip next to the Today/Road tabs (also at 0); drop the day-goal line, the "no survey" note and the "This week" dots.
+- AI tutor: drop the header speaker and the auto-read feature behind it; composer max height 144 → 96px.
+
+## Impact
+- Mobile shell, `/ielts/plan/today`, tutor panel. Desktop right column unchanged.
+- Removed i18n key `tutor.autoRead` and its guide sentence (vi, en).
+
+## Note
+- Tested: `tsc`, `eslint`, vitest (`_pages/road`, `_app`, `features/tutor`, `packages/i18n`) all green. Not run on a device.
+- Per-message speaker in WebView (`speechSynthesis`) not verified; if silent, use `expo-speech` in the shell (follow-up).

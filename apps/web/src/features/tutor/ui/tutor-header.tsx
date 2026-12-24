@@ -1,31 +1,26 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Maximize2, Minimize2, Trash2, Volume2 } from "lucide-react";
+import { Maximize2, Minimize2, Trash2 } from "lucide-react";
 import { Button } from "@/shared/ui";
-import { cn } from "@/shared/lib";
 
 export function TutorHeader({
   tr,
   goal,
   panel,
   wide,
-  autoRead,
   canClear,
   panelActions,
   toggleWide,
-  toggleAutoRead,
   onClear,
 }: {
   tr: (key: string) => string;
   goal: string;
   panel: boolean;
   wide: boolean;
-  autoRead: boolean;
   canClear: boolean;
   panelActions?: ReactNode;
   toggleWide: () => void;
-  toggleAutoRead: () => void;
   onClear: () => void;
 }) {
   return (
@@ -49,16 +44,6 @@ export function TutorHeader({
           {wide ? <Minimize2 /> : <Maximize2 />}
         </Button>
       )}
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={tr("tutor.autoRead")}
-        aria-pressed={autoRead}
-        onClick={toggleAutoRead}
-        className={cn("max-md:size-11", autoRead && "bg-primary/12 text-primary-text")}
-      >
-        <Volume2 />
-      </Button>
       <Button variant="ghost" size="icon" aria-label={tr("tutor.clear")} disabled={!canClear} onClick={onClear} className="max-md:size-11">
         <Trash2 />
       </Button>

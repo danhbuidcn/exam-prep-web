@@ -11,7 +11,6 @@ import { SidebarFooter } from "@/_app/shell";
 import { TabBar } from "@/_app/shell";
 import { SubHead } from "@/_app/shell";
 import { GroupTabs } from "@/_app/shell";
-import { TopBar } from "@/_app/shell";
 import { SidebarHideButton, SidebarShowButton, SIDEBAR_STORAGE_SCRIPT } from "@/_app/shell";
 import { shellStatus } from "@/_app/shell";
 import { TutorPanel, TutorPanelProvider } from "@/features/tutor";
@@ -65,8 +64,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               />
             </aside>
             <div className="flex min-w-0 flex-1 flex-col">
-              <TopBar status={status} locale={locale} />
-              <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24 lg:pb-8">
+              <main className="w-full flex-1 p-4 pb-[88px] sm:p-8 sm:pb-[88px] lg:pb-8">
                 <SubHead program={program} locale={locale} />
                 <GroupTabs program={program} locale={locale} />
                 {children}

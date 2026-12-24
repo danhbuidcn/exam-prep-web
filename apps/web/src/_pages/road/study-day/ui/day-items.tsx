@@ -5,13 +5,6 @@ import { fill, cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { ICON_CELL, KIND } from "@/entities/learning-road";
 
-const DOT: Record<string, string> = {
-  done: "bg-success border-success",
-  now: "border-[3px] border-primary bg-card",
-  later: "bg-muted border-input",
-  skipped: "bg-muted border-input opacity-40",
-};
-
 export function DayItems({ plan, locale }: { plan: TodayView; locale: Locale }) {
   return (
     <ul className="flex flex-col gap-2.5">
@@ -44,23 +37,5 @@ export function DayItems({ plan, locale }: { plan: TodayView; locale: Locale }) 
         );
       })}
     </ul>
-  );
-}
-
-export function DayWeekDots({ plan, locale }: { plan: TodayView; locale: Locale }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-t pt-2 lg:hidden" aria-label={t(locale, "day.week")}>
-      <span className="text-xs text-muted-foreground">{t(locale, "day.week")}</span>
-      <span className="inline-flex gap-2.5" data-testid="day-week">
-        {plan.week.map((d) => (
-          <span
-            key={d.day}
-            role="img"
-            aria-label={fill(t(locale, `day.dot.${d.dot}`), { n: d.day })}
-            className={cn("size-3 rounded-full border", DOT[d.dot])}
-          />
-        ))}
-      </span>
-    </div>
   );
 }
