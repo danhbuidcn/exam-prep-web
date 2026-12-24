@@ -95,4 +95,4 @@ export async function readNotifications(ports: ProgressPorts, sources: Notificat
   });
 }
 
-export const markNotificationsRead = (ports: ProgressPorts) => ports.rewards.markAllRead(ports.userId, ports.now());
+export const markNotificationsRead = (ports: ProgressPorts, id?: string) => ports.rewards.markAllRead(ports.userId, ports.now(), id);

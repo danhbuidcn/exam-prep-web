@@ -34,4 +34,4 @@ export const readNotifications = (ctx: UserContext) =>
       return { count: tasks.left, minutes: tasks.minutesLeft, step: tasks.step };
     },
   });
-export const markNotificationsRead = (ctx: UserContext) => progress.markNotificationsRead(portsOf(ctx));
+export const markNotificationsRead = (ctx: UserContext, id?: string) => progress.markNotificationsRead(portsOf(ctx), id);

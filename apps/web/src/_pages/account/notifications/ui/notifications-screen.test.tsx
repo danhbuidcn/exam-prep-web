@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({
 const markRead = vi.fn();
 vi.mock("@/shared/api", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  ...{ markNotificationsReadAction: () => markRead() },
+  ...{ markNotificationsReadAction: (id?: string) => markRead(id) },
 }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -138,5 +138,14 @@ describe("NotificationsScreen", () => {
     search = "unread=1";
     render(<NotificationsScreen items={items} locale="vi" />);
     expect(screen.getByTestId("list-count").textContent).toBe("3 kết quả");
+  });
+
+  it("marks a stored note read in the DB when its row is clicked", () => {
+    render(<NotificationsScreen items={items} locale="vi" />);
+    const chip = screen.getByTestId("unread-chip").textContent;
+    const row = screen.getAllByTestId("notification").find((r) => r.textContent?.includes("3-day streak"))!;
+    fireEvent.click(row);
+    expect(markRead).toHaveBeenCalledWith("n1");
+    expect(screen.getByTestId("unread-chip").textContent).not.toBe(chip);
   });
 });

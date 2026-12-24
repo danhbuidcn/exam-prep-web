@@ -29,7 +29,7 @@ export function MeHub({
   const row = cn(ME_ROW, "text-foreground hover:bg-muted");
   return (
     <div className="flex max-w-[880px] flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{t(locale, "me.title")}</h1>
+      <AppVersion locale={locale} webVersion={webVersion} />
       <section className={cn(card, "flex items-center gap-3.5 px-5 py-4")}>
         <UserIdentity name={name} email={email} />
       </section>
@@ -60,7 +60,6 @@ export function MeHub({
         </Link>
         <AccountMenuLinks locale={locale} unread={unread} onSignOut={signOut} />
       </nav>
-      <AppVersion locale={locale} webVersion={webVersion} />
     </div>
   );
 }
