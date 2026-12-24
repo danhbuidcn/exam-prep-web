@@ -34,13 +34,13 @@ Vai: dev
 ### MR
 Title: feat(mobile): per-row notification read, stats range dropdown, tidy Me screen
 
-## Summary
+#### Summary
 - Me screen: remove "Tôi" title, show app version first.
 - Stats: replace horizontal range tabs with a dropdown (`stats-range-select.tsx`).
 - Notifications: clicking a row marks it read (local + DB), read rows use normal weight, unread count drops. `POST /me/notifications/read?id=<uuid>` marks one stored row of the caller; without `id` it marks all as before.
 
-## Impact
+#### Impact
 - Web: Me, Stats, Notifications screens. API: `account.routes.ts`; core: `markNotificationsRead(ctx, id?)`. No schema change.
 
-## Note
+#### Note
 - Tested: tsc (web/core/api), eslint web, vitest (me, stats select, notifications click, core progress single-note read). Not run: docker/dev server.
