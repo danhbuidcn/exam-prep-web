@@ -60,7 +60,6 @@ export function useShadowRecording(lesson: Lesson, playback: ReturnType<typeof u
     halt();
     setNote(null);
     if (recorder.mic === "unsupported") return setNote("micUnsupported");
-    if (recorder.mic === "denied") return setNote("micDenied");
     const seconds = durations.current[at] ?? lines[at].seconds;
     const take = await browserRecorder.start(autoStopSeconds(seconds / Math.min(1, opts.speed)));
     if (!take) return setNote("micDenied");
