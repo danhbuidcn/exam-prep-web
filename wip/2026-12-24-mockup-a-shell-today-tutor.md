@@ -37,14 +37,13 @@ Vai: designer
 ### MR
 Title: docs(mockup): phone shell without top bar, full-screen AI tutor, cleaner Today
 
-## Summary
+#### Summary
 - Mockup điện thoại: bỏ thanh trên, thanh tab 5 tab có icon, nút nổi không che hàng cuối.
 - Gia sư AI mở toàn màn hình, bỏ loa tiêu đề, ô nhập tối đa 96px, gửi tin có trả lời giả lập.
 - Hôm nay: chuỗi 🔥 ở đầu, bỏ đoạn mục tiêu/khảo sát và khối "Tuần này".
 
-## Impact
+#### Impact
 Chỉ `docs/specs/design/demo/` và `docs/reviews/`. Không đụng `apps/`, `packages/`, `supabase/`.
 
-## Note
+#### Note
 Chạy mockup 390px bằng playwright: không thanh trên, 5 tab, panel 390×844, ô nhập 96px, gửi tin được, không lỗi trang. Cần nhóm khác: icon nút nổi (`s6-practice.js`).`, đặt hàng index thành `✅ xong`.
-Gợi ý: tab icon thêm ở `demo/js/icons.js`; CSS điện thoại ở `demo/css/structure.css`; Hôm nay ở `js/screens/road7.js`.
