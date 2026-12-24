@@ -34,15 +34,15 @@ Vai: dev
 ### MR
 Title: feat(mobile): remove top bar, simplify Today, tidy AI tutor to match mockup
 
-## Summary
+#### Summary
 - Remove the mobile top bar (streak/band/tasks/AI button) from the `(app)` layout; bottom padding of `main` is now 88px so the floating tutor button covers no last row.
 - Today: streak chip next to the Today/Road tabs (also at 0); drop the day-goal line, the "no survey" note and the "This week" dots.
 - AI tutor: drop the header speaker and the auto-read feature behind it; composer max height 144 → 96px.
 
-## Impact
+#### Impact
 - Mobile shell, `/ielts/plan/today`, tutor panel. Desktop right column unchanged.
 - Removed i18n key `tutor.autoRead` and its guide sentence (vi, en).
 
-## Note
+#### Note
 - Tested: `tsc`, `eslint`, vitest (`_pages/road`, `_app`, `features/tutor`, `packages/i18n`) all green. Not run on a device.
 - Per-message speaker in WebView (`speechSynthesis`) not verified; if silent, use `expo-speech` in the shell (follow-up).
