@@ -29,7 +29,7 @@ export function TutorHeader({
   onClear: () => void;
 }) {
   return (
-    <header className="flex items-center gap-2 border-b py-2.5 pl-4 pr-3 sm:pl-5">
+    <header className="flex items-center gap-2 border-b pb-2.5 pl-4 pr-3 pt-[max(0.625rem,env(safe-area-inset-top))] sm:pl-5">
       <div className="min-w-0 flex-1">
         <b className="block text-base">{tr("tutor.title")}</b>
         <small className="flex items-center gap-1.5 text-muted-foreground">

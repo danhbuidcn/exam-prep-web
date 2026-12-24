@@ -49,7 +49,7 @@ export function TutorComposer({
   }, [draft, input]);
 
   return (
-    <div className="relative border-t px-3 pb-3 pt-2.5 sm:px-4">
+    <div className="relative border-t px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5 sm:px-4">
       {up && (
         <button
           type="button"
