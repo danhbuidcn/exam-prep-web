@@ -11,7 +11,7 @@ export const isInternalUrl = (url: string, appUrl: string) => {
 export const staysInApp = (url: string, appUrl: string) => /^(about|data|blob):/i.test(url) || isInternalUrl(url, appUrl);
 
 export const CHROME_USER_AGENT =
-  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 ExamPrepApp";
 
 export const MAX_LOAD_RETRIES = 3;
 export const LOAD_RETRY_DELAY_MS = 800;
