@@ -33,7 +33,7 @@ Vai: qa
 Phụ thuộc cứng: Làm
 - [x] Chạy thật (dev server + Supabase local, user thử tự tạo ở local): màn Tôi 390 px không có thanh trên cùng, cuối trang có `Phiên bản …`; Hôm nay vẫn có thanh; 1440 px không vỡ; ảnh vào `docs/specs/design/screenshots/me-page-version/`
 - [ ] PROD: `curl` trang `/me` (hoặc đường của màn Tôi) trả bản mới (vd tìm chữ `Phiên bản` trong HTML/JS); ghi kết quả + link ảnh vào `### Kết quả`
-  (chưa tick: PROD chưa deploy bản mới + `/me` cần đăng nhập, xem Cần PO)
+  Cần PO: bước PROD chưa kiểm: bản web mới chưa deploy lên PROD và `/me` cần đăng nhập (không có tài khoản thử PROD). Sau deploy, đăng nhập Google, mở Tôi, xem không có thanh trên + có `Phiên bản …`.
 
 ### Kết quả
 Chạy thật: Next dev (cổng 3111) + Supabase local, user thử `qa-me@example.test` tạo bằng admin API local, onboarding đặt cờ trong DB local.
