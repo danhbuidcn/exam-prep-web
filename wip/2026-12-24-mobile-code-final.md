@@ -48,14 +48,14 @@ Phụ thuộc cứng: Review
 ### MR
 Title: test: mobile UI final review against mockup, fix stats range client import
 
-## Summary
+#### Summary
 - Thêm bảng so sánh app và mockup (390×844) + 39 ảnh trong `docs/reviews/2026-12-24-mobile-code/`.
 - Sửa `stats-range-select.tsx`: dùng danh sách khoảng thời gian cục bộ, không import `STATS_RANGES` từ core (kéo `node:crypto` vào bundle trình duyệt).
 
-## Impact
+#### Impact
 - Chỉ đổi 1 file code (ô chọn khoảng thời gian ở Thống kê); hành vi giữ nguyên.
 - Còn lệch mockup: Cài đặt thiếu tab; Thống kê/Thông báo/Từ vựng khác bố cục nhỏ.
 
-## Note
+#### Note
 - Đã chạy: `tsc --noEmit` ở apps/web sạch; so ảnh 19 màn. Chưa kiểm tay các luồng bấm (làm bài, phân trang, đã đọc, lọc thống kê).
 - Không deploy.
