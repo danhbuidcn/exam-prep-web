@@ -68,15 +68,15 @@ Build APK xong: `apps/mobile/dist/exam-prep-0.7.2-12.apk` (87 MB, thư mục nà
 ### MR
 Title: fix(mobile): allow mic recording in the APK WebView (v0.7.2)
 
-## Summary
+#### Summary
 - Add `android.permission.MODIFY_AUDIO_SETTINGS` to the Android manifest (`apps/mobile/app.config.ts`); WebView needs it together with `RECORD_AUDIO` for `getUserMedia`.
 - Shadowing fallback (`use-shadow-recording.ts`): remove the early return on a "denied" mic state so `start()` retries `getUserMedia`.
 - Bump app to `0.7.2` / `versionCode 12` and build `exam-prep-0.7.2-12.apk`.
 
-## Impact
+#### Impact
 - Recording screens in the APK: Pronunciation, Shadowing, IELTS Speaking, Say again.
 - Needs a new APK; web-only users are affected only by the shadowing retry.
 
-## Note
+#### Note
 - Tested: `tsc`, eslint, 231 web unit tests green; `aapt dump badging` on the built APK shows versionCode 12 with both mic permissions. Not tried on a real Android phone.
 - APK is signed with the debug key, so the owner must uninstall the old app first if the key differs. Not released: no deploy, no GitHub Release.
