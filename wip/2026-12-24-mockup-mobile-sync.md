@@ -1,6 +1,6 @@
 # Mockup khổ điện thoại: cập nhật giống code thật
 
-Phụ thuộc: 2026-12-24-mobile-ui-fixes-2.md
+Phụ thuộc: 2026-12-24-mobile-ui-fixes-2.md, 2026-12-24-owner-mobile-feedback.md, 2026-12-24-mobile-ux-pass.md
 
 ## Input
 Owner (2026-12-24): "cập nhật mock up moble như code thật" → nhắc lại: "sửa mock up cho giống UI mobile 100%" → "mock up phải thao tác như giao diện mobile được"
