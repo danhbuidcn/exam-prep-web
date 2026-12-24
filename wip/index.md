@@ -10,7 +10,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-24 | Nhóm B — Lộ trình, Hằng ngày | ✅ xong | [2026-12-24-mockup-b-road-topics](2026-12-24-mockup-b-road-topics.md) |
 | 2026-12-24 | Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn | ✅ xong | [2026-12-24-mockup-c-me-stats](2026-12-24-mockup-c-me-stats.md) |
 | 2026-12-24 | Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | ✅ xong | [2026-12-24-mockup-d-practice](2026-12-24-mockup-d-practice.md) |
-| 2026-12-24 | Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | 🔄 worker | [2026-12-24-mockup-e-tests-speaking](2026-12-24-mockup-e-tests-speaking.md) |
+| 2026-12-24 | Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | ✅ xong | [2026-12-24-mockup-e-tests-speaking](2026-12-24-mockup-e-tests-speaking.md) |
 | 2026-12-24 | Đọc, kiểm tra, cải thiện UI/UX khổ điện thoại | ⏸ làm trên mockup trước (5 nhóm); code sau khi owner duyệt | [mobile-ux-pass](2026-12-24-mobile-ux-pass.md) |
 | 2026-12-24 | Góp ý owner 4 ảnh điện thoại (Gia sư AI toàn màn, bỏ thanh trên, phân trang Hằng ngày, Lộ trình lệch, Tôi + phiên bản, thông báo đã đọc) | ⏸ làm trên mockup trước (nhóm A–C); code sau khi owner duyệt | [owner-mobile-feedback](2026-12-24-owner-mobile-feedback.md) |
 | 2026-12-24 | Mockup khổ điện thoại giống code thật | ❌ thay bằng 5 plan mockup song song | [mockup-mobile-sync](2026-12-24-mockup-mobile-sync.md) |

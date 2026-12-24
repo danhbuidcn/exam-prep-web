@@ -22,6 +22,28 @@ Lịch: designer
 ## Mục: Sửa mockup
 Vai: designer
 
+- [x] Đề thi, Thi thử: giống `exam.png`, `mock.png` (Bài học: không thuộc file nhóm E, xem MR)
+- [x] Viết/Nói: luồng làm bài → nộp → kết quả chạy hết ở 390, không nút chết
+- [x] Bảng [e-tests-speaking.md](../docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking.md) + ảnh
+
+### Kết quả
+- Đề thi, Thi thử sửa như app (commit `2e7acdc1`); Viết/Nói đã chạy thử hết luồng, không cần sửa.
+- Quyết định tự chọn: giữ chip lọc bộ ở Thi thử; không sửa Viết/Nói vì không có lỗi.
+- Còn lại: màn "Bài học" (`#/ielts/lessons`).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: không có tiến trình nền; `/tmp/e-shots`, `/tmp/e-flow.mjs`, `/tmp/e-shot.mjs` xoá.
+
+### MR`, không tự sửa.
+- Bảng của nhóm: `docs/reviews/2026-12-24-mockup-mobile/<nhóm>.md` — màn · đổi gì so với app · lý do (giống app / góp ý owner / UX) · ảnh mockup sau sửa (`docs/reviews/2026-12-24-mockup-mobile/<nhóm>/`).
+- Không deploy. Cỡ: M.
+
+- File của nhóm: `demo/js/screens/{s2-tests,s4-write-speak,s4-short-writing,speaking-exam}.js` + css cùng tên, `screens/{s2-tests,s4-write-speak,speaking-exam}.md`
+
+Lịch: designer
+
+## Mục: Sửa mockup
+Vai: designer
+
 ### Handoff
 - 2026-12-24: hết ngân sách phiên. Đã làm: Đề thi (thẻ Bộ mẫu A/B, mỗi thẻ có nút "Bắt đầu thi"), Đề thi thử (nút "Chế độ thi" full-width, ô tìm kiếm chạy được, "N kết quả") — commit `2e7acdc1`, file `s2-tests.js/.css`. Đã thử luồng Viết (gõ → Nộp bài → Đang chấm → kết quả band) và Nói (Bắt đầu ghi → đang ghi → Dừng) ở 390: chạy, không lỗi.
 - Bước tiếp: (1) bấm tiếp Nói: Dừng → kết quả một câu → Hoàn thành → kết quả Nói; nếu có nút chết thì sửa `s4-write-speak.js`. (2) "Bài học" (`#/ielts/lessons`) nằm trong `s6-practice.js` (không phải file nhóm E) → ghi `Cần nhóm khác:` trong `### MR`. (3) chụp ảnh vào `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking/` (script mẫu: `/tmp/e-shot.mjs`, cần `PW_CORE`), viết bảng `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking.md`, sửa `docs/specs/design/screens/s2-tests.md` nếu cần. (4) `### MR`, đặt hàng index = `✅ xong`.
@@ -31,3 +53,17 @@ Vai: designer
 - [ ] Cải thiện UX nhóm này; ghi bảng `e-tests-speaking.md` + ảnh
 
 ### MR
+Title: feat(mockup): group E — tests, mock tests, writing/speaking on mobile
+
+## Summary
+- Exam page: 2 sample-set cards with a "Bắt đầu thi" button each (was radio + summary).
+- Mock tests: working search box, result count, full-width "Chế độ thi" button.
+- Writing and Speaking flows tested end to end at 390px: no dead buttons, no errors.
+- Added table and screenshots in `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking*`.
+
+## Impact
+Mockup only (`docs/specs/design/demo/js/screens/s2-tests.*`). No change in `apps/`, `packages/`, `supabase/`.
+
+## Note
+Tested with headless Chrome at 390×844: no horizontal scroll, Speaking flow reaches the result page.
+Cần nhóm khác: "Bài học" (`#/ielts/lessons`) lives in `s6-practice.js`; make it exam-style like `lessons.png`.
