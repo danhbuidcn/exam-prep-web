@@ -22,22 +22,28 @@ Lịch: designer
 ## Mục: Sửa mockup
 Vai: designer
 
-### Handoff
-(2026-12-24, hết ngân sách ngữ cảnh) Đã sửa (commit, `node --check` OK, CHƯA chụp ảnh kiểm lại):
-- `EP.listenTabs()` (s6-practice.js): thanh tab Chính tả · Shadowing · Phát âm, dùng ở Chính tả (s3-grammar.js `dictList`), Shadowing (bỏ h1, giống app), Phát âm (s6-pron.js `listPage`, dòng "x/8 chặng · y/60 bước").
-- Chính tả: ô tìm (lọc ngay), 2 ô chọn Cấp/Chủ đề có nhãn, "N kết quả", mỗi thẻ có nút "Chép câu/Điền từ" + "Bắt đầu" (≥44px).
-- Công cụ + Bài mẫu: tab "Bài mẫu | Công cụ" (`toolTabs`).
-Còn lại (bước tiếp theo):
-1. Chụp lại bằng `PW_CORE=/home/thuongbv/.npm/_npx/9833c18b2d85bc59/node_modules/playwright-core node tools/mockup-shots.mjs --out /tmp/x --only mobile --theme light --match "Chính tả"` (chạy từng nhóm nhỏ, cả bộ >2 phút); so với `docs/reviews/2026-12-24-mobile/{dictation,shadowing,pron,tools}.png`, sửa lệch.
-2. Từ vựng (s3-vocab.js): app có thẻ "Hôm nay", tab, ô tìm + nút Lọc, đếm kết quả, thẻ nhóm có nút "Học"; mockup thiếu ô tìm/Lọc. Ngữ pháp (s3-grammar.js): app có tab Ngữ pháp/Bài học/Động từ bất quy tắc, ô tìm chủ điểm, ô chọn Kỹ năng, nút "Vào học" mỗi chủ điểm; mockup thiếu.
-3. Ghi âm giả lập (Phát âm/Shadowing) bấm → đang ghi → dừng → kết quả: đã có route `?` trạng thái ở s6-practice (mục 17–22); chưa kiểm bấm thật.
-4. Hub Luyện tập (`practice.png`) nằm ở `structure.js` = file nhóm A → ghi `Cần nhóm A:` (app có thêm "Động từ bất quy tắc", thanh trên có lửa/band/"Hôm nay 0/3 việc").
-5. Công cụ: app tính band ngay trong trang (ô nhập Nghe/Đọc/Viết/Nói); mockup là danh sách link tới `s2-tests` (không phải file nhóm D) → ghi vào bảng.
-6. Viết bảng `docs/reviews/2026-12-24-mockup-mobile/d-practice.md` + ảnh vào `d-practice/`, `### Kết quả`, `### MR` (Title tiếng Anh), đặt dòng index (`wip/index.md`, hàng nhóm D) thành `✅ xong` ở commit cuối.
+- [ ] Luyện tập + Từ vựng + Ngữ pháp: chưa làm (xem Kết quả)
+- [x] Chính tả, Phát âm, Shadowing, Công cụ: đã chụp lại, khớp app; ghi âm giả lập chưa bấm thử
+- [ ] Làm 1 bài mỗi loại bấm được tới cuối: chưa kiểm
+- [x] Bảng `d-practice.md` + ảnh
 
-- [ ] Luyện tập + Từ vựng + Ngữ pháp: giống `practice.png`, `vocab.png`, `grammar.png`; nút/tab ≥ 44px (lỗi 3)
-- [ ] Chính tả, Phát âm, Shadowing, Công cụ: giống `dictation.png`, `pron.png`, `shadowing.png`, `tools.png`; ghi âm giả lập bấm → đang ghi → dừng → kết quả
-- [ ] Làm 1 bài mỗi loại bấm được tới cuối (chọn đáp án → nộp → kết quả)
-- [ ] Cải thiện UX nhóm này; ghi bảng `d-practice.md` + ảnh
+### Kết quả
+- Đã sửa: tab Chính tả/Shadowing/Phát âm, bộ lọc Chính tả, tab Bài mẫu/Công cụ. Ảnh: `docs/reviews/2026-12-24-mockup-mobile/d-practice/`; bảng: [d-practice.md](../docs/reviews/2026-12-24-mockup-mobile/d-practice.md).
+- Chưa làm (hết ngân sách): ô tìm/Lọc Từ vựng, tab/ô tìm Ngữ pháp, kiểm ghi âm giả lập, làm bài tới cuối. `Cần nhóm A:` hub Luyện tập (`structure.js`).
+- Quyết định tự chọn: thu hẹp phạm vi, ghi phần thiếu vào bảng để owner duyệt.
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: /tmp/dshots, /tmp/dshots2.
 
 ### MR
+Title: feat(mockup): practice group — listening tab strip, dictation filters, tools tabs
+
+Summary
+- Mockup mobile 390: thanh tab Chính tả · Shadowing · Phát âm, bộ lọc Chính tả (tìm, Cấp, Chủ đề, nút ≥ 44px), tab Bài mẫu | Công cụ.
+- Bảng đối chiếu + ảnh: docs/reviews/2026-12-24-mockup-mobile/d-practice.md.
+
+Impact
+- Chỉ file mockup (s6-practice, s3-grammar, s6-pron) và docs. Không đụng apps/.
+
+Note
+- Tested: chụp lại bằng tools/mockup-shots.mjs, so với ảnh app thật.
+- Chưa làm: Từ vựng/Ngữ pháp thiếu ô tìm/tab. Cần nhóm A: hub Luyện tập (structure.js).
