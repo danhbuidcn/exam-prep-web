@@ -606,7 +606,7 @@
     if (sc && ui.scrolled !== h) {
       ui.scrolled = h;
       var target = q.focus === 'top' || q.ms ? null : q.focus === 'future' ? A.$('.rend', A.frame) : A.$('.road-un.sel', A.frame) || A.$('.road-un.lit', A.frame) || A.$('.road-un.just', A.frame);
-      if (target) { var r = target.getBoundingClientRect(), s2 = sc.getBoundingClientRect(); sc.scrollTop += r.top - s2.top - sc.clientHeight * 0.36; } else sc.scrollTop = 0;
+      if (target) { var r = target.getBoundingClientRect(), s2 = sc.getBoundingClientRect(); if (r.top - s2.top + sc.scrollTop < sc.clientHeight * 0.6) sc.scrollTop = 0; /* node already on the first screen: keep the unit banner and exam button visible */ else sc.scrollTop += r.top - s2.top - sc.clientHeight * 0.36; } else sc.scrollTop = 0;
     }
     if (q.tap === 'locked' && ui.tapped !== h) { ui.tapped = h; var lk = A.$('.road-un.st-locked', A.frame); if (lk) setTimeout(function () { shake(lk, A); }, 250); }
     if (q.ms && ui.toasted !== h) { ui.toasted = h; if (q.ms === 'pass') A.toast('Đạt Mốc 1', 'Đã mở Mốc 2 · Chặng 13', 'award'); else A.toast('Đã chèn Chặng Ôn luyện', 'Bước cuối: kiểm tra lại Mốc 1', 'award'); }

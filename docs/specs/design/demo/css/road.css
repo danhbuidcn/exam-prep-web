@@ -31,7 +31,6 @@
 /* Phone: today lives in the bottom tab bar; drop streak, today chip and the Hôm nay button from the top bar */
 @container app (max-width:767px) { .rtop .fl, .rtop .rtoday, .rtop .r7-tgo { display:none; } }
 a.rband { text-decoration:none; color:inherit; min-height:44px; }
-.ubw { padding-bottom:18px; }
 
 /* ── Bố cục: cột đường giữa + cột phải (máy tính) ── */
 .rwrap { display:flex; gap:32px; padding:16px 16px 40px; }
