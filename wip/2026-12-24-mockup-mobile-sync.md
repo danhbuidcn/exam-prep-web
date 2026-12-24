@@ -3,11 +3,12 @@
 Phụ thuộc: 2026-12-24-mobile-ui-fixes-2.md
 
 ## Input
-Owner (2026-12-24): "cập nhật mock up moble như code thật"
+Owner (2026-12-24): "cập nhật mock up moble như code thật" → nhắc lại: "sửa mock up cho giống UI mobile 100%"
 
 ## Context
 - Mockup duy nhất: `docs/specs/design/` (demo `demo/`, mô tả `screens/*.md`, ảnh `screenshots/`; chụp bằng `tools/mockup-shots.mjs`; so cạnh nhau bằng `tools/mockup-vs-web.mjs`). Quy định: `docs/decisions.md` dòng 86–87.
 - Hướng: lần này **code thật là chuẩn**, mockup sửa theo code (ngược lần 2026-12-08, [mockup-web-sync](2026-12-08-mockup-web-sync.md), khi đó owner chọn "chỉ sửa code web"). Không sửa code web/app trong việc này.
+- Chuẩn đạt = **giống 100%** ở 390×844: bố cục, khoảng cách, màu, cỡ chữ, chữ hiển thị, icon, thanh trên/dưới, nút nổi, trạng thái (rỗng/đang tải/lỗi/đã xong) và hành vi bấm. Đo bằng so ảnh từng điểm ảnh (pixel diff) web ↔ mockup cùng dữ liệu; mỗi màn ghi % khác. Màn nào > 1% khác (trừ dữ liệu động như ngày giờ, số liệu) → chưa đạt. Không được ghi "gần giống".
 - Chỉ khổ điện thoại 390×844 (quyết định owner 2026-12-24: chỉ làm khổ điện thoại, web giữ chạy). Khổ 768/1440 của mockup giữ nguyên, không xoá.
 - Gồm cả màn mới chưa có/ khác trong mockup: Gia sư AI toàn màn hình trên điện thoại, màn Tôi (bỏ thanh trên + dòng phiên bản), Hằng ngày/Chủ đề, Cài đặt → API key, Shadowing.
 - Chờ đợt 2 sửa giao diện điện thoại ([mobile-ui-fixes-2](2026-12-24-mobile-ui-fixes-2.md)) xong để mockup khớp bản cuối. Web cần đăng nhập: dùng lại Supabase local + tài khoản thử mà đợt 2 ghi ở mục "Dựng môi trường thử" (`docker compose up -d`; tắt khi xong). KHÔNG dùng/tạo tài khoản PROD.
@@ -36,7 +37,7 @@ Phụ thuộc cứng: So lệch
 ## Mục: Kiểm lại
 Vai: qa
 Phụ thuộc cứng: Sửa mockup
-- [ ] Chạy lại so cạnh nhau 390; ghi màn còn lệch (nếu có) vào bảng lệch
+- [ ] Chạy lại so cạnh nhau 390 + pixel diff mọi màn; bảng: màn · % khác · đạt/chưa; còn màn > 1% → mở lại mục Sửa mockup (ghi rõ chỗ lệch), không kết luận đạt
 - [ ] Kết luận đạt / chưa đạt; tắt stack docker
 
 ### MR
