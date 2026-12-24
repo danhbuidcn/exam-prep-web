@@ -56,7 +56,7 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
                       type="button"
                       onClick={() => say(`${a}, ${b}, ${c}`, "en-GB")}
                       aria-label={`${t(locale, "irregularVerbs.listen")} ${v.base}`}
-                      className="flex size-9 items-center justify-center rounded-full text-primary-text hover:bg-muted"
+                      className="flex size-9 max-md:size-11 items-center justify-center rounded-full text-primary-text hover:bg-muted"
                     >
                       <Volume2 className="size-4" aria-hidden />
                     </button>

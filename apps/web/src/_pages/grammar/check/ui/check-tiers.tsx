@@ -10,7 +10,7 @@ export function CheckTiers({ tiers, tierIndex, label, tr }: Props) {
           key={code}
           aria-current={i === tierIndex ? "step" : undefined}
           className={cn(
-            "min-w-[76px] flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-xs font-semibold",
+            "min-w-[76px] flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 max-md:min-h-11 text-center text-xs font-semibold",
             i === tierIndex
               ? "bg-primary text-primary-foreground"
               : i < tierIndex

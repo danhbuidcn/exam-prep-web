@@ -81,7 +81,7 @@ export function BandCalculators({ locale }: { locale: Locale }) {
                   aria-pressed={module === m}
                   onClick={() => setModule(m)}
                   className={cn(
-                    "h-10 flex-1 rounded-xl px-2 text-sm",
+                    "h-10 max-md:h-11 flex-1 rounded-xl px-2 text-sm",
                     module === m ? "bg-card font-semibold text-primary-text shadow-sm" : "text-muted-foreground",
                   )}
                 >

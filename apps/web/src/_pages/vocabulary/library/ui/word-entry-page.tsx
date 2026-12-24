@@ -31,7 +31,7 @@ export async function WordEntryPage({ params }: { params: Promise<{ lemma: strin
           <span>{fill(tr("wordGroups.e.belongs"), { title: locale === "vi" ? page.group.titleVi : page.group.titleEn })}</span>
           <Link
             href={`/ielts/vocab/group/${page.group.slug}`}
-            className="inline-flex h-10 items-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/85"
+            className="inline-flex h-10 max-md:h-11 items-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/85"
           >
             {tr("wordGroups.e.learnGroup")}
           </Link>

@@ -26,7 +26,7 @@ export function Card({
     <section className="space-y-4 rounded-3xl border bg-card p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold">{title}</h3>
-        <button type="button" onClick={onReset} className="flex h-9 items-center gap-1 rounded-full border px-3 text-sm font-medium">
+        <button type="button" onClick={onReset} className="flex h-9 max-md:h-11 items-center gap-1 rounded-full border px-3 text-sm font-medium">
           <RotateCcw className="size-3.5" aria-hidden />
           {resetLabel}
         </button>
