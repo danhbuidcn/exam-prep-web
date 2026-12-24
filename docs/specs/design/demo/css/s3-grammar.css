@@ -224,3 +224,12 @@ a.s3g-row:hover { background:var(--muted); }
 .s3g-dact .btn { min-height:44px; }
 .s3g-deck[hidden] { display:none; }
 @container app (max-width:767px) { .s3g-dfilt { flex-direction:row; } }
+
+/* Grammar home (D2): tabs, search, skill select, "Vào học" pill; every target >= 44px */
+.s3g-home .lt-tabs { width:100%; }
+.s3g-home .lt-tabs .segb { min-height:44px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+.s3g-home .s3g-links .lnk { min-height:44px; display:inline-flex; align-items:center; }
+.s3g-sel { min-height:44px; width:100%; }
+.s3g-go { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border:1px solid var(--border); border-radius:999px; font-weight:600; background:var(--card); }
+.s3g-tf { align-items:center; }
+.s3g-thead { min-height:44px; }

@@ -450,7 +450,7 @@
   var LV_ORDER = ['A2', 'B1', 'B2', 'C1'];
 
   // ═══ Trạng thái giao diện (bộ nhớ, không lưu) ═══
-  var ui = { hash: null, ans: {}, mt: {}, typed: {}, wr: {}, trans: {}, lim: 24, typ: 'all', libLv: 'all', q: '', src: 'all', add: { w: '', m: '' }, edit: '', fb: false, refocus: false, bound: false };
+  var ui = { gq: '', vfilt: false, hash: null, ans: {}, mt: {}, typed: {}, wr: {}, trans: {}, lim: 24, typ: 'all', libLv: 'all', q: '', src: 'all', add: { w: '', m: '' }, edit: '', fb: false, refocus: false, bound: false };
 
   // ═══ Tiện ích ═══
   function E(s) { return EP.ui.esc(s); }
@@ -1118,11 +1118,15 @@
   function realGroups(q, A) {
     var lv = ui.libLv, typ = ui.typ, lvs = [['all', 'Mọi cấp'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2']];
     var types = [['all', 'Tất cả'], ['topic', 'Chủ đề'], ['family', 'Họ từ'], ['collocation', 'Collocation'], ['synonym', 'Đồng nghĩa']];
-    var list = R.order.filter(function (g) { return (lv === 'all' || g.cefr === lv) && (typ === 'all' || g.type === typ); });
+    var gq = (ui.gq || '').trim().toLowerCase(), nf = (lv !== 'all' ? 1 : 0) + (typ !== 'all' && typ !== 'root' ? 1 : 0);
+    var list = R.order.filter(function (g) { return (lv === 'all' || g.cefr === lv) && (typ === 'all' || g.type === typ) && (!gq || g.title_vi.toLowerCase().indexOf(gq) >= 0 || g.words.some(function (w) { return lemmaOf(w).indexOf(gq) >= 0; })); });
     var shown = ui.lim > 24 ? list : list.slice(0, 24);
     var counts = {}; R.order.forEach(function (g) { counts[g.cefr] = (counts[g.cefr] || 0) + 1; });
-    return '<div class="s3v-filt pills">' + A.ui.seg(lvs, lv, 's3v:libLv') + '</div>' + (typ === 'root' ? '' : '<div class="s3v-filt pills">' + A.ui.seg(types, typ, 's3v:type') + '</div>') +
-      '<p class="hint">' + list.length + ' nhóm (A2: ' + (counts.A2 || 0) + ' · B1: ' + (counts.B1 || 0) + ' · B2: ' + (counts.B2 || 0) + ') · tổng ' + R.data.groups.reduce(function (s, g) { return s + g.words.length; }, 0) + ' từ</p>' +
+    var find = '<div class="s3v-gfind"><label class="s3v-gsearch">' + IC('search', 18) + '<input class="inp" id="f-gq" type="search" value="' + E(ui.gq) + '" placeholder="Tìm nhóm hoặc từ trong nhóm" aria-label="Tìm nhóm hoặc từ trong nhóm"></label>' +
+      '<button type="button" class="btn out s3v-lbtn" data-act="s3v:vfilt" aria-expanded="' + !!ui.vfilt + '">' + IC('sliders', 16) + 'Lọc' + (nf ? ' · ' + nf : '') + '</button></div>';
+    var fl = ui.vfilt || nf ? '<div class="s3v-filt pills">' + A.ui.seg(lvs, lv, 's3v:libLv') + '</div>' + (typ === 'root' ? '' : '<div class="s3v-filt pills">' + A.ui.seg(types, typ, 's3v:type') + '</div>') : '';
+    return find + fl +
+      '<p class="hint">' + list.length.toLocaleString('vi-VN') + ' kết quả</p>' +
       (list.length ? '<div class="s3v-glist">' + shown.map(function (g) { return realGroupCard(g, A); }).join('') + '</div>' : A.ui.empty({ title: 'Chưa có nhóm loại này', icon: 'layers' })) +
       (shown.length < list.length ? '<div class="s3v-btns">' + A.ui.btn('Xem thêm ' + Math.min(24, list.length - shown.length), { kind: 'out', act: 's3v:more' }) + '</div>' : '');
   }
@@ -1202,6 +1206,7 @@
     if (a === 'rate') { try { localStorage.setItem('ep-audio-rate', d.v); } catch (e1) { /* bỏ qua */ } return again(); }
     if (a === 'rsay') { try { var sy = window.speechSynthesis; if (sy) { sy.cancel(); var ut = new SpeechSynthesisUtterance(d.t); ut.lang = d.v === 'US' ? 'en-US' : 'en-GB'; ut.rate = +rate(); sy.speak(ut); return; } } catch (e0) { /* bỏ qua */ } return A.toast('Đang phát', d.t); }
     if (a === 'tab') return A.go(url('/ielts/vocab', { tab: d.v === 'groups' ? '' : d.v }, {}));
+    if (a === 'vfilt') { ui.vfilt = !ui.vfilt; return A.render(); }
     if (a === 'type') { ui.typ = d.v; return A.render(); }
     if (a === 'src') { ui.src = d.v; return A.render(); }
     if (a === 'libLv') { ui.libLv = d.v; ui.lim = 24; return A.render(); }
@@ -1236,13 +1241,14 @@
       fr.addEventListener('input', function (ev) {
         var t = ev.target, v = t.value;
         if (t.id === 'f-q') { ui.q = v; ui.refocus = true; A.render(); }
+        else if (t.id === 'f-gq') { ui.gq = v; ui.lim = 24; ui.refocus = 'g'; A.render(); }
         else if (t.id === 'f-addw') ui.add.w = v.trim(); else if (t.id === 'f-addm') ui.add.m = v.trim();
       });
     }
     if (ui.fb) { ui.fb = false; var f = A.$('.s3v-fb', fr); if (f) f.scrollIntoView({ block: 'nearest' }); }
-    if (ui.refocus) { ui.refocus = false; var qi = A.$('#f-q', fr); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
+    if (ui.refocus) { var qi = A.$(ui.refocus === 'g' ? '#f-gq' : '#f-q', fr); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } ui.refocus = false; }
   }
-  function reset() { ui.ans = {}; ui.mt = {}; ui.typed = {}; ui.wr = {}; ui.trans = {}; ui.q = ''; ui.typ = 'all'; ui.src = 'all'; ui.libLv = 'all'; ui.lim = 24; store().clear(); }
+  function reset() { ui.ans = {}; ui.mt = {}; ui.typed = {}; ui.wr = {}; ui.trans = {}; ui.q = ''; ui.gq = ''; ui.vfilt = false; ui.typ = 'all'; ui.src = 'all'; ui.libLv = 'all'; ui.lim = 24; store().clear(); }
 
   var SCREENS = [
     ['#/ielts/vocab', '1 · Nhóm từ (165 nhóm thật)'],

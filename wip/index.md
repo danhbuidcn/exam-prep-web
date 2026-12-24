@@ -11,7 +11,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-24 | Code app theo mockup — Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | 🔄 worker | [mobile-code-d](2026-12-24-mobile-code-d.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | 🔄 worker | [mobile-code-e](2026-12-24-mobile-code-e.md) |
 | 2026-12-24 | Release v1.0.0 (APK cài đè được) | ⏳ chờ gộp chặn trình duyệt | [release-v1.0.0](2026-12-24-release-v1.0.0.md) |
-| 2026-12-24 | Mockup nhóm D lượt 2: Từ vựng, Ngữ pháp, ghi âm, làm bài tới cuối | 🔄 worker | [mockup-d2-practice](2026-12-24-mockup-d2-practice.md) |
+| 2026-12-24 | Mockup nhóm D lượt 2: Từ vựng, Ngữ pháp, ghi âm, làm bài tới cuối | ✅ xong | [mockup-d2-practice](2026-12-24-mockup-d2-practice.md) |
 | 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | 🔄 worker | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
 | 2026-12-24 | Mockup điện thoại — kiểm cuối 5 nhóm | ⏳ chờ nhóm D lượt 2 | [mockup-mobile-qa](2026-12-24-mockup-mobile-qa.md) |
 | 2026-12-24 | Nhóm A — khung chung, Hôm nay, Gia sư AI | ✅ xong | [2026-12-24-mockup-a-shell-today-tutor](2026-12-24-mockup-a-shell-today-tutor.md) |
