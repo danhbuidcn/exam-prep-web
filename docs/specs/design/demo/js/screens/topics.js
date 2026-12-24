@@ -80,11 +80,12 @@
   // ── Topic list (50+ topics, paged) ──
   function listPage(q) {
     UI.pl = null; // coming back to the list resets the open topic
-    var head = A.ui.pageTitle('Hằng ngày') + '<p class="hint">Mỗi chủ đề là một tình huống ngoài đời: hỏi thăm, đi chợ, đi khám bệnh… Học mẫu câu, nghe hội thoại, nhập vai nói thật. AI chấm giọng cần key của bạn.</p>';
+    var head = A.ui.pageTitle('Hằng ngày') + '<p class="hint">Học để nói được trong đời sống: mỗi chủ đề 3 bài ngắn.</p>';
     if (failed) return '<div class="page tp-page">' + head + A.ui.error({ act: 'app:retry' }) + '</div>';
     if (!need()) return '<div class="page tp-page">' + head + A.ui.loading() + '</div>';
     var groups = []; D.forEach(function (t) { if (groups.indexOf(t.group) < 0) groups.push(t.group); });
     var items = D.map(function (t, i) { var d = tDone(t), n = tTotal(t); return { t: t, n: i, topic: t.group, cefr: t.cefr, done: d, tot: n, st: !t.lessons ? 'soon' : d >= n ? 'done' : d > 0 ? 'doing' : 'new' }; });
+    items.sort(function (a, b) { return (a.st === 'soon') - (b.st === 'soon') || a.n - b.n; });
     var pick = items.filter(function (it) { return it.st === 'doing'; })[0] || items.filter(function (it) { return it.st === 'new'; })[0];
     var rl = pick && resume(pick.t), multi = pick && rl.N > 1;
     var hero = pick ? '<section class="card tp-hero" aria-label="Gợi ý hôm nay"><div class="tp-hm"><span class="ls-kick">' + (pick.st === 'doing' ? 'Tiếp tục hôm nay' : 'Gợi ý hôm nay') + ' · ' + esc(pick.topic) + '</span>' +
@@ -108,7 +109,7 @@
           '<div class="ls-cf"><span class="ls-meta">' + st + '</span><a class="btn out sm" href="' + h + '"><span>' + (it.st === 'done' ? 'Xem lại' : it.st === 'doing' ? 'Tiếp tục' : 'Bắt đầu') + '</span></a></div></article>';
       },
       empty: { title: 'Không có chủ đề nào', icon: 'headphones' } };
-    return '<div class="page tp-page">' + head + hero + '<p class="hint tp-sum">Đã xong ' + nDone + '/' + (items.length - nSoon) + ' chủ đề có bài · ' + nSoon + ' chủ đề sắp có</p>' + EP.list.view(A, q, cfg) + '</div>';
+    return '<div class="page tp-page">' + head + EP.list.view(A, q, cfg) + '</div>';
   }
 
   // ── Topic screen: 4 steps (Đọc → Luyện → Trắc nghiệm → Kết quả) ──
