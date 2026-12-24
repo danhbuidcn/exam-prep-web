@@ -24,8 +24,7 @@ describe("middleware for a logged-out visitor", () => {
 
 describe("middleware with APP_ONLY=1", () => {
   const BROWSER = "Mozilla/5.0 (Linux; Android 14) Chrome/130.0.0.0 Mobile Safari/537.36";
-  const call = (path: string, headers: Record<string, string> = {}) =>
-    middleware(new NextRequest(`http://localhost${path}`, { headers }));
+  const call = (path: string, headers: Record<string, string> = {}) => middleware(new NextRequest(`http://localhost${path}`, { headers }));
   const withEnv = async (value: string | undefined, fn: () => Promise<void>) => {
     const old = process.env.APP_ONLY;
     if (value === undefined) delete process.env.APP_ONLY;
@@ -47,7 +46,7 @@ describe("middleware with APP_ONLY=1", () => {
   it("lets the app through (UA token), also on a deep page", () =>
     withEnv("1", async () => {
       const res = await call("/settings", { "user-agent": `${BROWSER} ExamPrepApp` });
-      expect(res.status).toBe(307); // normal logged-out redirect to /login, not blocked
+      expect(res.status).toBe(307);
     }));
   it("keeps /api/v1, cron, static files and Google callbacks open to a browser", () =>
     withEnv("1", async () => {

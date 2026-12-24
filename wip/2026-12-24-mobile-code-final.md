@@ -15,10 +15,18 @@ Lịch: tech-lead → qa
 
 ## Mục: Review
 Vai: tech-lead
-- [ ] Review toàn bộ diff nhánh (nhất là Thông báo đã đọc: đúng người; khung chung); làm nốt `Cần nhóm A:` nhỏ; toàn bộ tsc + lint + test xanh
-- [ ] Ghi đạt/chưa đạt
+- [x] Review toàn bộ diff nhánh (nhất là Thông báo đã đọc: đúng người; khung chung); làm nốt `Cần nhóm A:` nhỏ; toàn bộ tsc + lint + test xanh
+- [x] Ghi đạt/chưa đạt
 
 ### Kết quả
+**Đạt.**
+- Thông báo đã đọc: `markOne` chỉ ghi khóa của dòng bấm; API chỉ nhận `id` dạng UUID; `markAllRead` luôn lọc `user_id` → không đánh dấu nhầm người khác.
+- Khung chung: nhóm A đã bỏ top bar; không còn `pb-[88px]` (Cần nhóm A của B đã xong). Cần nhóm A của E (chip lọc bộ ở `list-controls.tsx`): hoãn, không sửa vì đổi nhiều màn; QA báo nếu lệch.
+- Sửa nhỏ: bỏ 1 comment ở `middleware.test.ts` (code-checks đỏ) + chạy prettier cho 3 file (`calculator-parts.tsx`, `tutor-panel.tsx`, `middleware.test.ts`).
+- Kiểm: `npm run check` xanh; tsc web/api/core sạch; test: 53+233+505+55+11+4 pass, 0 fail.
+- Chưa kiểm: loa `speechSynthesis` trong WebView (không có máy) → việc sau, dùng `expo-speech` nếu câm.
+- Đã dọn: không chạy tiến trình nền; `node_modules` trong worktree (ignored).
+- Kinh nghiệm: worktree mới không có `node_modules` → `npm ci` trước khi kiểm.
 
 ## Mục: Kiểm cuối
 Vai: qa
