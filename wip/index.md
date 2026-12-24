@@ -9,7 +9,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-24 | Code app theo mockup — Nhóm B — Lộ trình, Hằng ngày | ✅ xong | [mobile-code-b](2026-12-24-mobile-code-b.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt | ✅ xong | [mobile-code-c](2026-12-24-mobile-code-c.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | ✅ xong | [mobile-code-d](2026-12-24-mobile-code-d.md) |
-| 2026-12-24 | Code app theo mockup — Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | 🔄 worker | [mobile-code-e](2026-12-24-mobile-code-e.md) |
+| 2026-12-24 | Code app theo mockup — Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | ✅ xong | [mobile-code-e](2026-12-24-mobile-code-e.md) |
 | 2026-12-24 | Release v1.0.0 (APK cài đè được) | ⏳ chờ gộp chặn trình duyệt | [release-v1.0.0](2026-12-24-release-v1.0.0.md) |
 | 2026-12-24 | Mockup nhóm D lượt 2: Từ vựng, Ngữ pháp, ghi âm, làm bài tới cuối | 🔄 worker | [mockup-d2-practice](2026-12-24-mockup-d2-practice.md) |
 | 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | 🔄 worker | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
