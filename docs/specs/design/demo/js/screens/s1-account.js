@@ -546,7 +546,7 @@
     return group('Mục tiêu IELTS',
       lrow('target', 'Band tổng', s.band, pk('ss', 'band')) +
       lrow('layers', 'Band từng kỹ năng', [s.skL, s.skR, s.skW, s.skS].join(' · '), ed('skills')) +
-      lrow('book', 'Loại IELTS', labelFor('module', s.module), pk('ss', 'module')) +
+      lrow('bookopen', 'Loại IELTS', labelFor('module', s.module), pk('ss', 'module')) +
       lrow('calendar', 'Ngày thi IELTS', s.examDate ? dmy(s.examDate) : none, ed('examDate'))) +
     group('Học tập & nhắc nhở',
       lrow('clock', 'Phút mỗi ngày', s.minutes + ' phút', ed('minutes')) +
@@ -591,16 +591,15 @@
   // ── Tài khoản (F2/F6): email, đổi mật khẩu, Quyền của bạn, xoá tài khoản ──
   function accountPage() {
     var u = A().S.user, ph = phone(), a = get('ai');
-    var head = '<div class="s1-prof"><span class="avatar s1-av" aria-hidden="true">' + initials(u.name) + '</span><span><b>' + esc(u.name) + '</b><small>' + esc(u.email) + '</small></span></div>';
+    var head = '<div class="s1-prof' + (ph ? ' ctr' : '') + '"><span class="avatar s1-av" aria-hidden="true">' + initials(u.name) + '</span><span><b>' + esc(u.name) + '</b><small>' + esc(u.email) + '</small></span></div>';
     var body;
     if (ui.state === 'loading') body = UI.loading();
     else if (ui.state === 'error') body = UI.error({ title: T('Không tải được tài khoản') });
     else if (ph) {
       body = head + group('Đăng nhập', lrow('mail', 'Email', u.email, { cls: 'static', right: '<span class="s1-lv">' + esc(u.email) + '</span>' }) + lrow('lock', 'Đổi mật khẩu', null, ed('password'))) +
         group('Quyền của bạn',
-          lrow('book', 'Điều khoản sử dụng', null, { href: '#/terms?from=account' }) + lrow('lock', 'Chính sách bảo mật', null, { href: '#/privacy?from=account' }) +
-          lrow('mic', VOICE, a.voice ? T('Đã đồng ý') : T('Chưa đồng ý'), { href: '#/settings?tab=ai' })) +
-        '<div class="s1-lcard">' + lrow('trash', 'Xoá tài khoản', null, { act: 'delask', cls: 'danger', pop: 'dialog', right: ic('chev', 18) }) + '</div>';
+          lrow('bookopen', 'Điều khoản sử dụng', null, { href: '#/terms?from=account' }) + lrow('lock', 'Chính sách bảo mật', null, { href: '#/privacy?from=account' })) +
+        '<div class="s1-lcard s1-del"><b>' + T('Xoá tài khoản') + '</b>' + UI.btn(T('Xoá tài khoản'), { kind: 'out', act: 's1:delask' }) + '</div>';
     } else {
       var e = ui.err;
       var pw = card('lock', 'Email và mật khẩu',

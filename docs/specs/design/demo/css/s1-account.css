@@ -206,3 +206,10 @@ button.s1-lrow:hover, a.s1-lrow:hover { background:var(--muted); }
 
 /* Tôi hub: no "Tôi" title on phone; the version line takes its place (owner 2026-12-24) */
 .stx-ver { margin: 0; color: var(--muted-fg); font-size: 13px; }
+
+/* Account (phone): centred profile + delete card like the app */
+.s1-prof.ctr { flex-direction:column; text-align:center; gap:8px; padding:8px 4px 4px; }
+.s1-prof.ctr > span:last-child { align-items:center; }
+.s1-prof.ctr .avatar.s1-av { width:96px; height:96px; font-size:36px; }
+.s1-del { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; overflow:visible; margin-top:16px; }
+.s1-del .btn { color:var(--destructive); border-color:color-mix(in srgb,var(--destructive) 45%,transparent); min-height:44px; }
