@@ -36,15 +36,15 @@ Vai: designer
 ### MR
 Title: feat(mockup): group E — tests, mock tests, writing/speaking on mobile
 
-## Summary
+**Summary**
 - Exam page: 2 sample-set cards with a "Bắt đầu thi" button each (was radio + summary).
 - Mock tests: working search box, result count, full-width "Chế độ thi" button.
 - Writing and Speaking flows tested end to end at 390px: no dead buttons, no errors.
 - Added table and screenshots in `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking*`.
 
-## Impact
+**Impact**
 Mockup only (`docs/specs/design/demo/js/screens/s2-tests.*`). No change in `apps/`, `packages/`, `supabase/`.
 
-## Note
+**Note**
 Tested with headless Chrome at 390×844: no horizontal scroll, Speaking flow reaches the result page.
 Cần nhóm khác: "Bài học" (`#/ielts/lessons`) lives in `s6-practice.js`; make it exam-style like `lessons.png`.
