@@ -47,10 +47,23 @@ Phụ thuộc cứng: Làm
 ## Mục: Kiểm
 Vai: qa
 Phụ thuộc cứng: Review
-- [ ] Chạy web local `APP_ONLY=1`: trình duyệt thường thấy trang chặn (ảnh 390); giả UA/header app → vào được, đăng nhập được; `APP_ONLY` không đặt → như cũ
-- [ ] Kết luận đạt/chưa đạt
+- [x] Chạy web local `APP_ONLY=1`: trình duyệt thường thấy trang chặn (ảnh 390); giả UA/header app → vào được, đăng nhập được; `APP_ONLY` không đặt → như cũ
+- [x] Kết luận đạt/chưa đạt
 
 ### Kết quả
+**Đạt một phần: chặn đúng; đăng nhập thật chưa chạy (`Cần PO`).**
+Chạy `next dev -p 3111` từ worktree, `APP_ONLY=1`, đo bằng curl và Playwright (390×844).
+| Ca | Kết quả thật |
+| --- | --- |
+| Trình duyệt, `/`, `/login`, `/practice` | 403, trang "Chỉ dùng trong app" + nút "Tải app (APK)" (ảnh 390 xem được: chữ rõ, nút giữa, không đè) |
+| UA có `ExamPrepApp/0.7.3` | `/login` 200, form đăng nhập hiện đủ; `/`, `/practice` 307 về login (đúng, chưa đăng nhập) |
+| `/api/v1/me`, `/sw.js`, `/manifest.webmanifest`, `/auth/callback` bằng trình duyệt | 401 (API tự trả), 200, 200, 307: không bị chặn |
+| Cron: POST `/api/ai/run` + `x-cron-token` bằng trình duyệt | 405 (qua middleware, route chỉ nhận GET): không bị chặn |
+| `APP_ONLY` không đặt, trình duyệt | `/` 307, `/login` 200, `/practice` 307: như cũ |
+- **Cần PO (chưa kiểm):** đăng nhập thật (Google native, email) trong APK 0.7.3 — không có tài khoản thử, không gõ mật khẩu; máy ảo/APK chưa build (bước Build APK). Theo luật QA, đường này chưa chạy thật → chưa được coi là đạt hoàn toàn. Owner nên thử đăng nhập Google bằng APK 0.7.3 trước khi bật `APP_ONLY` trên PROD.
+- Tự phản biện: giả định UA đến đủ qua WebView (bậc 2: đọc code + Review); phá thử: chỉ UA giả qua được, đúng thiết kế. Phương án thay thế (header/cookie) không cần vì UA đã đủ.
+- Quyết định tự chọn: không chạy lại test đơn vị (Review đã chạy 7/7). Ảnh chụp ở `/tmp/qa-keep/` (không commit).
+- Kinh nghiệm: không có gì mới. Đã dọn: tắt `next dev` (kiểm `pgrep` sạch), đóng trình duyệt, xoá log `/tmp/qa-next-*`; `apps/web/.env.local` là file bỏ qua git.
 
 ## Mục: Build APK
 Vai: devops
