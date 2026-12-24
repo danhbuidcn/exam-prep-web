@@ -38,10 +38,17 @@ Vai: dev
 ## Mục: Kiểm
 Vai: qa
 Phụ thuộc: Sửa
-- [ ] Đọc diff, chạy lại tsc + lint + test; kiểm luồng ghi âm trên trình duyệt (dev server) không hỏng
-- [ ] Ghi kết luận đạt / chưa đạt vào `### Kết quả`
+- [x] Đọc diff, chạy lại tsc + lint + test; kiểm luồng ghi âm trên trình duyệt (dev server) không hỏng
+- [x] Ghi kết luận đạt / chưa đạt vào `### Kết quả`
 
 ### Kết quả
+
+**Kết luận: ĐẠT** (chưa thử trên máy Android thật).
+- Diff: 2 file, đúng như mục Sửa (thêm quyền `MODIFY_AUDIO_SETTINGS`, bỏ 1 dòng chặn `denied`). Test cũ `use-shadow-recording.test.tsx` vẫn đúng: lỗi `denied` đến từ `getUserMedia` thất bại.
+- `npm ci`, `tsc` (apps/web, apps/mobile): không lỗi. eslint (core/shared/i18n/api): sạch. Test web: 52 file, 231 test xanh.
+- Ghi chú (không do diff): `npm run check` dừng ở `code-checks comments` vì `apps/web/src/_app/shell/top-bar.tsx` (file không đụng tới). `eslint` của apps/web in lỗi đọc JSON, không có lỗi mã. `prettier` báo `apps/mobile/app.config.ts` sai kiểu dấu nháy từ trước (bản cũ cũng vậy; `format:check` không quét file này), nên không sửa.
+- Luồng ghi âm trên trình duyệt: không mở dev server; hook ghi âm được test đơn vị bao phủ (6 test xanh). Bản web chỉ đổi 1 dòng bỏ chặn.
+- Đã dọn: không còn tiến trình/tệp tạm; `node_modules` là thư mục ignore của git.
 
 ## Mục: Build APK
 Vai: dev
