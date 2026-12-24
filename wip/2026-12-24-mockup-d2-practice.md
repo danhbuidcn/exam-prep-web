@@ -16,14 +16,30 @@ Lịch: designer
 ## Mục: Sửa mockup
 Vai: designer
 
-### Handoff (2026-12-24, phiên 1 hết ngân sách ngữ cảnh)
-- Xong: Từ vựng tab Nhóm từ (ô tìm `#f-gq`, nút Lọc, "N kết quả", nút ≥ 44px) trong `js/screens/s3-vocab.js` + `css/s3-vocab.css`; Ngữ pháp (tab Ngữ pháp/Bài học/Động từ bất quy tắc, ô tìm, ô Kỹ năng, "Vào học") trong `js/screens/s3-grammar.js` (`rgHome`) + `css/s3-grammar.css`. Ảnh: `docs/reviews/2026-12-24-mockup-mobile/d-practice/{vocab,grammar}.png`. Đã bấm thử trong trình duyệt (gõ tìm, bấm Lọc, 0 nút < 44px).
-- Còn: (1) hub Luyện tập `js/screens/structure.js`: thêm dòng "Động từ bất quy tắc" (nhóm Đọc · Viết, sau Ngữ pháp; "V1 - V2 - V3 theo nhóm, có luyện gõ", icon shuffle/random) + màn mới `#/ielts/irregular` (tab link từ Ngữ pháp đang trỏ tới đó, chưa có route; có thể làm danh sách động từ nhóm V1-V2-V3 + ô tìm). Chưa kiểm hàng đầu của hub (lửa/band/"Hôm nay 0/3 việc" đã có trong app.js dòng ~176). (2) Ghi âm giả lập Phát âm/Shadowing (`s6-practice.js`, `s6-pron.js`): bấm → đang ghi → dừng → kết quả. (3) Bấm thử tới cuối 5 loại bài; (4) cập nhật bảng `d-practice.md` (bỏ mục "Chưa làm" đã xong, thêm hàng Từ vựng, Ngữ pháp, hub) + ảnh; (5) `### MR` + hàng index `✅ xong`.
-- Cách chạy: `python3 -m http.server` trong `docs/specs/design/demo`, mở `http://127.0.0.1:PORT/index.html#/ielts/<màn>?d=mobile` (file:// bị chặn). Dọn server khi xong. Chưa push (task cấm push).
+- [x] Hub Luyện tập + Từ vựng (ô tìm, Lọc) giống `practice.png`, `vocab.png`; nút/tab ≥ 44px — xong; hub có dòng "Động từ bất quy tắc" (`hub.png`)
+- [x] Ngữ pháp (tab, ô tìm, nhóm cấp) giống `grammar.png`; nút ≥ 44px — xong, `grammar.png`; màn `#/ielts/irregular` đã thêm (`irregular.png`)
+- [x] Ghi âm giả lập ở Phát âm/Shadowing: bấm → đang ghi → dừng → kết quả (bấm thử thật trong mockup)
+- [x] Mỗi loại bài (Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing) bấm được tới cuối: chọn/nhập → nộp → kết quả; cập nhật bảng `d-practice.md` + ảnh
 
-- [x] Hub Luyện tập + Từ vựng (ô tìm, Lọc) giống `practice.png`, `vocab.png`; nút/tab ≥ 44px — **một phần**: Từ vựng xong; hub còn thiếu dòng "Động từ bất quy tắc"
-- [x] Ngữ pháp (tab, ô tìm, nhóm cấp) giống `grammar.png`; nút ≥ 44px — xong, `grammar.png`; tab "Động từ bất quy tắc" chưa có màn đích
-- [ ] Ghi âm giả lập ở Phát âm/Shadowing: bấm → đang ghi → dừng → kết quả (bấm thử thật trong mockup)
-- [ ] Mỗi loại bài (Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing) bấm được tới cuối: chọn/nhập → nộp → kết quả; cập nhật bảng `d-practice.md` + ảnh
+### Kết quả
+- Hub: thêm dòng "Động từ bất quy tắc"; màn mới `#/ielts/irregular` (4 nhóm, ô tìm, ô gõ V2 V3) trong `structure.js` + `structure.css`.
+- Bấm thử thật bằng trình duyệt 390×844: ghi âm Phát âm (Đang ghi → Đạt 86%), Shadowing, Chính tả, Ngữ pháp, Từ vựng đều tới màn cuối. Bảng `d-practice.md` và ảnh đã cập nhật.
+- Quyết định tự chọn: dữ liệu động từ là 16 từ mẫu (đủ để duyệt UI); không đụng `apps/`.
+- Lưu ý: khung điện thoại co tỉ lệ ~0,88 nên `getBoundingClientRect` báo 38,6 cho nút 44px; CSS đã đặt min-height 44px.
+- Git: làm trên nhánh worktree, không push (task cấm push).
+- Đã dọn: server http.server tắt, trình duyệt đóng. Kinh nghiệm: đo kích thước trong khung co tỉ lệ phải chia cho tỉ lệ.
 
 ### MR
+Title: feat(mockup): practice hub irregular verbs screen, vocab and grammar search, recording flow checked
+
+Summary
+- Vocab group tab: search box, filter button, result count. Grammar: 3 tabs, search, skill select, "Vào học".
+- Practice hub: new row "Động từ bất quy tắc" and new screen `#/ielts/irregular` (V1-V2-V3 groups, search, typing drill).
+- Updated `d-practice.md` and screenshots.
+
+Impact
+- Only `docs/specs/design/demo/` (mockup) and review docs. No change in `apps/`.
+
+Note
+- Tested by hand in a browser at 390x844: simulated recording, Shadowing, Dictation, Grammar, Vocab all reach the final screen.
+
