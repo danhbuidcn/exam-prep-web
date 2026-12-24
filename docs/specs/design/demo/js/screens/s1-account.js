@@ -19,7 +19,7 @@
   // ── Dữ liệu mẫu ──
   var SEED = {
     users: [{ email: D.USER.email, password: D.USER.password, name: D.USER.name }],
-    settings: { band: '7.0', skL: '7.5', skR: '7.5', skW: '6.5', skS: '6.5', module: 'academic', examDate: '2027-02-10', minutes: 60, days: 6, tz: 'Asia/Ho_Chi_Minh', reminder: '20:00' },
+    settings: { band: '7.0', skL: '7.5', skR: '7.5', skW: '6.5', skS: '6.5', module: 'academic', examDate: '2027-02-10', minutes: 60, days: 6, pace: '12', tz: 'Asia/Ho_Chi_Minh', reminder: '20:00' },
     ai: { used: 23, limit: 80, voice: false, voiceAt: '' },
     admin: { hasKey: true, keyTail: '3f2a', grade: 'pro', light: 'flash', limit: 80 },
     reports: [
@@ -36,7 +36,7 @@
   var TZ = [['Asia/Ho_Chi_Minh', 'Việt Nam (GMT+7)'], ['Asia/Singapore', 'Singapore (GMT+8)'], ['Asia/Tokyo', 'Nhật Bản (GMT+9)'], ['Asia/Seoul', 'Hàn Quốc (GMT+9)'],
     ['Australia/Sydney', 'Úc · Sydney (GMT+11)'], ['Europe/London', 'Anh · London (GMT+0)'], ['America/New_York', 'Mỹ · New York (GMT−5)']];
   var MODELS = [['pro', 'Gemini 2.5 Pro'], ['flash', 'Gemini 2.5 Flash'], ['lite', 'Gemini 2.5 Flash-Lite']];
-  var TITLES = { band: 'Band tổng', skL: 'Nghe', skR: 'Đọc', skW: 'Viết', skS: 'Nói', current: 'Band gần nhất', tz: 'Múi giờ', module: 'Loại IELTS', theme: 'Chế độ màu',
+  var TITLES = { band: 'Band tổng', skL: 'Nghe', skR: 'Đọc', skW: 'Viết', skS: 'Nói', current: 'Band gần nhất', pace: 'Tốc độ học', tz: 'Múi giờ', module: 'Loại IELTS', theme: 'Chế độ màu',
     locale: 'Ngôn ngữ', grade: 'Mô hình chấm bài', light: 'Mô hình câu ngắn' };
   var MONTHS = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'];
   var BANDS = []; for (var b0 = 4; b0 <= 9; b0 += 0.5) BANDS.push(b0.toFixed(1));
@@ -85,6 +85,7 @@
     if (k === 'band' || /^sk[LRWS]$/.test(k)) return BANDS.map(function (x) { return [x, x]; });
     if (k === 'current') return [['', T('Không nhớ')]].concat(BANDS.slice(0, 10).map(function (x) { return [x, x]; }));
     if (k === 'tz') return TZ;
+    if (k === 'pace') return [['12', T('12 tháng')], ['9', T('9 tháng')], ['6', T('6 tháng')]];
     if (k === 'module') return [['academic', 'Academic', T('Du học, làm việc chuyên môn')], ['general', 'General', T('Định cư, làm việc phổ thông')]];
     if (k === 'theme') return [['system', T('Hệ thống')], ['light', T('Sáng')], ['dark', T('Tối')]];
     if (k === 'locale') return [['vi', 'Tiếng Việt'], ['en', 'English']];
@@ -551,6 +552,7 @@
     group('Học tập & nhắc nhở',
       lrow('clock', 'Phút mỗi ngày', s.minutes + ' phút', ed('minutes')) +
       lrow('calendar', 'Ngày mỗi tuần', s.days + ' ngày', ed('days')) +
+      lrow('target', 'Tốc độ học', labelFor('pace', s.pace), mix(pk('ss', 'pace'), { hint: 'Xong lộ trình trong 12, 9 hoặc 6 tháng' })) +
       lrow('globe', 'Múi giờ', labelFor('tz', s.tz), pk('ss', 'tz')) +
       lrow('bell', 'Giờ nhắc', s.reminder, ed('reminder'))) +
     group('Giao diện',
@@ -578,7 +580,7 @@
   }
   function settingsPage(q) {
     var tab = ['learn', 'ai', 'admin'].indexOf(q.tab) >= 0 ? q.tab : 'learn', ph = phone();
-    var tabs = '<div class="seg s1-tabs" role="tablist">' + [['learn', 'Học tập'], ['ai', 'AI'], ['keys', 'API key'], ['admin', 'Quản trị']].map(function (t) {
+    var tabs = '<div class="seg s1-tabs" role="tablist">' + [['learn', 'Học tập'], ['ai', 'AI'], ['admin', 'Quản trị']].map(function (t) {
       return '<a class="segb' + (tab === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (tab === t[0]) + '" href="#/settings?tab=' + t[0] + '">' + T(t[1]) + '</a>';
     }).join('') + '</div>';
     var body;
