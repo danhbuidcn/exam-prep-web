@@ -53,7 +53,30 @@ Phụ thuộc: Sửa
 ## Mục: Build APK
 Vai: dev
 Phụ thuộc cứng: Kiểm
-- [ ] Nếu có sửa vỏ: tăng `version`/`versionCode` trong `apps/mobile/app.config.ts`, build APK theo `docs/release.md` (`npm run release -w apps/mobile -- <version> <versionCode>`), ghi đường dẫn file APK. Chỉ sửa web → ghi "không cần APK mới, chờ deploy web".
-- [ ] Không deploy, không tạo GitHub Release.
+- [x] Nếu có sửa vỏ: tăng `version`/`versionCode` trong `apps/mobile/app.config.ts`, build APK theo `docs/release.md` (`npm run release -w apps/mobile -- <version> <versionCode>`), ghi đường dẫn file APK. Chỉ sửa web → ghi "không cần APK mới, chờ deploy web".
+- [x] Không deploy, không tạo GitHub Release.
 
 ### Kết quả
+Build APK xong: `apps/mobile/dist/exam-prep-0.7.2-12.apk` (87 MB, thư mục này git bỏ qua, nằm trong worktree `apk-mic-fix`).
+- Đã tăng `version` 0.7.1 → 0.7.2, `versionCode` 11 → 12 trong `apps/mobile/app.config.ts` (có sửa vỏ).
+- Kiểm bằng `aapt dump badging`: versionCode 12, có cả `RECORD_AUDIO` và `MODIFY_AUDIO_SETTINGS`.
+- Ký bằng khoá debug (SHA-1 `19:2E:7A:…:86:6F`, giống các bản trước). JDK 17, Gradle 2 worker, 7m46s.
+- Không deploy, không GitHub Release, không đổi `app_config`.
+- Quyết định tự chọn: bản vá +1 (0.7.2); chép `apps/mobile/.env` từ thư mục chính vào worktree (không commit). Không push (plan cấm; runner sẽ làm).
+- Đã dọn: không còn tiến trình Gradle; xoá log tạm. Kinh nghiệm: không có gì mới.
+
+### MR
+Title: fix(mobile): allow mic recording in the APK WebView (v0.7.2)
+
+## Summary
+- Add `android.permission.MODIFY_AUDIO_SETTINGS` to the Android manifest (`apps/mobile/app.config.ts`); WebView needs it together with `RECORD_AUDIO` for `getUserMedia`.
+- Shadowing fallback (`use-shadow-recording.ts`): remove the early return on a "denied" mic state so `start()` retries `getUserMedia`.
+- Bump app to `0.7.2` / `versionCode 12` and build `exam-prep-0.7.2-12.apk`.
+
+## Impact
+- Recording screens in the APK: Pronunciation, Shadowing, IELTS Speaking, Say again.
+- Needs a new APK; web-only users are affected only by the shadowing retry.
+
+## Note
+- Tested: `tsc`, eslint, 231 web unit tests green; `aapt dump badging` on the built APK shows versionCode 12 with both mic permissions. Not tried on a real Android phone.
+- APK is signed with the debug key, so the owner must uninstall the old app first if the key differs. Not released: no deploy, no GitHub Release.
