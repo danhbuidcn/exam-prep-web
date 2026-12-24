@@ -1,12 +1,13 @@
 # Mockup điện thoại — kiểm cuối (5 nhóm)
 
-Phụ thuộc: 2026-12-24-mockup-a-shell-today-tutor.md, 2026-12-24-mockup-b-road-topics.md, 2026-12-24-mockup-c-me-stats.md, 2026-12-24-mockup-d-practice.md, 2026-12-24-mockup-e-tests-speaking.md
+Phụ thuộc: 2026-12-24-mockup-d2-practice.md
 
 ## Input
 Owner (2026-12-24): mockup giống app điện thoại 100%, thao tác được như app, có góp ý owner + cải thiện UI/UX; owner duyệt mockup rồi mới sửa code.
 
 ## Context
 - 5 nhóm vừa sửa song song `docs/specs/design/demo/` (plan: [2026-12-24-mockup-a-shell-today-tutor](2026-12-24-mockup-a-shell-today-tutor.md), [2026-12-24-mockup-b-road-topics](2026-12-24-mockup-b-road-topics.md), [2026-12-24-mockup-c-me-stats](2026-12-24-mockup-c-me-stats.md), [2026-12-24-mockup-d-practice](2026-12-24-mockup-d-practice.md), [2026-12-24-mockup-e-tests-speaking](2026-12-24-mockup-e-tests-speaking.md)); bảng thay đổi ở `docs/reviews/2026-12-24-mockup-mobile/*.md`.
+- Nhóm D có lượt 2 ([mockup-d2-practice](2026-12-24-mockup-d2-practice.md)). 5 nhóm đã gộp vào `main` (PR #27).
 - Đọc `Cần nhóm A:` trong `### MR` của các nhóm → tự làm phần đổi chung đó (file chung của mockup) nếu nhỏ.
 - Chỉ mockup 390×844; không đụng `apps/`.
 - Không deploy. Cỡ: M.
