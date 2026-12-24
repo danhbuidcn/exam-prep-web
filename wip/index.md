@@ -6,7 +6,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | --- | --- | --- | --- |
 | 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | 🔄 worker | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
 | 2026-12-24 | Mockup điện thoại — kiểm cuối 5 nhóm | ⏳ chờ 5 nhóm | [mockup-mobile-qa](2026-12-24-mockup-mobile-qa.md) |
-| 2026-12-24 | Nhóm A — khung chung, Hôm nay, Gia sư AI | 🔄 worker | [2026-12-24-mockup-a-shell-today-tutor](2026-12-24-mockup-a-shell-today-tutor.md) |
+| 2026-12-24 | Nhóm A — khung chung, Hôm nay, Gia sư AI | ✅ xong | [2026-12-24-mockup-a-shell-today-tutor](2026-12-24-mockup-a-shell-today-tutor.md) |
 | 2026-12-24 | Nhóm B — Lộ trình, Hằng ngày | 🔄 worker | [2026-12-24-mockup-b-road-topics](2026-12-24-mockup-b-road-topics.md) |
 | 2026-12-24 | Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn | 🔄 worker | [2026-12-24-mockup-c-me-stats](2026-12-24-mockup-c-me-stats.md) |
 | 2026-12-24 | Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | 🔄 worker | [2026-12-24-mockup-d-practice](2026-12-24-mockup-d-practice.md) |
