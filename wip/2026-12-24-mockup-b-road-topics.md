@@ -37,15 +37,15 @@ Vai: designer
 ### MR
 Title: mockup(b): daily topics list matches app, roadmap polish
 
-## Summary
+#### Summary
 - Daily topics (`demo/js/screens/topics.js`): remove the "continue today" card and the summary line, use the app's subtitle, 10 topics per page, "coming soon" topics last.
 - Roadmap (earlier commit): progress ring centered on the current star, phone header trimmed, chips and buttons link to real screens.
 - Change table and screenshots: `docs/reviews/2026-12-24-mockup-mobile/b-road-topics.md`.
 
-## Impact
+#### Impact
 Mockup and docs only (`docs/specs/design/`, `docs/reviews/`). No change to `apps/`, `packages/`, `supabase/`.
 
-## Note
+#### Note
 Tested by opening `index.html#/ielts/topics?d=mobile&shot=1` at 390x844 in Chrome: pagination, topic → lesson → practice clicks, 0 console errors.
 Cần nhóm A: topic filters should be chips like the app (code is in shared `js/list.js`).
 
