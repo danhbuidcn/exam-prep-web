@@ -33,25 +33,6 @@ Vai: designer
 - Kinh nghiệm: không có gì mới.
 - Đã dọn: không có tiến trình nền; `/tmp/e-shots`, `/tmp/e-flow.mjs`, `/tmp/e-shot.mjs` xoá.
 
-### MR`, không tự sửa.
-- Bảng của nhóm: `docs/reviews/2026-12-24-mockup-mobile/<nhóm>.md` — màn · đổi gì so với app · lý do (giống app / góp ý owner / UX) · ảnh mockup sau sửa (`docs/reviews/2026-12-24-mockup-mobile/<nhóm>/`).
-- Không deploy. Cỡ: M.
-
-- File của nhóm: `demo/js/screens/{s2-tests,s4-write-speak,s4-short-writing,speaking-exam}.js` + css cùng tên, `screens/{s2-tests,s4-write-speak,speaking-exam}.md`
-
-Lịch: designer
-
-## Mục: Sửa mockup
-Vai: designer
-
-### Handoff
-- 2026-12-24: hết ngân sách phiên. Đã làm: Đề thi (thẻ Bộ mẫu A/B, mỗi thẻ có nút "Bắt đầu thi"), Đề thi thử (nút "Chế độ thi" full-width, ô tìm kiếm chạy được, "N kết quả") — commit `2e7acdc1`, file `s2-tests.js/.css`. Đã thử luồng Viết (gõ → Nộp bài → Đang chấm → kết quả band) và Nói (Bắt đầu ghi → đang ghi → Dừng) ở 390: chạy, không lỗi.
-- Bước tiếp: (1) bấm tiếp Nói: Dừng → kết quả một câu → Hoàn thành → kết quả Nói; nếu có nút chết thì sửa `s4-write-speak.js`. (2) "Bài học" (`#/ielts/lessons`) nằm trong `s6-practice.js` (không phải file nhóm E) → ghi `Cần nhóm khác:` trong `### MR`. (3) chụp ảnh vào `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking/` (script mẫu: `/tmp/e-shot.mjs`, cần `PW_CORE`), viết bảng `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking.md`, sửa `docs/specs/design/screens/s2-tests.md` nếu cần. (4) `### MR`, đặt hàng index = `✅ xong`.
-- Đổi so với app (cho bảng): Đề thi: bỏ chọn bộ bằng radio + khối tóm tắt, dùng 2 thẻ như app (UX/giống app). Đề thi thử: thêm ô tìm kiếm + nút Chế độ thi full-width (giống app); giữ chip lọc bộ.
-- [~] Đề thi, Thi thử, Bài học: giống `exam.png`, `mock.png`, `lessons.png`
-- [ ] Viết/Nói: luồng làm bài → nộp → kết quả chấm giả lập; Nói có ghi âm giả lập
-- [ ] Cải thiện UX nhóm này; ghi bảng `e-tests-speaking.md` + ảnh
-
 ### MR
 Title: feat(mockup): group E — tests, mock tests, writing/speaking on mobile
 
