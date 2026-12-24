@@ -21,8 +21,8 @@ Lịch: designer
 
 ## Mục: Sửa mockup
 Vai: designer
-- [ ] Tôi: giống `me.png`; bỏ tiêu đề "Tôi", đặt dòng phiên bản ở đó (ảnh owner 4)
-- [ ] Thống kê: hàng tab cuộn ngang → 1 ô lọc thả xuống (ảnh owner 5); Thông báo: bấm → đã đọc, số đỏ ở Tôi giảm
+- [x] Tôi: giống `me.png`; bỏ tiêu đề "Tôi", đặt dòng phiên bản ở đó (ảnh owner 4)
+- [x] Thống kê: hàng tab cuộn ngang → 1 ô lọc thả xuống (ảnh owner 5); Thông báo: bấm → đã đọc, số đỏ ở Tôi giảm
 - [ ] Tài khoản, Cài đặt (+ API key), Tổng quan, Hướng dẫn: giống `account.png`, `settings.png`, `dashboard.png`; form bấm được
 - [ ] Cải thiện UX nhóm này; ghi bảng `c-me-stats.md` + ảnh
 
