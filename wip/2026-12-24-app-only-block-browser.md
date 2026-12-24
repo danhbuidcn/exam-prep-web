@@ -33,9 +33,16 @@ Vai: dev
 ## Mục: Review
 Vai: tech-lead
 Phụ thuộc cứng: Làm
-- [ ] Review: không lách dễ ngoài ý muốn làm hỏng app (đăng nhập Google, chuyển trang, mở lại), không chặn nhầm API/cron/callback; ghi đạt/chưa đạt
+- [x] Review: không lách dễ ngoài ý muốn làm hỏng app (đăng nhập Google, chuyển trang, mở lại), không chặn nhầm API/cron/callback; ghi đạt/chưa đạt
 
 ### Kết quả
+**Đạt.** Đọc `apps/web/middleware.ts`, `navigation.ts`, `WebShell.tsx`, route `auth/*`; chạy lại vitest middleware 7/7 xanh.
+- Nhận app: WebView gửi UA có `ExamPrepApp` cho mọi yêu cầu (trang, fetch, sau chuyển trang, mở lại) → không hỏng.
+- Google native: `POST /auth/native-google` nằm trong đường mở; WebView vẫn có UA. Đường Chrome: Chrome chỉ mở link Supabase, trả mã qua deep link `examprep://`; WebView tự tải `/auth/callback` bằng UA app → qua. Chrome không cần vào trang web nào bị chặn.
+- Không chặn nhầm: `/api/v1/*`, cron (`/api/ai/run` + `x-cron-token`), `/auth/callback`, file có đuôi đều mở. `sw.js`, `_next/static`, `manifest` đã nằm ngoài `matcher`. Env tắt → chạy như cũ (dòng đầu middleware không đụng).
+- Lách: giả UA là qua — chấp nhận (chặn thường, không phải bảo mật).
+- Lưu ý nhỏ, không sửa (ngoài phạm vi): (1) `/api/ai/*` khác (không phải cron) bị chặn với trình duyệt — đúng ý; (2) `/_next/image` vẫn bị bỏ qua bởi matcher nên ảnh vẫn tải được từ trình duyệt — vô hại; (3) trang chặn trả 403 nên Googlebot/link share không index — đúng ý. (4) Bản APK cũ (≤0.7.2) không có UA token → bị chặn khi bật `APP_ONLY`; đã ghi trong Context (cài APK mới trước).
+- Quyết định: không yêu cầu sửa code. Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm
 Vai: qa
