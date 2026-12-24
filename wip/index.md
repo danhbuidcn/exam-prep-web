@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-24 | Code app theo mockup — review + kiểm cuối | ⏳ chờ 5 nhóm | [mobile-code-final](2026-12-24-mobile-code-final.md) |
+| 2026-12-24 | Code app theo mockup — review + kiểm cuối | ✅ xong | [mobile-code-final](2026-12-24-mobile-code-final.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm A — khung chung, Hôm nay, Gia sư AI | ✅ xong | [mobile-code-a](2026-12-24-mobile-code-a.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm B — Lộ trình, Hằng ngày | ✅ xong | [mobile-code-b](2026-12-24-mobile-code-b.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt | ✅ xong | [mobile-code-c](2026-12-24-mobile-code-c.md) |
