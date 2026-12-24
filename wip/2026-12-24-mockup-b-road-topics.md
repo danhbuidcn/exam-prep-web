@@ -21,6 +21,17 @@ Lịch: designer
 
 ## Mục: Sửa mockup
 Vai: designer
+
+### Handoff
+Chưa sửa file mockup nào (phiên 1 chỉ đọc + đo). Còn nguyên 3 bước bên dưới. Phát hiện:
+- Màn Lộ trình thật của mockup là `demo/js/screens/road7.js` (hàm `map`, `topBar`, `bandHtml`, `examEntry`); `road.js` (S5 cũ, 12 chặng) chỉ là bản cũ, không phải app. Css: `demo/css/road.css` (dòng 441–443, 467–468, 607 = vị trí vòng `.rn-ring`) và `road7.css`.
+- Vòng/nút ngôi sao: đo bằng script thì tâm vòng = tâm mặt nút (lệch 0). Lệch nhìn thấy do bóng 8px dưới nút. Cách sửa dự kiến: vòng `.road-un.lit .rn-ring` đặt `top:42px` (= (76+8)/2) thay `38px` ở `road.css:468`; msn `top:52px` ở `road.css:607`. Đo lại: khe vòng–nút đều 16px 4 phía (kể cả bóng).
+- Lệch so với `plan.png` (app): (1) chip band khi chưa khảo sát: "Chưa có band · làm khảo sát" (link `#/ielts/diagnostic`), mockup hiện "– → 7.0"; (2) thứ tự: chip band, chip "Đúng tiến độ", dòng Mốc + thanh, banner chặng, nút "Thi vượt chặng" + "20 câu · 10 phút · đạt ≥ 80% là qua cả chặng"; mockup còn chip chuỗi ngày, "Hôm nay: xong N bước", nút "Hôm nay" thừa trên điện thoại (tab Hôm nay đã có ở thanh dưới) → ẩn ở khổ ≤ 767; (3) bóng "BẮT ĐẦU 0/3 mục" bị banner dính (`.ubw` sticky) che ở `?sc=first` → thêm khoảng đệm; (4) tên chặng 1 trong app: "Gia đình & bạn bè" (`packages/i18n/src/vi/road-topics.ts`), dữ liệu mockup `data/road*.js` ghi "Gia đình".
+- Đã có sẵn trong mockup: nút Thi vượt (`.r7-exb`, `data-act="r7:exam"`), bấm bước mở bài (`r7:node` → `take`). Cần kiểm tra thật bằng bấm, không chỉ đọc.
+- Hằng ngày (`topics.js`, 413 dòng, `topics.css`): chưa đọc. Spec nói đã phân trang 12 mục/trang bằng `EP.list` → đổi 10/trang, Trước/Sau + số trang, nhớ trang khi quay lại; so với `docs/reviews/2026-12-24-mobile/topics.png` (tiêu đề "Hằng ngày", mô tả "Học để nói được trong đời sống: mỗi chủ đề 3 bài ngắn.", ô tìm, 3 hàng chip Trạng thái / Nhóm / Cấp, thẻ có nhãn A2 + 3 vạch tiến độ).
+- Công cụ: `PW_CORE=/home/thuongbv/.npm/_npx/9833c18b2d85bc59/node_modules/playwright-core`; `node tools/mockup-shots.mjs --out <dir> --only mobile --theme light --match "ielts/plan"`; script đo/bấm tạm ở `/tmp/epb/shot.mjs` (có thể mất; viết lại: mở `index.html#<route>`, `eval:`/`click:`).
+- Còn phải làm: sửa 3 bước dưới, bảng `docs/reviews/2026-12-24-mockup-mobile/b-road-topics.md` + ảnh vào `.../b-road-topics/`, `screens/{road,topics}.md` nếu đổi, `### MR` (Title tiếng Anh) rồi đặt hàng index của plan này thành `✅ xong` (chỉ hàng này).
+
 - [ ] Lộ trình: giống `plan.png`; nút ngôi sao bước hiện tại căn giữa vòng tiến độ (ảnh owner 3); bấm bước → mở bài như app
 - [ ] Hằng ngày: giống `topics.png`; thêm phân trang (~10 chủ đề/trang, Trước/Sau + số trang); bấm chủ đề → 6 câu → nghe/nói giả lập
 - [ ] Cải thiện UX nhóm này; ghi bảng `b-road-topics.md` + ảnh
