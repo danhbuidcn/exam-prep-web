@@ -4,6 +4,12 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-24 | Code app theo mockup — review + kiểm cuối | ⏳ chờ 5 nhóm | [mobile-code-final](2026-12-24-mobile-code-final.md) |
+| 2026-12-24 | Code app theo mockup — Nhóm A — khung chung, Hôm nay, Gia sư AI | 🔄 worker | [mobile-code-a](2026-12-24-mobile-code-a.md) |
+| 2026-12-24 | Code app theo mockup — Nhóm B — Lộ trình, Hằng ngày | 🔄 worker | [mobile-code-b](2026-12-24-mobile-code-b.md) |
+| 2026-12-24 | Code app theo mockup — Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt | 🔄 worker | [mobile-code-c](2026-12-24-mobile-code-c.md) |
+| 2026-12-24 | Code app theo mockup — Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | 🔄 worker | [mobile-code-d](2026-12-24-mobile-code-d.md) |
+| 2026-12-24 | Code app theo mockup — Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | 🔄 worker | [mobile-code-e](2026-12-24-mobile-code-e.md) |
 | 2026-12-24 | Release v1.0.0 (APK cài đè được) | ⏳ chờ gộp chặn trình duyệt | [release-v1.0.0](2026-12-24-release-v1.0.0.md) |
 | 2026-12-24 | Mockup nhóm D lượt 2: Từ vựng, Ngữ pháp, ghi âm, làm bài tới cuối | ✅ xong | [mockup-d2-practice](2026-12-24-mockup-d2-practice.md) |
 | 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | 🔄 worker | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
@@ -13,8 +19,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-24 | Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn | ✅ xong | [2026-12-24-mockup-c-me-stats](2026-12-24-mockup-c-me-stats.md) |
 | 2026-12-24 | Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | ⏸ lượt 1 xong một nửa (hết ngân sách) → lượt 2 | [2026-12-24-mockup-d-practice](2026-12-24-mockup-d-practice.md) |
 | 2026-12-24 | Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | ✅ xong | [2026-12-24-mockup-e-tests-speaking](2026-12-24-mockup-e-tests-speaking.md) |
-| 2026-12-24 | Đọc, kiểm tra, cải thiện UI/UX khổ điện thoại | ⏸ làm trên mockup trước (5 nhóm); code sau khi owner duyệt | [mobile-ux-pass](2026-12-24-mobile-ux-pass.md) |
-| 2026-12-24 | Góp ý owner 4 ảnh điện thoại (Gia sư AI toàn màn, bỏ thanh trên, phân trang Hằng ngày, Lộ trình lệch, Tôi + phiên bản, thông báo đã đọc) | ⏸ làm trên mockup trước (nhóm A–C); code sau khi owner duyệt | [owner-mobile-feedback](2026-12-24-owner-mobile-feedback.md) |
+| 2026-12-24 | Đọc, kiểm tra, cải thiện UI/UX khổ điện thoại | ❌ thay bằng mobile-code-a…e (code theo mockup đã duyệt) | [mobile-ux-pass](2026-12-24-mobile-ux-pass.md) |
+| 2026-12-24 | Góp ý owner 4 ảnh điện thoại (Gia sư AI toàn màn, bỏ thanh trên, phân trang Hằng ngày, Lộ trình lệch, Tôi + phiên bản, thông báo đã đọc) | ❌ thay bằng mobile-code-a…e (code theo mockup đã duyệt) | [owner-mobile-feedback](2026-12-24-owner-mobile-feedback.md) |
 | 2026-12-24 | Mockup khổ điện thoại giống code thật | ❌ thay bằng 5 plan mockup song song | [mockup-mobile-sync](2026-12-24-mockup-mobile-sync.md) |
 | 2026-12-24 | Giao diện điện thoại đợt 2: rà + sửa mọi màn sau đăng nhập (Supabase local) | ✅ rà xong: 6 lỗi (ảnh `docs/reviews/2026-12-24-mobile/`); sửa code dừng — owner: duyệt mockup trước | [mobile-ui-fixes-2](2026-12-24-mobile-ui-fixes-2.md) |
 | 2026-12-24 | Build lại APK 0.7.2 (file cũ mất) | ✅ xong | [apk-0.7.2-rebuild](2026-12-24-apk-0.7.2-rebuild.md) |

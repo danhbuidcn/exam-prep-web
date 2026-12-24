@@ -426,7 +426,7 @@
     var mod = get('module', 'academic'), tkind = kind === 'L' ? 'L' : (mod === 'general' ? 'G' : 'R');
     var tests = RT ? realList(kind, mod).map(function (e) { return { id: e.id, set: e.src.series, n: e.src.no, topic: (e.src.topics || []).slice(0, 2).join(' · '), title: e.src.title }; }) : T.TESTS(tkind), p = get('progress', null), srcs = [];
     tests.forEach(function (t) { var f = srcs.filter(function (x) { return x[0] === t.set; })[0]; if (f) f[1]++; else srcs.push([t.set, 1]); });
-    if (q.empty === '1') return page('Đề thi thử', '', head + UI.card(UI.empty({ icon: 'inbox', title: 'Chưa có đề nào', desc: 'Loại đề này đang được bổ sung. Thử loại khác nhé.', action: UI.btn('Đổi sang ' + (mod === 'general' ? 'Academic' : 'General'), { kind: 'out', act: 's2:module', data: { v: mod === 'general' ? 'academic' : 'general' } }) }), { cls: 's2-c' }));
+    if (q.empty === '1' || !tests.length) return page('Đề thi thử', '', head + UI.card(UI.empty({ icon: 'inbox', title: 'Chưa có đề nào', desc: 'Loại đề này đang được bổ sung. Thử loại khác nhé.', action: UI.btn('Đổi sang ' + (mod === 'general' ? 'Academic' : 'General'), { kind: 'out', act: 's2:module', data: { v: mod === 'general' ? 'academic' : 'general' } }) }), { cls: 's2-c' }));
     var prog = p && p.skill === kind && entryOf(p.test) ? sec('Đang làm dở',
       '<div class="s2-prog"><div><b>' + esc(testName(p.test)) + '</b><span class="hint">Đã làm ' + p.done + '/' + p.total + ' câu</span></div>' +
       '<div class="s2-pa">' + UI.btn('Tiếp tục', { kind: 'pri', sm: true, href: '#/ielts/' + skPath(kind) + '/' + p.test + (p.parts ? '?parts=' + p.parts.join(',') + '&feedback=end' : '') }) + UI.btn('Làm lại', { kind: 'out', sm: true, href: '#' + here({ redo: 1 }) }) + '</div></div>') : '';
