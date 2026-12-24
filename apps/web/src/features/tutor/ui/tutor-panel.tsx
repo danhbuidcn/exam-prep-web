@@ -105,7 +105,7 @@ export function TutorPanel(props: Omit<TutorChatProps, "panelActions">) {
               >
                 {full ? <Minimize2 /> : <Maximize2 />}
               </Button>
-              <Button variant="ghost" size="icon" aria-label={tr("tutor.closePanel")} onClick={() => setOpen(false)}>
+              <Button variant="ghost" size="icon" className="max-md:size-11" aria-label={tr("tutor.closePanel")} onClick={() => setOpen(false)}>
                 <X />
               </Button>
             </>
