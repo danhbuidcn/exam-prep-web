@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-24 | APK: bấm ghi âm không ghi được | 🔄 worker | [apk-mic-fix](2026-12-24-apk-mic-fix.md) |
 | 2026-12-24 | Deploy web PROD: màn Tôi bỏ thanh trên cùng + hiện phiên bản | ✅ xong | [2026-12-24-me-page-deploy.md](2026-12-24-me-page-deploy.md) |
 | 2026-12-24 | Màn Tôi: bỏ thanh trên cùng + hiện phiên bản | ✅ xong | [me-page-version](2026-12-24-me-page-version.md) |
 | 2026-12-23 | Release v0.7.1 (sửa Google + phiên bản) | ✅ lên PROD · Google trên điện thoại chạy (owner 2026-12-24) | [release-v0.7.1](2026-12-23-release-v0.7.1.md) |
