@@ -28,6 +28,10 @@
   .rms .rbar { flex:1; }
   .rband { margin-right:auto; }
 }
+/* Phone: today lives in the bottom tab bar; drop streak, today chip and the Hôm nay button from the top bar */
+@container app (max-width:767px) { .rtop .fl, .rtop .rtoday, .rtop .r7-tgo { display:none; } }
+a.rband { text-decoration:none; color:inherit; min-height:44px; }
+.ubw { padding-bottom:18px; }
 
 /* ── Bố cục: cột đường giữa + cột phải (máy tính) ── */
 .rwrap { display:flex; gap:32px; padding:16px 16px 40px; }
@@ -465,7 +469,7 @@
 .rend { flex-wrap:wrap; gap:8px; }
 /* Vòng tiến độ đúng tâm nút */
 .road-un .rn-ring, .road-un.lit .rn-ring { inset:auto; left:50%; top:34px; width:106px; height:106px; aspect-ratio:auto; transform:translate(-50%,-50%) rotate(-90deg); }
-.road-un.lit .rn-ring { top:38px; width:116px; height:116px; }
+.road-un.lit .rn-ring { top:42px; width:116px; height:116px; }
 /* Ô chi tiết dưới nút (< 1024), kiểu Duolingo: thẻ màu chặng, mũi nhọn chỉ lên nút */
 .upop { position:absolute; left:0; right:0; z-index:8; display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:18px;
   background:var(--card); border:2px solid var(--u); box-shadow:0 10px 28px rgba(0,0,0,.16); }
@@ -604,6 +608,6 @@
 .rwsun { display:flex; gap:12px; padding:12px; border-radius:14px; background:color-mix(in srgb,var(--amber) 12%,transparent); }
 .rwsun > div { flex:1; min-width:0; } .rwsun b { display:block; } .rwsun small { color:var(--muted-fg); }
 .rwsun-p { margin:6px 0 0 18px; font-size:13px; display:grid; gap:2px; }
-.road-un.msn.lit .rn-ring { width:136px; height:136px; top:48px; }
+.road-un.msn.lit .rn-ring { width:136px; height:136px; top:52px; }
 /* 2026-12-08 (same as web, Q36d): from 1024px the top bar keeps only the pace chip and "Hôm nay"; band, milestone, streak and today's goal live in the right column. */
 @container app (min-width:1024px) { .rtop .rband, .rtop .rms, .rtop .fl, .rtop .rtoday { display:none; } }

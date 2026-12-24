@@ -297,7 +297,7 @@
   function topBar(m, A, q) {
     var d = Math.min(m.cur, CUR.days_total), ms = msOf(dayOf(d).unit), pct = msPct(m), ps = paceStatus(m), keep = q.sc ? '&sc=' + q.sc : '';
     return '<div class="rtop"><div class="rtop-in">' +
-      '<span class="rband" title="Band khai khi khảo sát → mục tiêu">' + A.ic('target', 16) + '<b>' + (m.band != null ? m.band.toFixed(1) : '—') + '</b><span class="arr">→</span>7.0</span>' +
+      (m.band != null ? '<span class="rband" title="Band khai khi khảo sát → mục tiêu">' + A.ic('target', 16) + '<b>' + m.band.toFixed(1) + '</b><span class="arr">→</span>7.0</span>' : '<a class="rband" href="#/ielts/diagnostic">' + A.ic('target', 16) + '<b>Chưa có band · làm khảo sát</b></a>') +
       '<span class="rms"><span class="rms-t">Mốc ' + ms.m + ' · Chặng ' + dayOf(d).unit + '/' + ms.unit + '</span><span class="rbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mốc"><i style="width:' + Math.max(pct, 3) + '%"></i></span></span>' +
       '<span class="stat fl" title="Chuỗi ngày đạt">' + A.ic('flame', 16) + m.streak + '</span>' +
       '<a class="r7-st ' + ps.kind + '" href="#/ielts/plan/pace?from=map' + keep + '" title="Dự kiến xong ' + dmy(ps.end) + ' · tốc độ ' + paceName(m.pace) + '">' + A.ic(ps.kind === 'ahead' ? 'trend' : ps.kind === 'behind' ? 'clock' : 'check', 14) + paceStatusText(ps) + '</a>' +
