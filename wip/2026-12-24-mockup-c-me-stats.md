@@ -21,6 +21,10 @@ Lịch: designer
 
 ## Mục: Sửa mockup
 Vai: designer
+### Handoff
+- Xong (đã commit): Tôi (bỏ tiêu đề, "Phiên bản 0.7.2" ở đầu, số đỏ lấy từ Thông báo thật); Thống kê (nút thả xuống + hộp chọn thay hàng tab); Thông báo (bấm 1 dòng → đã đọc, số đỏ giảm; đã test bằng playwright: 2 → 1).
+- Đã sửa, CHƯA commit/chưa kiểm ảnh: `s1-account.js` + `s1-account.css` — Tài khoản (avatar to giữa, bỏ dòng "Gửi giọng nói", thẻ Xoá tài khoản có nút viền đỏ), icon `book`→`bookopen`.
+- Việc tiếp: (1) chụp lại account/settings bằng `/tmp/c-shot2.mjs` (cần PW_CORE=/home/thuongbv/.npm/_npx/9833c18b2d85bc59/node_modules/playwright-core), so với `docs/reviews/2026-12-24-mobile/{account,settings,dashboard}.png`; (2) Cài đặt: thêm dòng "Tốc độ học" (hint "Xong lộ trình trong 12, 9 hoặc 6 tháng") vào `phoneLearn()`; "Band từng kỹ năng" hiện "Chưa đặt" cho gọn; tab "API key" đang chết (`settingsPage` chỉ nhận learn/ai/admin) → làm tab `keys` (khoá AI của người dùng) hoặc bỏ tab; (3) Tổng quan (`dash` trong `s5-plan-stats.js`) và Hướng dẫn (`s1-guide.js`) so với `dashboard.png`; (4) form bấm được; (5) bảng `docs/reviews/2026-12-24-mockup-mobile/c-me-stats.md` + ảnh trong `c-me-stats/`; (6) cập nhật `screens/{s1-account,s5-plan-stats,user-guide}.md`; (7) viết `### Kết quả`, `### MR` (Title + Summary/Impact/Note; ghi "Cần nhóm A:" không có; lưu ý đã sửa `js/screens/structure.js` hàm `me()` của nhóm A), đặt dòng index `✅ xong`, rồi commit.
 - [x] Tôi: giống `me.png`; bỏ tiêu đề "Tôi", đặt dòng phiên bản ở đó (ảnh owner 4)
 - [x] Thống kê: hàng tab cuộn ngang → 1 ô lọc thả xuống (ảnh owner 5); Thông báo: bấm → đã đọc, số đỏ ở Tôi giảm
 - [ ] Tài khoản, Cài đặt (+ API key), Tổng quan, Hướng dẫn: giống `account.png`, `settings.png`, `dashboard.png`; form bấm được
