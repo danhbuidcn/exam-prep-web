@@ -6,7 +6,7 @@ import { t, type Locale } from "@exam-prep/i18n";
 import type { Program } from "@/shared/config";
 import { useSettings } from "../model/use-settings";
 import { SettingsDesktop } from "./settings-desktop";
-import { AppVersion } from "./app-version";
+import { AppVersion } from "@/features/account-menu";
 import { SettingsList } from "./settings-list";
 
 export function SettingsForm({

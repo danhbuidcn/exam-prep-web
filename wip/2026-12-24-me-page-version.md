@@ -17,8 +17,16 @@ Lịch: dev → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Màn Tôi: không hiện thanh trên cùng (chỉ màn này); thêm `AppVersion` ở cuối; test (thanh không có ở Tôi, vẫn có ở Hôm nay; dòng phiên bản có ở Tôi) + tsc + lint xanh
+- [x] Màn Tôi: không hiện thanh trên cùng (chỉ màn này); thêm `AppVersion` ở cuối; test (thanh không có ở Tôi, vẫn có ở Hôm nay; dòng phiên bản có ở Tôi) + tsc + lint xanh
 - [ ] Deploy web PROD sau khi gộp; ghi link deploy vào `### Kết quả`
+  (chưa làm: luật runner cấm worker deploy/merge; coordinator deploy sau khi gộp)
+
+### Kết quả
+- `TopBar` (`apps/web/src/_app/shell/top-bar.tsx`) ẩn khi đường dẫn kết thúc `/me`; các màn khác giữ nguyên.
+- `AppVersion` chuyển từ `_pages/account/settings` sang `features/account-menu` (steiger cấm import chéo giữa page); Cài đặt và Tôi cùng dùng. `MeHub` hiện nó dưới menu; `MePage` lấy `getWebVersion()`.
+- Test mới: top-bar ẩn ở `/ielts/me`, hiện ở `/ielts/plan/today`; `MeHub` có dòng `Phiên bản 0.7.1`.
+- Kiểm: vitest 231 pass, tsc, eslint, steiger sạch.
+- Chưa deploy PROD (cần coordinator sau khi gộp).
 
 ## Mục: Kiểm thử
 Vai: qa
