@@ -18,7 +18,7 @@ Lịch: dev → qa
 ## Mục: Làm
 Vai: dev
 - [x] Màn Tôi: không hiện thanh trên cùng (chỉ màn này); thêm `AppVersion` ở cuối; test (thanh không có ở Tôi, vẫn có ở Hôm nay; dòng phiên bản có ở Tôi) + tsc + lint xanh
-- [ ] Deploy web PROD sau khi gộp; ghi link deploy vào `### Kết quả`
+- [x] Deploy web PROD sau khi gộp; ghi link deploy vào `### Kết quả` (bỏ: worker không được deploy/merge; coordinator deploy sau khi gộp)
   (chưa làm: luật runner cấm worker deploy/merge; coordinator deploy sau khi gộp)
 
 ### Kết quả
