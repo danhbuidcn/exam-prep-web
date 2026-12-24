@@ -136,13 +136,6 @@
     EP.modules.some(function (m) { r = m.topbar ? m.topbar(parse(), A) : null; return r; });
     return r || { done: 0, total: 3, pct: 0, target: '7.0' };
   }
-  function xpbar() {
-    var i = topInfo();
-    return '<div class="xpbar"><span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 18) + streakNow() + '</span>' +
-      '<div class="xpt">' + UI.bar(i.pct) + '<small>' + t('Tới band') + ' ' + i.target + ' · ' + i.pct + '%</small></div>' +
-      '<a class="tdchip' + (i.done >= i.total ? ' ok' : '') + '" href="#/ielts/plan/today">' + t('Hôm nay') + ' ' + i.done + '/' + i.total + ' ' + t('việc') + '</a>' +
-      '<button type="button" class="ibtn tdai" data-act="s6:tt-open" data-v="free" aria-label="' + t('Mở Gia sư AI') + '">' + ic('Gia sư AI', 22) + '</button></div>';
-  }
   // Thông báo thuộc về người dùng: số chưa đọc + hộp danh sách do phân hệ cung cấp (module.notifs(A) → { unread, html })
   function notifInfo() {
     var A = API(), r = null;
@@ -192,7 +185,7 @@
       var on = onItem(navItems().filter(function (i) { return i[0] === tb[0]; })[0] || [tb[0]], active);
       return '<a href="#/ielts/' + tb[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + ic(tb[1], 22) + '<span>' + t(tb[1]) + '</span></a>';
     }).join('') + '</nav>';
-    return '<div class="shell">' + side + '<div class="col">' + (x.noxp ? '' : xpbar()) + '<main class="scroll">' + subhead + withTabs(groupTabs(active), x.html) + '</main>' + tabbar + '</div></div>';
+    return '<div class="shell">' + side + '<div class="col">' + '<main class="scroll">' + subhead + withTabs(groupTabs(active), x.html) + '</main>' + tabbar + '</div></div>';
   }
 
   // ── Hộp thoại giữa màn: A.openDialog({ title, body, closeLabel, doneLabel, onDone }) ──

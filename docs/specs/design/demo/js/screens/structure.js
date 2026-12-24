@@ -24,11 +24,11 @@
   function me(A) {
     var u = A.S.user, bl = bandLine();
     // Same rows and order as the web: overview, stats, guide, notifications (unread count), account, settings, sign out.
-    var unread = 1;
+    var unread = 0; EP.modules.some(function (m) { var r = m.notifs ? m.notifs(A) : null; if (r) unread = r.unread; return !!r; });
     var rows = [['Tổng quan', 'ielts/dashboard', 'Tổng quan'], ['Thống kê', 'ielts/stats', 'Thống kê'], ['Hướng dẫn sử dụng', 'guide', 'info'], ['Thông báo', 'ielts/dashboard/notifications', 'bell', unread], ['Tài khoản', 'account', 'user'], ['Cài đặt', 'settings', 'gear']]
       .map(function (r) { return '<li><a class="stx-row" href="#/' + r[1] + '">' + A.ic(r[2], 20) + '<span>' + r[0] + '</span>' + (r[3] ? '<i class="nbadge" aria-label="' + r[3] + ' chưa đọc">' + r[3] + '</i>' : '') + A.ic('chev', 16) + '</a></li>'; }).join('') +
       '<li><button type="button" class="stx-row dng" data-act="app:logout">' + A.ic('logout', 20) + '<span>Đăng xuất</span></button></li>';
-    return '<div class="page stx"><h1>Tôi</h1><section class="card stx-who"><span class="avatar" aria-hidden="true">' + A.esc(u.name.charAt(0)) + '</span><span><b>' + A.esc(u.name) + '</b><small>' + A.esc(u.email) + '</small></span></section>' +
+    return '<div class="page stx"><p class="stx-ver">Phiên bản 0.7.2</p><section class="card stx-who"><span class="avatar" aria-hidden="true">' + A.esc(u.name.charAt(0)) + '</span><span><b>' + A.esc(u.name) + '</b><small>' + A.esc(u.email) + '</small></span></section>' +
       '<p class="stx-band">' + (bl ? A.esc(bl) : 'Chưa có band · <a class="lnk" href="#/ielts/diagnostic">làm khảo sát</a>') + '</p><ul class="card stx-list">' + rows + '</ul></div>';
   }
   EP.register({

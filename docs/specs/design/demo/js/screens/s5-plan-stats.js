@@ -301,14 +301,17 @@
     return '<section class="card s5-c s5-greet"><div class="s5-gh"><div><h2>Chào ' + esc(A.S.user.name || 'bạn') + '</h2><p class="desc">' + todayLine(A) + '</p></div></div>' + body + '</section>';
   }
   var NOTES = [];   // dựng lại từ tiến độ thật mỗi lần vẽ (refreshNotes)
+  // read = true (all read) or { <title>: 1 } (the notes the user opened)
+  function isUnread(n, read) { return !!n.u && !(read === true || (read && read[n.t])); }
+  function unreadCount(read) { return NOTES.filter(function (n) { return isUnread(n, read); }).length; }
   function noteLi(n, read) {
-    var u = n.u && !read;
-    return '<li><a class="s5-nt' + (u ? ' s5-unread' : '') + '" href="#' + n.to + '"><span class="s5-nic">' + ic(n.ic, 18) + '</span><span class="s5-nt-t"><b>' + esc(n.t) + '</b><small>' + n.w + '</small></span>' + (u ? '<i class="s5-dotu" aria-label="Chưa đọc"></i>' : '') + '</a></li>';
+    var u = isUnread(n, read);
+    return '<li><a class="s5-nt' + (u ? ' s5-unread' : '') + '" href="#' + n.to + '" data-act="s5:noteopen" data-k="' + esc(n.t) + '" data-to="' + n.to + '"><span class="s5-nic">' + ic(n.ic, 18) + '</span><span class="s5-nt-t"><b>' + esc(n.t) + '</b><small>' + n.w + '</small></span>' + (u ? '<i class="s5-dotu" aria-label="Chưa đọc"></i>' : '') + '</a></li>';
   }
   // Hộp thông báo: khung app (js/app.js) đặt ở khối tài khoản; phân hệ chỉ đưa số chưa đọc + nội dung
   function notifs(A) {
     refreshNotes(A, planModel({}, A));
-    var read = A.store(ID).get('read', false), unread = read ? 0 : NOTES.filter(function (n) { return n.u; }).length;
+    var read = A.store(ID).get('read', false), unread = unreadCount(read);
     return { unread: unread, html: '<div class="s5-pop-h"><b>Thông báo</b><button type="button" class="lnkbtn strong" data-act="s5:readall">Đánh dấu đã đọc</button></div>' +
       '<ul class="s5-nl">' + NOTES.slice(0, 4).map(function (n) { return noteLi(n, read); }).join('') + '</ul>' +
       '<a class="lnk s5-pop-f" href="#/ielts/dashboard/notifications">Xem tất cả ' + ic('chev', 16) + '</a>' };
@@ -346,7 +349,7 @@
   // ═════════ F9 · Thông báo ═════════
   function notif(q, A) {
     refreshNotes(A, planModel({}, A));
-    var read = A.store(ID).get('read', false), perm = q.perm || A.store(ID).get('perm', 'ask'), unread = read ? 0 : NOTES.filter(function (n) { return n.u; }).length;
+    var read = A.store(ID).get('read', false), perm = q.perm || A.store(ID).get('perm', 'ask'), unread = unreadCount(read);
     var body;
     if (q.notify === 'err') body = A.ui.error({ title: 'Không tải được thông báo', act: 's5:retry' });
     else if (q.notify === 'empty' || !NOTES.length) body = A.ui.empty({ icon: 'bell', title: 'Chưa có thông báo', desc: 'Làm một mục trong Đường học để có thông báo đầu tiên.' });
@@ -542,7 +545,9 @@
   }
   function stats(q, A) {
     var range = q.r === 'empty' ? 'month' : (RANGE_DAYS[q.r] ? q.r : 'month'), empty = q.r === 'empty';
-    var seg = A.ui.seg(RANGES, empty ? 'month' : range, 's5:range');
+    var cur = empty ? 'month' : range;
+    // One drop-down button instead of a sideways-scrolling tab row (owner 2026-12-24); opens a list sheet
+    var seg = '<button type="button" class="s5-rngbtn" data-act="s5:rangepick" data-v="' + cur + '" aria-haspopup="dialog">' + RANGES.filter(function (r) { return r[0] === cur; })[0][1] + ic('chevd', 16) + '</button>';
     var skel = '<section class="card s5-c"><div class="s5-cb">' + A.ui.loading() + '</div></section>';
     var blocks = q.load ? new Array(7).join(skel) :
       blkActivity(range, empty, A) + blkBand(empty, A, q) + blkOverTime(range, empty, q, A) + blkTypes(empty, q, A) + blkWS(empty, A) + blkHours(range, empty, A) + blkVocab(empty, A) + blkMastery(empty, A) + blkRecent(empty, A);
@@ -580,6 +585,10 @@
   function act(a, el, A) {
     var q = A.parse().q, st = A.store(ID), path = A.parse().path;
     if (a === 'more') { ui.open[el.dataset.id] = !ui.open[el.dataset.id]; return A.render(); }
+    if (a === 'noteopen') {
+      var rd = st.get('read', false); if (rd !== true) { rd = rd || {}; rd[el.dataset.k] = 1; st.set('read', rd); }
+      A.render(); return A.go(el.dataset.to);
+    }
     if (a === 'readall') { st.set('read', true); A.render(); return A.toast('Đã đánh dấu đã đọc'); }
     if (a === 'band') return A.openDialog({ title: 'Band dự đoán', body: bandDialog(q, A), closeLabel: 'Đóng' });
     if (a === 'later') { var h = st.get('later', {}); h[el.dataset.k] = 1; st.set('later', h); A.render(); return A.toast('Sẽ nhắc lại sau 7 ngày'); }
@@ -589,7 +598,12 @@
         body: '<p>Trình duyệt sẽ hỏi quyền hiện thông báo. Nhắc học chỉ hiện khi tab này đang mở.</p>',
         onDone: function () { st.set('perm', 'granted'); A.render(); A.toast('Đã bật nhắc học'); } });
     }
-    if (a === 'range') { return A.go('/ielts/stats?r=' + el.dataset.v); }
+    if (a === 'rangepick') {
+      return A.openDialog({ title: 'Khoảng thời gian', closeLabel: 'Đóng', body: '<ul class="s5-rnglist">' + RANGES.map(function (r) {
+        return '<li><button type="button" class="s5-rngopt' + (r[0] === el.dataset.v ? ' on' : '') + '" data-act="s5:range" data-v="' + r[0] + '">' + r[1] + (r[0] === el.dataset.v ? ic('check', 18) : '') + '</button></li>';
+      }).join('') + '</ul>' });
+    }
+    if (a === 'range') { A.closeDialog(); return A.go('/ielts/stats?r=' + el.dataset.v); }
     if (a === 'dpick') {
       var pk = st.get('pick', {}), n = el.dataset.n, cur = pk[n] || (q.pick ? { 0: 1, 1: 0 } : {});
       cur[el.dataset.q] = +el.dataset.v; pk[n] = cur; st.set('pick', pk); return A.render();
