@@ -68,6 +68,36 @@ Chạy `next dev -p 3111` từ worktree, `APP_ONLY=1`, đo bằng curl và Playw
 ## Mục: Build APK
 Vai: devops
 Phụ thuộc cứng: Kiểm
-- [ ] Build APK 0.7.3 (13) theo `docs/release.md` (chỉ bước APK), kiểm `aapt dump badging`; chép tới `/home/thuongbv/Downloads/exam-prep-0.7.3-13.apk`; ghi các bước owner bật chặn trên PROD (env Vercel `APP_ONLY=1`, deploy, `app_config` min 13) vào `### MR` — KHÔNG tự làm
+- [x] Build APK 0.7.3 (13) theo `docs/release.md` (chỉ bước APK), kiểm `aapt dump badging`; chép tới `/home/thuongbv/Downloads/exam-prep-0.7.3-13.apk`; ghi các bước owner bật chặn trên PROD (env Vercel `APP_ONLY=1`, deploy, `app_config` min 13) vào `### MR` — KHÔNG tự làm
+
+### Kết quả
+- Build xong bằng `apps/mobile/scripts/release.sh 0.7.3 13` (JDK 17, gradle `--max-workers=2`, `-Xmx2g`, ~15 phút). Phải chạy `npm install -w apps/mobile` trước vì worktree chưa có `expo`.
+- `aapt dump badging`: `com.danhbuidcn.examprep`, versionCode 13, versionName 0.7.3. Bundle JS có chuỗi `ExamPrepApp` (dấu hiệu nhận app).
+- Chép tới `/home/thuongbv/Downloads/exam-prep-0.7.3-13.apk` (87 MB). Ký khoá debug, SHA-1 `19:2E:7A:…:86:6F` (trùng bản 0.7.0/0.7.1, Google đăng nhập vẫn khớp).
+- Chưa cài lên máy/emulator, chưa thử đăng nhập Google thật (không có tài khoản thử): owner thử trước khi bật chặn.
+- Không deploy, không bật PROD. Git: ở nhánh `wip/app-only-block-browser`, không push (theo luật cuối của task).
+- Kinh nghiệm: worktree mới cần `npm install -w apps/mobile` trước khi build APK.
+- Đã dọn: `gradlew --stop`, không còn tiến trình build của mình; log `/tmp` đã xoá; `apps/mobile/.env`, `dist/`, `android/` bị git bỏ qua.
 
 ### MR
+Title: feat: app-only mode blocks plain browsers (APP_ONLY=1), bump app to 0.7.3
+
+## Summary
+- Web `middleware.ts`: with `APP_ONLY=1`, requests whose user agent lacks `ExamPrepApp` get a 403 "Chỉ dùng trong app" page with an APK download button (`APP_APK_URL`, default GitHub Releases latest).
+- Always open: `/api/v1/*`, cron (`/api/ai/run`), `/auth/callback`, `/auth/native-google`, static files.
+- App shell appends `ExamPrepApp` to the WebView user agent; version 0.7.3 (build 13).
+- Decision logged in `docs/decisions.md`: web is used only through the app.
+
+## Impact
+- `APP_ONLY` unset → behaviour unchanged (local dev, Playwright, QA still work in a browser).
+- APK 0.7.2 and older have no token: they are blocked once `APP_ONLY=1` is on PROD.
+- Built APK: `exam-prep-0.7.3-13.apk` (aapt: versionCode 13, versionName 0.7.3), debug-signed with the same key as 0.7.x.
+
+## Note
+Tested: vitest middleware 7/7, tsc and eslint clean; QA with `next dev` + curl + Playwright 390px (browser blocked, app UA passes, API/sw/manifest/callback/cron open, env off = as before). Real Google login in the APK not yet tested on a device.
+Owner steps to turn it on PROD (not done here), in this order:
+1. Install `exam-prep-0.7.3-13.apk`; test Google login and email login.
+2. Publish the APK in a GitHub Release (`scripts/release.sh` or manual) so the block page link works.
+3. Vercel env: set `APP_ONLY=1` (Production only), then redeploy web (`apps/web/scripts/deploy.sh`).
+4. Set `app_config.min_version_code = 13` so old apps get the update prompt.
+5. Rollback: remove `APP_ONLY` and redeploy.

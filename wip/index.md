@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | 🔄 worker | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
+| 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | ✅ xong | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
 | 2026-12-24 | Mockup điện thoại — kiểm cuối 5 nhóm | ⏳ chờ 5 nhóm | [mockup-mobile-qa](2026-12-24-mockup-mobile-qa.md) |
 | 2026-12-24 | Nhóm A — khung chung, Hôm nay, Gia sư AI | 🔄 worker | [2026-12-24-mockup-a-shell-today-tutor](2026-12-24-mockup-a-shell-today-tutor.md) |
 | 2026-12-24 | Nhóm B — Lộ trình, Hằng ngày | 🔄 worker | [2026-12-24-mockup-b-road-topics](2026-12-24-mockup-b-road-topics.md) |
