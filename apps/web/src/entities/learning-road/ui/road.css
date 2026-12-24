@@ -1136,14 +1136,6 @@
   width: 84px;
   height: 76px;
 }
-.road .road-un.lit .rn-ring {
-  inset: -14px -10px -6px;
-  width: calc(100% + 20px);
-  height: auto;
-  aspect-ratio: 1;
-  top: -14px;
-  left: -10px;
-}
 .road .road-un .rn-ring {
   position: absolute;
   z-index: 1;

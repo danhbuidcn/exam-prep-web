@@ -86,12 +86,6 @@
     var groups = []; D.forEach(function (t) { if (groups.indexOf(t.group) < 0) groups.push(t.group); });
     var items = D.map(function (t, i) { var d = tDone(t), n = tTotal(t); return { t: t, n: i, topic: t.group, cefr: t.cefr, done: d, tot: n, st: !t.lessons ? 'soon' : d >= n ? 'done' : d > 0 ? 'doing' : 'new' }; });
     items.sort(function (a, b) { return (a.st === 'soon') - (b.st === 'soon') || a.n - b.n; });
-    var pick = items.filter(function (it) { return it.st === 'doing'; })[0] || items.filter(function (it) { return it.st === 'new'; })[0];
-    var rl = pick && resume(pick.t), multi = pick && rl.N > 1;
-    var hero = pick ? '<section class="card tp-hero" aria-label="Gợi ý hôm nay"><div class="tp-hm"><span class="ls-kick">' + (pick.st === 'doing' ? 'Tiếp tục hôm nay' : 'Gợi ý hôm nay') + ' · ' + esc(pick.topic) + '</span>' +
-      '<b class="tp-ht">' + esc(pick.t.title_vi) + '</b><span class="tp-hs">' + (multi ? 'Bài ' + rl.n + '/' + rl.N + ': ' + esc(rl.title_vi) + ' · ' + done(rl) + '/' + total(rl) + ' bước' : esc(pick.t.goals ? pick.t.goals[0] : pick.t.goal) + ' · ' + pick.done + '/' + pick.tot + ' bước') + '</span>' + A.ui.bar((multi ? done(rl) / total(rl) : pick.done / pick.tot) * 100) + '</div>' +
-      A.ui.btn(pick.st === 'doing' ? 'Tiếp tục' + (multi ? ' Bài ' + rl.n : '') : 'Bắt đầu', { kind: 'pri', icon: 'headphones', href: lhref(rl) }) + '</section>' : '';
-    var nDone = items.filter(function (it) { return it.st === 'done'; }).length, nSoon = items.filter(function (it) { return it.st === 'soon'; }).length;
     var cfg = { id: 'topics', kind: 'page', size: 10, items: items, layout: 'grid', cls: 'ls-g3', placeholder: 'Tìm chủ đề',
       text: function (it) { return it.t.title + ' ' + it.t.title_vi + ' ' + it.t.goal; },
       filters: [{ key: 'status', label: 'Trạng thái', options: [['all', 'Tất cả'], ['new', 'Chưa luyện'], ['doing', 'Đang luyện'], ['done', 'Xong'], ['soon', 'Sắp có']], test: function (it, v) { return it.st === v; } },

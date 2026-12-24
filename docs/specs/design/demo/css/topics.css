@@ -1,6 +1,8 @@
 /* Daily topics + API keys. Only var(--…) tokens. */
 .tp-page { display: flex; flex-direction: column; gap: 16px; }
 .tp-page > * { min-width: 0; }
+/* pager sits right under the list: sticky + the page bottom padding left an empty band above the tab bar */
+.tp-page .ls-pager { position: static; border-top: 0; box-shadow: none; background: none; backdrop-filter: none; }
 .tp-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .tp-key { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; flex-wrap: wrap; }
 .tp-km { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
