@@ -748,22 +748,16 @@
   }
 
   // ═══ F6 · Chế độ thi ═══
-  var COMBOS = [['lr', 'Nghe + Đọc', 'L + R']];
   function examSelect(q) {
     var right = UI.btn('Đề thi thử', { kind: 'out', sm: true, icon: 'chevl', href: '#/ielts/mock-tests' });
     var st = stateOf(q, 'Chế độ thi', right); if (st) return st;
-    var ex = get('exam', T.SEED.exam), combo = COMBOS.filter(function (c) { return c[0] === ex.combo; })[0], noResume = q.fresh === '1';
+    var noResume = q.fresh === '1';
     var resume = noResume ? '' : '<div class="card s2-resume"><div><b>Tiếp tục bài thi đang làm dở</b><span class="hint">Nghe + Đọc · Phần 2/2</span></div>' + UI.btn('Tiếp tục', { kind: 'pri', sm: true, href: '#/ielts/exam/run/e1' }) + '</div>';
-    var sets = [['Bộ mẫu 1', 'Đã làm 2 lần', true], ['Bộ mẫu 2', 'Chưa làm', true], ['Bộ mẫu 3', 'Chưa làm', false]].map(function (s) {
-      var on = ex.set === s[0], dis = ex.combo !== 'speaking' && !s[2];
-      return '<button type="button" class="s2-radio' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-act="s2:exset" data-v="' + s[0] + '"><b>' + s[0] + '</b><small>' + s[1] + '</small>' + (dis ? '<em>Bộ này chưa có đề Reading</em>' : '') + '</button>';
+    var sets = [['A', 'Đã làm 2 lần', 'Bộ mẫu 1'], ['B', 'Chưa làm', 'Bộ mẫu 2']].map(function (s) {
+      return '<div class="card s2-set"><div class="s2-sethd"><span class="s2-tk s2-skR">' + ic('bookopen', 18) + '</span>' + UI.chip('Academic', 'mut') + '</div><h2>Bộ mẫu ' + s[0] + '</h2><p class="hint">Nghe + Đọc · 80 câu · khoảng 92 phút</p><p class="hint">' + s[1] + '</p>' +
+        UI.btn('Bắt đầu thi', { kind: 'pri', act: 's2:exstart', data: { v: s[2] } }) + '</div>';
     }).join('');
-    var okc = true, setDis = ex.combo !== 'speaking' && ex.set === 'Bộ mẫu 3';
-    var info = setDis ? 'Bộ này chưa có đề Reading. Chọn bộ khác.' : 'Nghe + Đọc · 80 câu · khoảng 92 phút';
-    var go = okc && !setDis;
-    var summary = sec('', '<p class="s2-sumt">' + ex.set + ' · Academic · ' + combo[1] + '</p><p class="desc">' + info + '</p>' + UI.btn('Bắt đầu thi', { kind: 'pri', href: go ? '#/ielts/exam/run/e1?part=L' : '', disabled: !go }), null, 's2-sum');
-    return page('Chế độ thi', right, resume + sec('Chọn bộ đề', '<div class="s2-radios" role="radiogroup">' + sets + '</div>') + summary +
-      '<p class="hint">Listening và Reading chấm ngay, không dùng lượt AI. Viết và Nói luyện ở tab riêng.</p>');
+    return page('Chế độ thi', right, resume + '<h2 class="s2-h">Chọn bộ đề</h2>' + sets + '<p class="hint">Nghe và Đọc chấm ngay, không dùng lượt AI. Viết và Nói luyện ở tab riêng.</p>');
   }
   function examWait() {
     return UI.examFrame({ exam: true, back: { label: 'Thoát', href: '#/ielts/mock-tests' }, title: 'Chế độ thi · Phần 1/2 xong',
@@ -961,6 +955,7 @@
       case 'scopepart': var i = u.scope.parts.indexOf(+v); if (i >= 0) u.scope.parts.splice(i, 1); else u.scope.parts.push(+v); return A.render();
       case 'scopefb': u.scope.fb = v; return A.render();
       case 'hf': u.hf = v; u.page = 1; return A.render();
+      case 'exstart': save('exam', Object.assign({}, get('exam', T.SEED.exam), { set: v })); return A.go('/ielts/exam/run/e1?part=L');
       case 'module': save('module', v); return A.render();
       case 'src': u.src = v; return A.render();
       case 'pg': u.page = Math.max(1, u.page + (+v)); return A.render();
@@ -1022,7 +1017,6 @@
       case 'open': u.open[k] = !u.open[k]; return A.render();
       case 'tomorrow': return A.toast('Đã thêm vào kế hoạch ngày mai');
       case 'tutor': if (EP.tutorOpen) return EP.tutorOpen('result'); return A.toast('Gia sư AI sẽ trả lời ở đây');
-      case 'exset': { var ex = Object.assign({}, get('exam', T.SEED.exam)); ex.set = v; save('exam', ex); return A.render(); }
       case 'errtab': u.errTab = v; u.page = 1; return A.render();
       case 'rfilter': u.rf = v; u.page = 1; return A.render();
       case 'chg': u.chg = u.chg === k ? null : k; return A.render();

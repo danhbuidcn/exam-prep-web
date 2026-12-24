@@ -266,3 +266,12 @@ body.shot .frame:has(.s2-dlg) .scroll { overflow:hidden; height:auto; }
 /* Đề thật: hộp lựa chọn chung của nhóm câu ghép (A–F, i–viii) */
 .s2-box { list-style:none; margin:4px 0 8px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--card); display:grid; gap:4px; font-size:14px; }
 .s2-box li b { display:inline-block; min-width:24px; color:var(--primary-text); }
+
+/* Mobile app parity: exam set cards, hub search */
+.s2-set { display:flex; flex-direction:column; gap:6px; padding:16px; }
+.s2-set h2 { font-size:20px; margin:6px 0 0; }
+.s2-set .btn { margin-top:8px; min-height:48px; }
+.s2-sethd { display:flex; justify-content:space-between; align-items:center; }
+.s2-h { font-size:16px; margin:8px 0 0; }
+.s2-search { display:flex; align-items:center; gap:8px; min-height:48px; padding:0 14px; border:1px solid var(--input); border-radius:14px; background:var(--card); color:var(--muted-fg, #777); }
+.s2-search input { flex:1; min-width:0; border:0; background:transparent; font:inherit; color:var(--fg, inherit); outline:none; }
