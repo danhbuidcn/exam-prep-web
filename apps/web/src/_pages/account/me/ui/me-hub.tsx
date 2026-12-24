@@ -7,7 +7,7 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { card } from "@/entities/study-plan";
 import { cn } from "@/shared/lib";
 import { useNotificationRead } from "@/features/notifications";
-import { AccountMenuLinks, ME_ROW, UserIdentity } from "@/features/account-menu";
+import { AccountMenuLinks, AppVersion, ME_ROW, UserIdentity } from "@/features/account-menu";
 import { signOut } from "@/features/auth";
 
 export function MeHub({
@@ -16,12 +16,14 @@ export function MeHub({
   locale,
   notifications,
   band = null,
+  webVersion = "",
 }: {
   name: string | null;
   email: string;
   locale: Locale;
   notifications: NotificationItem[];
   band?: number | null;
+  webVersion?: string;
 }) {
   const { unread } = useNotificationRead(notifications);
   const row = cn(ME_ROW, "text-foreground hover:bg-muted");
@@ -58,6 +60,7 @@ export function MeHub({
         </Link>
         <AccountMenuLinks locale={locale} unread={unread} onSignOut={signOut} />
       </nav>
+      <AppVersion locale={locale} webVersion={webVersion} />
     </div>
   );
 }

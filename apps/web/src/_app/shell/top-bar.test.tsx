@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { TopBar } from "./top-bar";
 import { shellStatus } from "./shell-status";
+
+const path = vi.hoisted(() => ({ current: "/ielts/plan/today" }));
+vi.mock("next/navigation", () => ({ usePathname: () => path.current }));
 
 const today = (done: number, total = 3, day = 13) => ({
   day,
@@ -23,6 +26,18 @@ describe("TopBar", () => {
   it("still renders when today cannot be read", () => {
     bar(shellStatus(2, null));
     expect(screen.getByRole("link", { name: "Hôm nay" })).toBeInTheDocument();
+  });
+});
+
+describe("TopBar on the Me screen", () => {
+  it("is hidden on /ielts/me and shown elsewhere", () => {
+    path.current = "/ielts/me";
+    const { unmount } = bar(shellStatus(1, null));
+    expect(screen.queryByTestId("top-bar")).toBeNull();
+    unmount();
+    path.current = "/ielts/plan/today";
+    bar(shellStatus(1, null));
+    expect(screen.getByTestId("top-bar")).toBeInTheDocument();
   });
 });
 
