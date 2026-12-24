@@ -17,9 +17,30 @@ Lịch: dev
 
 ## Mục: Làm
 Vai: dev
-- [ ] Tôi: bỏ tiêu đề "Tôi", dòng phiên bản ở đầu màn (1 chỗ); còn lại như mockup
-- [ ] Thống kê: tab cuộn ngang → ô lọc thả xuống như mockup
-- [ ] Thông báo: bấm → đánh dấu đã đọc (lưu DB đúng người), kiểu chữ "đã đọc", số đỏ ở Tôi giảm; test
-- [ ] Tài khoản/Cài đặt/Tổng quan/Hướng dẫn như mockup; tsc + lint + test xanh
+- [x] Tôi: bỏ tiêu đề "Tôi", dòng phiên bản ở đầu màn (1 chỗ); còn lại như mockup
+- [x] Thống kê: tab cuộn ngang → ô lọc thả xuống như mockup
+- [x] Thông báo: bấm → đánh dấu đã đọc (lưu DB đúng người), kiểu chữ "đã đọc", số đỏ ở Tôi giảm; test
+- [x] Tài khoản/Cài đặt/Tổng quan/Hướng dẫn như mockup; tsc + lint + test xanh
 
 ### Kết quả
+- Tôi: bỏ tiêu đề; dòng phiên bản lên đầu (`me-hub.tsx`), test cập nhật.
+- Thống kê: tab cuộn ngang → ô chọn thả xuống (`stats-range-select.tsx` + test).
+- Thông báo: bấm dòng → đánh dấu đã đọc (localStorage + DB theo `id`, đúng người vì có `user_id`); chữ đã đọc nhạt, không đậm; số đỏ giảm. API: `POST /me/notifications/read?id=<uuid>` (không có id = đọc hết như cũ). Test: core + màn Thông báo.
+- Tài khoản/Cài đặt/Tổng quan/Hướng dẫn: đã khớp mockup (avatar giữa, nút xoá viền đỏ, dòng "Tốc độ học", không có tab API key) → không sửa.
+- Kiểm: tsc (web, core, api) sạch, eslint web sạch, vitest web account+notifications 47 pass, core progress pass.
+- Quyết định tự chọn: dùng `<select>` gốc cho ô lọc Thống kê (đơn giản nhất); đánh dấu từng dòng qua query `?id=`.
+- Kinh nghiệm: không có gì mới. Cần nhóm A: không.
+
+### MR
+Title: feat(mobile): per-row notification read, stats range dropdown, tidy Me screen
+
+## Summary
+- Me screen: remove "Tôi" title, show app version first.
+- Stats: replace horizontal range tabs with a dropdown (`stats-range-select.tsx`).
+- Notifications: clicking a row marks it read (local + DB), read rows use normal weight, unread count drops. `POST /me/notifications/read?id=<uuid>` marks one stored row of the caller; without `id` it marks all as before.
+
+## Impact
+- Web: Me, Stats, Notifications screens. API: `account.routes.ts`; core: `markNotificationsRead(ctx, id?)`. No schema change.
+
+## Note
+- Tested: tsc (web/core/api), eslint web, vitest (me, stats select, notifications click, core progress single-note read). Not run: docker/dev server.
