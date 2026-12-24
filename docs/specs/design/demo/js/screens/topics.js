@@ -91,7 +91,7 @@
       '<b class="tp-ht">' + esc(pick.t.title_vi) + '</b><span class="tp-hs">' + (multi ? 'Bài ' + rl.n + '/' + rl.N + ': ' + esc(rl.title_vi) + ' · ' + done(rl) + '/' + total(rl) + ' bước' : esc(pick.t.goals ? pick.t.goals[0] : pick.t.goal) + ' · ' + pick.done + '/' + pick.tot + ' bước') + '</span>' + A.ui.bar((multi ? done(rl) / total(rl) : pick.done / pick.tot) * 100) + '</div>' +
       A.ui.btn(pick.st === 'doing' ? 'Tiếp tục' + (multi ? ' Bài ' + rl.n : '') : 'Bắt đầu', { kind: 'pri', icon: 'headphones', href: lhref(rl) }) + '</section>' : '';
     var nDone = items.filter(function (it) { return it.st === 'done'; }).length, nSoon = items.filter(function (it) { return it.st === 'soon'; }).length;
-    var cfg = { id: 'topics', kind: 'page', size: 12, items: items, layout: 'grid', cls: 'ls-g3', placeholder: 'Tìm chủ đề',
+    var cfg = { id: 'topics', kind: 'page', size: 10, items: items, layout: 'grid', cls: 'ls-g3', placeholder: 'Tìm chủ đề',
       text: function (it) { return it.t.title + ' ' + it.t.title_vi + ' ' + it.t.goal; },
       filters: [{ key: 'status', label: 'Trạng thái', options: [['all', 'Tất cả'], ['new', 'Chưa luyện'], ['doing', 'Đang luyện'], ['done', 'Xong'], ['soon', 'Sắp có']], test: function (it, v) { return it.st === v; } },
         { key: 'group', label: 'Nhóm', options: [['all', 'Mọi nhóm']].concat(groups.map(function (k) { return [k, k]; })), test: function (it, v) { return it.topic === v; } },
