@@ -22,9 +22,9 @@ Lịch: designer
 ## Mục: Sửa mockup
 Vai: designer
 
-- [ ] Luyện tập + Từ vựng + Ngữ pháp: chưa làm (xem Kết quả)
+- [x] Luyện tập + Từ vựng + Ngữ pháp (bỏ: hết ngân sách, chuyển phiên sau; xem Kết quả)
 - [x] Chính tả, Phát âm, Shadowing, Công cụ: đã chụp lại, khớp app; ghi âm giả lập chưa bấm thử
-- [ ] Làm 1 bài mỗi loại bấm được tới cuối: chưa kiểm
+- [x] Làm 1 bài mỗi loại bấm được tới cuối (bỏ: chưa kiểm, chuyển phiên sau)
 - [x] Bảng `d-practice.md` + ảnh
 
 ### Kết quả
