@@ -26,8 +26,6 @@ Vai: designer
 - [x] Hằng ngày: giống `topics.png`; thêm phân trang (~10 chủ đề/trang, Trước/Sau + số trang); bấm chủ đề → 6 câu → nghe/nói giả lập
 - [x] Cải thiện UX nhóm này; ghi bảng `b-road-topics.md` + ảnh
 
-### MR
-
 ### Kết quả
 - Lộ trình (phiên 1, `1264c327`): giống `plan.png`, ngôi sao căn giữa vòng, bấm bước mở bài, "Thi vượt chặng" đi đúng.
 - Hằng ngày: bỏ thẻ hero và dòng tổng kết, mô tả giống app, 10 mục/trang, chủ đề "Sắp có" xếp cuối. Đã bấm thật: phân trang (Trang 2/6, 10 thẻ), thẻ → 3 bài → 6 câu → Luyện; 0 lỗi console.
