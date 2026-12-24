@@ -39,7 +39,7 @@ function memoryPorts(start: { streak?: StreakState; raceOnAward?: boolean } = {}
       notify: async (_, added) =>
         void notes.push(...added.map((n, i) => ({ ...n, id: `n${i}`, link: null, read_at: null, created_at: NOW.toISOString() }))),
       latestNotifications: async () => notes,
-      markAllRead: async (_, at) => notes.forEach((n) => (n.read_at = at.toISOString())),
+      markAllRead: async (_, at, id) => notes.filter((n) => !id || n.id === id).forEach((n) => (n.read_at = at.toISOString())),
     },
   };
   return { ports, events, badges, notes };
@@ -84,5 +84,15 @@ describe("progress", () => {
     expect(view.items.map((item) => item.kind)).toEqual(["srs_due", "streak", "done", "badge"]);
     await markNotificationsRead(ports);
     expect((await readNotifications(ports, sources)).items.find((item) => item.kind === "badge")?.unread).toBe(false);
+  });
+
+  it("marks only the given stored note read", async () => {
+    const { ports, notes } = memoryPorts();
+    await ports.rewards.notify("u", [
+      { kind: "badge", title: "a", body: "a" },
+      { kind: "badge", title: "b", body: "b" },
+    ] as never);
+    await markNotificationsRead(ports, "n1");
+    expect(notes.map((n) => n.read_at != null)).toEqual([false, true]);
   });
 });

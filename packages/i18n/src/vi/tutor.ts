@@ -32,7 +32,6 @@ export const tutorVi = {
     helpful: "Hữu ích",
     notHelpful: "Chưa hữu ích",
     readAloud: "Đọc to",
-    autoRead: "Tự đọc câu trả lời",
     mic: "Nói thành chữ",
     micStop: "Dừng nói",
     deleteMsg: "Xoá tin",

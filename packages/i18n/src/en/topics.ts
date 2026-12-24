@@ -7,8 +7,6 @@ export const topicsEn = {
     lead: "Learn to speak in real life: 3 short lessons per topic.",
     search: "Search topics…",
     empty: "No topics match",
-    resume: "Continue today",
-    resumeGo: "Continue",
     all: "All",
     fStatus: "Status",
     fGroup: "Group",

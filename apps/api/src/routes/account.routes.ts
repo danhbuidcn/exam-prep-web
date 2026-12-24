@@ -50,7 +50,8 @@ export function mountAccount(app: Hono<Env>) {
 
   app.get("/me/notifications", async (c) => c.json(await readNotifications(c.get("user"))));
   app.post("/me/notifications/read", async (c) => {
-    await markNotificationsRead(c.get("user"));
+    const id = c.req.query("id");
+    await markNotificationsRead(c.get("user"), id && /^[0-9a-f-]{36}$/i.test(id) ? id : undefined);
     return c.body(null, 204);
   });
 

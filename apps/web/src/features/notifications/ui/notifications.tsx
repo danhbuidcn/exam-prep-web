@@ -36,15 +36,25 @@ export function useNotificationRead(items: NotificationItem[]) {
   }, []);
   const isUnread = useCallback((item: NotificationItem) => item.unread && !read.has(item.key), [read]);
   const unread = items.filter(isUnread).length;
-  const markAll = useCallback(() => {
-    const fresh = items.filter((i) => i.unread).map((i) => i.key);
+  const remember = useCallback((keys: string[]) => {
     try {
-      localStorage.setItem(STORE, JSON.stringify([...new Set([...readStore(), ...fresh])].slice(-KEEP)));
+      localStorage.setItem(STORE, JSON.stringify([...new Set([...readStore(), ...keys])].slice(-KEEP)));
     } catch {}
     window.dispatchEvent(new Event(EVENT));
+  }, []);
+  const markAll = useCallback(() => {
+    remember(items.filter((i) => i.unread).map((i) => i.key));
     if (items.some((i) => i.stored && i.unread)) void markNotificationsReadAction();
-  }, [items]);
-  return { isUnread, unread, markAll };
+  }, [items, remember]);
+  const markOne = useCallback(
+    (item: NotificationItem) => {
+      if (!item.unread) return;
+      remember([item.key]);
+      if (item.stored) void markNotificationsReadAction(item.key);
+    },
+    [remember],
+  );
+  return { isUnread, unread, markAll, markOne };
 }
 
 const ICON: Record<NotificationKind, LucideIcon> = {
@@ -102,7 +112,7 @@ export function NotificationRow({
           <Icon className="size-[18px]" aria-hidden />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <b className="text-sm font-semibold">{notificationText(locale, item)}</b>
+          <b className={cn("text-sm", unread ? "font-semibold" : "font-normal text-muted-foreground")}>{notificationText(locale, item)}</b>
           <small className="text-xs text-muted-foreground">{whenText(locale, item)}</small>
         </span>
         {unread && <i className="size-2 shrink-0 rounded-full bg-primary" role="img" aria-label={t(locale, "notifications.unreadDot")} />}

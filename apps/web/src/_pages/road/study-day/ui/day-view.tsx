@@ -7,28 +7,9 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { DaySide } from "./day-side";
 import { DayUpcoming } from "./day-upcoming";
 import { DayTabs } from "./day-tabs";
-import { DayItems, DayWeekDots } from "./day-items";
+import { DayItems } from "./day-items";
 import "./today.css";
 import { PaceCard } from "@/features/study-pace";
-
-function Why({ plan, locale }: { plan: TodayView; locale: Locale }) {
-  if (!plan.surveyed) {
-    return (
-      <p className="text-sm text-muted-foreground" data-testid="day-why">
-        {t(locale, "day.whyNone")}{" "}
-        <Link href="/ielts/diagnostic" className="inline-flex min-h-11 items-center font-semibold text-primary">
-          {t(locale, "day.doSurvey")}
-        </Link>
-      </p>
-    );
-  }
-  if (plan.startDay <= 1) return null;
-  return (
-    <p className="text-sm text-muted-foreground" data-testid="day-why">
-      {fill(t(locale, "day.whySurvey"), { d: plan.startDay, b: plan.band?.toFixed(1) ?? "", k: plan.startDay - 1 })}
-    </p>
-  );
-}
 
 const HERO =
   "relative overflow-hidden rounded-[var(--radius-hero)] border border-primary/30 bg-gradient-to-br from-primary/20 to-card to-70% p-5 shadow-[var(--elev-card)] md:p-6";
@@ -67,10 +48,20 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
   const minutesLeft = items.filter((i) => !i.done).reduce((m, i) => m + i.minutes, 0);
   return (
     <div className="flex flex-col gap-4" data-testid="day-today">
-      <DayTabs active="today" locale={locale} />
+      <div className="flex items-center justify-between gap-3">
+        <DayTabs active="today" locale={locale} />
+        <span
+          className="inline-flex h-8 items-center gap-1 rounded-full bg-warning/18 px-3 font-bold text-warning"
+          aria-label={fill(t(locale, "day.streak"), { n: plan.streak })}
+          data-testid="day-streak"
+        >
+          <Flame className="size-[18px]" aria-hidden />
+          {plan.streak}
+        </span>
+      </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8">
         <div className="flex min-w-0 flex-col gap-4">
-          <section className={cn(HERO, "grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-4")} data-testid="day-hero">
+          <section className={cn(HERO, "grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4")} data-testid="day-hero">
             <Ring
               value={items.length ? doneCount / items.length : 0}
               size={72}
@@ -93,15 +84,6 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
                 </span>
               )}
             </header>
-            {plan.streak > 0 && (
-              <span
-                className="inline-flex h-8 items-center gap-1 rounded-full bg-warning/18 px-3 font-bold text-warning"
-                aria-label={fill(t(locale, "day.streak"), { n: plan.streak })}
-              >
-                <Flame className="size-[18px]" aria-hidden />
-                {plan.streak}
-              </span>
-            )}
             {next?.href && (
               <Link
                 href={next.href}
@@ -118,8 +100,6 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
           </section>
           <DayItems plan={plan} locale={locale} />
           <PaceCard pace={plan.pace} day={plan.day} last={plan.total} locale={locale} />
-          {plan.goal && <p className="max-w-[760px] text-[15px] leading-6">{plan.goal}</p>}
-          <Why plan={plan} locale={locale} />
           <DayUpcoming steps={plan.upcoming} locale={locale} />
           {plan.reached && (
             <div className="flex items-center gap-3" data-testid="day-reached">
@@ -135,7 +115,6 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
               </div>
             </div>
           )}
-          <DayWeekDots plan={plan} locale={locale} />
         </div>
         <DaySide plan={plan} locale={locale} />
       </div>

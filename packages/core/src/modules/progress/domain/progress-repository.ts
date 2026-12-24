@@ -18,5 +18,5 @@ export type RewardStore = {
   grantBadges(userId: string, codes: string[]): Promise<void>;
   notify(userId: string, notes: NewNotification[]): Promise<void>;
   latestNotifications(limit: number): Promise<StoredNotification[]>;
-  markAllRead(userId: string, at: Date): Promise<void>;
+  markAllRead(userId: string, at: Date, id?: string): Promise<void>;
 };

@@ -80,7 +80,6 @@ export const guideMoreSectionsVi: GuideSection[] = [
     steps: [
       "Bấm nút gia sư ở góc màn hình, hoặc mở mục Gia sư AI trong menu.",
       "Gia sư biết mục tiêu band của bạn nên trả lời sát với việc bạn đang học.",
-      'Bạn có thể bật "Tự đọc câu trả lời" để nghe gia sư nói.',
       "Bấm xoá hội thoại để bắt đầu lại. Tin nhắn chỉ bị xoá khỏi máy bạn.",
     ],
     tip: 'Hỏi cụ thể sẽ có câu trả lời tốt hơn, ví dụ "Vì sao câu này dùng thì hiện tại hoàn thành?".',

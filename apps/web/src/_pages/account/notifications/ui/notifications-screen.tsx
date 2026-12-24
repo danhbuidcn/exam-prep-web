@@ -85,7 +85,7 @@ const PAGE = 20;
 
 export function NotificationsScreen({ items, locale }: { items: NotificationItem[] | null; locale: Locale }) {
   const list = useMemo(() => items ?? [], [items]);
-  const { isUnread, unread, markAll } = useNotificationRead(list);
+  const { isUnread, unread, markAll, markOne } = useNotificationRead(list);
   const params = useSearchParams();
   const q = (params.get("q") ?? "").slice(0, 60);
   const onlyUnread = params.get("unread") === "1";
@@ -168,7 +168,7 @@ export function NotificationsScreen({ items, locale }: { items: NotificationItem
                 </h2>
                 <ul className={cn(card, "flex flex-col gap-0.5 p-1.5")}>
                   {rows.map((item) => (
-                    <NotificationRow key={item.key} item={item} unread={isUnread(item)} locale={locale} />
+                    <NotificationRow key={item.key} item={item} unread={isUnread(item)} locale={locale} onNavigate={() => markOne(item)} />
                   ))}
                 </ul>
               </section>

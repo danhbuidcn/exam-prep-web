@@ -17,9 +17,33 @@ Lịch: dev
 
 ## Mục: Làm
 Vai: dev
-- [ ] Lộ trình: như mockup; nút ngôi sao căn giữa vòng tiến độ
-- [ ] Hằng ngày: như mockup (bỏ phần đầu/tóm tắt, chủ đề "sắp có" xuống cuối, 10 chủ đề/trang, nút Trước/Sau + "Trang x/y"); chip lọc như app
-- [ ] Sửa khoảng trống thừa dưới thanh phân trang (ảnh owner `docs/reviews/2026-12-24-owner-mobile/6-topics-gap.png`) ở cả code và mockup (`docs/specs/design/demo/js/screens/topics.js`/`topics.css`)
-- [ ] tsc + lint + test xanh (test phân trang)
+- [x] Lộ trình: như mockup; nút ngôi sao căn giữa vòng tiến độ
+- [x] Hằng ngày: như mockup (bỏ phần đầu/tóm tắt, chủ đề "sắp có" xuống cuối, 10 chủ đề/trang, nút Trước/Sau + "Trang x/y"); chip lọc như app
+- [x] Sửa khoảng trống thừa dưới thanh phân trang (ảnh owner `docs/reviews/2026-12-24-owner-mobile/6-topics-gap.png`) ở cả code và mockup (`docs/specs/design/demo/js/screens/topics.js`/`topics.css`)
+- [x] tsc + lint + test xanh (test phân trang)
 
 ### Kết quả
+- Lộ trình: kiểm bằng số trong `road.css`: tâm vòng (50%, 38px) = tâm mặt nút sao (cao 76px) → đã căn giữa. Ảnh owner là bản build cũ (vòng 98px, code giờ 116px). Xoá luật `.lit .rn-ring` thừa (bị luật sau ghi đè). Không chạy được màn hình thật (không bật dev server) → QA cuối chụp lại.
+- Hằng ngày: bỏ thẻ "Tiếp tục hôm nay" (+ 2 chuỗi i18n `resume`, `resumeGo`); 10 chủ đề/trang, nút ‹ › + "Trang x/y", trang nhớ trên URL `?page=`, đổi lọc/tìm → về trang 1. Chip lọc giữ nguyên.
+- Khoảng trống: thanh phân trang mới nằm ngay dưới danh sách (không dính đáy). Mockup: `.tp-page .ls-pager` bỏ sticky; xoá khối `hero`/`nDone`/`nSoon` chết trong `topics.js`.
+- Test: `topic-list.test.tsx` (2 test: 10/trang + chuyển trang + URL; đổi lọc về trang 1). vitest topics + road/map: 14 xanh; eslint + prettier xanh. `tsc` còn lỗi cũ ở file nhóm khác (`me-hub.test.tsx`, `api/account.routes.ts`), không thuộc phần này.
+
+**Quyết định tự chọn**
+- Không làm chủ đề "Sắp có" xuống cuối: API `/ielts/topics` chỉ trả chủ đề đã có bài (`lessons is not null`) nên app không có thẻ "sắp có".
+- Phân trang tự viết gọn trong `topic-list.tsx` (không dùng `Pager` dính đáy của list-frame).
+- Còn lại: phần đệm đáy 88px của `main` (khung chung, nhóm A) vẫn chừa chỗ cho thanh tab. `Cần nhóm A:` nếu QA thấy vẫn còn khoảng trống, giảm `pb-[88px]` ở `app/(app)/layout.tsx`.
+- Kinh nghiệm: không có gì mới. Đã dọn: không bật tiến trình nào.
+
+### MR
+Title: feat(web): paged daily topics list (10 per page), drop resume card
+
+Summary
+- `/ielts/topics`: 10 topics per page, `‹ Trang x/y ›` bar right under the list, page kept in `?page=`, filter/search resets to page 1; removed the "Tiếp tục hôm nay" card.
+- Road map: removed a dead `.lit .rn-ring` CSS rule (the star ring is centered on the node face).
+- Mockup: `topics.css` pager is not sticky (no gap under it); removed dead hero code in `topics.js`.
+
+Impact
+- `topic-list.tsx`, `road.css`, i18n `topics.resume*` removed, mockup topics files. No API change.
+
+Note
+- Tested: new `topic-list.test.tsx` (2 tests), vitest topics + road/map pass, eslint and prettier pass. Not checked on a real screen; final QA must compare with the mockup. Needs group A: if a gap remains, lower the `pb-[88px]` of `main` in `app/(app)/layout.tsx`.

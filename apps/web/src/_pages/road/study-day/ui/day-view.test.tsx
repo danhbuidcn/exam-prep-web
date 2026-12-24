@@ -117,13 +117,6 @@ describe("TodayScreen", () => {
     expect(screen.queryByTestId("day-go")).toBeNull();
   });
 
-  it("explains the start day and the missing survey", () => {
-    const { rerender } = render(<TodayScreen plan={plan({ startDay: 202, band: 5.5 })} locale="vi" />);
-    expect(screen.getByTestId("day-why").textContent).toContain("bước 202");
-    rerender(<TodayScreen plan={plan({ surveyed: false })} locale="vi" />);
-    expect(screen.getByTestId("day-why").textContent).toContain("Chưa có khảo sát");
-  });
-
   it("has a right column with streak, week and the four tiers (shown from 1024px)", () => {
     render(<TodayScreen plan={plan({ reached: true, day: 100 })} locale="vi" />);
     const side = screen.getByTestId("day-side");
@@ -145,9 +138,14 @@ describe("TodayScreen", () => {
     ]);
   });
 
-  it("shows the day goal and asks for one required item while the streak is not kept", () => {
-    render(<TodayScreen plan={plan({ goal: "Đọc đúng 's" })} locale="vi" />);
-    expect(screen.getByText("Đọc đúng 's")).toBeTruthy();
+  it("shows the streak next to the tabs, even at 0, and no goal line or survey note", () => {
+    const { rerender } = render(<TodayScreen plan={plan({ streak: 0, goal: "Đọc đúng 's", surveyed: false })} locale="vi" />);
+    expect(screen.getByTestId("day-streak").textContent).toBe("0");
+    expect(screen.queryByText("Đọc đúng 's")).toBeNull();
+    expect(screen.queryByTestId("day-why")).toBeNull();
+    expect(screen.queryByTestId("day-week")).toBeNull();
+    rerender(<TodayScreen plan={plan({ streak: 3 })} locale="vi" />);
+    expect(screen.getByTestId("day-streak").textContent).toBe("3");
     expect(screen.getByTestId("day-side").textContent).toContain("Xong 1 bước để giữ chuỗi");
   });
 

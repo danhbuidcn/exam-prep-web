@@ -22,8 +22,9 @@ export const supabaseRewardStore = (client: DbClient): RewardStore => ({
     if (error) throw error;
     return data ?? [];
   },
-  async markAllRead(userId, at) {
-    const { error } = await client.from("notifications").update({ read_at: at.toISOString() }).eq("user_id", userId).is("read_at", null);
+  async markAllRead(userId, at, id) {
+    const q = client.from("notifications").update({ read_at: at.toISOString() }).eq("user_id", userId).is("read_at", null);
+    const { error } = await (id ? q.eq("id", id) : q);
     if (error) throw error;
   },
 });

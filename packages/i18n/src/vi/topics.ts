@@ -4,8 +4,6 @@ export const topicsVi = {
     lead: "Học để nói được trong đời sống: mỗi chủ đề 3 bài ngắn.",
     search: "Tìm chủ đề…",
     empty: "Chưa có chủ đề nào khớp",
-    resume: "Tiếp tục hôm nay",
-    resumeGo: "Học tiếp",
     all: "Tất cả",
     fStatus: "Trạng thái",
     fGroup: "Nhóm",
