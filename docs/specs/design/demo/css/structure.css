@@ -31,5 +31,19 @@
 button.stx-row { width: 100%; text-align: left; background: none; border: 0; font: inherit; }
 .stx-row.dng { color: var(--destructive); font-weight: 600; }
 .stx-row .nbadge { position: static; }
-.tdai { flex: none; color: var(--primary-text); }
-@container app (min-width:1024px) { .tdai { display: none; } }
+
+/* Phone (< 768): no top bar; the AI tutor opens full screen; the floating button never hides the last row. */
+@container app (max-width:767px) {
+  .page { padding-bottom: 88px; }
+  .frame:has(.tabbar) .s6-panel:not(.full) { inset: 0; width: auto; height: auto; max-width: none; border: 0; border-radius: 0; }
+  .s6-panel [data-act="s6:tt-auto"] { display: none; }
+  textarea.inp.s6-ta { max-height: 96px; }
+}
+.r7-toprow { display: flex; align-items: center; gap: 12px; }
+.r7-toprow .r7-tabs { flex: 1; align-self: auto; }
+.r7-toprow .r7-tabs .segb { flex: 1; text-align: center; }
+.stx-irg { padding: 12px; margin-top: 12px; } .stx-irg h2 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--skill-w); }
+.stx-irg ul { list-style: none; margin: 0; padding: 0; } .stx-irv { display: flex; align-items: center; gap: 8px; min-height: 56px; flex-wrap: wrap; padding: 6px 0; }
+.stx-irv[hidden], .stx-irg[hidden] { display: none; } .stx-irf { flex: 1 1 140px; display: grid; }
+.stx-irin { width: 110px; min-height: 44px; } .stx-irin.ok { border-color: #16a34a; } .stx-irin.bad { border-color: #dc2626; } .stx-irr { font-size: 12px; min-width: 56px; }
+.stx .lt-tabs .segb, .stx .inp { min-height: 44px !important; box-sizing: border-box; }

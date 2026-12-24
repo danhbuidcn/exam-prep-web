@@ -204,7 +204,8 @@
   // ══ Luyện thêm phát âm (Q35b): danh sách, không còn bản đồ riêng; bản đồ chính của Lộ trình đã có các bước Phát âm ══
   function listPage(q) {
     var m = model(scnOf(q), q), nextId = m.cur ? m.cur.s.id : null;
-    var head = '<header class="pnl-head"><h1>Phát âm</h1><p class="pnl-sub">' + m.nPassed + '/' + STEPS.length + ' bước · bước kế tiếp của Lộ trình nằm ở Hôm nay</p>' +
+    var stagesDone = STAGES.filter(function (g, k) { return stageDone(m, k) === g.steps.length; }).length;
+    var head = EP.listenTabs('pronunciation') + '<header class="pnl-head"><h1>Phát âm</h1><p class="pnl-sub">' + stagesDone + '/' + STAGES.length + ' chặng · ' + m.nPassed + '/' + STEPS.length + ' bước</p>' +
       (nextId ? '<a class="btn pri" href="#/ielts/pronunciation/step/' + nextId + '">' + ic('play', 16) + 'Làm bước tiếp</a>' : '') + '</header>';
     var rows = STAGES.map(function (g, k) {
       var ss = stageState(m, k), open = ss === 'cur';

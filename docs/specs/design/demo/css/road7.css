@@ -21,7 +21,6 @@
 .r7-done { display:flex; align-items:center; gap:12px; }
 .r7-done > div { display:flex; flex-direction:column; }
 .r7-ok { width:44px; height:44px; flex:none; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success); }
-.r7-week { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:8px; border-top:1px solid var(--border); }
 .r7-cap { font-size:12px; line-height:16px; color:var(--muted-fg); }
 .r7-dots { display:inline-flex; gap:10px; }
 .r7-dot { width:12px; height:12px; border-radius:999px; background:var(--muted); border:1px solid var(--input); }
@@ -78,7 +77,6 @@ a.r7-day:hover { background:var(--muted); }
 @container app (min-width:1024px) {
   .r7-cols { grid-template-columns:minmax(0,1fr) 360px; gap:32px; }
   .r7-side { display:flex; flex-direction:column; gap:16px; position:sticky; top:24px; }
-  .r7-today .r7-main > .r7-week { display:none; }
 }
 
 /* Bản đồ Lộ trình (Q20b): dùng lại road.css (nút 3D, dải chặng, thẻ ngày, cột phải); chỉ thêm phần riêng của màn theo ngày. */

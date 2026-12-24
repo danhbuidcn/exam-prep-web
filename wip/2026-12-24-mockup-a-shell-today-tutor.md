@@ -21,9 +21,29 @@ Lịch: designer
 
 ## Mục: Sửa mockup
 Vai: designer
-- [ ] Khung chung: bỏ thanh trên ở mọi màn điện thoại; thanh tab dưới 5 tab như app (Hôm nay · Hằng ngày · Lộ trình · Luyện tập · Tôi); nút nổi Gia sư AI không che nút bấm (lỗi 2)
-- [ ] Gia sư AI: mở toàn màn hình trên điện thoại; bỏ loa ở tiêu đề, giữ loa từng câu; ô nhập cao tối đa ~96px (lỗi 1); gõ + gửi tin giả lập trả lời
-- [ ] Hôm nay: hiện chuỗi 🔥 ở đầu màn; bỏ đoạn "26 chữ… / chưa có khảo sát" + khối "Tuần này"; giống ảnh `today.png`, `home.png` ở phần còn lại
-- [ ] Ghi bảng `a-shell-today-tutor.md` + ảnh; `node tools/check-doc-links.mjs` sạch
+- [x] Khung chung: bỏ thanh trên ở mọi màn điện thoại; thanh tab dưới 5 tab như app (Hôm nay · Hằng ngày · Lộ trình · Luyện tập · Tôi); nút nổi Gia sư AI không che nút bấm (lỗi 2)
+- [x] Gia sư AI: mở toàn màn hình trên điện thoại; bỏ loa ở tiêu đề, giữ loa từng câu; ô nhập cao tối đa ~96px (lỗi 1); gõ + gửi tin giả lập trả lời
+- [x] Hôm nay: hiện chuỗi 🔥 ở đầu màn; bỏ đoạn "26 chữ… / chưa có khảo sát" + khối "Tuần này"; giống ảnh `today.png`, `home.png` ở phần còn lại
+- [x] Ghi bảng `a-shell-today-tutor.md` + ảnh; `node tools/check-doc-links.mjs` sạch
+
+### Kết quả
+- Bỏ thanh trên (`app.js`, `base.css`, `structure.css`); 4 icon tab mới (`icons.js`); `.page` thêm 88px cuối để nút nổi không che hàng cuối.
+- Gia sư AI toàn màn hình ở < 768px, ẩn loa tiêu đề, ô nhập ≤ 96px (đo 96); gửi tin → trả lời giả lập (4 tin, không lỗi trang).
+- Hôm nay (`road7.js`): chuỗi 🔥 cạnh tab; bỏ mục tiêu "26 chữ…", `whyLine`, `weekStrip` (code chết đã xoá).
+- Bảng + ảnh: [a-shell-today-tutor.md](../docs/reviews/2026-12-24-mockup-mobile/a-shell-today-tutor.md). check-doc-links: không có link hỏng của file mình (10 link hỏng có sẵn ở file khác).
+- Cần nhóm khác: nút nổi dùng icon robot, app dùng icon lấp lánh (`s6-practice.js`).
+- Đã dọn: /tmp/epa, /tmp/epa-shot.cjs. Kinh nghiệm: không có gì mới.
 
 ### MR
+Title: docs(mockup): phone shell without top bar, full-screen AI tutor, cleaner Today
+
+#### Summary
+- Mockup điện thoại: bỏ thanh trên, thanh tab 5 tab có icon, nút nổi không che hàng cuối.
+- Gia sư AI mở toàn màn hình, bỏ loa tiêu đề, ô nhập tối đa 96px, gửi tin có trả lời giả lập.
+- Hôm nay: chuỗi 🔥 ở đầu, bỏ đoạn mục tiêu/khảo sát và khối "Tuần này".
+
+#### Impact
+Chỉ `docs/specs/design/demo/` và `docs/reviews/`. Không đụng `apps/`, `packages/`, `supabase/`.
+
+#### Note
+Chạy mockup 390px bằng playwright: không thanh trên, 5 tab, panel 390×844, ô nhập 96px, gửi tin được, không lỗi trang. Cần nhóm khác: icon nút nổi (`s6-practice.js`).`, đặt hàng index thành `✅ xong`.

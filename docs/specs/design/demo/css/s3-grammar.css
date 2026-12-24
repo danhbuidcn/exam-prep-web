@@ -212,3 +212,24 @@ a.s3g-row:hover { background:var(--muted); }
 .s3g-lesson .card p { margin:8px 0; overflow-wrap:anywhere; }
 .s3g-lesson .s3g-tbl { display:block; max-width:100%; overflow-x:auto; }
 @container app (max-width:767px) { .s3g-rq { padding:16px; } .s3g-qt { font-size:18px; line-height:28px; } .s3g-sum .s3g-stats { grid-template-columns:1fr 1fr; } }
+
+/* Dictation list (as in the app): search, labelled selects, mode switch + start button on each card */
+.s3g-dsearch { position:relative; display:flex; align-items:center; }
+.s3g-dsearch svg { position:absolute; left:14px; color:var(--muted-fg); pointer-events:none; }
+.s3g-dsearch .inp { width:100%; min-height:44px; padding-left:42px; border-radius:999px; }
+.s3g-dfld { display:flex; flex-direction:column; gap:4px; flex:1; min-width:0; }
+.s3g-dfld .s3g-dd, .s3g-dfld .s3g-ddb { width:100%; }
+.s3g-dact { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.s3g-dact .seg button { min-height:44px; }
+.s3g-dact .btn { min-height:44px; }
+.s3g-deck[hidden] { display:none; }
+@container app (max-width:767px) { .s3g-dfilt { flex-direction:row; } }
+
+/* Grammar home (D2): tabs, search, skill select, "Vào học" pill; every target >= 44px */
+.s3g-home .lt-tabs { width:100%; }
+.s3g-home .lt-tabs .segb { min-height:44px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+.s3g-home .s3g-links .lnk { min-height:44px; display:inline-flex; align-items:center; }
+.s3g-sel { min-height:44px; width:100%; }
+.s3g-go { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border:1px solid var(--border); border-radius:999px; font-weight:600; background:var(--card); }
+.s3g-tf { align-items:center; }
+.s3g-thead { min-height:44px; }

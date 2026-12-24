@@ -1,0 +1,30 @@
+# Code app theo mockup — review + kiểm cuối
+
+Phụ thuộc cứng: 2026-12-24-mobile-code-a.md, 2026-12-24-mobile-code-b.md, 2026-12-24-mobile-code-c.md, 2026-12-24-mobile-code-d.md, 2026-12-24-mobile-code-e.md
+
+## Input
+Owner (2026-12-24): "ok tất cả mock up" → sửa giao diện app điện thoại theo mockup.
+
+## Context
+- 5 nhóm sửa song song chung 1 nhánh ([2026-12-24-mobile-code-a](2026-12-24-mobile-code-a.md), [2026-12-24-mobile-code-b](2026-12-24-mobile-code-b.md), [2026-12-24-mobile-code-c](2026-12-24-mobile-code-c.md), [2026-12-24-mobile-code-d](2026-12-24-mobile-code-d.md), [2026-12-24-mobile-code-e](2026-12-24-mobile-code-e.md)). Đọc `Cần nhóm A:` / `Cần PO:` trong từng file.
+- Chuẩn: mockup `docs/specs/design/demo/index.html#/<route>?d=mobile` + bảng `docs/reviews/2026-12-24-mockup-mobile/*.md`.
+- Kiểm có đăng nhập: Supabase local `docker compose up -d` + tài khoản thử local `owner@example.com` (cách dựng: `wip/2026-12-24-mobile-ui-fixes-2.md` mục "Dựng môi trường thử"; web chạy không Turbopack). KHÔNG dùng PROD. `docker compose down` khi xong.
+- Không deploy (release sau, owner quyết). Cỡ: M.
+
+Lịch: tech-lead → qa
+
+## Mục: Review
+Vai: tech-lead
+- [ ] Review toàn bộ diff nhánh (nhất là Thông báo đã đọc: đúng người; khung chung); làm nốt `Cần nhóm A:` nhỏ; toàn bộ tsc + lint + test xanh
+- [ ] Ghi đạt/chưa đạt
+
+### Kết quả
+
+## Mục: Kiểm cuối
+Vai: qa
+Phụ thuộc cứng: Review
+- [ ] Chụp app local và mockup cạnh nhau ở 390×844 cho mọi màn trong 5 bảng; bảng màn · giống/khác · ảnh vào `docs/reviews/2026-12-24-mobile-code/`
+- [ ] Đi các luồng bấm chính (tab dưới, Gia sư AI, làm 1 bài, Hằng ngày phân trang, Thông báo đã đọc, Thống kê lọc); kiểm khoảng trống dưới phân trang hết thừa
+- [ ] Kết luận đạt/chưa; `docker compose down`
+
+### MR

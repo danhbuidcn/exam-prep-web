@@ -109,26 +109,11 @@
     return '<div class="seg r7-tabs" role="tablist"><a class="segb' + (active === 'today' ? ' on' : '') + '" role="tab" aria-selected="' + (active === 'today') + '" href="#/ielts/plan/today' + keep + '">Hôm nay</a>' +
       '<a class="segb' + (active === 'road' ? ' on' : '') + '" role="tab" aria-selected="' + (active === 'road') + '" href="#/ielts/plan' + keep + '">Lộ trình</a></div>';
   }
-  function whyLine(m, A) {
-    if (m.noSurvey) return '<p class="r7-why">Chưa có khảo sát đầu vào, nên bắt đầu từ bước 1. <a class="r7-lk" href="#/ielts/diagnostic">Làm khảo sát</a></p>';
-    if (m.start > 1) return '<p class="r7-why">Bắt đầu từ bước ' + m.start + ' vì bạn khai band ' + (m.band != null ? m.band.toFixed(1) : '') + ': bỏ qua ' + (m.start - 1) + ' bước đã vững.</p>';
-    return '';
-  }
   function dayTag(d) {
     var kinds = d.items.map(function (i) { return i.kind; });
     if (kinds.some(function (k) { return CHECK[k]; })) return '<span class="chip warn">Kiểm tra</span>';
     if (kinds.every(function (k) { return REVIEW[k]; })) return '<span class="chip mut">Ôn tập</span>';
     return '';
-  }
-  function weekStrip(m, A) {
-    var base = Math.floor((m.cur - 1) / 7) * 7 + 1, dots = '';
-    for (var i = 0; i < 7; i++) {
-      var d = base + i; if (d > CUR.days_total) break;
-      var st = dayState(m, d), c = st === 'cur' ? counts(m, d) : null;
-      var cls = st === 'done' || (c && c.req) ? 'ok' : st === 'cur' ? 'now' : st === 'skipped' ? 'skip' : '';
-      dots += '<span class="r7-dot ' + cls + '" role="img" aria-label="Bước ' + d + (cls === 'ok' ? ': xong' : cls === 'now' ? ': hôm nay' : st === 'skipped' ? ': bỏ qua' : ': sắp tới') + '"></span>';
-    }
-    return '<div class="r7-week" aria-label="Tuần này"><span class="r7-cap">Tuần này</span><span class="r7-dots">' + dots + '</span></div>';
   }
   function today(q, A) {
     var m = model(q), ic = A.ic, body;
@@ -150,12 +135,11 @@
     var ring = '<span class="r7-ring" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="' + R + '" class="b"/><circle cx="36" cy="36" r="' + R + '" class="f" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg><b>' + pct + '%</b></span>';
     var go = '<button type="button" class="btn pri r7-go" data-act="r7:start" data-i="' + next + '">' + ic('play', 18) + (m.reached ? 'Học tiếp Bước ' + m.cur : c.done ? 'Làm tiếp' : 'Bắt đầu') + '</button>';
     var hero = '<section class="r7-hero2">' + ring + '<header class="r7-head"><p class="r7-eyebrow">Bước ' + d.day + ' / ' + CUR.days_total + ' · ' + esc(tierName(d.tier)) + '</p><h1>' + esc(plainTitle(d)) + '</h1>' +
-      '<p class="r7-sub">' + left + ' mục · ' + minLeft + ' phút</p>' + dayTag(d) + '</header>' + (m.streak > 0 ? '<span class="r7-fl" aria-label="Chuỗi ' + m.streak + ' ngày">' + ic('flame', 18) + m.streak + '</span>' : '<span></span>') + go + '</section>';
+      '<p class="r7-sub">' + left + ' mục · ' + minLeft + ' phút</p>' + dayTag(d) + '</header>' + go + '</section>';
     var reached = m.reached ? '<div class="r7-done"><span class="r7-ok">' + ic('check', 24) + '</span><div><b>Đã đạt hôm nay</b><span class="r7-sub">' + ic('flame', 14) + ' Chuỗi ' + m.streak + ' ngày · xong ' + m.today + ' bước</span></div></div>' : '';
-    var goal = d.goal_vi ? '<p class="r7-goal">' + esc(d.goal_vi) + '</p>' : '';
     // ≥ 1024: 2 cột (việc hôm nay | chuỗi, tuần, tiến độ); dưới 1024: 1 cột, dải tuần ở cuối
-    return '<div class="page r7 r7-today">' + tabs('today', q, A) + '<div class="r7-cols"><div class="r7-main">' + hero + '<ul class="r7-list">' + rows + '</ul>' +
-      paceCard(m, ps, A, q) + goal + whyLine(m, A) + reached + weekStrip(m, A) + '</div>' + todaySide(m, d, c, A) + '</div></div>';
+    return '<div class="page r7 r7-today"><div class="r7-toprow"><span class="r7-fl" role="img" aria-label="Chuỗi ' + m.streak + ' ngày">' + ic('flame', 18) + m.streak + '</span>' + tabs('today', q, A) + '</div>' + '<div class="r7-cols"><div class="r7-main">' + hero + '<ul class="r7-list">' + rows + '</ul>' +
+      paceCard(m, ps, A, q) + reached + '</div>' + todaySide(m, d, c, A) + '</div></div>';
   }
   // Q35: thẻ mục tiêu hôm nay theo tốc độ + trạng thái so với lịch (dùng ở Hôm nay; bản đồ dùng chip ở thanh trên)
   function paceStatusText(ps) { return ps.kind === 'ahead' ? 'Đi trước ' + ps.diff + ' ngày' : ps.kind === 'behind' ? 'Chậm ' + (-ps.diff) + ' ngày' : 'Đúng tiến độ'; }
@@ -313,7 +297,7 @@
   function topBar(m, A, q) {
     var d = Math.min(m.cur, CUR.days_total), ms = msOf(dayOf(d).unit), pct = msPct(m), ps = paceStatus(m), keep = q.sc ? '&sc=' + q.sc : '';
     return '<div class="rtop"><div class="rtop-in">' +
-      '<span class="rband" title="Band khai khi khảo sát → mục tiêu">' + A.ic('target', 16) + '<b>' + (m.band != null ? m.band.toFixed(1) : '—') + '</b><span class="arr">→</span>7.0</span>' +
+      (m.band != null ? '<span class="rband" title="Band khai khi khảo sát → mục tiêu">' + A.ic('target', 16) + '<b>' + m.band.toFixed(1) + '</b><span class="arr">→</span>7.0</span>' : '<a class="rband" href="#/ielts/diagnostic">' + A.ic('target', 16) + '<b>Chưa có band · làm khảo sát</b></a>') +
       '<span class="rms"><span class="rms-t">Mốc ' + ms.m + ' · Chặng ' + dayOf(d).unit + '/' + ms.unit + '</span><span class="rbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mốc"><i style="width:' + Math.max(pct, 3) + '%"></i></span></span>' +
       '<span class="stat fl" title="Chuỗi ngày đạt">' + A.ic('flame', 16) + m.streak + '</span>' +
       '<a class="r7-st ' + ps.kind + '" href="#/ielts/plan/pace?from=map' + keep + '" title="Dự kiến xong ' + dmy(ps.end) + ' · tốc độ ' + paceName(m.pace) + '">' + A.ic(ps.kind === 'ahead' ? 'trend' : ps.kind === 'behind' ? 'clock' : 'check', 14) + paceStatusText(ps) + '</a>' +

@@ -348,3 +348,11 @@ a.s3v-fi:hover { background:color-mix(in srgb,var(--primary) 12%,transparent); }
 .s3v-speed { display:flex; gap:4px; }
 .s3v-sp-chip { min-height:44px; min-width:44px; padding:0 10px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--fg); font-weight:600; cursor:pointer; }
 .s3v-sp-chip[aria-pressed="true"] { border-color:var(--primary); background:color-mix(in srgb,var(--primary) 12%,transparent); }
+
+/* Vocab groups tab (D2): search + "Lọc" button as in the app; targets >= 44px */
+.s3v-gfind { display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+.s3v-gsearch { position:relative; display:flex; align-items:center; width:100%; }
+.s3v-gsearch svg { position:absolute; left:14px; color:var(--muted-fg); pointer-events:none; }
+.s3v-gsearch .inp { width:100%; min-height:48px; padding-left:42px; border-radius:999px; }
+.s3v-lbtn { min-height:44px; border-radius:999px; display:inline-flex; align-items:center; gap:8px; }
+.s3v-filt.pills .seg button { min-height:44px; }

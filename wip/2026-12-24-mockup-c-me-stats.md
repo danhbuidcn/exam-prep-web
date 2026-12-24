@@ -21,9 +21,27 @@ Lịch: designer
 
 ## Mục: Sửa mockup
 Vai: designer
-- [ ] Tôi: giống `me.png`; bỏ tiêu đề "Tôi", đặt dòng phiên bản ở đó (ảnh owner 4)
-- [ ] Thống kê: hàng tab cuộn ngang → 1 ô lọc thả xuống (ảnh owner 5); Thông báo: bấm → đã đọc, số đỏ ở Tôi giảm
-- [ ] Tài khoản, Cài đặt (+ API key), Tổng quan, Hướng dẫn: giống `account.png`, `settings.png`, `dashboard.png`; form bấm được
-- [ ] Cải thiện UX nhóm này; ghi bảng `c-me-stats.md` + ảnh
+- [x] Tôi: giống `me.png`; bỏ tiêu đề "Tôi", đặt dòng phiên bản ở đó (ảnh owner 4)
+- [x] Thống kê: hàng tab cuộn ngang → 1 ô lọc thả xuống (ảnh owner 5); Thông báo: bấm → đã đọc, số đỏ ở Tôi giảm
+- [x] Tài khoản, Cài đặt (+ API key), Tổng quan, Hướng dẫn: giống `account.png`, `settings.png`, `dashboard.png`; form bấm được
+- [x] Cải thiện UX nhóm này; ghi bảng `c-me-stats.md` + ảnh
+
+### Kết quả
+- Tài khoản, Cài đặt (thêm "Tốc độ học", bỏ tab API key chết), Tôi, Thống kê, Thông báo đã sửa; bảng ở [c-me-stats.md](../docs/reviews/2026-12-24-mockup-mobile/c-me-stats.md), ảnh trong `c-me-stats/`.
+- Đã test bằng playwright (390×844): tab = Học tập/AI/Quản trị; bấm "Tốc độ học" → chọn "6 tháng" → dòng hiện "6 tháng"; không lỗi console.
+- Quyết định tự chọn: bỏ tab API key thay vì làm mới (khoá AI đã có ở Quản trị); Tổng quan và Hướng dẫn giữ nguyên.
+- Còn lại: "Band từng kỹ năng" chưa hiện "Chưa đặt" (dữ liệu mẫu luôn có band).
+- Kinh nghiệm: không có gì mới. Đã dọn: không còn tiến trình chạy; file tạm chỉ ở /tmp.
 
 ### MR
+Title: docs(mockup): phone Me, Stats, Notifications, Account and Settings like the app
+
+Summary
+- Mockup nhóm C (điện thoại): Tôi, Thống kê (ô chọn thả xuống), Thông báo (bấm → đã đọc), Tài khoản, Cài đặt (thêm "Tốc độ học", bỏ tab API key chết).
+- Bảng thay đổi: `docs/reviews/2026-12-24-mockup-mobile/c-me-stats.md`.
+
+Impact
+- Chỉ `docs/specs/design/demo/js/screens/{s1-account,...}`, css cùng tên, `screens/s1-account.md`, ảnh/bảng review. Đã sửa `structure.js` hàm `me()` (của nhóm A). Cần nhóm A: không có.
+
+Note
+- Test: playwright 390×844, mở `#/settings`, chọn Tốc độ học = 6 tháng, không lỗi console.

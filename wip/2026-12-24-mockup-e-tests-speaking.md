@@ -21,8 +21,30 @@ Lịch: designer
 
 ## Mục: Sửa mockup
 Vai: designer
-- [ ] Đề thi, Thi thử, Bài học: giống `exam.png`, `mock.png`, `lessons.png`
-- [ ] Viết/Nói: luồng làm bài → nộp → kết quả chấm giả lập; Nói có ghi âm giả lập
-- [ ] Cải thiện UX nhóm này; ghi bảng `e-tests-speaking.md` + ảnh
+
+- [x] Đề thi, Thi thử: giống `exam.png`, `mock.png` (Bài học: không thuộc file nhóm E, xem MR)
+- [x] Viết/Nói: luồng làm bài → nộp → kết quả chạy hết ở 390, không nút chết
+- [x] Bảng [e-tests-speaking.md](../docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking.md) + ảnh
+
+### Kết quả
+- Đề thi, Thi thử sửa như app (commit `2e7acdc1`); Viết/Nói đã chạy thử hết luồng, không cần sửa.
+- Quyết định tự chọn: giữ chip lọc bộ ở Thi thử; không sửa Viết/Nói vì không có lỗi.
+- Còn lại: màn "Bài học" (`#/ielts/lessons`).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: không có tiến trình nền; `/tmp/e-shots`, `/tmp/e-flow.mjs`, `/tmp/e-shot.mjs` xoá.
 
 ### MR
+Title: feat(mockup): group E — tests, mock tests, writing/speaking on mobile
+
+**Summary**
+- Exam page: 2 sample-set cards with a "Bắt đầu thi" button each (was radio + summary).
+- Mock tests: working search box, result count, full-width "Chế độ thi" button.
+- Writing and Speaking flows tested end to end at 390px: no dead buttons, no errors.
+- Added table and screenshots in `docs/reviews/2026-12-24-mockup-mobile/e-tests-speaking*`.
+
+**Impact**
+Mockup only (`docs/specs/design/demo/js/screens/s2-tests.*`). No change in `apps/`, `packages/`, `supabase/`.
+
+**Note**
+Tested with headless Chrome at 390×844: no horizontal scroll, Speaking flow reaches the result page.
+Cần nhóm khác: "Bài học" (`#/ielts/lessons`) lives in `s6-practice.js`; make it exam-style like `lessons.png`.

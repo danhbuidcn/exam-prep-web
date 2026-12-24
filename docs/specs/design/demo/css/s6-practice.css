@@ -369,3 +369,7 @@ a.s6-lv { text-decoration:none; }
   .pc-ipa { grid-area:ipa; font-size:22px; } .pc-eg { grid-area:eg; flex-direction:row; align-items:baseline; gap:8px; } .pc-sp { grid-area:sp; font-size:13px; color:var(--muted-fg); }
   .pc-row .chip { grid-area:chip; } .pc-row > .ic { grid-area:ch; }
 }
+
+/* Tab strip Chính tả · Shadowing · Phát âm (full width, 44px) */
+.lt-tabs { display:flex; width:100%; box-sizing:border-box; }
+.lt-tabs .segb { flex:1; justify-content:center; min-height:44px; text-decoration:none; }
