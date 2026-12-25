@@ -14,7 +14,7 @@ export function StatsRangeSelect({ range, locale }: { range: StatsRange; locale:
       value={range}
       onChange={(e) => router.push(`/ielts/stats?range=${e.target.value}`)}
       aria-label={t(locale, "stats.title")}
-      className="min-h-11 w-full rounded-full border border-border bg-card px-4 text-sm font-medium"
+      className="min-h-11 w-auto rounded-full border border-border bg-card px-4 text-sm font-medium"
       data-testid="stats-range"
     >
       {RANGES.map((r) => (

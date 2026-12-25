@@ -14,8 +14,10 @@ export async function StatsPage({ searchParams }: { searchParams: Promise<{ rang
   const locale = toLocale(profile.locale);
   return (
     <div className="space-y-4">
-      <h1 className="sr-only">{t(locale, "stats.title")}</h1>
-      <StatsRangeSelect range={range} locale={locale} />
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold max-md:block md:sr-only">{t(locale, "stats.title")}</h1>
+        <StatsRangeSelect range={range} locale={locale} />
+      </div>
       {!s ? (
         <BlockError locale={locale} href={`/ielts/stats?range=${range}`} />
       ) : (
