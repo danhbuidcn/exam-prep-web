@@ -100,14 +100,14 @@ Kết luận: khoá SMTP không lộ. Không có lỗi Nghiêm trọng/Cao bậc
 ### MR
 Title: docs(wip): security review of Brevo SMTP and one-time code design
 
-## Summary
+#### Summary
 - Checked that the Brevo SMTP key is not in git history, the repo, `/tmp`, the coordinator folders or Claude logs; `brevo.env` is mode 600.
 - Read the live Supabase PROD auth config and reviewed the password-reset code path. Wrote findings and requirements for the code plan in `wip/2026-12-25-brevo-smtp.md`.
 
-## Impact
+#### Impact
 - Docs only. No code, no config, no PROD change.
 - Findings to fix in the code plan: `mailer_otp_exp` 3600 → 600, `rate_limit_email_sent` 2/hour is too low, `password_min_length` 6 → 8, and `changePassword` must sign out other sessions.
 
-## Note
+#### Note
 - Tested by running `grep -rF` with the real key against the places above (0 hits) and a read-only GET of the PROD auth config. No attack was run on PROD.
 - Not reviewed: other API endpoints, email templates, real inbox delivery.
