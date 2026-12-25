@@ -18,10 +18,27 @@ Lịch: designer
 
 ## Mục: Mockup
 Vai: designer
-- [ ] Vẽ 3 màn + các trạng thái lỗi trong mockup; mẫu thư
-- [ ] Ảnh 390×844 vào `docs/reviews/2026-12-25-reset-password/` + `README.md` ghi từng ảnh là gì, chữ trên màn
-- [ ] Tự kiểm: chữ không tràn, nút ≥ 44px, bàn phím không che nút chính
+- [x] Vẽ 3 màn + các trạng thái lỗi trong mockup; mẫu thư
+- [x] Ảnh 390×844 vào `docs/reviews/2026-12-25-reset-password/` + `README.md` ghi từng ảnh là gì, chữ trên màn
+- [x] Tự kiểm: chữ không tràn, nút ≥ 44px, bàn phím không che nút chính
 
 ### Kết quả
+- 3 bước + 6 trạng thái (mã sai, hết hạn, khoá, mất mạng, mật khẩu ngắn, gửi lại có đếm ngược) + thư mẫu, trong demo `s1-account.js`; ảnh + README ở `docs/reviews/2026-12-25-reset-password/`.
+- Đo ở 390×844: nút/ô cao 48px (≥44), không tràn ngang trong khung thẻ. Bàn phím: chưa kiểm trên máy thật (khung cuộn được; chưa kiểm). Tay kiểm: mở trên điện thoại, bấm ô "Mật khẩu mới", xem nút "Lưu mật khẩu" có cuộn lên được.
+- Quyết định tự chọn: bỏ nút "Hiện" ở ô mã/mật khẩu (taste.md); bỏ link trong thư; màn "Kiểm tra email (đặt lại)" bỏ vì dead code; mã mẫu cố định 482917.
+- Nguồn tham khảo web: không dùng. Kinh nghiệm: không có gì mới. Đã dọn: tắt server http, đóng trình duyệt, xoá thư mục .playwright-mcp.
+- Chưa làm (ngoài phạm vi, chờ owner duyệt): sửa `apps/`, gửi mã thật.
 
 ### MR
+Title: docs(design): mockup of reset password by 6-digit email code
+
+## Summary
+- Demo mockup (`docs/specs/design/demo`): forgot password now sends a one-time 6-digit code instead of a link; new "enter code + new password" screen, sample mail, states (wrong code, expired, locked, offline, short password, resend countdown 60s), done screen.
+- 9 screenshots at 390x844 + README in `docs/reviews/2026-12-25-reset-password/`.
+
+## Impact
+- Only the design demo and docs. No change in `apps/`, `packages/`, DB. Product UI untouched until the owner approves.
+
+## Note
+- Tested in a browser at 390x844: all states render, buttons are 48px high, no horizontal overflow. Keyboard overlap not checked on a real phone.
+

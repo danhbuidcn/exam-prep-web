@@ -213,3 +213,6 @@ button.s1-lrow:hover, a.s1-lrow:hover { background:var(--muted); }
 .s1-prof.ctr .avatar.s1-av { width:96px; height:96px; font-size:36px; }
 .s1-del { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; overflow:visible; margin-top:16px; }
 .s1-del .btn { color:var(--destructive); border-color:color-mix(in srgb,var(--destructive) 45%,transparent); min-height:44px; }
+.s1-code { font-size:28px; line-height:36px; font-weight:700; letter-spacing:4px; color:var(--foreground); }
+.s1-acard .s4-banner { margin-bottom:16px; text-align:left; }
+.s1-acard h1 + .s1-center { margin-bottom:16px; }
