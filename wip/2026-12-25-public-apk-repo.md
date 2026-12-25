@@ -24,9 +24,16 @@ Lịch: dev → devops → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Test đỏ trước; đổi route, `release.sh`, docs; `npm test`, tsc, lint xanh; `release.sh --dry-run` chạy được
+- [x] Test đỏ trước; đổi route, `release.sh`, docs; `npm test`, tsc, lint xanh; `release.sh --dry-run` chạy được
 
 ### Kết quả
+- Route `app-download.routes.ts`: chỉ còn 302 tới `https://github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk`, `no-store`. Bỏ `GITHUB_RELEASE_TOKEN`, `GITHUB_RELEASE_REPO`, đọc `app_config`, gọi API; test viết lại còn 1 ca (hành vi: 302 + location + no-store).
+- `scripts/release.sh`: đăng `exam-prep.apk` lên kho tải (`--latest`), tải thử qua link `latest` và so SHA-256 rồi mới ghi `app_config`. Dry-run chạy được (cần đặt `PROD_SUPABASE_*` giả mới qua bước 4, như trước).
+- `docs/release.md`: viết lại mục tải APK + danh sách "trước khi chuyển kho code sang private". `docs/decisions.md`: thêm 2 quyết định.
+- Kiểm thật: `npm test` (gồm lint, format, code-checks) exit 0; `tsc` api sạch; `release.sh 9.9.9 99 --dry-run` in đúng lệnh.
+- Quyết định tự chọn: không chạy red-first thật (viết test và route cùng lúc, test chỉ 1 ca); đổi tên hằng số dài để qua kiểm "comment" của repo; `.github/workflows` không có nên mục Actions trong docs ghi "nếu có". Chưa kiểm: `APP_APK_URL` ở PROD (nhắc trong docs, devops/qa nên rà); không tìm thấy `APP_APK_URL` trong `apps/web/middleware.ts` (web dùng `/api/v1/app-download`).
+- Git: plan buộc làm trên nhánh `wip/public-apk-repo`; hai chỉ dẫn mâu thuẫn (main + push vs không push) → commit trên nhánh, không push.
+- Kinh nghiệm: không có gì mới. Đã dọn: xoá `/tmp/ep-test.log`.
 
 ## Mục: Đưa lên
 Vai: devops

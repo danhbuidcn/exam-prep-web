@@ -1,6 +1,6 @@
 # Release cuối sprint
 
-Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file APK trên GitHub Release. Người dùng luôn có bản mới nhất.
+Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file APK trên GitHub Release của kho tải. Người dùng luôn có bản mới nhất.
 
 ## Các bước
 
@@ -18,7 +18,7 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
      - Owner: tạm dừng/xoá project `exam-prep-content` khi muốn (đang `INACTIVE`, không dùng nữa).
      - Quay lại nếu deploy mới lỗi: Vercel → Deployments → Instant Rollback về bản trước (bản cũ giữ env cũ, vẫn đọc `exam-prep-content`; cần khôi phục project đó bằng lệnh `restore` ở trên). Bảng/dữ liệu mới thêm vào `exam-prep` không ảnh hưởng code cũ. Dữ liệu cá nhân: `pg_restore` từ file sao lưu.
 3. Commit `chore(release): v<version>`.
-4. Chạy `scripts/release.sh <version> <versionCode>` (thêm `--dry-run` để xem trước). Script làm: test → deploy web → build APK → tag + GitHub Release kèm APK → ghi `app_config`.
+4. Chạy `scripts/release.sh <version> <versionCode>` (thêm `--dry-run` để xem trước). Script làm: test → deploy web → build APK → tag ở kho code + Release (file `exam-prep.apk`) ở kho tải → kiểm SHA-256 qua link `latest` → ghi `app_config`.
 5. Kiểm tải qua đường cố định (sau khi `app_config` đã ghi): `curl -sI https://<web>/api/v1/app-download` phải trả `302`, `location` là link APK (không phải trang GitHub). Tải file, so SHA-256.
 6. Cài APK lên máy thật, thử nhanh.
 
@@ -26,19 +26,21 @@ Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_S
 
 ## Tải APK qua máy chủ của app
 
-- `updateUrl` trong `app_config` luôn là `<web>/api/v1/app-download` (script `release.sh` ghi sẵn). Đường này đọc `app_config`, tìm tag `v<version>`, file `exam-prep-<version>-<versionCode>.apk`, rồi trả 302. Không nhận tham số. Lỗi → 503 JSON, không chuyển sang trang GitHub.
-- Không có `GITHUB_RELEASE_TOKEN`: 302 tới link công khai `github.com/<repo>/releases/download/...` (chỉ chạy khi repo public).
-- Có `GITHUB_RELEASE_TOKEN`: máy chủ hỏi GitHub API, nhận link tạm có chữ ký và chuyển tiếp. File không chạy qua Vercel. Chạy được khi repo private.
+- APK nằm ở kho công khai riêng `danhbuidcn/exam-prep-download` (chỉ README + Release). Kho code có thể khoá (private) mà link tải vẫn mở.
+- `updateUrl` trong `app_config` luôn là `<web>/api/v1/app-download` (script `release.sh` ghi sẵn). Đường này chỉ trả 302 tới `https://github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk`. GitHub tự trỏ tới release mới nhất; không đọc `app_config`, không gọi API, không cần token.
+- Vì vậy mọi release của kho tải phải có file tên cố định `exam-prep.apk` và đánh dấu Latest (không draft, không prerelease). `release.sh` làm sẵn, rồi tải thử qua link `latest` và so SHA-256 trước khi ghi `app_config`.
+- Release ở kho code (tag `v<version>`) vẫn giữ; release cũ không xoá.
 - App đã cài đọc `updateUrl` từ máy chủ, nên không cần APK mới.
-- Env tuỳ chọn: `GITHUB_RELEASE_REPO` (mặc định `danhbuidcn/exam-prep-web`).
 
-### Trước khi chuyển repo sang private
+### Trước khi chuyển kho code sang private
 
-1. Tạo fine-grained token: chỉ repo này, quyền duy nhất `Contents: Read-only`, hạn ngắn (ví dụ 90 ngày; hết hạn thì tạo lại).
-2. Đặt `GITHUB_RELEASE_TOKEN` ở Vercel Production (không đặt `NEXT_PUBLIC_`, không commit). Deploy lại web.
-3. Kiểm khi repo còn public: `curl -sI https://<web>/api/v1/app-download` → `302`, `location` ở `*.githubusercontent.com`. Tải file, SHA-256 khớp.
-4. Chuyển repo sang private, kiểm lại bước 3.
-5. Thứ khác còn phụ thuộc repo public: link `github.com/.../releases` ghi trong các ghi chú cũ (docs) và trong các APK cũ nếu có; app 1.0.x đọc link từ `app_config` nên không bị ảnh hưởng.
+Link tải không còn phụ thuộc kho code. Còn các thứ sau (kiểm lại bằng `grep -rn "danhbuidcn/exam-prep-web"`):
+
+1. GitHub Actions: workflow đang có trong `.github/workflows/` (nếu có); kho private dùng hạn mức phút riêng.
+2. Link `raw.githubusercontent.com` hoặc `github.com/.../releases` của kho code trong README, `docs/`, ghi chú cũ: sẽ 404 với người ngoài.
+3. Trang 403 "Chỉ dùng trong app": `APP_APK_URL` phải là `/api/v1/app-download` hoặc link kho tải, không phải link kho code.
+4. Máy khác, CI, worktree: cần quyền đọc kho (SSH key hoặc `gh auth`).
+5. APK cũ (nếu có) đọc link từ `app_config` nên không bị ảnh hưởng.
 
 ## Bài học: đổi chặn theo UA (2026-12-25)
 
