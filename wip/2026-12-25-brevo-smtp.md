@@ -38,6 +38,10 @@ Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư
 - "Se connecter avec Google" → chọn đúng `danhpoutch@gmail.com` → Google đòi xác minh điện thoại → dừng.
 - Kinh nghiệm: `pw-profile-copy` có thể treo vì `sqlite3.backup` khi Chrome mở; dùng `rsync` thay thế.
 - Đã dọn: xoá `state/pw/profile-van-thuong`, `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình trình duyệt.
+- Lần 3 (2026-12-25): chép lại Profile 6 bằng `rsync`, mở `app.brevo.com` ẩn → vẫn về `login.brevo.com` (form email/mật khẩu). Chrome đang mở của owner chưa ghi phiên Brevo xuống đĩa, hoặc phiên chưa lưu. Không có `state/pw/brevo.json`. Không thử đăng nhập Google/mật khẩu (theo plan). Đã dọn bản chép và file tạm.
+
+### Handoff
+Cần PO: chạy `bin/pw-login brevo https://app.brevo.com`, đăng nhập `thuongbui99nd@gmail.com`, đóng cửa sổ (tạo `state/pw/brevo.json`). Xong → chạy lại worker. Bước tiếp: 4 mục của Nối Brevo còn nguyên (chưa tick). Khi vào được: onboarding (Send emails from my app, gói Free, không điền SĐT/thẻ), tạo khoá SMTP `exam-prep-supabase`, người gửi `danhpoutch@gmail.com` "Exam Prep" (mã xác minh qua `/tmp/ep-brevo-need-code` → `/tmp/ep-brevo-sender-code`).
 
 ## Mục: Rà bảo mật
 Vai: security
