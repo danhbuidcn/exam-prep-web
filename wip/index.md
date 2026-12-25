@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-25 | Đưa quên mật khẩu lên web thật | 🔄 đang làm | [2026-12-25-reset-password-prod.md](2026-12-25-reset-password-prod.md) |
 | 2026-12-25 | Trang mục lục tra cứu mọi tài liệu của dự án (`docs/index.html`) | ✅ xong | [2026-12-25-docs-catalog.md](2026-12-25-docs-catalog.md) |
 | 2026-12-25 | Quên mật khẩu trong app: mã 6 số gửi qua email | ✅ xong | [2026-12-25-reset-password-code.md](2026-12-25-reset-password-code.md) |
 | 2026-12-25 | Mockup quên mật khẩu ngay trong app (mã gửi qua email) | ✅ xong | [2026-12-25-reset-password-mockup.md](2026-12-25-reset-password-mockup.md) |
