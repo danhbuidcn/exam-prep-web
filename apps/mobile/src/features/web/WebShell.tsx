@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, BackHandler, Linking, Platform, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { GoogleSignin, isCancelledResponse } from "@react-native-google-signin/google-signin";
-import * as WebBrowser from "expo-web-browser";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 
 import { Button, Screen, useShellColors } from "@/features/shell/ui";
 import {
-  AUTH_DEEP_LINK,
-  authCallbackUrl,
   CHROME_USER_AGENT,
   googleAuthRequest,
   LOAD_RETRY_DELAY_MS,
@@ -17,6 +13,7 @@ import {
   shouldRetryLoad,
   staysInApp,
 } from "@/features/web/navigation";
+import { googleSignInMessage, pickGoogleIdToken } from "@/features/web/googleSignIn";
 import { useDeviceSpeech } from "@/features/web/useDeviceSpeech";
 import { config } from "@/lib/config";
 
@@ -53,38 +50,25 @@ export function WebShell() {
 
   useEffect(() => () => clearTimeout(retryTimer.current), []);
 
-  // Google sign-in: the phone's account picker first; if it is unavailable, Chrome (shows the phone's accounts too).
+  // Google sign-in: only the phone's account picker (no browser fallback). Any outcome but success returns to /login.
   const signingIn = useRef(false);
-  const signInWithChrome = useCallback(async (authUrl: string, next: string) => {
-    const result = await WebBrowser.openAuthSessionAsync(authUrl, AUTH_DEEP_LINK);
-    const target = result.type === "success" ? authCallbackUrl(result.url, config.apiUrl, next) : null;
-    webView.current?.injectJavaScript(`window.location.replace(${JSON.stringify(target ?? "/login")});true;`);
-  }, []);
   const signInWithGoogle = useCallback(
-    async (authUrl: string, next: string) => {
+    async (next: string) => {
       if (signingIn.current) return;
       signingIn.current = true;
+      const backToLogin = () => webView.current?.injectJavaScript(`window.location.replace("/login");true;`);
       try {
-        if (!config.googleWebClientId) return await signInWithChrome(authUrl, next);
-        let idToken: string | null = null;
-        try {
-          GoogleSignin.configure({ webClientId: config.googleWebClientId });
-          const response = await GoogleSignin.signIn();
-          if (isCancelledResponse(response)) {
-            webView.current?.injectJavaScript(`window.location.replace("/login");true;`);
-            return;
-          }
-          idToken = response.data.idToken;
-        } catch {
-          // picker failed (no Play Services, bad config): use Chrome below
-        }
-        if (idToken) webView.current?.injectJavaScript(nativeSignInScript(idToken, next));
-        else await signInWithChrome(authUrl, next);
+        const idToken = await pickGoogleIdToken(config.googleWebClientId);
+        webView.current?.injectJavaScript(nativeSignInScript(idToken, next));
+      } catch (error) {
+        backToLogin();
+        const message = googleSignInMessage(error);
+        if (message) Alert.alert(t("signIn.failedTitle"), t(message));
       } finally {
         signingIn.current = false;
       }
     },
-    [signInWithChrome],
+    [t],
   );
 
   const restart = useCallback(() => {
@@ -160,7 +144,7 @@ export function WebShell() {
         onShouldStartLoadWithRequest={(request) => {
           const google = googleAuthRequest(request.url);
           if (google) {
-            void signInWithGoogle(google.url, google.next);
+            void signInWithGoogle(google.next);
             return false;
           }
           if (staysInApp(request.url, config.apiUrl)) return true;

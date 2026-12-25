@@ -1,13 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import {
-  authCallbackUrl,
-  googleAuthRequest,
-  MAX_LOAD_RETRIES,
-  nativeSignInScript,
-  shouldRetryLoad,
-  staysInApp,
-} from "@/features/web/navigation";
+import { googleAuthRequest, MAX_LOAD_RETRIES, nativeSignInScript, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
 
 const app = "https://exam-prep-one-phi.vercel.app";
 
@@ -38,12 +31,8 @@ describe("shouldRetryLoad", () => {
 
 describe("googleAuthRequest", () => {
   const authorize = `https://abc.supabase.co/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(`${app}/auth/callback?next=/ielts/plan`)}&code_challenge=xyz`;
-  it("redirects the Supabase Google authorize URL to the app deep link and keeps next", () => {
-    const result = googleAuthRequest(authorize);
-    expect(result?.next).toBe("/ielts/plan");
-    const url = new URL(result!.url);
-    expect(url.searchParams.get("redirect_to")).toBe("examprep://auth/callback");
-    expect(url.searchParams.get("code_challenge")).toBe("xyz");
+  it("recognises the Supabase Google authorize URL and keeps next", () => {
+    expect(googleAuthRequest(authorize)).toEqual({ next: "/ielts/plan" });
   });
   it("ignores other URLs", () => {
     expect(googleAuthRequest(`${app}/login`)).toBeNull();
@@ -53,19 +42,6 @@ describe("googleAuthRequest", () => {
   it("falls back to / for an unsafe next", () => {
     const bad = `https://abc.supabase.co/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(`${app}/auth/callback?next=//evil.com`)}`;
     expect(googleAuthRequest(bad)?.next).toBe("/");
-  });
-});
-
-describe("authCallbackUrl", () => {
-  it("turns the deep link into the web callback with the code", () => {
-    expect(authCallbackUrl("examprep://auth/callback?code=a+b", app, "/ielts/plan")).toBe(
-      `${app}/auth/callback?code=a%20b&next=%2Fielts%2Fplan`,
-    );
-  });
-  it("rejects links without a code or from another path", () => {
-    expect(authCallbackUrl("examprep://auth/callback?error=access_denied", app, "/")).toBeNull();
-    expect(authCallbackUrl("examprep://other?code=1", app, "/")).toBeNull();
-    expect(authCallbackUrl("https://evil.com/?code=1", app, "/")).toBeNull();
   });
 });
 

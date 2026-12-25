@@ -3,7 +3,7 @@
 # Usage: npm run release -w apps/mobile -- <version> <versionCode>      (scripts/release.sh at the repo root calls it)
 # Signing: ANDROID_KEYSTORE_BASE64 + ANDROID_KEYSTORE_PASSWORD + ANDROID_KEY_ALIAS; without them the APK is signed
 # with a debug key (installs fine, but updates only work over builds signed with the same key).
-# The app reads EXPO_PUBLIC_API_URL / EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY from apps/mobile/.env at build time.
+# The app reads EXPO_PUBLIC_API_URL / _SUPABASE_URL / _SUPABASE_ANON_KEY / _GOOGLE_WEB_CLIENT_ID (all required) from apps/mobile/.env at build time.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -24,6 +24,12 @@ export PATH="$JAVA_HOME/bin:$PATH"
 command -v java >/dev/null || { echo "JDK 17 not found: set JAVA_HOME" >&2; exit 1; }
 [ -d "$ANDROID_HOME" ] || { echo "Android SDK not found: set ANDROID_HOME" >&2; exit 1; }
 [ -f .env ] || echo "WARN: apps/mobile/.env missing → the APK has no API / Supabase address." >&2
+# Required at build time (inlined into the bundle). A missing one once shipped APKs whose Google sign-in could not work.
+for v in EXPO_PUBLIC_API_URL EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID; do
+  val="${!v:-$(grep -m1 "^${v}=" .env 2>/dev/null | cut -d= -f2- || true)}"
+  [ -n "$val" ] || { echo "$v is empty: set it in apps/mobile/.env (see .env.example). Stopping." >&2; exit 1; }
+done
+GOOGLE_CLIENT_ID="${EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID:-$(grep -m1 '^EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=' .env | cut -d= -f2- || true)}"
 
 BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
 OUT="dist/exam-prep-${VERSION}-${CODE}.apk"
@@ -49,6 +55,9 @@ fi
 BUILT="$(ls android/app/build/outputs/apk/release/app-release*.apk | head -1)"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILT" "$TMP/aligned.apk"
 "$BUILD_TOOLS/apksigner" sign --ks "$KS" --ks-pass "pass:$PASS" --ks-key-alias "$ALIAS" --out "$OUT" "$TMP/aligned.apk"
+# The APK bundle must contain the Google client ID (the JS bundle is Hermes bytecode, strings stay readable).
+unzip -p "$OUT" 'assets/index.android.bundle' | grep -aqF "$GOOGLE_CLIENT_ID" \
+  || { echo "Google client ID not found in the APK bundle: do not ship $OUT." >&2; rm -f "$OUT"; exit 1; }
 # Google sign-in only works when this SHA-1 is registered on the Android OAuth client (exam-prep-android).
 "$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" | grep "certificate SHA-1"
 echo "APK: apps/mobile/$OUT"

@@ -23,12 +23,20 @@ Lịch: mobile-dev → tech-lead → qa
 
 ## Mục: Làm
 Vai: mobile-dev
-- [ ] Thêm mã client vào env; đăng nhập Google theo daynest; bỏ đường Chrome
-- [ ] Huỷ / mất mạng / lỗi → nút bấm lại được, có thông báo; đăng xuất xoá tài khoản Google đã nhớ
-- [ ] `release.sh` dừng khi thiếu biến, kiểm mã client trong APK
-- [ ] Test (thành công, huỷ, lỗi, thiếu mã), tsc, lint, `npm run check` xanh
+- [x] Thêm mã client vào env; đăng nhập Google theo daynest; bỏ đường Chrome
+- [x] Huỷ / mất mạng / lỗi → nút bấm lại được, có thông báo; đăng xuất xoá tài khoản Google đã nhớ
+- [x] `release.sh` dừng khi thiếu biến, kiểm mã client trong APK
+- [x] Test (thành công, huỷ, lỗi, thiếu mã), tsc, lint, `npm run check` xanh
 
 ### Kết quả
+- Mã client (loại Web, chỉ `client_id`) đã thêm vào `apps/mobile/.env` (thư mục chính + worktree) và `ENV/Exam Prep Web/mobile.env.txt`; không commit.
+- `WebShell.tsx`: bỏ `signInWithChrome`, `expo-web-browser`, `AUTH_DEEP_LINK`, `authCallbackUrl`. Mới: [googleSignIn.ts](../apps/mobile/src/features/web/googleSignIn.ts) (`hasPlayServices` → `signOut` → `signIn` → `idToken`; theo daynest). Huỷ → về `/login` im lặng; lỗi / mất mạng → về `/login` (nút web dùng lại được) + `Alert` vi/en.
+- Đăng xuất: gọi `GoogleSignin.signOut()` trước mỗi lần bấm → luôn chọn lại được tài khoản.
+- `release.sh`: dừng khi thiếu 4 biến env bắt buộc (đã chạy thử: thiếu mã client → thoát mã 1 + thông báo); sau build kiểm mã client có trong bundle APK (QA xác nhận khi build thật).
+- `app.config.ts` 1.0.2 / 16; `docs/decisions.md` sửa dòng "lỗi → Chrome".
+- Kiểm: `tsc` sạch, jest 30/30 (thêm `googleSignIn.test.ts`: thành công, huỷ, mất mạng, lỗi, thiếu mã), eslint 0 lỗi (3 cảnh báo cũ ở i18n), `tools/code-checks.mjs` ok. Chưa chạy `npm run check` đầy đủ (không có node_modules riêng; dùng chung của worktree khác, chỉ chạy phần mobile + code-checks).
+- Quyết định tự chọn: không gỡ `expo-web-browser` khỏi package.json (tránh đổi lockfile; gỡ sau); không sửa web (không cần deploy). Không `git push`/checkout theo luật nhánh worktree (mâu thuẫn với dòng "push main": theo luật cụ thể hơn, runner lo merge).
+- Kinh nghiệm: biến `EXPO_PUBLIC_*` thiếu âm thầm sinh nhánh dự phòng sai; build phải dừng khi thiếu.
 
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead

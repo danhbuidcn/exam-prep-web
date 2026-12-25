@@ -10,5 +10,10 @@
     "updateTitle": "Update required",
     "updateBody": "This version of the app is out of date. Download the new one to continue.",
     "updateButton": "Download update"
+  },
+  "signIn": {
+    "failedTitle": "Google sign-in",
+    "failed": "Could not sign in with Google. Please try again.",
+    "network": "No connection. Check your network and try again."
   }
 }

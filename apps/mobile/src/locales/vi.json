@@ -10,5 +10,10 @@
     "updateTitle": "Cần cập nhật",
     "updateBody": "Bản app này đã cũ. Hãy tải bản mới để tiếp tục.",
     "updateButton": "Tải bản mới"
+  },
+  "signIn": {
+    "failedTitle": "Đăng nhập Google",
+    "failed": "Không đăng nhập được bằng Google. Hãy thử lại.",
+    "network": "Mất kết nối. Kiểm tra mạng rồi thử lại."
   }
 }

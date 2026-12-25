@@ -18,12 +18,9 @@ export const LOAD_RETRY_DELAY_MS = 800;
 
 export const shouldRetryLoad = (retriesDone: number) => retriesDone < MAX_LOAD_RETRIES;
 
-export const AUTH_DEEP_LINK = "examprep://auth/callback";
-
 /**
- * Google sign-in must run in the phone's Chrome (it lists the device's Google accounts; a WebView does not).
- * Given the Supabase authorize URL the WebView is about to load, return the same URL with `redirect_to`
- * pointing at the app deep link, plus the web `next` path to resume afterwards. Null for any other URL.
+ * Given the Supabase Google authorize URL the WebView is about to load, return the web `next` path to resume
+ * after sign-in (the app signs in with the phone's account picker instead of loading that URL). Null for any other URL.
  */
 export const googleAuthRequest = (url: string) => {
   const host = hostOf(url);
@@ -42,21 +39,7 @@ export const googleAuthRequest = (url: string) => {
   } catch {
     // no usable redirect_to: resume at the home page
   }
-  authorize.searchParams.set("redirect_to", AUTH_DEEP_LINK);
-  return { url: authorize.toString(), next };
-};
-
-/** The WebView page that finishes sign-in (the PKCE verifier cookie lives in the WebView), or null if the link is not ours / has no code. */
-export const authCallbackUrl = (returned: string, appUrl: string, next: string) => {
-  if (!returned.startsWith(`${AUTH_DEEP_LINK}?`)) return null;
-  let code: string | null;
-  try {
-    code = new URL(returned).searchParams.get("code");
-  } catch {
-    return null;
-  }
-  if (!code) return null;
-  return `${appUrl}/auth/callback?code=${encodeURIComponent(code)}&next=${encodeURIComponent(next)}`;
+  return { next };
 };
 
 /**
