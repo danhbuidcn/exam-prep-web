@@ -42,9 +42,17 @@ Vai: dev
 ## Mục: Rà bảo mật
 Vai: security
 Phụ thuộc cứng: Làm
-- [ ] Token không lộ; không chuyển hướng tuỳ ý; quyền token tối thiểu ghi trong docs
+- [x] Token không lộ; không chuyển hướng tuỳ ý; quyền token tối thiểu ghi trong docs
 
 ### Kết quả
+- Kết luận: đạt, không cần sửa code.
+- Token không lộ: chỉ gửi tới `api.github.com`. Lệnh gọi lần 2 dùng `redirect: "manual"`, nên token không theo link có chữ ký sang host khác. Lệnh gọi lần 1 dùng `redirect: "error"`. Response, lỗi (503 JSON cố định) không chứa token; route không có `console.*`; `catch` nuốt lỗi. Token chỉ ở `process.env` phía máy chủ (không `NEXT_PUBLIC_`, web không đọc).
+- Không chuyển hướng tuỳ ý: route không đọc query/header. Tag và file lấy từ `app_config`, phải khớp `^\d+\.\d+\.\d+$` và số nguyên. Repo lấy từ env máy chủ. Link nhận về phải là https, host `github.com` hoặc `*.githubusercontent.com` (có dấu chấm đầu, nên `evilgithubusercontent.com` bị chặn). Test 4 host lạ xanh.
+- Quyền token: [docs/release.md](../docs/release.md) ghi fine-grained token, 1 repo, chỉ `Contents: Read-only`, hạn ~90 ngày.
+- Test: `vitest app-download.routes.test.ts` 13/13 xanh.
+- Rủi ro còn lại (không sửa, ghi nhận): đường này công khai, không giới hạn tần suất. Mỗi lần gọi tốn 2 lệnh API GitHub; kẻ xấu gọi dồn có thể dùng hết hạn mức 5000 lệnh/giờ của token → tải APK trả 503 tới khi hết giờ. Không lộ dữ liệu. Nếu thành vấn đề: thêm giới hạn theo IP ở Vercel (WAF) hoặc cache ngắn ~60 giây. Đề xuất cho owner, không tự làm (đổi hành vi).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: không có tiến trình/thư mục tạm.
 
 ## Mục: Đưa lên
 Vai: devops
