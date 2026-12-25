@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-25 | Gửi thư mã thẳng từ Gmail thay Brevo | 🔄 đang làm | [2026-12-25-gmail-smtp.md](2026-12-25-gmail-smtp.md) |
 | 2026-12-25 | Release v1.0.3 | ✅ xong | [2026-12-25-release-v1.0.3.md](2026-12-25-release-v1.0.3.md) |
 | 2026-12-25 | Đưa quên mật khẩu lên web thật | ✅ xong | [2026-12-25-reset-password-prod.md](2026-12-25-reset-password-prod.md) |
 | 2026-12-25 | Trang mục lục tra cứu mọi tài liệu của dự án (`docs/index.html`) | ✅ xong | [2026-12-25-docs-catalog.md](2026-12-25-docs-catalog.md) |
