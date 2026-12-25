@@ -23,6 +23,11 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
 
+## Ghi chú v1.0.3 (2026-12-25, build 17)
+
+- Vỏ app không đổi so với v1.0.2. Phần mới là "quên mật khẩu bằng mã" ở web, đã lên PROD từ trước.
+- APK ký khoá debug, SHA-1 `19:2E:7A:…:86:6F`. SHA-256 APK: `7ff0c3fe25236c48edbe784b5cb4685ca7b07e2548406c93c8f7cbb2705c81e0`.
+
 ## Ghi chú v0.7.1 (2026-12-23, build 11)
 
 - Sửa đăng nhập Google trong APK: web không còn chặn `/auth/native-google`.
