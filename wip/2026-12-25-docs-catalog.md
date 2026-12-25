@@ -22,12 +22,19 @@ Lịch: tech-writer → qa
 
 ## Mục: Làm
 Vai: tech-writer
-- [ ] Script sinh trang + `docs/index.html`
-- [ ] Tìm không dấu, lọc chương, gập chương; 390 và 1440
-- [ ] Soát tay 30 dòng ngẫu nhiên: tên và mô tả đọc hiểu được, không phải mã hay câu cụt
-- [ ] Ghi cách tạo lại vào `docs/index.md`; `npm run check` không đỏ vì file mới
+- [x] Script sinh trang + `docs/index.html`
+- [x] Tìm không dấu, lọc chương, gập chương; 390 và 1440
+- [x] Soát tay 30 dòng ngẫu nhiên: tên và mô tả đọc hiểu được, không phải mã hay câu cụt
+- [x] Ghi cách tạo lại vào `docs/index.md`; `npm run check` không đỏ vì file mới
 
 ### Kết quả
+- Đã làm: [tools/build-doc-index.mjs](../tools/build-doc-index.mjs) + mẫu [tools/doc-index-template.html](../tools/doc-index-template.html) sinh [docs/index.html](../docs/index.html) (448 dòng, 8 chương). Cách tạo lại: `node tools/build-doc-index.mjs` (đã ghi vào `docs/index.md`).
+- Đã thử trên trình duyệt thật (qua http local, vì trình duyệt của worker chặn `file://`): "quen mat khau" → 4 kết quả đầu là tài liệu quên mật khẩu; "release" → 24; "xyzabc" → 0 + câu báo rõ; 390 px không tràn ngang (scrollWidth 390).
+- Soát 30 dòng ngẫu nhiên: sửa 3 lỗi (mô tả bắt đầu bằng "Thuộc:", "Read /home/...", "Tạo:"); 5 file không có mô tả → viết tay trong bảng MANUAL.
+- Quyết định tự chọn: (1) 174 file đề bài lô từ vựng gộp thành 1 dòng thư mục (đỡ nhiễu); (2) mẫu trang tách file riêng (script vẫn không thư viện); (3) thanh tìm chỉ dính đầu trang từ 700 px (điện thoại chiếm quá nhiều chỗ); (4) tên chương dùng gợi ý của plan.
+- `npm run check`: không chạy trọn được vì worktree không có `node_modules`; chạy riêng `check-no-placeholders` ok; `check-doc-links` 10 link hỏng có sẵn, không dòng nào của file mới; `code-checks` chưa chạy được (thiếu typescript) nhưng không quét `tools/`/`docs/`. Chưa kiểm: bản 1440 chụp ảnh (QA làm).
+- Không commit/push main: theo luật tác vụ, không push; commit trên nhánh `wip/docs-catalog`.
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm
 Vai: qa
