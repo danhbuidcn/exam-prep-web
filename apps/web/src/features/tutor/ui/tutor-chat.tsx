@@ -10,6 +10,7 @@ import { useTutorFlags } from "../model/use-tutor-flags";
 import { MAX_CHARS, TutorComposer } from "./tutor-composer";
 import { TutorHeader } from "./tutor-header";
 import { TutorLog } from "./tutor-log";
+import { VoiceDialog } from "./voice-dialog";
 
 export type TutorChatProps = {
   locale: Locale;
@@ -31,10 +32,8 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const stick = useRef(true);
-  const draftBeforeMic = useRef("");
-  const dictation = useDictation(locale === "vi" ? "vi-VN" : "en-US", (spoken) =>
-    setDraft(`${draftBeforeMic.current}${spoken}`.slice(0, MAX_CHARS)),
-  );
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const dictation = useDictation(locale === "vi" ? "vi-VN" : "en-US");
 
   const { messages, busy, noai } = chat;
   const lastMessage = messages[messages.length - 1];
@@ -61,13 +60,23 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
     setDraft(text);
     input.current?.focus();
   };
-  const toggleMic = () => {
-    draftBeforeMic.current = draft && !/\s$/.test(draft) ? `${draft} ` : draft;
-    dictation.toggle();
+  const openMic = () => {
+    setVoiceOpen(true);
+    dictation.start();
+  };
+  const closeMic = () => {
+    dictation.stop();
+    setVoiceOpen(false);
+  };
+  const sendVoice = () => {
+    const spoken = dictation.transcript.trim().slice(0, MAX_CHARS);
+    closeMic();
+    if (!spoken || busy) return;
+    stick.current = true;
+    chat.send(spoken);
   };
   const submit = () => {
     if (!draft.trim() || busy) return;
-    if (dictation.listening) dictation.toggle();
     stick.current = true;
     chat.send(draft);
     setDraft("");
@@ -132,9 +141,18 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
         noai={noai}
         busy={busy}
         dictation={dictation}
-        toggleMic={toggleMic}
+        openMic={openMic}
         submit={submit}
         onStop={chat.stop}
+      />
+      <VoiceDialog
+        open={voiceOpen}
+        tr={tr}
+        listening={dictation.listening}
+        transcript={dictation.transcript}
+        error={dictation.error}
+        onSend={sendVoice}
+        onCancel={closeMic}
       />
       <Dialog open={confirmClear} onOpenChange={setConfirmClear}>
         <DialogContent>

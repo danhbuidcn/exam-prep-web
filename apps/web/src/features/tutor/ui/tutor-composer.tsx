@@ -22,7 +22,7 @@ export function TutorComposer({
   noai,
   busy,
   dictation,
-  toggleMic,
+  openMic,
   submit,
   onStop,
 }: {
@@ -34,8 +34,8 @@ export function TutorComposer({
   toLatest: () => void;
   noai: boolean;
   busy: boolean;
-  dictation: { supported: boolean; listening: boolean };
-  toggleMic: () => void;
+  dictation: { supported: boolean };
+  openMic: () => void;
   submit: () => void;
   onStop: () => void;
 }) {
@@ -90,14 +90,7 @@ export function TutorComposer({
               className="min-h-12 flex-1 resize-none overflow-y-hidden rounded-2xl border border-input bg-transparent px-3 py-[11px] text-base leading-6 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
             />
             {dictation.supported && (
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={tr(dictation.listening ? "tutor.micStop" : "tutor.mic")}
-                aria-pressed={dictation.listening}
-                onClick={toggleMic}
-                className={cn("size-11", dictation.listening && "bg-destructive/10 text-destructive")}
-              >
+              <Button variant="ghost" size="icon" aria-label={tr("tutor.mic")} onClick={openMic} className="size-11">
                 <Mic />
               </Button>
             )}
