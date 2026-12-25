@@ -29,13 +29,13 @@ Vai: designer
 ### MR
 Title: docs(review): simplify download page mockup to a single update button
 
-## Summary
+#### Summary
 - Remove the "web paused" sentence and the "3 steps" box from the mockup `docs/reviews/2026-12-25-download-page/index.html`, as marked by the owner.
 - Button text is now `Cập nhật app`; tab title `Exam Prep – Cập nhật app`. Unused CSS removed.
 - Retake `desktop-light.png`, `phone-light.png`, `phone-dark.png`; the version line shows `Phiên bản mới nhất: v1.2.0` (API mocked while shooting).
 
-## Impact
+#### Impact
 Review page only. No app code, no publish, no Pages.
 
-## Note
+#### Note
 Checked by viewing the 3 screenshots. Link of the button is unchanged (`releases/latest/download/exam-prep.apk`).
