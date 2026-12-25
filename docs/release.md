@@ -26,7 +26,7 @@ Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_S
 
 ## Tải APK qua máy chủ của app
 
-- APK nằm ở kho công khai riêng `danhbuidcn/exam-prep-download` (chỉ README + Release). Kho code có thể khoá (private) mà link tải vẫn mở.
+- APK nằm ở kho công khai riêng `danhbuidcn/exam-prep-download` (README, trang tải `index.html` + Release). Kho code có thể khoá (private) mà link tải vẫn mở.
 - `updateUrl` trong `app_config` luôn là `<web>/api/v1/app-download` (script `release.sh` ghi sẵn). Đường này chỉ trả 302 tới `https://github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk`. GitHub tự trỏ tới release mới nhất; không đọc `app_config`, không gọi API, không cần token.
 - Vì vậy mọi release của kho tải phải có file tên cố định `exam-prep.apk` và đánh dấu Latest (không draft, không prerelease). `release.sh` làm sẵn, rồi tải thử qua link `latest` và so SHA-256 trước khi ghi `app_config`.
 - Release ở kho code (tag `v<version>`) vẫn giữ; release cũ không xoá.
