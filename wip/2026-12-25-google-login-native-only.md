@@ -1,0 +1,49 @@
+# Đăng nhập Google trong app: chỉ dùng bảng chọn tài khoản, bỏ đường mở web
+
+Nhánh: wip/google-login-native-only
+
+## Input
+Owner (2026-12-25, APK 1.0.1): "click đăng nhập bằng gg thì button đăng nhập bị disbale và reddirect đến đăng nhập bằng web ở bản cũ. tôi muốn bạn kiểm tra xem 2 app còn lại đăng nhập như nào thì bạn copy y hệt sang".
+
+## Context
+- **Gốc lỗi (đã có bằng chứng):** `apps/mobile/.env` thiếu `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`; bundle APK 0.7.2, 0.7.3, 1.0.0, 1.0.1 đều không chứa mã client (APK daynest thì có) → `WebShell.tsx:68` luôn rẽ sang `signInWithChrome`.
+- **2 app mẫu** đều chỉ dùng bảng chọn tài khoản Google của điện thoại, KHÔNG có đường mở web:
+  - `/home/thuongbv/Documents/Projects/laboratory/daynest/app/src/features/auth/authService.ts` (`signIn`): `hasPlayServices()` → `GoogleSignin.signIn()` → `idToken` → Supabase `signInWithIdToken`; huỷ → ở lại; lỗi → báo mất mạng / thất bại; đăng xuất gọi `GoogleSignin.signOut()`.
+  - `/home/thuongbv/Documents/Projects/laboratory/social_housing/app/lib/data/auth.dart`: cùng ý, bản Flutter.
+  - Chép theo daynest (cùng thư viện). Khác duy nhất: token gửi qua `/auth/native-google` vì app là vỏ WebView. Chỉ đọc 2 repo này, không sửa.
+- Mã client: loại **Web** của project `897940022687`, lấy `client_id` trong file json có khoá `web` ở `/home/thuongbv/Documents/Projects/laboratory/ENV/Exam Prep Web/`. Chỉ lấy `client_id`; không chép/in `client_secret`. Thêm vào `apps/mobile/.env` ở thư mục chính, worktree, và `ENV/Exam Prep Web/mobile.env.txt` (chỉ thêm dòng, không commit).
+- Bỏ hẳn đường Chrome cho Google (`signInWithChrome` và phần chỉ phục vụ nó). Lỗi → nút dùng lại được + thông báo tiếng Việt/Anh, không treo "disabled". Ưu tiên chỉ sửa `apps/mobile` để không phải deploy web; buộc phải sửa web → ghi rõ.
+- Chống tái phạm: `apps/mobile/scripts/release.sh` phải DỪNG khi thiếu biến env bắt buộc, và kiểm bundle của APK có mã client.
+- Đăng xuất: đăng nhập lại phải chọn được tài khoản khác (như daynest gọi `GoogleSignin.signOut()`).
+- Phiên bản `1.0.2` / `16`, cùng khoá ký (SHA-1 `19:2E:7A:…:86:6F`). **Không phát hành**: không GitHub Release, không `app_config`, không deploy web. Owner thử APK trước.
+- Liên quan: `wip/2026-12-23-mobile-google-native.md`, `wip/2026-12-23-google-login-fix-version.md`. Sửa dòng quyết định "lỗi → Chrome" trong `docs/decisions.md`.
+- Cỡ: M.
+
+Lịch: mobile-dev → tech-lead → qa
+
+## Mục: Làm
+Vai: mobile-dev
+- [ ] Thêm mã client vào env; đăng nhập Google theo daynest; bỏ đường Chrome
+- [ ] Huỷ / mất mạng / lỗi → nút bấm lại được, có thông báo; đăng xuất xoá tài khoản Google đã nhớ
+- [ ] `release.sh` dừng khi thiếu biến, kiểm mã client trong APK
+- [ ] Test (thành công, huỷ, lỗi, thiếu mã), tsc, lint, `npm run check` xanh
+
+### Kết quả
+
+## Mục: Duyệt kỹ thuật
+Vai: tech-lead
+Phụ thuộc cứng: Làm
+- [ ] Rà diff: token không lộ, `next` an toàn, không còn đường nào mở trình duyệt cho Google; so từng bước với daynest
+
+### Kết quả
+
+## Mục: Build và kiểm APK
+Vai: qa
+Phụ thuộc cứng: Duyệt kỹ thuật
+- [ ] Build APK 1.0.2 (16); kiểm khoá ký, versionCode, có mã client trong bundle; chép tới `/home/thuongbv/Downloads/exam-prep-1.0.2-16.apk`
+- [ ] Máy ảo `Pixel_5_API_35_Play`: bấm nút → màn của Google Play hiện, KHÔNG mở Chrome; bấm Back → nút dùng lại được; ảnh. Tắt máy ảo khi xong
+- [ ] Phần cần tài khoản Google thật chưa chạy → ghi rõ "chưa kiểm", nêu bước owner thử; không ghi là đạt
+
+### Kết quả
+
+### MR
