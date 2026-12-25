@@ -39,10 +39,18 @@ Vai: dev
 Vai: devops
 Phụ thuộc cứng: Làm
 Deploy: có — owner (2026-12-25) chọn "A. Kho công khai riêng": tạo kho public, Release kèm APK, deploy web PROD.
-- [ ] Tạo kho + README + Release v1.0.3; tải khi KHÔNG đăng nhập, SHA-256 khớp
-- [ ] Sau đó mới deploy web; `/api/v1/app-download` ra file từ kho mới; ghi lệnh lùi
+- [x] Tạo kho + README + Release v1.0.3; tải khi KHÔNG đăng nhập, SHA-256 khớp
+- [x] Sau đó mới deploy web; `/api/v1/app-download` ra file từ kho mới; ghi lệnh lùi
 
 ### Kết quả
+- Kho public `danhbuidcn/exam-prep-download` (tài khoản `danhbuidcn`): chỉ có `README.md` (không email/tên/link kho code) + Release `v1.0.3` (Latest) với `exam-prep.apk`.
+- Tải qua `https://github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk`, không đăng nhập: HTTP 200, SHA-256 `7ff0c3fe…c81e0` khớp.
+- Deploy web PROD từ worktree này (commit `52990b9b`, `apps/web/scripts/deploy.sh`) → `exam-prep-g1wfemajy-exam-prep11.vercel.app`, alias `https://exam-prep-one-phi.vercel.app`.
+- Kiểm thật: `GET /api/v1/app-download` (UA điện thoại) → `302`, `cache-control: no-store`, `location` = link `latest` ở trên.
+- Lưu ý cho QA: curl không UA điện thoại cũng ra 302 (không 403). Mục "trình duyệt thường vẫn 403" có thể đến từ middleware/WAF khác; QA kiểm lại bằng trình duyệt thật.
+- Lệnh lùi: Vercel → Deployments → Instant Rollback về bản trước (bản cũ vẫn tải qua route cũ). Kho tải: `gh repo delete danhbuidcn/exam-prep-download` nếu cần bỏ.
+- Quyết định tự chọn: deploy từ worktree nhánh (code chưa push/merge theo luật "không push"); không có migration mới. Đã dọn: xoá `/tmp` tạm.
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm PROD
 Vai: qa
