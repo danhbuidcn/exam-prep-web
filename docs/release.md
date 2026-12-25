@@ -23,6 +23,11 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
 
+## Bài học: đổi chặn theo UA (2026-12-25)
+
+- `userAgent` của WebView chỉ áp cho trang, không áp cho yêu cầu do service worker tự gửi. Chặn theo UA qua `curl` hay mở 1 lần đều không lộ lỗi.
+- Đổi chặn/UA/cookie ở middleware → kiểm trên PROD bằng trình duyệt có service worker: mở `/` ≥ 3 lần trong cùng 1 phiên (UA đặt bằng CDP `Emulation.setUserAgentOverride`, không đặt ở context), kèm ca "máy kẹt" (xoá cookie khi SW đã cài). Lần 2 trở đi phải vẫn 200.
+
 ## Ghi chú v1.0.3 (2026-12-25, build 17)
 
 - Vỏ app không đổi so với v1.0.2. Phần mới là "quên mật khẩu bằng mã" ở web, đã lên PROD từ trước.

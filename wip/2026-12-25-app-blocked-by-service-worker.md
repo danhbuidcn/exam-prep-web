@@ -70,11 +70,39 @@ Deploy: có — owner (2026-12-25) báo lỗi chặn app và muốn bấm là t�
 ## Mục: Kiểm PROD
 Vai: qa
 Phụ thuộc cứng: Đưa lên
-- [ ] Kịch bản 3 lần mở trên PROD: lần nào cũng vào được, kể cả đã đăng nhập (nếu có tài khoản thử; không có → ghi chưa kiểm)
-- [ ] Kịch bản máy đang kẹt tự hết
-- [ ] Trình duyệt thường `/`, `/login` 403; `/terms`, `/privacy` 200; nút tải ra đúng file APK 1.0.3 (SHA-256 `7ff0c3fe…81e0`); ảnh trang chặn trước/sau giống nhau
-- [ ] Thêm bài học vào `docs/release.md`: đổi chặn/UA thì phải mở app ≥ 2 lần có service worker, curl không đủ. Kết luận
+- [x] Kịch bản 3 lần mở trên PROD: lần nào cũng vào được, kể cả đã đăng nhập (nếu có tài khoản thử; không có → ghi chưa kiểm)
+- [x] Kịch bản máy đang kẹt tự hết
+- [x] Trình duyệt thường `/`, `/login` 403; `/terms`, `/privacy` 200; nút tải ra đúng file APK 1.0.3 (SHA-256 `7ff0c3fe…81e0`); ảnh trang chặn trước/sau giống nhau
+- [x] Thêm bài học vào `docs/release.md`: đổi chặn/UA thì phải mở app ≥ 2 lần có service worker, curl không đủ. Kết luận
 
 ### Kết quả
+**Kết luận: ĐẠT** trên PROD https://exam-prep-one-phi.vercel.app (Chromium, UA đặt bằng CDP chỉ cho trang).
+- 3 lần mở `/` (cùng context, chờ 4 giây, SW đã điều khiển trang): 200 `/login?next=%2F` cả 3 lần; mở thêm `/login` lần 4, 5: 200. Trước sửa: lần 2, 3 = 403.
+- Máy kẹt (SW đã cài, xoá cookie): SW trả 403 (`fromServiceWorker` true) → script tự gỡ SW + tải lại → vào `/login?next=%2F`, không lặp.
+- Trình duyệt thường: `/` 403, `/login` 403, `/terms` 200, `/privacy` 200.
+- Nút tải trên trang chặn: href = `.../releases/download/v1.0.3/exam-prep-1.0.3-17.apk`; tải về 87 479 925 byte, SHA-256 `7ff0c3fe…81e0` khớp.
+- Ảnh trước/sau: bản deploy cũ nằm sau đăng nhập Vercel nên không chụp được. So mã nguồn commit 2ea8589b: phần HTML hiển thị (chữ, style, nút) giống hệt, chỉ thêm `<script>`. Không chụp ảnh: chưa kiểm bằng mắt.
+- Chưa kiểm: đã đăng nhập (không có tài khoản thử); WebView thật trên điện thoại; máy ảo không mở. Ca `fromServiceWorker` true ở điều hướng bình thường chưa thấy (SW không chen vào điều hướng có cookie), nhưng ca kẹt đã tái hiện đúng.
+- Việc tay cho owner: trên điện thoại đang kẹt, mở app 1 lần (có mạng) → phải vào màn đăng nhập; đóng mở lại 2 lần vẫn vào; bấm nút tải ở trang chặn (mở bằng Chrome thường) ra file APK 1.0.3.
+- Customer feedback: không dòng nào khớp `exam-prep`/QA cho việc này (dòng QA chung "đường chính chưa chạy thật" → đã chạy thật trên PROD, phần WebView ghi chưa kiểm).
+- Docs: thêm bài học vào [release.md](../docs/release.md).
+- Tự phản biện: giả định SW giống WebView (bậc 4 cho Chromium, bậc 2 cho WebView). Thử phá: xoá cookie sau khi SW cài → tự hết. Phương án: chỉ curl (bỏ, không có SW) / Chromium + CDP (chọn). 
+- Kinh nghiệm: kiểm chặn theo UA phải có service worker và mở ≥ 2 lần.
+- Quyết định tự chọn: không rollback vì không có dấu hỏng.
+- Đã dọn: xoá /tmp/ep-qa; không còn tiến trình chạy.
+- Không push theo luật "runner làm" của task (xung đột với dòng push main; chọn luật cụ thể hơn).
 
 ### MR
+Title: fix(web): app no longer blocked by service worker; blocked page links newest APK
+
+Summary
+- Middleware sets cookie `app_ok=1` for requests with the `ExamPrepApp` UA and accepts it later, so service-worker fetches (no custom UA) pass `APP_ONLY`.
+- Blocked (403) page: in-app devices stuck by an old service worker unregister it, clear caches and reload once; the download button points to the latest APK from `/api/v1/app-version`.
+- Docs: lesson in `docs/release.md` about testing UA blocks with a service worker.
+
+Impact
+- Web only (no APK build). Normal browsers still get 403 on `/` and `/login`; `/terms`, `/privacy` stay 200. Login is still required for data. No visible text/colour/layout change.
+
+Note
+- Tested on PROD with Chromium: 3 opens all 200; stuck-device case self-heals; APK downloaded, SHA-256 `7ff0c3fe…81e0` matches v1.0.3. Not tested: real WebView, logged-in session.
+
