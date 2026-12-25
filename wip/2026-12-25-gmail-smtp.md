@@ -19,11 +19,17 @@ Lịch: devops → security
 ## Mục: Đổi SMTP
 Vai: devops
 Deploy: có — owner (2026-12-25): "gửi thẳng từ Gmail danhpoutch đi": 6 trường SMTP của Supabase PROD.
-- [ ] Đăng nhập SMTP Gmail + gửi 1 thư thử, máy chủ nhận (250)
-- [ ] Đổi 6 trường SMTP Supabase PROD, đọc lại để kiểm (che mã); hỏng → trả về Brevo
-- [ ] Ghi vào `docs/decisions.md`: gửi thư từ Gmail, lý do, hạn mức, cách lùi; ghi Kết quả
+- [x] Đăng nhập SMTP Gmail + gửi 1 thư thử, máy chủ nhận (250)
+- [x] Đổi 6 trường SMTP Supabase PROD, đọc lại để kiểm (che mã); hỏng → trả về Brevo
+- [x] Ghi vào `docs/decisions.md`: gửi thư từ Gmail, lý do, hạn mức, cách lùi; ghi Kết quả
 
 ### Kết quả
+- Đăng nhập `smtp.gmail.com:587` STARTTLS: 235 OK. Thư thử gửi tới `danhpoutch@gmail.com`: máy chủ nhận (không lỗi). Tự gửi cho mình → chưa biết thư vào tab Primary hay không; owner cần xem hộp thư.
+- Supabase PROD đã PATCH 6 trường. Cũ: `smtp-relay.brevo.com:587`, user Brevo. Đọc lại: `smtp.gmail.com`, 587, user và admin email `danhpoutch@gmail.com`, tên "Exam Prep", `smtp_pass` có giá trị (che). `mailer_otp_exp=3600`, `smtp_max_frequency=60`, `rate_limit_email_sent=2` không đổi.
+- Lùi lại: đặt 6 trường từ `brevo.env`. Mã không in ra đâu cả, không ghi file tạm.
+- Ghi vào `docs/decisions.md`.
+- Quyết định tự chọn: không đọc hộp thư (theo plan). Không push (quy tắc "không push" của plan đặt sau); runner hoàn tất nhánh.
+- Kinh nghiệm: không có gì mới. Đã dọn: không có process, file tạm.
 
 ## Mục: Rà bảo mật
 Vai: security
