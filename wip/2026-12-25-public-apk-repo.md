@@ -55,11 +55,33 @@ Deploy: có — owner (2026-12-25) chọn "A. Kho công khai riêng": tạo kho 
 ## Mục: Kiểm PROD
 Vai: qa
 Phụ thuộc cứng: Đưa lên
-- [ ] Trình duyệt giả điện thoại, không đăng nhập GitHub: mở link tải → file tải ngay, không hiện trang GitHub; SHA-256 khớp; chuỗi chuyển hướng không đi qua `exam-prep-web`
-- [ ] Link `latest` trỏ đúng tag mới nhất của kho mới (kiểm chuỗi chuyển hướng); không tạo release giả để thử trên kho thật
-- [ ] App mở ≥ 3 lần vẫn vào được; trình duyệt thường vẫn 403
-- [ ] Rà kho mới: chỉ README + APK, không thông tin riêng. Kết luận: kho code khoá được chưa, còn vướng gì
+- [x] Trình duyệt giả điện thoại, không đăng nhập GitHub: mở link tải → file tải ngay, không hiện trang GitHub; SHA-256 khớp; chuỗi chuyển hướng không đi qua `exam-prep-web`
+- [x] Link `latest` trỏ đúng tag mới nhất của kho mới (kiểm chuỗi chuyển hướng); không tạo release giả để thử trên kho thật
+- [x] App mở ≥ 3 lần vẫn vào được; trình duyệt thường vẫn 403
+- [x] Rà kho mới: chỉ README + APK, không thông tin riêng. Kết luận: kho code khoá được chưa, còn vướng gì
 
 ### Kết quả
+- Tải (UA điện thoại, không đăng nhập GitHub): `/api/v1/app-download` → 302 `github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk` → 302 `.../releases/download/v1.0.3/exam-prep.apk` → 302 `release-assets.githubusercontent.com` → 200, `content-disposition: attachment; filename=exam-prep.apk`, 87 479 925 byte. SHA-256 `7ff0c3fe…c81e0` khớp. Không có trang HTML GitHub; chuỗi chỉ đi qua kho `exam-prep-download`, không qua kho code `exam-prep-web`.
+- `latest` → tag `v1.0.3` (API: release duy nhất, không draft/prerelease, 1 asset `exam-prep.apk`). Không tạo release giả.
+- App: UA có `ExamPrepApp`, mở `/` 3 lần → 307 (về đăng nhập) cả 3, `/login` 200. Trình duyệt thường (UA desktop và UA điện thoại, không `ExamPrepApp`) mở `/` → 403. Riêng `/api/v1/app-download` mở cho mọi UA (302), đúng thiết kế của `isOpenToBrowser`. Chưa kiểm: mở app thật trên máy (không dùng máy ảo, theo luật).
+- Rà kho mới: public; chỉ `README.md` + Release `v1.0.3` với `exam-prep.apk`; README và ghi chú release không có email, tên người, link kho code; 1 commit, email tác giả là noreply của GitHub.
+- Kết luận: kho code (`exam-prep-web`) khoá (private) được về phía tải APK; link tải không còn phụ thuộc nó. Còn vướng (nêu trong `docs/release.md`): `APP_APK_URL` trên PROD (chưa rà), link raw/README/`docs/` trỏ kho code, máy khác còn clone, `release.sh` cần quyền `danhbuidcn` ghi vào kho tải. Owner tự chuyển private.
+- Test tay cho owner: trên điện thoại Android mở `https://exam-prep-one-phi.vercel.app/api/v1/app-download` → file tải ngay; cài và mở app 3 lần.
+- Kinh nghiệm: không có gì mới. Đã dọn: xoá thư mục tạm `/tmp/qa-apk.*`.
 
 ### MR
+Title: feat(api): serve APK from public download repo latest release
+
+## Summary
+- `GET /api/v1/app-download` now returns a 302 to `https://github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk`, with `cache-control: no-store`. The `GITHUB_RELEASE_TOKEN` branch, the GitHub API call and the `app_config` read were removed.
+- `scripts/release.sh` publishes `exam-prep.apk` to the public download repo as Latest, downloads it through the `latest` link and compares the SHA-256 before writing `app_config`.
+- `docs/release.md` and `docs/decisions.md` updated (two owner decisions, list of what still depends on the public code repo).
+
+## Impact
+- The code repo can be made private without breaking APK download. The download link always follows the newest release of the download repo.
+- No UI change, no migration, no new APK. The web was deployed to PROD.
+
+## Note
+- Tests: `npm test` (lint, format, code-checks) exit 0; api `tsc` clean; `release.sh 9.9.9 99 --dry-run` prints the right commands.
+- PROD check (curl, phone user agent, no GitHub login): 302 chain ends in HTTP 200 with the APK, SHA-256 `7ff0c3fe…c81e0` matches; `latest` points to `v1.0.3`; the app user agent opens `/` three times (307); a plain browser gets 403 on `/`.
+- Not checked: opening the app on a real phone (no emulator by owner rule); `APP_APK_URL` on PROD.
