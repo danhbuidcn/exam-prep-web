@@ -47,14 +47,14 @@ Kinh nghiệm: ảnh chụp chế độ tối bằng Chrome headless: cờ dòng
 ### MR
 Title: docs(review): add mockup of the APK download page
 
-## Summary
+#### Summary
 - Add `docs/reviews/2026-12-25-download-page/index.html`: static mockup of the page to be published at github.io (logo, web-paused note, download button, latest version line, 3 install steps).
 - Add 3 screenshots: phone 390px light and dark, desktop 1280px.
 - Button points to `releases/latest/download/exam-prep.apk`; version line reads the GitHub releases API and hides itself on error.
 
-## Impact
+#### Impact
 - Review page only. No app code, no GitHub Pages, no public repo touched.
 
-## Note
+#### Note
 - Tested: rendered in headless Chrome at 3 sizes and checked the screenshots. Not tested: live version line (public repo not yet created), real APK download.
 - Owner approval of the look is still needed before publishing.
