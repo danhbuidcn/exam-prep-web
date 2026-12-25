@@ -45,12 +45,12 @@ Deploy: có — owner (2026-12-25): "2. A" (mở 2 trang trên web thật).
 ### MR
 Title: feat(web): open /terms and /privacy to browsers when APP_ONLY=1
 
-## Summary
+**Summary**
 - `isOpenToBrowser` in `apps/web/middleware.ts` now allows exactly `/terms` and `/privacy`.
 - Test added in `apps/web/src/middleware.test.ts`.
 
-## Impact
+**Impact**
 - Browsers can read the two legal pages on PROD. All other routes stay blocked (403); the app (`ExamPrepApp` user agent) is unchanged. No UI change.
 
-## Note
+**Note**
 - Tested: vitest web 238/238, tsc, eslint clean. Already deployed to PROD: browser `/terms` and `/privacy` 200, `/login` and `/terms-x` 403, app `/login` 200, `/api/v1/app-version` 200.
