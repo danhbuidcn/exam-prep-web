@@ -21,11 +21,18 @@ Lịch: devops → qa
 ## Mục: Đưa lên
 Vai: devops
 Deploy: có — owner (2026-12-25): "làm luôn đi": migration của plan, web PROD, mẫu thư "Reset password".
-- [ ] Sao lưu cấu hình, `db push` (nếu có), deploy web, đổi mẫu thư
-- [ ] Kiểm: có dấu app `/forgot` 200, `/login` 200; trình duyệt `/login` 403, `/terms` 200; đọc lại mẫu thư và SMTP (che khoá)
-- [ ] Ghi link deploy + lệnh lùi lại
+- [x] Sao lưu cấu hình, `db push` (nếu có), deploy web, đổi mẫu thư
+- [x] Kiểm: có dấu app `/forgot` 200, `/login` 200; trình duyệt `/login` 403, `/terms` 200; đọc lại mẫu thư và SMTP (che khoá)
+- [x] Ghi link deploy + lệnh lùi lại
 
 ### Kết quả
+- Đã lên PROD 2026-12-25: `db push` đúng 1 migration `20261225100001_reset_password_code.sql` (dry-run sau đó: không còn migration chờ); web deploy từ commit `1ea187d3` (= `origin/main` + docs wip): https://exam-prep-one-phi.vercel.app (deployment `exam-prep-1gx20sp3u-exam-prep11`); mẫu thư "Reset password" đổi theo `supabase/templates/recovery.html`, tiêu đề "Mã đặt lại mật khẩu Exam Prep".
+- Kiểm: có dấu app `/forgot` 200 (có chữ "Gửi mã"), `/login` 200, `/terms` 200; trình duyệt thường `/login` 403, `/forgot` 403, `/terms` 200. Đọc lại Supabase: mẫu thư khớp file, có `.Token`, không có `ConfirmationURL`; SMTP vẫn Brevo, người gửi `danhpoutch@gmail.com`, `smtp_pass` có giá trị (che). Chỉ 2 trường recovery đổi (cờ `*_custom_contents` tự lật theo). Mẫu thư khác không đổi. `APP_ONLY=1` giữ.
+- Lùi lại: (1) mẫu thư: PATCH `/v1/projects/lhgpruivqpxfnmqixtoc/config/auth` với `mailer_subjects_recovery`="Reset your password" và `mailer_templates_recovery_content` = bản cũ (có link `{{ .ConfirmationURL }}`: `<h2>Reset your password</h2><p>We received a request to reset your password. Follow the link below to choose a new one.</p><p><a href="{{ .ConfirmationURL }}">Reset password</a></p><p>If you didn't request this, you can safely ignore this email.</p>`); (2) web: Vercel › Deployments › Instant Rollback về bản trước (hoặc `vercel rollback`). Migration thêm bảng/hàm mới, code cũ không dùng, không cần lùi.
+- Chưa kiểm: gửi thư thật (việc của mục Kiểm PROD).
+- Quyết định tự chọn: dùng `origin/main` đã gộp 2 plan phụ thuộc (QA local ĐẠT); không bump version, không build APK (theo plan).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: xoá `apps/web/.env.local` chép vào worktree và `/tmp/ep-prod` (sau commit).
 
 ## Mục: Kiểm PROD
 Vai: qa
