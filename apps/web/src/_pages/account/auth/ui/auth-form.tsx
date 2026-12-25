@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { Eye, EyeOff, GraduationCap } from "lucide-react";
 import { Button } from "@/shared/ui";
 import { Input } from "@/shared/ui";
@@ -39,6 +39,119 @@ export function AuthForm({
     start(async () => setResult((await fn(form)) ?? {}));
   };
   return (
+    <AuthShell locale={locale}>
+      <form className="space-y-5" onSubmit={run(action)}>
+        <h1 className="text-center text-2xl font-semibold">{t(locale, title)}</h1>
+        {next && <input type="hidden" name="next" value={next} />}
+        <div className="space-y-1.5">
+          <Label htmlFor="email">{t(locale, "email")}</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder={t(locale, "emailPlaceholder")}
+            className="h-10"
+          />
+        </div>
+        {withPassword && (
+          <div className="space-y-1.5">
+            <Label htmlFor="password">{t(locale, "password")}</Label>
+            <div className="relative">
+              <Input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete={withConsents ? "new-password" : "current-password"}
+                placeholder="••••••••"
+                className="h-10 pr-11"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={t(locale, showPassword ? "hidePassword" : "showPassword")}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {showPassword ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
+              </button>
+            </div>
+          </div>
+        )}
+        {withConsents && (
+          <div className="space-y-3 text-sm">
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+              <input type="checkbox" name="terms" className="mt-0.5 size-5 shrink-0 accent-primary" />
+              <span>
+                {t(locale, "consentTermsBefore")}
+                <Link href="/terms" target="_blank" className="font-medium text-primary-text hover:underline">
+                  {t(locale, "termsLink")}
+                </Link>
+                {t(locale, "consentAnd")}
+                <Link href="/privacy" target="_blank" className="font-medium text-primary-text hover:underline">
+                  {t(locale, "privacyLink")}
+                </Link>
+              </span>
+            </label>
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+              <input type="checkbox" name="voice" className="mt-0.5 size-5 shrink-0 accent-primary" />
+              <span>{t(locale, "consentVoice")}</span>
+            </label>
+          </div>
+        )}
+        {result.error && (
+          <p role="alert" className="text-sm text-destructive">
+            {t(locale, result.error)}
+          </p>
+        )}
+        {result.info && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {t(locale, result.info)}
+          </p>
+        )}
+        <Button type="submit" className="h-10 w-full text-base" disabled={pending}>
+          {t(locale, submit)}
+        </Button>
+      </form>
+      {google && (
+        <form className="space-y-3" onSubmit={run(signInWithGoogle)}>
+          {next && <input type="hidden" name="next" value={next} />}
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            {t(locale, "orDivider")}
+            <span className="h-px flex-1 bg-border" />
+          </div>
+          <Button type="submit" variant="outline" className="h-10 w-full gap-2 text-base" disabled={pending}>
+            <GoogleMark />
+            {t(locale, "continueWithGoogle")}
+          </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            {t(locale, "googleConsentNote")}
+            <Link href="/terms" target="_blank" className="text-primary-text hover:underline">
+              {t(locale, "termsLink")}
+            </Link>
+            {t(locale, "consentAnd")}
+            <Link href="/privacy" target="_blank" className="text-primary-text hover:underline">
+              {t(locale, "privacyLink")}
+            </Link>
+          </p>
+        </form>
+      )}
+      <nav className="flex flex-wrap justify-between gap-2 border-t pt-4 text-sm text-muted-foreground">
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
+            {t(locale, l.label)}
+          </Link>
+        ))}
+      </nav>
+    </AuthShell>
+  );
+}
+
+export function AuthShell({ locale = "vi", children }: { locale?: Locale; children: ReactNode }) {
+  return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-to-br from-primary/10 via-background to-primary/5 p-4">
       <div className="flex flex-col items-center gap-2 text-center">
         <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
@@ -47,114 +160,7 @@ export function AuthForm({
         <p className="text-lg font-semibold">Exam Prep</p>
         <p className="text-sm text-muted-foreground">{t(locale, "appTagline")}</p>
       </div>
-      <div className="w-full max-w-sm space-y-5 rounded-2xl border bg-card p-6 shadow-lg shadow-primary/5 sm:p-8">
-        <form className="space-y-5" onSubmit={run(action)}>
-          <h1 className="text-center text-2xl font-semibold">{t(locale, title)}</h1>
-          {next && <input type="hidden" name="next" value={next} />}
-          <div className="space-y-1.5">
-            <Label htmlFor="email">{t(locale, "email")}</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder={t(locale, "emailPlaceholder")}
-              className="h-10"
-            />
-          </div>
-          {withPassword && (
-            <div className="space-y-1.5">
-              <Label htmlFor="password">{t(locale, "password")}</Label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  autoComplete={withConsents ? "new-password" : "current-password"}
-                  placeholder="••••••••"
-                  className="h-10 pr-11"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={t(locale, showPassword ? "hidePassword" : "showPassword")}
-                  aria-pressed={showPassword}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {showPassword ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
-                </button>
-              </div>
-            </div>
-          )}
-          {withConsents && (
-            <div className="space-y-3 text-sm">
-              <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
-                <input type="checkbox" name="terms" className="mt-0.5 size-5 shrink-0 accent-primary" />
-                <span>
-                  {t(locale, "consentTermsBefore")}
-                  <Link href="/terms" target="_blank" className="font-medium text-primary-text hover:underline">
-                    {t(locale, "termsLink")}
-                  </Link>
-                  {t(locale, "consentAnd")}
-                  <Link href="/privacy" target="_blank" className="font-medium text-primary-text hover:underline">
-                    {t(locale, "privacyLink")}
-                  </Link>
-                </span>
-              </label>
-              <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
-                <input type="checkbox" name="voice" className="mt-0.5 size-5 shrink-0 accent-primary" />
-                <span>{t(locale, "consentVoice")}</span>
-              </label>
-            </div>
-          )}
-          {result.error && (
-            <p role="alert" className="text-sm text-destructive">
-              {t(locale, result.error)}
-            </p>
-          )}
-          {result.info && (
-            <p role="status" className="text-sm text-muted-foreground">
-              {t(locale, result.info)}
-            </p>
-          )}
-          <Button type="submit" className="h-10 w-full text-base" disabled={pending}>
-            {t(locale, submit)}
-          </Button>
-        </form>
-        {google && (
-          <form className="space-y-3" onSubmit={run(signInWithGoogle)}>
-            {next && <input type="hidden" name="next" value={next} />}
-            <div className="flex items-center gap-3 text-xs text-muted-foreground">
-              <span className="h-px flex-1 bg-border" />
-              {t(locale, "orDivider")}
-              <span className="h-px flex-1 bg-border" />
-            </div>
-            <Button type="submit" variant="outline" className="h-10 w-full gap-2 text-base" disabled={pending}>
-              <GoogleMark />
-              {t(locale, "continueWithGoogle")}
-            </Button>
-            <p className="text-center text-xs text-muted-foreground">
-              {t(locale, "googleConsentNote")}
-              <Link href="/terms" target="_blank" className="text-primary-text hover:underline">
-                {t(locale, "termsLink")}
-              </Link>
-              {t(locale, "consentAnd")}
-              <Link href="/privacy" target="_blank" className="text-primary-text hover:underline">
-                {t(locale, "privacyLink")}
-              </Link>
-            </p>
-          </form>
-        )}
-        <nav className="flex flex-wrap justify-between gap-2 border-t pt-4 text-sm text-muted-foreground">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
-              {t(locale, l.label)}
-            </Link>
-          ))}
-        </nav>
-      </div>
+      <div className="w-full max-w-sm space-y-5 rounded-2xl border bg-card p-6 shadow-lg shadow-primary/5 sm:p-8">{children}</div>
     </main>
   );
 }

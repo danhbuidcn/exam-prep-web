@@ -998,6 +998,15 @@ isOneToOne: false
 "learned_word_count":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"reset_attempt":
+{ Args: { "p_email": string }; Returns: string
+                           },
+"reset_done":
+{ Args: { "p_email": string }; Returns: undefined
+                           },
+"reset_request":
+{ Args: { "p_email": string,"p_ip": string }; Returns: string
+                           },
 "xp_total":
 { Args: { "p_user": string }; Returns: number
                            }

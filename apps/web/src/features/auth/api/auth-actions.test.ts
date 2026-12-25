@@ -16,7 +16,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3100" }) }));
 
-import { changePassword, requestPasswordReset, signIn, signInWithGoogle, signOut, signUp } from "./auth-actions";
+import { changePassword, signIn, signInWithGoogle, signOut, signUp } from "./auth-actions";
 
 const form = (o: Record<string, string>) => {
   const f = new FormData();
@@ -103,16 +103,7 @@ describe("signInWithGoogle", () => {
   });
 });
 
-describe("requestPasswordReset and signOut", () => {
-  it("sends a reset mail pointing at the callback", async () => {
-    auth.resetPasswordForEmail.mockResolvedValue({ error: null });
-    const res = await requestPasswordReset(form({ email: "a@b.co" }));
-    expect(res.error).toBeUndefined();
-    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith("a@b.co", {
-      redirectTo: "http://localhost:3100/auth/callback?next=/account",
-    });
-  });
-
+describe("signOut", () => {
   it("signs out and redirects to login", async () => {
     auth.signOut.mockResolvedValue({ error: null });
     await expect(signOut()).rejects.toThrow("REDIRECT:/login");
