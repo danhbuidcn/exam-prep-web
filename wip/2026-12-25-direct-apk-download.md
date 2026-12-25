@@ -24,10 +24,20 @@ Lịch: dev → security → devops → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Test đỏ trước (có token, không token, GitHub lỗi, thiếu `app_config`, host lạ); code; `npm test`, tsc, lint xanh
-- [ ] Đổi trang chặn, Cài đặt web, `release.sh`, `docs/release.md`; ghi Kết quả
+- [x] Test đỏ trước (có token, không token, GitHub lỗi, thiếu `app_config`, host lạ); code; `npm test`, tsc, lint xanh
+- [x] Đổi trang chặn, Cài đặt web, `release.sh`, `docs/release.md`; ghi Kết quả
 
 ### Kết quả
+- Đã làm: `GET /api/v1/app-download` ([app-download.routes.ts](../apps/api/src/routes/app-download.routes.ts)). Đọc `app_config` → tag `v<ver>`, file `exam-prep-<ver>-<code>.apk`. Có `GITHUB_RELEASE_TOKEN`: hỏi GitHub API (`redirect: manual`), chuyển tiếp 302 tới link có chữ ký, kiểm host (`github.com`, `*.githubusercontent.com`, https). Không token: 302 tới link công khai. Lỗi / thiếu `app_config` / giá trị lạ / host lạ → 503 JSON ngắn. `cache-control: no-store`, không nhận tham số, token không vào response.
+- Test: 13 ca mới (token, không token, GitHub lỗi, mạng lỗi, thiếu asset, thiếu `app_config`, 4 host lạ, 3 giá trị `app_config` lạ). Chạy đỏ trước (thiếu module), rồi xanh. `npm test` (check + mọi workspace), tsc api/web xanh. Lint 0 lỗi.
+- Trang chặn ([middleware.ts](../apps/web/middleware.ts)): nút trỏ `/api/v1/app-download`; bỏ đoạn script tra link GitHub và env `APP_APK_URL` (mã thừa). HTML không còn `github.com`. Chữ, màu, vị trí không đổi.
+- `scripts/release.sh`: `update_url` = `<web>/api/v1/app-download` (mặc định host PROD, đổi bằng `APP_BASE_URL`). [docs/release.md](../docs/release.md): thêm bước kiểm tải, mục "Tải APK qua máy chủ của app" và "Trước khi chuyển repo sang private" (quyền token tối thiểu: `Contents: Read-only`, 1 repo).
+- Kiểm thật: link công khai 1.0.3 trả 302 tới `release-assets.githubusercontent.com` (đúng host cho phép). Nhánh có token chỉ test bằng GitHub giả (token còn trống).
+- Quyết định tự chọn: (1) "Cài đặt web" không có link GitHub nào (chỉ hiện số phiên bản) → không sửa gì, tránh đổi giao diện. (2) Màn "Cần cập nhật" của app dùng `Linking.openURL` (mở trình duyệt hệ thống), không qua WebView → app 1.0.x không cần APK mới. (3) Dùng `minVersionCode` làm versionCode trong tên file (khớp `release.sh`). (4) Repo mặc định `danhbuidcn/exam-prep-web`, đổi bằng `GITHUB_RELEASE_REPO`.
+- Chưa kiểm: nút trên trang chặn khi mở TRONG WebView của APK đã phát hành (cùng host → `staysInApp` giữ lại, rồi 302 sang host khác; chưa rõ có ra trang trắng). Trang chặn chỉ hiện cho trình duyệt thường, nên đường chính không đi qua WebView. Tay thử trên máy thật: mở link `/api/v1/app-download` trong Chrome điện thoại → tải APK; màn "Cần cập nhật" bấm nút → tải APK. Nhánh có token: chờ owner đặt token, kiểm lúc deploy.
+- Git: worktree nằm trên nhánh `wip/direct-apk-download` nên commit tại đây, không push (quy tắc "không push" của runner; dòng "làm trên main + push" mâu thuẫn với worktree).
+- Kinh nghiệm: worktree mới chưa có `node_modules` → `npm ci --ignore-scripts` trước khi chạy test.
+- Đã dọn: không có tiến trình/thư mục tạm còn lại.
 
 ## Mục: Rà bảo mật
 Vai: security

@@ -19,9 +19,26 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
      - Quay lại nếu deploy mới lỗi: Vercel → Deployments → Instant Rollback về bản trước (bản cũ giữ env cũ, vẫn đọc `exam-prep-content`; cần khôi phục project đó bằng lệnh `restore` ở trên). Bảng/dữ liệu mới thêm vào `exam-prep` không ảnh hưởng code cũ. Dữ liệu cá nhân: `pg_restore` từ file sao lưu.
 3. Commit `chore(release): v<version>`.
 4. Chạy `scripts/release.sh <version> <versionCode>` (thêm `--dry-run` để xem trước). Script làm: test → deploy web → build APK → tag + GitHub Release kèm APK → ghi `app_config`.
-5. Cài APK lên máy thật, thử nhanh.
+5. Kiểm tải qua đường cố định (sau khi `app_config` đã ghi): `curl -sI https://<web>/api/v1/app-download` phải trả `302`, `location` là link APK (không phải trang GitHub). Tải file, so SHA-256.
+6. Cài APK lên máy thật, thử nhanh.
 
 Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
+
+## Tải APK qua máy chủ của app
+
+- `updateUrl` trong `app_config` luôn là `<web>/api/v1/app-download` (script `release.sh` ghi sẵn). Đường này đọc `app_config`, tìm tag `v<version>`, file `exam-prep-<version>-<versionCode>.apk`, rồi trả 302. Không nhận tham số. Lỗi → 503 JSON, không chuyển sang trang GitHub.
+- Không có `GITHUB_RELEASE_TOKEN`: 302 tới link công khai `github.com/<repo>/releases/download/...` (chỉ chạy khi repo public).
+- Có `GITHUB_RELEASE_TOKEN`: máy chủ hỏi GitHub API, nhận link tạm có chữ ký và chuyển tiếp. File không chạy qua Vercel. Chạy được khi repo private.
+- App đã cài đọc `updateUrl` từ máy chủ, nên không cần APK mới.
+- Env tuỳ chọn: `GITHUB_RELEASE_REPO` (mặc định `danhbuidcn/exam-prep-web`).
+
+### Trước khi chuyển repo sang private
+
+1. Tạo fine-grained token: chỉ repo này, quyền duy nhất `Contents: Read-only`, hạn ngắn (ví dụ 90 ngày; hết hạn thì tạo lại).
+2. Đặt `GITHUB_RELEASE_TOKEN` ở Vercel Production (không đặt `NEXT_PUBLIC_`, không commit). Deploy lại web.
+3. Kiểm khi repo còn public: `curl -sI https://<web>/api/v1/app-download` → `302`, `location` ở `*.githubusercontent.com`. Tải file, SHA-256 khớp.
+4. Chuyển repo sang private, kiểm lại bước 3.
+5. Thứ khác còn phụ thuộc repo public: link `github.com/.../releases` ghi trong các ghi chú cũ (docs) và trong các APK cũ nếu có; app 1.0.x đọc link từ `app_config` nên không bị ảnh hưởng.
 
 ## Bài học: đổi chặn theo UA (2026-12-25)
 
@@ -54,7 +71,7 @@ Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_S
 
 - APK dựng được bằng JDK 17 (`JAVA_HOME=~/development/jdk-17`, kiểm 2026-12-23; JDK 21 không còn ở `~/.local/opt`). `scripts/release.sh` lỗi `JDK 17 not found` → đặt `JAVA_HOME` rồi chạy tiếp bước build APK, không chạy lại cả script (sẽ deploy web lần nữa).
 - `apps/mobile/.env` (không commit) phải có `EXPO_PUBLIC_API_URL=https://exam-prep-one-phi.vercel.app`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` của project `exam-prep`; thiếu thì APK không gọi được máy chủ.
-- Repo GitHub public từ 2026-12-06 → link tải APK mở được khi chưa đăng nhập. `scripts/release.sh` đặt `min_version_code` = build mới (app cũ bắt buộc cập nhật).
+- Repo GitHub public từ 2026-12-06 → link tải APK mở được khi chưa đăng nhập (từ 2026-12-25 người dùng tải qua `/api/v1/app-download`, xem mục dưới). `scripts/release.sh` đặt `min_version_code` = build mới (app cũ bắt buộc cập nhật).
 - Khoá PROD (`service_role`) lấy lúc chạy qua `GET /v1/projects/<ref>/api-keys?reveal=true`, không ghi ra file.
 
 ## App kiểm tra phiên bản

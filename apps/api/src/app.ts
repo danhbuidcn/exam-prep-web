@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { readAppVersion } from "@exam-prep/core";
 import { requireAuth, type Env } from "./middleware/auth";
 import { notFoundResponse, onError } from "./http/errors";
+import { mountAppDownload } from "./routes/app-download.routes";
 import { mountDictation } from "./routes/dictation.routes";
 import { mountMockTestExam } from "./routes/mock-test-exam.routes";
 import { mountSpeakingExaminer } from "./routes/writing-speaking-examiner.routes";
@@ -34,6 +35,7 @@ app.use("/ai/*", requireAuth);
 app.use("/ielts/*", requireAuth);
 
 const mounts = [
+  mountAppDownload,
   mountAccount,
   mountAiKeys,
   mountMockTest,

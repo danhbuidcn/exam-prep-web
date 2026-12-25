@@ -6,7 +6,8 @@ const PUBLIC_PATHS = ["/login", "/signup", "/forgot", "/auth/callback", "/auth/n
 // The APK shell adds this token to its WebView user agent (apps/mobile/src/features/web/navigation.ts).
 const APP_UA_TOKEN = "ExamPrepApp";
 const APP_COOKIE = "app_ok";
-const APK_URL = process.env.APP_APK_URL || "https://github.com/danhbuidcn/exam-prep-web/releases/latest";
+// Fixed same-host path: the API answers with a 302 to the newest APK, so no GitHub page is ever shown.
+const APK_URL = "/api/v1/app-download";
 
 // Paths a plain browser may still call when APP_ONLY=1: app API, legal pages, Google callbacks, static files (have an extension).
 const isOpenToBrowser = (pathname: string, request: NextRequest) =>
@@ -19,8 +20,7 @@ const isOpenToBrowser = (pathname: string, request: NextRequest) =>
   /\.[a-z0-9]+$/i.test(pathname);
 
 // Runs on the blocked page. In the app: drop the stale service worker and its caches, then reload (at most once).
-// Everywhere: point the button at the newest APK; on any error the link stays as it is.
-const PAGE_SCRIPT = `(function(){var a=document.querySelector("a");fetch("/api/v1/app-version").then(function(r){return r.json()}).then(function(d){if(d&&typeof d.updateUrl==="string"&&d.updateUrl.indexOf("https://github.com/")===0&&a)a.href=d.updateUrl}).catch(function(){});if(navigator.userAgent.indexOf("${APP_UA_TOKEN}")<0||sessionStorage.getItem("sw-reset"))return;sessionStorage.setItem("sw-reset","1");var w=navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(l){return Promise.all(l.map(function(x){return x.unregister()}))}):Promise.resolve();w.then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}):0}).then(function(){location.reload()},function(){})})();`;
+const PAGE_SCRIPT = `(function(){if(navigator.userAgent.indexOf("${APP_UA_TOKEN}")<0||sessionStorage.getItem("sw-reset"))return;sessionStorage.setItem("sw-reset","1");var w=navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(l){return Promise.all(l.map(function(x){return x.unregister()}))}):Promise.resolve();w.then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}):0}).then(function(){location.reload()},function(){})})();`;
 
 const appOnlyPage = () =>
   new NextResponse(
