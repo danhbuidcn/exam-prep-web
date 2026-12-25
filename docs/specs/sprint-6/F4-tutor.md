@@ -39,7 +39,7 @@ flowchart TD
 - **Panel ngữ cảnh:** "Cần trợ giúp?" ở màn Viết; "Hỏi gia sư" ở kết quả Đọc/Nghe/Nói. Ẩn trong Chế độ thi.
 - Header: "Gia sư AI", "● Mục tiêu band x.x"; 🧹 xoá hội thoại (hỏi lại); 🔊 tự đọc.
 - Trống: "Chào <tên>! Mình là gia sư IELTS của bạn.", "Mục tiêu: band x.x · còn N ngày", 5 gợi ý: Cải thiện Writing Task 2 · Luyện Speaking Part 2 · Mẹo đọc nhanh hơn · Lập kế hoạch học · Ôn từ vựng IELTS. Bấm gợi ý → chỉ điền ô, chưa gửi.
-- Ô nhập "Hỏi gia sư về IELTS…" (≤ 2.000 ký tự), 🎤 nói thành chữ, gửi. Enter gửi · Shift+Enter xuống dòng. "Gia sư là AI, có thể sai."
+- Ô nhập "Hỏi gia sư về IELTS…" (≤ 2.000 ký tự), 🎤 mở hộp ghi âm ở giữa màn hình (sóng âm, đồng hồ, chữ hiện dần; Gửi = gửi ngay lời nói, Huỷ = bỏ), gửi. Enter gửi · Shift+Enter xuống dòng. "Gia sư là AI, có thể sai."
 - Đang trả lời: nút gửi thành ■ dừng; dừng → giữ phần đã có, ghi "(đã dừng)".
 - Dưới tin gia sư: 👍 · 👎 · 🔊 · 🗑; 0–2 thẻ hành động; 2 chip "Gợi ý tiếp".
 - Cuộn lên → "↓ Tin mới nhất".

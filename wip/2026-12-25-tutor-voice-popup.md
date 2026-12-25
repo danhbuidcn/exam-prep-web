@@ -22,12 +22,19 @@ Lịch: dev → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Pop up ghi âm + nối nút mic theo Context; chữ vi/en
-- [ ] Test: mở hộp bắt đầu nghe; Gửi gửi đúng chữ; Huỷ dừng mic và giữ chữ đã gõ; lỗi mic hiện trong hộp
-- [ ] Cập nhật mockup + hướng dẫn trong app nếu có nhắc nút mic
-- [ ] `npm run check` + tsc + test liên quan xanh; ghi kết quả
+- [x] Pop up ghi âm + nối nút mic theo Context; chữ vi/en
+- [x] Test: mở hộp bắt đầu nghe; Gửi gửi đúng chữ; Huỷ dừng mic và giữ chữ đã gõ; lỗi mic hiện trong hộp
+- [x] Cập nhật mockup + hướng dẫn trong app nếu có nhắc nút mic
+- [x] `npm run check` + tsc + test liên quan xanh; ghi kết quả
 
 ### Kết quả
+- Hộp ghi âm: [voice-dialog.tsx](../apps/web/src/features/tutor/ui/voice-dialog.tsx) (dùng `Dialog` có sẵn, ở giữa màn hình; sóng âm, đồng hồ, chữ hiện dần). Nút mic chỉ mở hộp + bắt đầu nghe ([tutor-chat.tsx](../apps/web/src/features/tutor/ui/tutor-chat.tsx)). Gửi = `chat.send(chữ vừa nói)`; Huỷ/đóng = dừng mic, bỏ chữ, ô gõ giữ nguyên.
+- `useDictation` đổi thành `start/stop/transcript/error`; `stop` gỡ handler nên kết quả muộn không rơi vào ô. Xoá khoá chữ `micStop` (không còn dùng). Thêm 8 khoá `voice*` vi/en.
+- Test: [voice-dialog.test.tsx](../apps/web/src/features/tutor/ui/voice-dialog.test.tsx) 4 ca (mở là nghe, Gửi, Huỷ giữ chữ gõ, mic bị từ chối). `vitest src/features/tutor` 9/9 xanh, `tsc` sạch, eslint/format/steiger xanh.
+- `npm run check` dừng ở `code-checks comments` vì `apps/web/src/_pages/account/stats/ui/stats-range-select.tsx` (1 comment thừa, không phải file của plan này, thuộc vùng Thống kê đang bị cấm đụng). Các bước còn lại của check chạy riêng đều xanh.
+- Mockup: repo không có mockup màn Gia sư; đã sửa mô tả nút mic trong [F4-tutor.md](../docs/specs/sprint-6/F4-tutor.md). Không có hướng dẫn trong app nhắc nút mic.
+- Quyết định tự chọn: sóng âm động theo trạng thái nghe (không mở luồng mic thứ hai); nghe 1 câu (`continuous=false`, giữ nguyên) — hết câu thì chữ giữ lại, Gửi vẫn bấm được; `no-speech`/`aborted` không báo lỗi; chưa chạy trên trình duyệt thật (việc của mục Kiểm). Nhánh: không push (quy tắc "không push" của plan này thắng).
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm
 Vai: qa
