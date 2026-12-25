@@ -41,9 +41,16 @@ Vai: mobile-dev
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc cứng: Làm
-- [ ] Rà diff: token không lộ, `next` an toàn, không còn đường nào mở trình duyệt cho Google; so từng bước với daynest
+- [x] Rà diff: token không lộ, `next` an toàn, không còn đường nào mở trình duyệt cho Google; so từng bước với daynest
 
 ### Kết quả
+- **Đạt.** Không cần sửa code. Đã rà commit 26161bb6.
+- Token: chỉ đi qua `injectJavaScript` → POST `/auth/native-google` (cùng gốc, có header `x-exam-app`); không log, không đưa vào URL. Diff không chứa `client_secret`/`GOCSPX`/mã client (`.env` không commit).
+- `next`: `googleAuthRequest` chỉ nhận `/…`, loại `//` và `\`; script dùng `JSON.stringify` cho token và `next`; lỗi → `/login`.
+- Đường mở trình duyệt cho Google: không còn. `grep` không thấy `WebBrowser`/`openAuthSession` trong `src`. URL authorize của Supabase bị chặn (`return false`) và đổi sang bảng chọn tài khoản. `Linking.openURL` còn lại chỉ cho link ngoài app và nút tải bản mới (không phải Google sign-in).
+- So với daynest: cùng `hasPlayServices` → `signIn` → `isCancelledResponse` → `idToken` → báo lỗi mạng/thất bại. Khác có chủ ý: thêm `signOut()` trước `signIn()` (chọn lại tài khoản); gửi token qua `/auth/native-google` thay vì `signInWithIdToken`.
+- Việc nhỏ, chưa sửa (ngoài phạm vi): `expo-web-browser` còn trong `package.json` (không dùng nữa; gỡ sau cùng lockfile).
+- Quyết định tự chọn: duyệt, chuyển sang QA.
 
 ## Mục: Build và kiểm APK
 Vai: qa
