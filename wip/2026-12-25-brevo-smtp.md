@@ -32,12 +32,21 @@ Lịch: devops → security
 ## Mục: Nối Brevo
 Vai: devops
 Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư: chỉ các trường SMTP của Supabase PROD.
-- [ ] Đọc `brevo.env`: đủ 5 giá trị, quyền 600, đăng nhập SMTP được
-- [ ] Gửi 1 thư thử thẳng qua SMTP tới `danhpoutch@gmail.com`; máy chủ Brevo nhận thư (250)
-- [ ] Ghi cấu hình cũ, đặt SMTP cho Supabase PROD, đọc lại để kiểm (che khoá); hỏng → trả cấu hình cũ
-- [ ] Kiểm không còn bản chép profile, file tạm; ghi Kết quả
+- [x] Đọc `brevo.env`: đủ 5 giá trị, quyền 600, đăng nhập SMTP được (host smtp-relay.brevo.com:587, STARTTLS, login ok; khoá dài 90, đuôi khác `ZYwY` = không phải khoá dự án khác)
+- [x] Gửi 1 thư thử thẳng qua SMTP tới `danhpoutch@gmail.com`; máy chủ Brevo nhận thư (250) — `send_message` trả không lỗi
+- [x] Ghi cấu hình cũ, đặt SMTP cho Supabase PROD, đọc lại để kiểm (che khoá); hỏng → trả cấu hình cũ
+- [x] Kiểm không còn bản chép profile, file tạm; ghi Kết quả
 
-### Kết quả
+### Kết quả (Nối Brevo, 2026-12-25)
+- Làm theo "CÁCH LÀM MỚI": không mở trình duyệt, đọc `brevo.env` bằng script, không in khoá.
+- Thư thử → `danhpoutch@gmail.com`: SMTP nhận (250). Người gửi `danhpoutch@gmail.com`, tên "Exam Prep". Chưa kiểm hộp thư (theo plan): chưa biết người nhận thấy địa chỉ nào và thư có vào Spam không.
+- Supabase PROD (`exam-prep`): đã đặt `smtp_host`, `smtp_port=587`, `smtp_user`, `smtp_pass`, `smtp_admin_email`, `smtp_sender_name="Exam Prep"`. Đọc lại bằng Management API: khớp, `smtp_pass` có giá trị (che). Không đổi mẫu thư, hạn mã, giới hạn đăng nhập; `smtp_max_frequency` giữ 60.
+- Cấu hình cũ: toàn bộ trường SMTP rỗng (dùng SMTP mặc định của Supabase). Lùi lại: `PATCH /v1/projects/lhgpruivqpxfnmqixtoc/config/auth` với 6 trường `smtp_host, smtp_port, smtp_user, smtp_pass, smtp_admin_email, smtp_sender_name` = `null`.
+- Cảnh báo: người gửi là địa chỉ gmail.com → dễ vào Spam, Gmail/Yahoo có thể từ chối vì DMARC. Nên dùng tên miền riêng có SPF/DKIM. Hạn mức gói Free Brevo (khoảng 300 thư/ngày) dùng chung với dự án khác; chưa đọc con số thật trong Brevo (không mở trình duyệt).
+- Đã dọn: xoá `/tmp/ep-smtp-old.json`, `/tmp/ep-brevo-*`; không còn bản chép profile, không có tiến trình nền. Khoá chỉ nằm trong `brevo.env` và Supabase.
+- Kinh nghiệm: không có gì mới.
+
+#### Lịch sử các lần trước (đã bỏ cách trình duyệt)
 - Chép profile "Văn Thượng" (Profile 6) bằng `bin/pw-profile-copy` bị treo ở file SQLite `Account Web Data` khi Chrome đang chạy. Tôi chép bằng `rsync` (bỏ cache, Extensions) vào `state/pw/profile-van-thuong`. Cookie hợp lệ, nhưng Brevo chưa có phiên → hiện trang đăng nhập.
 - "Se connecter avec Google" → chọn đúng `danhpoutch@gmail.com` → Google đòi xác minh điện thoại → dừng.
 - Kinh nghiệm: `pw-profile-copy` có thể treo vì `sqlite3.backup` khi Chrome mở; dùng `rsync` thay thế.
