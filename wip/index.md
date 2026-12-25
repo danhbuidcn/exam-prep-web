@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-25 | Bản mẫu trang tải app, lượt 2 | ✅ xong | [2026-12-25-download-page-mockup-v2.md](2026-12-25-download-page-mockup-v2.md) |
 | 2026-12-25 | Bản mẫu trang tải app trên github.io | ✅ xong | [2026-12-25-download-page-mockup.md](2026-12-25-download-page-mockup.md) |
 | 2026-12-25 | Bấm tải trong app là tải thẳng APK mới nhất, không qua trang GitHub | ✅ xong | [2026-12-25-direct-apk-download.md](2026-12-25-direct-apk-download.md) |
 | 2026-12-25 | GẤP: app thật bị trang "Chỉ dùng trong app" chặn từ lần mở thứ 2 | ✅ xong | [2026-12-25-app-blocked-by-service-worker.md](2026-12-25-app-blocked-by-service-worker.md) |
