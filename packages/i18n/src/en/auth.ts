@@ -41,7 +41,7 @@ export const authEn = {
   codeSentAfter: ". The code works for 10 minutes.",
   codeLabel: "6-digit code",
   resetPasswordHint: "At least 8 characters",
-  retry: "Try again",
+  resetRetry: "Try again",
   resendCode: "Resend code",
   resendWait: "Resend code in {n} s",
   resetDoneTitle: "Password changed",

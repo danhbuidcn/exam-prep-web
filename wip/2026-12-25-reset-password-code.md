@@ -70,10 +70,58 @@ Kinh nghiệm: kiểm bộ đếm ở app luôn phải hỏi "gọi thẳng API 
 ## Mục: Kiểm local
 Vai: qa
 Phụ thuộc cứng: Rà bảo mật
-- [ ] 390×844, Supabase local: đi hết luồng bằng mã thật từ hộp thư giả; đăng nhập được bằng mật khẩu mới, mật khẩu cũ hỏng
-- [ ] Các trạng thái lỗi; ảnh app đặt cạnh ảnh mẫu, ghi lệch; ảnh vào `docs/reviews/2026-12-25-reset-password/app/`
-- [ ] Đăng ký, đăng nhập email, đăng nhập Google không hỏng. Kết luận; dọn môi trường
+- [x] 390×844, Supabase local: đi hết luồng bằng mã thật từ hộp thư giả; đăng nhập được bằng mật khẩu mới, mật khẩu cũ hỏng
+- [x] Các trạng thái lỗi; ảnh app đặt cạnh ảnh mẫu, ghi lệch; ảnh vào `docs/reviews/2026-12-25-reset-password/app/`
+- [x] Đăng ký, đăng nhập email, đăng nhập Google không hỏng. Kết luận; dọn môi trường
 
 ### Kết quả
+Kết luận: ĐẠT cho phần kiểm được ở local (web, 390×844). Chưa kiểm: Google, máy thật, thư thật, PROD.
+
+| Kiểm | Bằng chứng | Kết quả |
+| --- | --- | --- |
+| Luồng đủ: email → mã từ hộp thư giả (mailpit :54424) → mật khẩu mới → "Đã đổi mật khẩu" → "Vào app" | ảnh `app/01,02,08`; vào `/onboarding` đã đăng nhập | Đạt |
+| Mật khẩu mới vào được, cũ hỏng | `POST /auth/v1/token`: `OldPass123` → `invalid_credentials`; `NewPass456` → token. UI: mật khẩu cũ → "Email hoặc mật khẩu không đúng" | Đạt |
+| Mã sai | "Mã chưa đúng." (`app/03`) | Đạt |
+| Mật khẩu ngắn (3 ký tự) | "Mật khẩu phải có ít nhất 8 ký tự" (`app/07`), mã chưa bị tính 1 lần sai | Đạt |
+| Khoá | 5 lần sai "Mã chưa đúng.", lần 6 "Bạn đã nhập sai quá nhiều lần…", nút lưu khoá (`app/05`) | Đạt |
+| Gửi lại | đếm ngược 60 giây; sau gửi lại, mã cũ → "Mã chưa đúng." | Đạt |
+| Hết hạn | đẩy `sent_at` lùi 11 phút trong DB local; mã đúng → "Mã đã hết hạn…", nút khoá (`app/04`) | Đạt |
+| Mất mạng | offline → "Không có mạng…" + nút "Thử lại" (`app/06`) | Đạt sau sửa (xem lỗi 1) |
+| Email lạ | cùng màn và cùng câu "Nếu email này có tài khoản…" | Đạt |
+| Đăng nhập email, đăng ký | đăng nhập bằng mật khẩu mới → `/onboarding`; đăng ký mới → `/onboarding`, không có thư mã | Đạt |
+| Đăng nhập Google | Supabase local không có Google; code Google không đổi (`auth-form.tsx` chỉ tách `AuthShell`, diff -w 16+/10-) | Chưa kiểm |
+| Tự động | `tsc` sạch, `npm run check` xanh, vitest web 250/250 | Đạt |
+
+Lỗi tìm được:
+1. **Nặng, đã sửa**: nút mất mạng hiện chữ "retry" thay "Thử lại". Nguyên nhân: khoá chữ `retry` trùng khoá object `retry` ở `packages/i18n/src/vi/practice.ts`, bị ghi đè. Sửa: đổi tên khoá thành `resetRetry` (vi, en, `reset-password-flow.tsx:182`). Chữ hiển thị đúng bản owner đã duyệt. Đã chụp lại `app/06`.
+
+Lệch so với ảnh mẫu (nhẹ, chưa sửa vì sửa = đổi giao diện, cần owner):
+- App dùng khung đăng nhập sẵn có: logo + "Học IELTS mỗi ngày" phía trên thẻ, tiêu đề căn giữa; mẫu: chữ "Exam Prep" trong thẻ, tiêu đề căn trái.
+- Màn xong: app có vòng tròn nhạt quanh dấu tick, nút "Vào app" rộng hết thẻ; mẫu: dấu tick trần, nút nhỏ giữa.
+- Có link "Quay lại đăng nhập" ngay dưới màn nhập mã (nằm trong khung đăng nhập sẵn có); mẫu không thấy ở phần nhìn được.
+- Không có "Xem thư mẫu" (đúng quyết định: không đưa vào app).
+- Chưa chụp ảnh `app/09` (thư): thư thật nằm ở mailpit, nội dung "Mã của bạn: 059 556", không link.
+
+Giả định (bậc 4 = đã chạy): web local, trình duyệt headless 390×844. Thử phá: gõ mã cũ sau gửi lại, hết hạn bằng sửa DB, mất mạng. Phương án cho lỗi 1: A) đổi tên khoá (được: 3 dòng, không đổi chữ; mất: không), B) đổi khoá `retry` của practice (rộng hơn) → chọn A.
+Sổ lời khách: dòng 2026-12-23 "đăng nhập bằng Google không login được" khớp dự án. Mình không chạy được Google ở local → Cần PO: thử tay đăng nhập Google (tài khoản mới và cũ) trên bản có thay đổi này trước khi coi là xong cho PROD. Code Google không bị đổi.
+Kinh nghiệm: khoá i18n phẳng dễ trùng với khoá object cùng tên ở module khác; kiểm chữ hiển thị thật trên màn, không chỉ test đơn vị.
+Đã dọn: tắt `next dev`, `supabase stop`, xoá tài khoản `qa-*` và dòng `reset_codes` local, xoá log /tmp, đóng trình duyệt. Chưa kiểm cho owner thử tay: Google, máy thật, thư thật qua Brevo, giới hạn IP Vercel.
 
 ### MR
+Title: feat: reset password with 6-digit email code
+
+Summary
+- "Forgot password" now sends a 6-digit code by email; the user enters code + new password in the app (3 screens), no link in the mail.
+- Server (`reset-actions.ts`) sends the code via Supabase `resetPasswordForEmail`, checks the new password before using the code, then `verifyOtp` + `updateUser`, and signs out the other sessions.
+- New table `reset_codes` (migration `20261225100001_reset_password_code.sql`, RLS closed): 10-minute expiry, 5 wrong tries per code, 60 s between sends, per-email and per-IP send limits, counted on the server. Same answer for known and unknown emails.
+- Mail template `supabase/templates/recovery.html`, local mailbox enabled in `supabase/config.toml`, PROD steps in `docs/reset-password-mail.md`.
+- vi/en strings; `AuthShell` extracted from `auth-form.tsx`; fixed i18n key clash (`retry` → `resetRetry`) that showed "retry" on the offline button.
+
+Impact
+- Login, sign-up and Google code paths unchanged. Signup confirmation mails keep the shared Supabase `otp_expiry` (3600); the 10-minute limit is enforced by the app.
+- Known gap (security review): calling Supabase `/auth/v1/verify` directly bypasses the app counter; only the Supabase IP limit and `otp_expiry` apply.
+
+Note
+- Tested: `tsc`, `npm run check`, vitest web 250/250; local Supabase end to end at 390×844 (real code from the local mailbox, wrong/expired/locked/resend/offline/short-password, old password rejected, new one works). Screenshots in `docs/reviews/2026-12-25-reset-password/app/`.
+- Not tested: Google sign-in, real device, real mail, PROD mail template, Vercel shared-IP limit.
+- Visual differences from the approved mockup are listed in `wip/2026-12-25-reset-password-code.md` (Kiểm local).

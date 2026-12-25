@@ -38,7 +38,7 @@ export const authVi = {
   codeSentAfter: ". Mã dùng được trong 10 phút.",
   codeLabel: "Mã 6 số",
   resetPasswordHint: "Ít nhất 8 ký tự",
-  retry: "Thử lại",
+  resetRetry: "Thử lại",
   resendCode: "Gửi lại mã",
   resendWait: "Gửi lại mã sau {n} giây",
   resetDoneTitle: "Đã đổi mật khẩu",

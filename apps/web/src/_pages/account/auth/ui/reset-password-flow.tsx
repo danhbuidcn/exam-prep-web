@@ -179,7 +179,7 @@ export function ResetPasswordFlow() {
         </div>
         <FieldError id="reset-error" error={error && !error.field && !banner ? error.key : undefined} />
         <Button type="submit" className="h-10 w-full text-base" disabled={pending || dead}>
-          {t("vi", banner === "errOffline" ? "retry" : "savePassword")}
+          {t("vi", banner === "errOffline" ? "resetRetry" : "savePassword")}
         </Button>
       </form>
       <Button
