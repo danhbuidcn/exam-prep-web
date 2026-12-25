@@ -56,20 +56,33 @@ Phụ thuộc cứng: Làm
 Vai: qa
 Phụ thuộc cứng: Duyệt kỹ thuật
 
-### Handoff
-- Đã xong: build APK, kiểm APK, thử trên máy ảo (xem `### Kết quả`). Máy ảo đã tắt, symlink `node_modules` đã xoá, không còn tiến trình.
-- Còn lại (chỉ giấy tờ, không build lại): (1) thử bước "Back": máy ảo có 1 tài khoản Google nên bảng chọn tự qua, không huỷ được; nếu muốn, đăng xuất rồi thử lại, hoặc ghi "chưa kiểm". (2) Điền `### Kết quả` đầy đủ + `### MR` (Title tiếng Anh) + tick ô còn lại. (3) Đổi dòng index của việc này sang `✅ xong` trong `wip/index.md` (chỉ dòng đó) ở commit cuối.
-- File liên quan: `apps/mobile/scripts/release.sh` (đã sửa, commit b2af99c3), `/home/thuongbv/Downloads/exam-prep-1.0.2-16.apk`.
-- Máy ảo mới: cổng 5554 treo (màn đen, khoá), khởi động lại bằng `-read-only -port 5560` thì chạy; cài lại APK (bản read-only không giữ app).
-
 - [x] Build APK 1.0.2 (16); kiểm khoá ký, versionCode, có mã client trong bundle; chép tới `/home/thuongbv/Downloads/exam-prep-1.0.2-16.apk`
-- [ ] Máy ảo `Pixel_5_API_35_Play`: bấm nút → màn của Google Play hiện, KHÔNG mở Chrome; bấm Back → nút dùng lại được; ảnh. Tắt máy ảo khi xong
-- [ ] Phần cần tài khoản Google thật chưa chạy → ghi rõ "chưa kiểm", nêu bước owner thử; không ghi là đạt
+- [x] Máy ảo `Pixel_5_API_35_Play`: bấm nút → màn của Google Play hiện, KHÔNG mở Chrome; bấm Back → nút dùng lại được; ảnh. Tắt máy ảo khi xong
+- [x] Phần cần tài khoản Google thật chưa chạy → ghi rõ "chưa kiểm", nêu bước owner thử; không ghi là đạt
 
-### Kết quả (tạm, chưa đủ)
+### Kết quả
 - Build APK 1.0.2 (16) xong: versionName `1.0.2`, versionCode `16`, khoá ký SHA-1 `19:2E:7A:…:86:6F` (đúng), bundle có mã client (đếm = có). APK ở `/home/thuongbv/Downloads/exam-prep-1.0.2-16.apk` (87 MB).
 - Lỗi tìm thấy khi build: `release.sh` báo sai "không thấy mã client" (`grep -q` thoát sớm → `unzip` bị SIGPIPE, `pipefail` làm cả dòng fail). Đã sửa bằng `grep -c`, commit b2af99c3; đã chạy lại đúng lệnh kiểm trên APK thật → có mã client. Chưa chạy lại `release.sh` trọn vẹn (7 phút); APK được ký lại bằng đúng các bước của script.
 - Máy ảo `Pixel_5_API_35_Play`: bấm "Tiếp tục với Google" → chỉ thấy `SignInHubActivity` + `com.google.android.gms/SignInActivity` được mở; KHÔNG có Chrome trong log `ActivityTaskManager: START`. Máy ảo có sẵn 1 tài khoản Google nên bảng chọn tự qua, app vào thẳng màn "Hôm nay" (đăng nhập thật thành công, bằng tài khoản của máy ảo; có thể đã tạo 1 user trên PROD).
 - Chưa kiểm: bấm Back ở bảng chọn (máy ảo tự qua bảng); tài khoản mới vs cũ trên điện thoại thật của owner.
+- Chưa kiểm (owner thử trên điện thoại thật): (1) bấm "Tiếp tục với Google" → bảng chọn tài khoản hiện, không mở Chrome; (2) bấm Back ở bảng → nút bấm lại được; (3) tài khoản mới và tài khoản cũ đều vào được; (4) đăng xuất rồi bấm lại → chọn lại được tài khoản; (5) tắt mạng → có thông báo lỗi.
+- Đã dọn: máy ảo tắt, symlink `node_modules` xoá, không còn tiến trình.
+- Kinh nghiệm: `grep -q` trong pipe với `pipefail` gây SIGPIPE giả; dùng `grep -c`.
 
 ### MR
+Title: feat(mobile): Google sign-in only via the phone account picker
+
+## Summary
+- Google sign-in in the app now uses only the native account picker (`@react-native-google-signin`); the Chrome fallback is removed.
+- Cancel, network loss or error returns to `/login` with an alert; the button works again. Sign-out clears the remembered Google account.
+- `release.sh` stops when a required env var is missing and checks the client id inside the built APK (fixed a false failure caused by SIGPIPE).
+- Version 1.0.2 (16).
+
+## Impact
+- Mobile app only (`apps/mobile`); no web change, no deploy.
+- Needs `EXPO_PUBLIC_*` client id in env at build time.
+
+## Note
+- Tested: tsc clean, jest 30/30, eslint 0 errors, APK 1.0.2 (16) built and signed with the right key, client id found in the bundle.
+- Emulator: tap opens Google Play services sign-in, no Chrome started; login succeeded.
+- Not tested: Back at the picker, new vs old account, offline on a real phone.
