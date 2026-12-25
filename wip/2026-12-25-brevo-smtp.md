@@ -7,6 +7,8 @@ Owner (2026-12-25): "lấy account danhpoutch@gmail.com đã đănh nhập bravo
 
 ## Context
 - "bravo" = Brevo (https://app.brevo.com). Owner cho phép dùng bản chép profile Chrome "Văn Thượng" = `Profile 6`, cách C trong `/home/thuongbv/Documents/AI_coordinator/playbook/tools.md` dòng 37–44 (đọc trước; bắt buộc bỏ 2 cờ, KHÔNG mở `~/.config/google-chrome`). Chạy ẩn.
+- **Tài khoản + khoá (owner, 2026-12-25), thắng mọi dòng dưới:** tài khoản Brevo dùng chung với dự án khác (login SMTP chung của tài khoản). Owner: "đây là key của dự án khác, bạn cần thay đổi để phù hợp với dự án này" → dự án này dùng KHOÁ RIÊNG tên `exam-prep-supabase`. Khoá trong `brevo.env` có đuôi `ZYwY` = khoá dự án khác → DỪNG, không dùng, không đổi, không xoá khoá đó.
+  - Tên người gửi của dự án này: "Exam Prep" (đặt ở Supabase, không sửa người gửi trong Brevo). Hạn mức thư/ngày chung 2 dự án → ghi vào Kết quả.
 - **CÁCH LÀM MỚI (2026-12-25 11h), thắng mọi dòng dưới về trình duyệt:** Google từ chối trình duyệt điều khiển tự động → KHÔNG mở trình duyệt, KHÔNG chép profile. Owner tự tạo khoá SMTP và tự xác minh người gửi, dán vào `/home/thuongbv/Documents/Projects/laboratory/ENV/Exam Prep Web/brevo.env` (`BREVO_SMTP_HOST/PORT/LOGIN/KEY`, `BREVO_SENDER`). Đọc file bằng script, không in giá trị khoá.
   - Thư thử lỗi "sender not valid"/"account not activated" → dừng, ghi `Cần PO:` đúng câu lỗi (đã che khoá). Trạng thái giao: dựa vào trả lời SMTP; không vào hộp thư.
 - **Cập nhật mới nhất (owner, 2026-12-25), thắng mọi dòng cũ về tài khoản:** "đăng nhập bằng thuongbui99nd@gmail.com. nhưng mail gửi thư thì lấy danhpoutch@gmail.com".
