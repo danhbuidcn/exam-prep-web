@@ -74,10 +74,37 @@ Deploy: có — owner (2026-12-25): "click download ở app thì cho download la
 ## Mục: Kiểm PROD
 Vai: qa
 Phụ thuộc cứng: Đưa lên
-- [ ] Trình duyệt giả điện thoại: bấm nút ở trang chặn → tải file ngay, không qua trang GitHub; `/api/v1/app-version` trả link mới; SHA-256 khớp
-- [ ] App mở ≥ 3 lần (có service worker) vẫn vào được; trình duyệt thường vẫn 403; HTML/JS người dùng nhận không còn link `releases/`
-- [ ] Phần cần điện thoại thật → ghi "chưa kiểm" + các bước. Kết luận
+- [x] Trình duyệt giả điện thoại: bấm nút ở trang chặn → tải file ngay, không qua trang GitHub; `/api/v1/app-version` trả link mới; SHA-256 khớp
+- [x] App mở ≥ 3 lần (có service worker) vẫn vào được; trình duyệt thường vẫn 403; HTML/JS người dùng nhận không còn link `releases/`
+- [x] Phần cần điện thoại thật → ghi "chưa kiểm" + các bước. Kết luận
 
 ### Kết quả
+- Kết luận: ĐẠT phần kiểm được bằng lệnh. Phần trong APK thật: chưa kiểm (xem dưới).
+- Trang chặn (UA điện thoại, không có `ExamPrepApp`): `GET /` → 403; HTML chỉ có 1 link `href="/api/v1/app-download"`, 0 chữ `github`/`releases`.
+- Nút tải: `/api/v1/app-download` → 302, `cache-control: no-store` → link APK công khai (chưa có token) → 200, 87 479 925 byte, SHA-256 `7ff0c3fe…81e0` = APK 1.0.3. Không qua trang web GitHub.
+- `/api/v1/app-version` → `{"latestVersion":"1.0.3","minVersionCode":17,"updateUrl":"https://exam-prep-one-phi.vercel.app/api/v1/app-download"}`.
+- App (UA có `ExamPrepApp`) tải 3 lần liên tiếp: cả 3 → 200 (`/login?next=%2F`, 19 423 byte). `sw.js` (cache `exam-prep-v3`) không đụng `/api/v1/app-download`. Trình duyệt thường: `/` và `/login` → 403.
+- Bundle người dùng nhận: HTML + 21 file JS (1 015 555 byte): 0 chỗ `releases/download` hoặc `github.com/danhbuidcn`.
+- Lưu ý: header `location` của nhánh không token vẫn là link `github.com/.../releases/download/...apk` (file trực tiếp, không phải trang). Khi repo private phải đặt `GITHUB_RELEASE_TOKEN`; nhánh có token chưa kiểm trên PROD (token còn trống).
+- Chưa kiểm (cần điện thoại thật; không mở máy ảo). Tay thử: (1) Chrome điện thoại mở `https://exam-prep-one-phi.vercel.app/` → thấy "Chỉ dùng trong app" → bấm "Tải app (APK)" → file `.apk` bắt đầu tải. (2) App 1.0.x: vào màn "Cần cập nhật" → bấm nút → trình duyệt tải APK. (3) Mở app 3 lần, tắt mở lại → vào được. (4) Nút tải mở TRONG WebView của APK cũ (cùng host → `staysInApp`) có ra trang trắng không.
+- Khách (customer-feedback): không có dòng khớp `exam-prep-web`/QA ngoài quy tắc "đường chính chưa chạy thật = không đạt": đường tải trên điện thoại thật chưa chạy → ô giữ nguyên là chưa kiểm, ghi `Cần PO:` chạy 4 bước tay trên.
+- Tự phản biện: giả định 302→APK chạy trên điện thoại giống curl (bậc 3); thử phá: UA lạ/không UA → 403, link không nhận tham số. Phương án: kiểm bằng playwright (trùng curl, nặng RAM) hay curl (chọn). 
+- Kinh nghiệm: `GET /` trả 307 sang `/login`; dùng `curl -L` khi đếm lần tải.
+- Đã dọn: xoá thư mục /tmp tạm; không tiến trình nào còn chạy.
 
 ### MR
+Title: feat: download the APK directly via /api/v1/app-download
+
+Summary
+- Add `GET /api/v1/app-download`: reads `app_config`, returns 302 to the APK of that version. With `GITHUB_RELEASE_TOKEN` it asks the GitHub API and forwards the signed link (works for a private repo); without it, it redirects to the public asset. Errors return a short 503 JSON, `no-store`.
+- Block page button now points to this route; removed the GitHub lookup script and `APP_APK_URL`.
+- `release.sh` writes `update_url` = `<web>/api/v1/app-download`; `docs/release.md` adds the download check and "before making the repo private" steps.
+
+Impact
+- Installed apps (1.0.x) read the link from the server: no new APK needed. PROD `app_config.update_url` already switched; 1.0.3 / 17 unchanged.
+- No visible UI change (same text, colours, layout).
+
+Note
+- Tests: 13 new vitest cases (token, no token, GitHub error, missing `app_config`, foreign hosts); `npm test`, tsc, lint green.
+- PROD check: block page 403 with one `/api/v1/app-download` link, no `github` in HTML/JS; download gives 87 479 925 bytes, SHA-256 `7ff0c3fe…81e0`; app loads 3 times OK.
+- Not checked: token branch on PROD (token not set yet); tap on a real phone and inside the old APK WebView.
