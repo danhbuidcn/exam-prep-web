@@ -16,10 +16,16 @@ Lịch: dev → devops
 
 ## Mục: Sửa
 Vai: dev
-- [ ] Mở 2 đường; test: trình duyệt xem được 2 trang, `/login` và `/terms-x` vẫn bị chặn, app như cũ
-- [ ] tsc, lint, test web xanh
+- [x] Mở 2 đường; test: trình duyệt xem được 2 trang, `/login` và `/terms-x` vẫn bị chặn, app như cũ
+- [x] tsc, lint, test web xanh
 
 ### Kết quả
+- `apps/web/middleware.ts`: `isOpenToBrowser` thêm `/terms`, `/privacy` (khớp chính xác).
+- `apps/web/src/middleware.test.ts`: test mới — trình duyệt `/terms`, `/privacy` = 200; `/login`, `/terms-x`, `/terms/x` = 403; app (UA `ExamPrepApp`) vào `/login` = 200.
+- vitest web 238/238 xanh, `tsc --noEmit` sạch, eslint sạch.
+- Quyết định tự chọn: chạy `npm ci` trong worktree (chưa có node_modules; thư mục chính cũng không có). Làm trong worktree và không push (quy tắc "runner merge/push" của task); runner lo merge.
+- Đã dọn: không có tiến trình nền.
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Đưa lên PROD
 Vai: devops

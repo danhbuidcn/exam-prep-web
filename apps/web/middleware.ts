@@ -7,12 +7,14 @@ const PUBLIC_PATHS = ["/login", "/signup", "/forgot", "/auth/callback", "/auth/n
 const APP_UA_TOKEN = "ExamPrepApp";
 const APK_URL = process.env.APP_APK_URL || "https://github.com/danhbuidcn/exam-prep-web/releases/latest";
 
-// Paths a plain browser may still call when APP_ONLY=1: app API, Google callbacks, static files (have an extension).
+// Paths a plain browser may still call when APP_ONLY=1: app API, legal pages, Google callbacks, static files (have an extension).
 const isOpenToBrowser = (pathname: string, request: NextRequest) =>
   pathname.startsWith("/api/v1/") ||
   (pathname === "/api/ai/run" && request.headers.has("x-cron-token")) ||
   pathname === "/auth/callback" ||
   pathname === "/auth/native-google" ||
+  pathname === "/terms" ||
+  pathname === "/privacy" ||
   /\.[a-z0-9]+$/i.test(pathname);
 
 const appOnlyPage = () =>
