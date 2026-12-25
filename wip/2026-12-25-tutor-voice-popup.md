@@ -72,19 +72,20 @@ Chỉ thử được trên máy thật (chưa kiểm, không tick là đạt):
 Kinh nghiệm: không có gì mới.
 
 ### MR
+
 Title: feat(tutor): voice recording popup for the mic button
 
-## Summary
+#### Summary
 - The mic button next to the tutor chat input now opens a centered recording dialog instead of dictating straight into the input.
 - The dialog shows a waveform, a timer and the live transcript. **Send** stops listening and sends the spoken text to the tutor at once. **Cancel**, Escape or closing stops the mic, drops the spoken text and keeps what was already typed.
 - Mic denied or unsupported shows the error inside the dialog; Send stays disabled until there is text.
 - `useDictation` now exposes `start/stop/transcript/error`; stopping detaches handlers so late results are ignored. New `voice*` strings in vi/en; spec [F4-tutor.md](docs/specs/sprint-6/F4-tutor.md) updated.
 
-## Impact
+#### Impact
 - Web tutor screens only (`/ielts/tutor`, `/toeic/tutor`, `apps/web/src/features/tutor`). No API, DB or native code change; no new APK needed.
 - Removed the unused `micStop` string.
 
-## Note
+#### Note
 - Tests: `vitest src/features/tutor` 9/9 (4 new in `voice-dialog.test.tsx`), `tsc`, eslint, steiger green. Browser QA at 390×844 and 1440×900 with a fake SpeechRecognition: 26 checks passed (open, speak, Send, Cancel keeps draft, mic denied, 15 rapid open/close leave 0 live recognizers, long text, centered). Screenshots in `docs/reviews/2026-12-25-tutor-voice-popup/`.
 - Not tested on a real device: real speech, permission prompt, on-screen keyboard.
 - `npm run check` stops at `code-checks comments` on `stats-range-select.tsx` (not touched here).
