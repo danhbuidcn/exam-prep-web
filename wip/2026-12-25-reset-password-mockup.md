@@ -32,13 +32,13 @@ Vai: designer
 ### MR
 Title: docs(design): mockup of reset password by 6-digit email code
 
-## Summary
+#### Summary
 - Demo mockup (`docs/specs/design/demo`): forgot password now sends a one-time 6-digit code instead of a link; new "enter code + new password" screen, sample mail, states (wrong code, expired, locked, offline, short password, resend countdown 60s), done screen.
 - 9 screenshots at 390x844 + README in `docs/reviews/2026-12-25-reset-password/`.
 
-## Impact
+#### Impact
 - Only the design demo and docs. No change in `apps/`, `packages/`, DB. Product UI untouched until the owner approves.
 
-## Note
+#### Note
 - Tested in a browser at 390x844: all states render, buttons are 48px high, no horizontal overflow. Keyboard overlap not checked on a real phone.
 
