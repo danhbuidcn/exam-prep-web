@@ -24,7 +24,7 @@ Vai: tech-lead
 - Merge `origin/wip/release-v1.0.0` vào nhánh này bằng merge commit. `top-bar.tsx` giữ bản xoá (như `main`). `wip/index.md`: giữ mọi dòng `main`; release v1.0.0 và mobile-code-final → `✅ xong`; dòng plan này → `✅ xong`.
 - Không file nào import `top-bar` (`map-top-bar` là file khác). tsc sạch; test web 233/233 xanh; prettier, eslint web, steiger xanh.
 - `npm run check` đỏ ở bước `code-checks comments`: `stats-range-select.tsx` có 1 comment thừa. File này giống hệt `origin/main` → lỗi có sẵn trên `main`, không do merge; không sửa (ngoài phạm vi).
-- `git merge-base --is-ancestor v1.0.0 HEAD`: xem kết quả bên dưới.
+- `git merge-base --is-ancestor v1.0.0 HEAD`: đúng (tag nằm trong lịch sử nhánh).
 - Không push, không deploy.
 - Đã dọn: không có tiến trình/thư mục tạm (chỉ `node_modules` trong worktree).
 - Kinh nghiệm: không có gì mới
