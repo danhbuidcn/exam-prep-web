@@ -31,9 +31,26 @@ Vai: dev
 Vai: devops
 Phụ thuộc cứng: Sửa
 Deploy: có — owner (2026-12-25): "2. A" (mở 2 trang trên web thật).
-- [ ] Deploy web; kiểm bằng curl: trình duyệt `/terms`, `/privacy` 200, `/login` 403; có dấu app `/login` 200; `/api/v1/app-version` 200
-- [ ] Ghi link deploy + kết quả
+- [x] Deploy web; kiểm bằng curl: trình duyệt `/terms`, `/privacy` 200, `/login` 403; có dấu app `/login` 200; `/api/v1/app-version` 200
+- [x] Ghi link deploy + kết quả
 
 ### Kết quả
+- Deploy: `exam-prep-10dbcr9rw-exam-prep11.vercel.app` → https://exam-prep-one-phi.vercel.app (`APP_ONLY=1` giữ nguyên).
+- curl trình duyệt: `/terms` 200, `/privacy` 200, `/login` 403, `/terms-x` 403, `/api/v1/app-version` 200.
+- curl có dấu app (`ExamPrepApp`): `/login` 200, `/api/v1/app-version` 200.
+- Không cần rollback.
+- Đã dọn: xoá `apps/web/.env.local` đã chép; không có tiến trình nền.
+- Kinh nghiệm: không có gì mới.
 
 ### MR
+Title: feat(web): open /terms and /privacy to browsers when APP_ONLY=1
+
+## Summary
+- `isOpenToBrowser` in `apps/web/middleware.ts` now allows exactly `/terms` and `/privacy`.
+- Test added in `apps/web/src/middleware.test.ts`.
+
+## Impact
+- Browsers can read the two legal pages on PROD. All other routes stay blocked (403); the app (`ExamPrepApp` user agent) is unchanged. No UI change.
+
+## Note
+- Tested: vitest web 238/238, tsc, eslint clean. Already deployed to PROD: browser `/terms` and `/privacy` 200, `/login` and `/terms-x` 403, app `/login` 200, `/api/v1/app-version` 200.
