@@ -72,16 +72,16 @@ Phụ thuộc cứng: Đưa lên
 ### MR
 Title: feat(api): serve APK from public download repo latest release
 
-## Summary
+#### Summary
 - `GET /api/v1/app-download` now returns a 302 to `https://github.com/danhbuidcn/exam-prep-download/releases/latest/download/exam-prep.apk`, with `cache-control: no-store`. The `GITHUB_RELEASE_TOKEN` branch, the GitHub API call and the `app_config` read were removed.
 - `scripts/release.sh` publishes `exam-prep.apk` to the public download repo as Latest, downloads it through the `latest` link and compares the SHA-256 before writing `app_config`.
 - `docs/release.md` and `docs/decisions.md` updated (two owner decisions, list of what still depends on the public code repo).
 
-## Impact
+#### Impact
 - The code repo can be made private without breaking APK download. The download link always follows the newest release of the download repo.
 - No UI change, no migration, no new APK. The web was deployed to PROD.
 
-## Note
+#### Note
 - Tests: `npm test` (lint, format, code-checks) exit 0; api `tsc` clean; `release.sh 9.9.9 99 --dry-run` prints the right commands.
 - PROD check (curl, phone user agent, no GitHub login): 302 chain ends in HTTP 200 with the APK, SHA-256 `7ff0c3fe…c81e0` matches; `latest` points to `v1.0.3`; the app user agent opens `/` three times (307); a plain browser gets 403 on `/`.
 - Not checked: opening the app on a real phone (no emulator by owner rule); `APP_APK_URL` on PROD.
