@@ -1,0 +1,41 @@
+# Gia sư AI — pop up ghi âm khi bấm nút mic
+
+Nhánh: wip/tutor-voice-popup
+
+## Input
+Owner (2026-12-25): "khi click thì hiển thị pop up âm thanh để ghi âm"; chốt "nút mic cạnh ô chat, làm luôn đi".
+
+## Context
+- Hiện nay: bấm mic trong ô chat → nghe luôn và đổ chữ vào ô nhập. Đổi thành: bấm mic → mở pop up ghi âm.
+- Pop up owner đã xem mô tả và chốt:
+  - Hộp ở GIỮA màn hình mọi cỡ, không trượt từ dưới lên (`taste.md`).
+  - Có sóng âm động, đồng hồ (vd "0:07"), chữ nhận được hiện dần.
+  - **Gửi** → dừng nghe, gửi lời nói dạng chữ cho gia sư ngay, đóng hộp. **Huỷ** / đóng hộp → dừng mic, bỏ phần vừa nói, giữ nguyên chữ đã gõ sẵn trong ô.
+- Đội tự chốt: chữ đã gõ sẵn không bị gửi kèm; chưa nhận được chữ nào → nút Gửi mờ; giữ giới hạn `MAX_CHARS`; mic bị từ chối/máy không hỗ trợ → báo lỗi ngay trong hộp; bấm mở là nghe luôn.
+- Sóng âm: trong APK nhận giọng nói chạy qua `apps/mobile/src/features/web/useDeviceSpeech.ts`. Không mở thêm luồng mic thứ hai để đo âm lượng nếu nó tranh mic; khi đó dùng sóng động theo trạng thái nghe, ghi rõ trong Kết quả. Không đổi code native (không cần build APK mới).
+- File: `apps/web/src/features/tutor/ui/tutor-composer.tsx` (nút mic ~dòng 98), `ui/tutor-chat.tsx` (`toggleMic`, `submit`), `model/use-dictation.ts`; hộp có sẵn `apps/web/src/shared/ui/dialog.tsx`; chữ ở `packages/i18n/src/{vi,en}/tutor.ts`. Không thêm thư viện.
+- Tránh đụng plan đang chạy [mobile-code-qa-2](2026-12-24-mobile-code-qa-2.md): không sửa Cài đặt, Từ vựng, Thống kê, Thông báo.
+- Nút chạm ≥ 44px, vùng an toàn, tôn trọng `prefers-reduced-motion`. Cập nhật mockup màn Gia sư AI cho khớp.
+- Không deploy. Cỡ: S–M.
+
+Lịch: dev → qa
+
+## Mục: Làm
+Vai: dev
+- [ ] Pop up ghi âm + nối nút mic theo Context; chữ vi/en
+- [ ] Test: mở hộp bắt đầu nghe; Gửi gửi đúng chữ; Huỷ dừng mic và giữ chữ đã gõ; lỗi mic hiện trong hộp
+- [ ] Cập nhật mockup + hướng dẫn trong app nếu có nhắc nút mic
+- [ ] `npm run check` + tsc + test liên quan xanh; ghi kết quả
+
+### Kết quả
+
+## Mục: Kiểm
+Vai: qa
+Phụ thuộc cứng: Làm
+- [ ] 390×844 trên web local (giả lập nhận giọng nói): mở, nói, Gửi, Huỷ, bị từ chối mic, bấm mở/đóng nhanh nhiều lần; mic tắt hẳn sau khi đóng
+- [ ] Hộp ở giữa màn, không bị tab dưới/bàn phím che; ảnh vào `docs/reviews/2026-12-25-tutor-voice-popup/`
+- [ ] Kết luận đạt/chưa; ghi rõ phần chỉ thử được trên máy thật; dọn môi trường
+
+### Kết quả
+
+### MR
