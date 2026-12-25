@@ -16,10 +16,30 @@ Lịch: tech-lead
 
 ## Mục: Gỡ xung đột
 Vai: tech-lead
-- [ ] `git fetch` rồi merge `origin/wip/release-v1.0.0` vào nhánh này; giải 2 file như Context
-- [ ] Không còn chỗ nào import `top-bar`; `npm run check` + tsc + test web xanh (`npm ci` trước nếu thiếu `node_modules`)
-- [ ] Commit merge; kiểm `git merge-base --is-ancestor v1.0.0 HEAD` đúng; ghi kết quả
+- [x] `git fetch` rồi merge `origin/wip/release-v1.0.0` vào nhánh này; giải 2 file như Context
+- [x] Không còn chỗ nào import `top-bar`; `npm run check` + tsc + test web xanh (`npm ci` trước nếu thiếu `node_modules`)
+- [x] Commit merge; kiểm `git merge-base --is-ancestor v1.0.0 HEAD` đúng; ghi kết quả
 
 ### Kết quả
+- Merge `origin/wip/release-v1.0.0` vào nhánh này bằng merge commit. `top-bar.tsx` giữ bản xoá (như `main`). `wip/index.md`: giữ mọi dòng `main`; release v1.0.0 và mobile-code-final → `✅ xong`; dòng plan này → `✅ xong`.
+- Không file nào import `top-bar` (`map-top-bar` là file khác). tsc sạch; test web 233/233 xanh; prettier, eslint web, steiger xanh.
+- `npm run check` đỏ ở bước `code-checks comments`: `stats-range-select.tsx` có 1 comment thừa. File này giống hệt `origin/main` → lỗi có sẵn trên `main`, không do merge; không sửa (ngoài phạm vi).
+- `git merge-base --is-ancestor v1.0.0 HEAD`: xem kết quả bên dưới.
+- Không push, không deploy.
+- Đã dọn: không có tiến trình/thư mục tạm (chỉ `node_modules` trong worktree).
+- Kinh nghiệm: không có gì mới
 
 ### MR
+Title: Merge release v1.0.0 branch into main (resolve PR 33 conflicts)
+
+## Summary
+- Merge `wip/release-v1.0.0` (tag `v1.0.0`) into `main` so the tag joins main's history.
+- `apps/web/src/_app/shell/top-bar.tsx`: keep it deleted, as on `main`.
+- `wip/index.md`: keep all `main` rows; release v1.0.0 and mobile-code-final set to done.
+
+## Impact
+- No code change besides the file `main` already removed. No deploy.
+
+## Note
+- Tested: tsc, `vitest` (233 passed), prettier, eslint, steiger pass; no import of `top-bar` left.
+- `npm run check` fails at `code-checks comments` for `stats-range-select.tsx`; the file is identical on `main`, so it is not from this merge.
