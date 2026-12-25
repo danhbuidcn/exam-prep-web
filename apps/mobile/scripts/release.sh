@@ -56,7 +56,8 @@ BUILT="$(ls android/app/build/outputs/apk/release/app-release*.apk | head -1)"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILT" "$TMP/aligned.apk"
 "$BUILD_TOOLS/apksigner" sign --ks "$KS" --ks-pass "pass:$PASS" --ks-key-alias "$ALIAS" --out "$OUT" "$TMP/aligned.apk"
 # The APK bundle must contain the Google client ID (the JS bundle is Hermes bytecode, strings stay readable).
-unzip -p "$OUT" 'assets/index.android.bundle' | grep -aqF "$GOOGLE_CLIENT_ID" \
+# (grep -c reads the whole stream: with -q, grep exits early, unzip gets SIGPIPE and pipefail fails the check)
+[ "$(unzip -p "$OUT" 'assets/index.android.bundle' | grep -acF "$GOOGLE_CLIENT_ID")" -gt 0 ] \
   || { echo "Google client ID not found in the APK bundle: do not ship $OUT." >&2; rm -f "$OUT"; exit 1; }
 # Google sign-in only works when this SHA-1 is registered on the Android OAuth client (exam-prep-android).
 "$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" | grep "certificate SHA-1"
