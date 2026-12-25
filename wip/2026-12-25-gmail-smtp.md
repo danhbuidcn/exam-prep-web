@@ -34,8 +34,27 @@ Deploy: có — owner (2026-12-25): "gửi thẳng từ Gmail danhpoutch đi": 6
 ## Mục: Rà bảo mật
 Vai: security
 Phụ thuộc cứng: Đổi SMTP
-- [ ] Mã không có trong git, wip, log worker, /tmp; `gmail.env` quyền 600; chỉ 6 trường SMTP đổi
+- [x] Mã không có trong git, wip, log worker, /tmp; `gmail.env` quyền 600; chỉ 6 trường SMTP đổi
 
 ### Kết quả
+- Quét mã ứng dụng (script đọc `gmail.env`, không in mã; thử cả dạng có và không có dấu cách): 0 file trong git (`git ls-files`), 0 trong `wip/ docs/ .superpowers/ ai_logs/`, 0 trong `/tmp`, 0 trong lịch sử git (`git log --all -S`).
+- `gmail.env`: quyền 600, chủ `thuongbv`.
+- Nhánh so với `main` chỉ đổi `docs/decisions.md` (+1 dòng) và 2 file `wip/`; không sửa code. Dòng decisions không chứa mã.
+- Chỉ 6 trường SMTP đổi: dựa vào Kết quả của mục Đổi SMTP (đọc lại trường khác `mailer_otp_exp=3600`, `smtp_max_frequency=60`, `rate_limit_email_sent=2` không đổi). Chưa tự đọc lại Supabase (cần token quản trị; ngoài phạm vi rà này).
+- Lưu ý: mã này mở được cả hộp thư; owner nên thu hồi khi không dùng nữa.
+- Kinh nghiệm: không có gì mới. Đã dọn: không có process, file tạm.
 
 ### MR
+Title: docs: send auth mail from Gmail SMTP instead of Brevo
+
+Summary
+- Supabase PROD SMTP đổi từ Brevo sang `smtp.gmail.com:587` (6 trường SMTP); thư mã gửi từ chính Gmail để tăng khả năng vào tab Primary.
+- Ghi quyết định, hạn mức (~500 thư/ngày) và cách lùi vào `docs/decisions.md`.
+
+Impact
+- Chỉ docs/wip đổi trong git; không đổi code, giao diện, deploy web.
+- Cấu hình Supabase PROD đã đổi ngoài git; lùi lại bằng cách đặt 6 trường từ `brevo.env`.
+
+Note
+- Test: gửi 1 thư thử, máy chủ nhận. Chưa biết tab Primary (tự gửi cho mình): owner xem hộp thư.
+- Rà bảo mật: mã không có trong git, wip, /tmp, lịch sử; `gmail.env` quyền 600.
