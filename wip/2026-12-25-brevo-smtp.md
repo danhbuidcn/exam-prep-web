@@ -86,12 +86,12 @@ Kết luận: khoá SMTP không lộ. Không có lỗi Nghiêm trọng/Cao bậc
 - `config.toml` (local dev) lệch PROD: `otp_length=6`, `otp_expiry=3600`, `email_sent=2`. Sửa cho khớp để test local đúng.
 
 **Yêu cầu cho plan code (mã 1 lần)**
-- [ ] PROD: `mailer_otp_exp=600`, `rate_limit_email_sent` 20–30, `password_min_length=8` (chỉ các trường này, qua Management API, ghi cấu hình cũ trước khi đổi).
-- [ ] Sau `updateUser` thành công: `auth.signOut({ scope: "others" })`.
-- [ ] Giữ câu báo chung `infoResetSent` cho mọi email; không in email/mã vào log; mã sai/hết hạn: một câu chung, không nói "email không tồn tại".
-- [ ] Gửi lại mã: nút khoá 60 giây phía giao diện (khớp `smtp_max_frequency`).
-- [ ] Hạn mức Brevo Free ~300 thư/ngày dùng chung 2 dự án: theo dõi; sát hạn mức thì bật captcha.
-- [ ] Người gửi gmail.com dễ vào Spam/bị DMARC chặn → cần tên miền riêng có SPF/DKIM trước khi mở cho nhiều người dùng.
+- PROD: `mailer_otp_exp=600`, `rate_limit_email_sent` 20–30, `password_min_length=8` (chỉ các trường này, qua Management API, ghi cấu hình cũ trước khi đổi).
+- Sau `updateUser` thành công: `auth.signOut({ scope: "others" })`.
+- Giữ câu báo chung `infoResetSent` cho mọi email; không in email/mã vào log; mã sai/hết hạn: một câu chung, không nói "email không tồn tại".
+- Gửi lại mã: nút khoá 60 giây phía giao diện (khớp `smtp_max_frequency`).
+- Hạn mức Brevo Free ~300 thư/ngày dùng chung 2 dự án: theo dõi; sát hạn mức thì bật captcha.
+- Người gửi gmail.com dễ vào Spam/bị DMARC chặn → cần tên miền riêng có SPF/DKIM trước khi mở cho nhiều người dùng.
 
 **Phạm vi chưa rà**: toàn bộ API khác (IDOR, phân quyền từng endpoint); mẫu thư (chờ mockup); hộp thư thật (chưa biết thư có vào Spam).
 **Tự phản biện**: kết luận "không có Cao" dựa trên cấu hình PROD đọc trực tiếp (bậc 4) và đường code (bậc 3); chưa tấn công thật vì PROD bị cấm. Phương án: (A) hạn mã 600 giây, tốn ít, chọn; (B) bật captcha ngay, tốn thêm chỉnh giao diện (owner-only), để sau. Chọn A.
