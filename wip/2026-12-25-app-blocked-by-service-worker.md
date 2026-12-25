@@ -42,9 +42,16 @@ Vai: dev
 ## Mục: Rà bảo mật
 Vai: security
 Phụ thuộc cứng: Sửa
-- [ ] Cookie, script trang chặn, đường tải APK (không chuyển hướng tới địa chỉ tuỳ ý); không vòng lặp; trình duyệt thường vẫn bị chặn
+- [x] Cookie, script trang chặn, đường tải APK (không chuyển hướng tới địa chỉ tuỳ ý); không vòng lặp; trình duyệt thường vẫn bị chặn
 
 ### Kết quả
+- Đọc [middleware.ts](../apps/web/middleware.ts) (diff 2ea8589b). Không có lỗ hổng; không cần sửa.
+- Cookie `app_ok=1`: chỉ đặt khi yêu cầu có UA `ExamPrepApp`; httpOnly, Secure, SameSite=Lax. Chỉ bỏ qua màn 403 (trang vỏ). Không cấp quyền dữ liệu: đăng nhập Supabase vẫn bắt buộc (307 → `/login`). Giá trị khác `1` bị chặn.
+- Rủi ro còn lại (chấp nhận): UA và cookie đều giả được bằng `curl`; chặn này vốn không phải rào bảo mật, chỉ là hướng dẫn dùng app. `/api/v1/*` vốn mở cho trình duyệt từ trước, không đổi.
+- Script trang 403: nút chỉ nhận `updateUrl` bắt đầu `https://github.com/` (có dấu `/` cuối nên `github.com.evil` không lọt); sai → giữ link cũ. Không dùng `innerHTML`, không chuyển hướng tới địa chỉ lấy từ ngoài. Dữ liệu từ API của chính mình.
+- Vòng lặp: tải lại tối đa 1 lần mỗi phiên (`sessionStorage sw-reset`); vẫn 403 thì dừng ở trang chặn. Trình duyệt thường (không UA, không cookie) không chạy nhánh gỡ SW.
+- Trình duyệt thường vẫn 403: có test trong middleware.test.ts; tái hiện thật đã ghi ở mục Sửa.
+- Chưa kiểm: WebView thật. Kinh nghiệm: không có gì mới.
 
 ## Mục: Đưa lên
 Vai: devops
