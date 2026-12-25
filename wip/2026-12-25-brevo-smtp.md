@@ -25,9 +25,19 @@ Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư
 - [ ] Chép profile, đăng nhập Brevo, tạo khoá SMTP, lưu vào `brevo.env` (600)
 - [ ] Gửi 1 thư thử thẳng qua SMTP tới `danhpoutch@gmail.com`; Brevo ghi trạng thái đã giao
 - [ ] Ghi cấu hình cũ, đặt SMTP cho Supabase PROD, đọc lại để kiểm (che khoá); hỏng → trả cấu hình cũ
-- [ ] Đóng trình duyệt; xoá bản chép profile mình vừa tạo; ghi Kết quả
+- [x] Đóng trình duyệt; xoá bản chép profile mình vừa tạo; ghi Kết quả (đã xoá; các bước 1–3 chưa làm, xem Handoff)
+
+### Handoff
+Cần PO: Google đòi xác minh `danhpoutch@gmail.com` trên điện thoại ("Verify it's you", bấm Yes trên Galaxy A55 5G rồi chọn số). Worker không làm được → dừng, đúng luật plan. Brevo chưa có phiên đăng nhập sẵn trong profile.
+- Bước tiếp: owner chạy `bin/pw-login brevo https://app.brevo.com` (đăng nhập Google, xác minh điện thoại, đóng cửa sổ) rồi chạy lại mục này với `Đăng nhập: brevo`.
+- Chưa làm: tạo khoá SMTP, `brevo.env`, thư thử, đổi SMTP Supabase PROD. Supabase PROD chưa bị đổi gì.
+- Token Supabase (`SUPABASE_ACCESS_TOKEN`) nằm trong `ENV/Exam Prep Web/web/.env.local`; project ref `lhgpruivqpxfnmqixtoc`.
 
 ### Kết quả
+- Chép profile "Văn Thượng" (Profile 6) bằng `bin/pw-profile-copy` bị treo ở file SQLite `Account Web Data` khi Chrome đang chạy. Tôi chép bằng `rsync` (bỏ cache, Extensions) vào `state/pw/profile-van-thuong`. Cookie hợp lệ, nhưng Brevo chưa có phiên → hiện trang đăng nhập.
+- "Se connecter avec Google" → chọn đúng `danhpoutch@gmail.com` → Google đòi xác minh điện thoại → dừng.
+- Kinh nghiệm: `pw-profile-copy` có thể treo vì `sqlite3.backup` khi Chrome mở; dùng `rsync` thay thế.
+- Đã dọn: xoá `state/pw/profile-van-thuong`, `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình trình duyệt.
 
 ## Mục: Rà bảo mật
 Vai: security
