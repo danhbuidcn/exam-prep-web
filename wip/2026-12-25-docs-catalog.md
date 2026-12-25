@@ -60,15 +60,15 @@ Phụ thuộc cứng: Làm
 ### MR
 Title: docs: add searchable catalogue docs/index.html with generator script
 
-## Summary
+#### Summary
 - Add `docs/index.html`: one self-contained page (no libraries, no network) listing 448 committed documents in 8 chapters, with accent-insensitive search ("quen mat khau" finds "Quên mật khẩu"), chapter filter and collapsible chapters.
 - Add `tools/build-doc-index.mjs` + `tools/doc-index-template.html`: regenerate with `node tools/build-doc-index.mjs`; list comes from `git ls-files`, so ignored files (`ENV`, `.env`, `ai_logs`) never appear. Command documented in `docs/index.md`.
 - Add QA screenshots in `docs/reviews/2026-12-25-docs-catalog/` (390 px and 1440 px).
 
-## Impact
+#### Impact
 - Docs and tools only. `apps/` and `packages/` untouched; no deploy.
 
-## Note
+#### Note
 - Tested: list vs `git ls-files` (0 extra, 1 missing = the page itself, 587 expected); 0 broken local links; 10 random GitHub links 200; search for "quen mat khau", "release", "xyzabc" in a real browser over local http; 390 px has no horizontal scroll.
 - Not tested: opening via `file://` (worker browser blocks it).
 - Known minor: "Recovery" entry has a plain name; "file trên máy" wraps mid-word at 390 px.
