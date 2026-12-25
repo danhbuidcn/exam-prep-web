@@ -58,6 +58,12 @@ describe("middleware with APP_ONLY=1", () => {
       ] as const)
         expect((await call(path, { "user-agent": BROWSER, ...h })).status).not.toBe(403);
     }));
+  it("opens only /terms and /privacy to a browser; /login and look-alikes stay blocked", () =>
+    withEnv("1", async () => {
+      for (const path of ["/terms", "/privacy"]) expect((await call(path, { "user-agent": BROWSER })).status).toBe(200);
+      for (const path of ["/login", "/terms-x", "/terms/x"]) expect((await call(path, { "user-agent": BROWSER })).status).toBe(403);
+      expect((await call("/login", { "user-agent": `${BROWSER} ExamPrepApp` })).status).toBe(200);
+    }));
   it("does nothing when APP_ONLY is off", () =>
     withEnv(undefined, async () => {
       expect((await call("/settings", { "user-agent": BROWSER })).status).not.toBe(403);

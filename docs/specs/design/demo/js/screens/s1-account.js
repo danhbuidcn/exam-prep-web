@@ -42,7 +42,7 @@
   var BANDS = []; for (var b0 = 4; b0 <= 9; b0 += 0.5) BANDS.push(b0.toFixed(1));
 
   // ── Trạng thái tạm (mất khi đổi màn; dữ liệu bền nằm trong A.store) ──
-  function fresh() { return { key: null, err: {}, form: {}, show: {}, cal: null, pick: null, edit: null, draft: null, admDraft: null, work: null, rf: 'open', busy: false, expired: false, state: '', pending: null, focus: '', mail: null }; }
+  function fresh() { return { key: null, err: {}, form: {}, show: {}, cal: null, pick: null, edit: null, draft: null, admDraft: null, work: null, rf: 'open', busy: false, rs: '', wait: 0, state: '', pending: null, focus: '', mail: null }; }
   var ui = fresh();
 
   // ── Hàm nhỏ ──
@@ -185,9 +185,9 @@
   // ── Thành phần dùng chung của màn ──
   function fld(o) {
     var id = 's1f-' + o.name, v = o.value != null ? o.value : (ui.form[o.name] || '');
-    var isPw = o.type === 'password', shown = isPw && ui.show[o.name];
+    var isPw = o.type === 'password' && !o.noeye, shown = isPw && ui.show[o.name];
     var inp = '<input class="inp' + (o.err ? ' bad' : '') + '" id="' + id + '" name="' + o.name + '" type="' + (shown ? 'text' : (o.type || 'text')) + '" value="' + esc(v) + '"' +
-      (o.auto ? ' autocomplete="' + o.auto + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + (o.bind ? ' data-s1in="' + o.bind + '"' : '') +
+      (o.auto ? ' autocomplete="' + o.auto + '"' : '') + (o.max ? ' maxlength="' + o.max + '"' : '') + (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.bind ? ' data-s1in="' + o.bind + '"' : '') +
       (o.err ? ' aria-invalid="true" aria-describedby="' + id + '-e"' : '') + '>';
     if (isPw) inp = '<span class="s1-pw">' + inp + '<button type="button" class="ibtn s1-eye' + (shown ? ' on' : '') + '" data-act="s1:showpw" data-f="' + o.name + '" aria-label="' + T('Hiện mật khẩu') + '" aria-pressed="' + !!shown + '">' + ic('eye', 20) + '</button></span>';
     return '<div class="fld"><label for="' + id + '">' + T(o.label) + '</label>' + inp +
@@ -226,31 +226,48 @@
   }
   function forgotPage() {
     return authPage('<h1>' + T('Quên mật khẩu') + '</h1><form class="s1-form" data-s1form="forgot" novalidate>' +
-      fld({ name: 'email', label: 'Email', type: 'email', auto: 'email', err: ui.err.email }) + submit('Gửi link đặt lại') + '</form>' +
+      '<p class="s1-center">' + T('Nhập email đăng ký. Chúng tôi gửi mã 6 số để đặt mật khẩu mới.') + '</p>' +
+      fld({ name: 'email', label: 'Email', type: 'email', auto: 'email', err: ui.err.email }) + submit('Gửi mã') + '</form>' +
       '<p class="s1-links"><a class="lnk" href="#/login">' + T('Quay lại đăng nhập') + '</a></p>');
   }
   function checkEmailPage(q) {
-    var reset = q.kind === 'reset', mail = q.email || D.USER.email;
+    var mail = q.email || D.USER.email;
     return authPage('<div class="s1-mailic">' + ic('mail', 28) + '</div><h1>' + T('Kiểm tra email') + '</h1><p class="s1-center">' +
-      (reset ? T('Đã gửi link đặt lại mật khẩu tới') : T('Đã gửi link xác nhận tới')) + ' <b>' + esc(mail) + '</b>. ' +
-      (reset ? T('Bấm link trong email để đặt mật khẩu mới.') : T('Bấm link trong email để bắt đầu học.')) + '</p>' +
-      '<div class="s1-stack">' + UI.btn(T('Mở thư mẫu'), { kind: 'out', icon: 'mail', act: 's1:mailopen', data: { kind: reset ? 'reset' : 'signup', email: mail }, wide: true }) +
+      T('Đã gửi link xác nhận tới') + ' <b>' + esc(mail) + '</b>. ' + T('Bấm link trong email để bắt đầu học.') + '</p>' +
+      '<div class="s1-stack">' + UI.btn(T('Mở thư mẫu'), { kind: 'out', icon: 'mail', act: 's1:mailopen', data: { kind: 'signup', email: mail }, wide: true }) +
       UI.btn(T('Gửi lại email'), { kind: 'ghost', act: 's1:resend', wide: true }) + '</div>' +
       '<p class="s1-links"><a class="lnk" href="#/login">' + T('Quay lại đăng nhập') + '</a></p>');
   }
-  function resetPage() {
-    if (ui.expired) {
-      return authPage(UI.empty({ icon: 'alert', title: T('Liên kết đã hết hạn'), desc: T('Hãy gửi lại link đặt mật khẩu mới.'), action: UI.btn(T('Gửi link mới'), { kind: 'pri', href: '#/forgot' }) }));
+  var RESET_CODE = '482917'; // demo: the only code the mockup accepts
+  function resetPage(q) {
+    var mail = q.email || D.USER.email, e = ui.err, st = ui.rs || '';
+    if (st === 'done') {
+      return authPage(UI.empty({ icon: 'check', title: T('Đã đổi mật khẩu'), desc: T('Bạn đã đăng nhập. Vào học thôi.'), action: UI.btn(T('Vào app'), { kind: 'pri', href: '#/ielts/plan' }) }));
     }
-    return authPage('<h1>' + T('Đặt mật khẩu mới') + '</h1><form class="s1-form" data-s1form="reset" novalidate>' +
-      fld({ name: 'pw', label: 'Mật khẩu mới', type: 'password', auto: 'new-password', err: ui.err.pw, hint: 'Ít nhất 8 ký tự' }) +
-      fld({ name: 'pw2', label: 'Nhập lại mật khẩu mới', type: 'password', auto: 'new-password', err: ui.err.pw2 }) + submit('Lưu mật khẩu') + '</form>');
+    var banner = { expired: 'Mã đã hết hạn. Bấm "Gửi lại mã" để nhận mã mới.', locked: 'Bạn đã nhập sai quá nhiều lần. Hãy gửi lại mã để nhận mã mới.', offline: 'Không có mạng. Kiểm tra kết nối rồi thử lại.' }[st];
+    var dead = st === 'expired' || st === 'locked', w = ui.wait || 0;
+    var resend = w > 0 ? '<button class="btn ghost wide" type="button" disabled>' + T('Gửi lại mã sau') + ' <span id="s1-wait">' + w + '</span> ' + T('giây') + '</button>'
+      : UI.btn(T('Gửi lại mã'), { kind: dead ? 'out' : 'ghost', act: 's1:resendcode', wide: true });
+    return authPage('<h1>' + T('Nhập mã') + '</h1><p class="s1-center">' + T('Nếu email này có tài khoản, chúng tôi đã gửi mã 6 số tới') + ' <b>' + esc(mail) + '</b>. ' + T('Mã dùng được trong 10 phút.') + '</p>' +
+      (banner ? '<div class="s4-banner" role="alert">' + ic('alert', 20) + '<span>' + T(banner) + '</span></div>' : '') +
+      '<form class="s1-form" data-s1form="reset" novalidate>' +
+      fld({ name: 'code', label: 'Mã 6 số', type: 'text', auto: 'one-time-code', mode: 'numeric', max: 6, err: e.code }) +
+      fld({ name: 'pw', label: 'Mật khẩu mới', type: 'password', noeye: true, auto: 'new-password', err: e.pw, hint: 'Ít nhất 8 ký tự' }) +
+      fld({ name: 'pw2', label: 'Nhập lại mật khẩu mới', type: 'password', noeye: true, auto: 'new-password', err: e.pw2 }) +
+      (st === 'offline' ? submit('Thử lại') : dead ? '<button class="btn pri wide" type="submit" disabled><span>' + T('Lưu mật khẩu') + '</span></button>' : submit('Lưu mật khẩu')) + '</form>' +
+      '<div class="s1-stack">' + UI.btn(T('Xem thư mẫu'), { kind: 'out', icon: 'mail', act: 's1:mailopen', data: { kind: 'reset', email: mail }, wide: true }) + resend + '</div>' +
+      '<p class="s1-links"><a class="lnk" href="#/login">' + T('Quay lại đăng nhập') + '</a></p>');
   }
   function mailBody(kind, email) {
-    var reset = kind === 'reset';
-    return '<div class="s1-mail"><p class="hint">' + T('Đến') + ': ' + esc(email) + '</p><b>' + (reset ? T('Đặt lại mật khẩu Exam Prep') : T('Xác nhận email Exam Prep')) + '</b>' +
-      '<p>' + (reset ? T('Bấm nút bên dưới để đặt mật khẩu mới.') : T('Bấm nút bên dưới để xác nhận email và bắt đầu học.')) + '</p>' +
-      UI.btn(reset ? T('Đặt mật khẩu mới') : T('Xác nhận email'), { kind: 'pri', act: 's1:maillink', data: { kind: kind }, wide: true }) + '</div>';
+    if (kind === 'reset') {
+      return '<div class="s1-mail"><p class="hint">' + T('Đến') + ': ' + esc(email) + '</p><b>' + T('Mã đặt lại mật khẩu Exam Prep') + '</b>' +
+        '<p>' + T('Mã của bạn:') + '</p><p class="s1-code">' + RESET_CODE.slice(0, 3) + ' ' + RESET_CODE.slice(3) + '</p>' +
+        '<p>' + T('Mã dùng được trong 10 phút, chỉ 1 lần. Hãy nhập mã này vào app để đặt mật khẩu mới.') + '</p>' +
+        '<p>' + T('Không phải bạn yêu cầu thì bỏ qua thư này. Mật khẩu hiện tại của bạn không đổi.') + '</p></div>';
+    }
+    return '<div class="s1-mail"><p class="hint">' + T('Đến') + ': ' + esc(email) + '</p><b>' + T('Xác nhận email Exam Prep') + '</b>' +
+      '<p>' + T('Bấm nút bên dưới để xác nhận email và bắt đầu học.') + '</p>' +
+      UI.btn(T('Xác nhận email'), { kind: 'pri', act: 's1:maillink', data: { kind: kind }, wide: true }) + '</div>';
   }
 
   // ── Điều khoản · Chính sách (bản nháp; mục bắt đầu bằng "• " là gạch đầu dòng) ──
@@ -692,8 +709,11 @@
       ui.err = { pw2: 'Mật khẩu nhập lại không khớp', terms: 'Bạn cần đồng ý để tạo tài khoản' };
     } else if (page === 'forgot' && q.err) { ui.form.email = 'moi@example'; ui.err.email = 'Email chưa đúng'; }
     else if (page === 'reset') {
-      if (q.err === 'expired') ui.expired = true;
-      else if (q.err) { ui.form = { pw: 'matkhau', pw2: 'matkhau1' }; ui.err = { pw: 'Mật khẩu phải có ít nhất 8 ký tự' }; }
+      ui.wait = +q.wait || 0; if (ui.wait) tick();
+      if (q.err === 'wrong') { ui.form = { code: '123456' }; ui.err = { code: 'Mã chưa đúng. Còn 3 lần thử.' }; }
+      else if (q.err === 'pw') { ui.form = { code: RESET_CODE, pw: 'matkhau', pw2: 'matkhau1' }; ui.err = { pw: 'Mật khẩu phải có ít nhất 8 ký tự' }; }
+      else if (q.err === 'expired' || q.err === 'locked' || q.err === 'offline') { ui.rs = q.err; ui.form = { code: q.err === 'locked' ? '' : RESET_CODE }; }
+      else if (q.done) ui.rs = 'done';
     } else if (page === 'onboarding') {
       if (q.s === 'new') svSet(svDefault()); else if (q.s === 'demo') svSet(svDemo());
       else if (q.s === 'ambitious') svSet(Object.assign(svDemo(), { current: '5.5', target: '7.5', exam: '2027-01-20', minutes: '30' }));
@@ -732,7 +752,7 @@
     if (page === 'signup') return signupPage();
     if (page === 'forgot') return forgotPage();
     if (page === 'check-email') return checkEmailPage(q);
-    if (page === 'reset') return resetPage();
+    if (page === 'reset') return resetPage(q);
     if (page === 'terms' || page === 'privacy') return legalPage(page, q);
     if (page === 'onboarding') return onboardingPage(+p[1]);
     if (page === 'settings') return settingsPage(q);
@@ -814,9 +834,19 @@
         a.closeDialog(); a.go('/login'); return a.toast(T('Đã xoá tài khoản'));
       }
       case 'mailopen': return a.openDialog({ title: T('Thư mẫu'), closeLabel: T('Đóng'), body: mailBody(d.kind, d.email) });
-      case 'maillink': a.closeDialog(); return a.go(d.kind === 'reset' ? '/reset' : '/onboarding/1');
+      case 'maillink': a.closeDialog(); return a.go('/onboarding/1');
       case 'resend': return a.toast(T('Đã gửi lại email'));
+      case 'resendcode': ui.rs = ''; ui.err = {}; ui.wait = 60; a.render(); tick(); return a.toast(T('Đã gửi mã mới'));
     }
+  }
+
+  // Resend countdown: update the number in place (no re-render, so typed text stays)
+  function tick() {
+    var t = setInterval(function () {
+      var el = document.getElementById('s1-wait');
+      if (!el || ui.wait <= 1) { clearInterval(t); ui.wait = 0; if (el) A().render(); return; }
+      el.textContent = --ui.wait;
+    }, 1000);
   }
 
   // ── Gửi biểu mẫu (đăng nhập, đăng ký, quên/đặt lại mật khẩu, đổi mật khẩu) ──
@@ -854,13 +884,18 @@
       }
     } else if (kind === 'forgot') {
       if (!validEmail(v.email)) e.email = 'Email chưa đúng';
-      else { ui.form = {}; return a.go('/check-email?kind=reset&email=' + encodeURIComponent(v.email)); }
+      else { ui.form = {}; return a.go('/reset?email=' + encodeURIComponent(v.email)); }
     } else if (kind === 'reset' || kind === 'chpw') {
+      if (kind === 'reset') {
+        if (ui.rs === 'offline') { ui.rs = ''; a.render(); return; }
+        if (!/^\d{6}$/.test(v.code || '')) e.code = 'Nhập đủ 6 số';
+        else if (v.code !== RESET_CODE) e.code = 'Mã chưa đúng';
+      }
       if ((v.pw || '').length < 8) e.pw = short; else if (v.pw !== v.pw2) e.pw2 = nomatch;
       if (!Object.keys(e).length) {
         ui.form = {};
         if (kind === 'chpw') { users.forEach(function (x) { if (x.email === a.S.user.email) x.password = v.pw; }); put('users', users); ui.err = {}; a.render(); return a.toast(T('Đã đổi mật khẩu')); }
-        a.go('/login'); return a.toast(T('Đã đổi mật khẩu. Mời đăng nhập lại.'));
+        ui.rs = 'done'; ui.form = {}; return a.render();
       }
     }
     ui.err = e; ui.focus = 'err'; a.render();
@@ -939,8 +974,9 @@
     ['#/login', '1 · Đăng nhập'], ['#/login?err=1', '2 · Đăng nhập · sai mật khẩu'], ['#/login?busy=1', '3 · Đăng nhập · đang xử lý'],
     ['#/signup', '4 · Đăng ký (2 ô tick)'], ['#/signup?err=1', '5 · Đăng ký · lỗi + chưa đồng ý'],
     ['#/forgot', '6 · Quên mật khẩu'], ['#/forgot?err=1', '7 · Quên mật khẩu · email sai'],
-    ['#/check-email?kind=signup&email=hoc@example.com', '8 · Kiểm tra email (đăng ký)'], ['#/check-email?kind=reset&email=hoc@example.com', '9 · Kiểm tra email (đặt lại)'],
-    ['#/reset', '10 · Đặt mật khẩu mới'], ['#/reset?err=1', '11 · Đặt mật khẩu mới · lỗi'], ['#/reset?err=expired', '12 · Liên kết hết hạn'],
+    ['#/check-email?kind=signup&email=hoc@example.com', '8 · Kiểm tra email (đăng ký)'], ['#/reset?email=hoc@example.com&wait=48', '9 · Nhập mã (đếm ngược gửi lại)'],
+    ['#/reset?wait=0', '10 · Nhập mã · gửi lại được'], ['#/reset?err=wrong&wait=30', '11 · Mã sai'], ['#/reset?err=pw&wait=30', '11b · Mật khẩu ngắn/không khớp'],
+    ['#/reset?err=expired', '12 · Mã hết hạn'], ['#/reset?err=locked', '12b · Sai quá nhiều lần'], ['#/reset?err=offline&wait=30', '12c · Mất mạng'], ['#/reset?done=1', '12d · Đổi xong'],
     ['#/terms', '13 · Điều khoản sử dụng'], ['#/privacy', '14 · Chính sách bảo mật'],
     ['#/onboarding/1?s=new', '15 · Khảo sát 1 · tên'], ['#/onboarding/2?s=new', '16 · Khảo sát 2 · mục đích (chưa chọn)'], ['#/onboarding/2?s=demo', '17 · Khảo sát 2 · đã chọn'],
     ['#/onboarding/3?s=demo', '18 · Khảo sát 3 · loại IELTS'], ['#/onboarding/4?s=demo', '19 · Khảo sát 4 · đã thi chưa'], ['#/onboarding/4?s=demo&pick=current', '20 · Khảo sát 4 · ô chọn band'],

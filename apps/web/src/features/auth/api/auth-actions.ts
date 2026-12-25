@@ -57,15 +57,6 @@ export async function signInWithGoogle(form: FormData): Promise<AuthResult> {
   redirect(data.url);
 }
 
-export async function requestPasswordReset(form: FormData): Promise<AuthResult> {
-  await (
-    await userDb()
-  ).auth.resetPasswordForEmail(text(form, "email"), {
-    redirectTo: `${await origin()}/auth/callback?next=/account`,
-  });
-  return { info: "infoResetSent" };
-}
-
 export async function changePassword(form: FormData): Promise<AuthResult> {
   const password = String(form.get("password") ?? "");
   if (password.length < 8) return { error: "errPasswordShort" };
