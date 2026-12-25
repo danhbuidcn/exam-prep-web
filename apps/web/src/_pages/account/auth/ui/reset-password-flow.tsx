@@ -35,7 +35,6 @@ export function ResetPasswordFlow() {
     return () => clearTimeout(timer);
   }, [wait]);
 
-  // Runs a server action; a failed call (no network) shows the offline message.
   const call = (fn: () => Promise<ResetResult>, onOk: (res: ResetResult) => void) =>
     start(async () => {
       let res: ResetResult;
