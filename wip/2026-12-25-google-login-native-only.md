@@ -72,17 +72,17 @@ Phụ thuộc cứng: Duyệt kỹ thuật
 ### MR
 Title: feat(mobile): Google sign-in only via the phone account picker
 
-## Summary
+#### Summary
 - Google sign-in in the app now uses only the native account picker (`@react-native-google-signin`); the Chrome fallback is removed.
 - Cancel, network loss or error returns to `/login` with an alert; the button works again. Sign-out clears the remembered Google account.
 - `release.sh` stops when a required env var is missing and checks the client id inside the built APK (fixed a false failure caused by SIGPIPE).
 - Version 1.0.2 (16).
 
-## Impact
+#### Impact
 - Mobile app only (`apps/mobile`); no web change, no deploy.
 - Needs `EXPO_PUBLIC_*` client id in env at build time.
 
-## Note
+#### Note
 - Tested: tsc clean, jest 30/30, eslint 0 errors, APK 1.0.2 (16) built and signed with the right key, client id found in the bundle.
 - Emulator: tap opens Google Play services sign-in, no Chrome started; login succeeded.
 - Not tested: Back at the picker, new vs old account, offline on a real phone.
