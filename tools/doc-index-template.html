@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mục lục tài liệu Exam Prep</title>
+<style>
+  :root { --bg:#f7f6f2; --card:#fff; --ink:#1d2433; --mute:#5d6678; --line:#e1ded6; --accent:#2457c5; --soft:#e8eefb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:20px; }
+  #q { width:100%; padding:10px 12px; font-size:16px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:4px 10px; font-size:14px; cursor:pointer; }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #count { margin-top:8px; font-size:14px; color:var(--mute); }
+  main { padding:12px 16px 48px; }
+  details.ch { background:var(--card); border:1px solid var(--line); border-radius:10px; margin:12px 0; }
+  details.ch > summary { cursor:pointer; padding:12px 14px; font-weight:600; font-size:17px; list-style:none; }
+  details.ch > summary::-webkit-details-marker { display:none; }
+  details.ch > summary::before { content:"▸ "; color:var(--mute); }
+  details.ch[open] > summary::before { content:"▾ "; }
+  .sub { font-weight:400; font-size:14px; color:var(--mute); display:block; margin-left:1.1em; }
+  .grp { margin:0; padding:6px 14px; background:var(--soft); font-size:13px; font-weight:600; color:var(--mute); }
+  ul { list-style:none; margin:0; padding:0; }
+  li { padding:10px 14px; border-top:1px solid var(--line); }
+  .t { font-weight:600; color:var(--accent); text-decoration:none; word-break:break-word; }
+  .t:hover { text-decoration:underline; }
+  .d { margin:2px 0 0; font-size:14px; color:var(--ink); }
+  .m { margin:2px 0 0; font-size:12px; color:var(--mute); word-break:break-all; }
+  .m a { color:var(--mute); }
+  #empty { display:none; padding:24px 0; color:var(--mute); text-align:center; }
+  @media (min-width:700px) { header { position:sticky; top:0; } header, main { padding-left:24px; padding-right:24px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Mục lục tài liệu Exam Prep</h1>
+  <input id="q" type="search" placeholder="Tìm tài liệu (gõ không dấu cũng được)" autocomplete="off" aria-label="Tìm tài liệu">
+  <div class="chips" id="chips"></div>
+  <div id="count" aria-live="polite"></div>
+</div></header>
+<main><div class="wrap">
+  <div id="list"></div>
+  <p id="empty">Không có tài liệu nào khớp. Thử gõ ngắn hơn hoặc chọn “Tất cả”.</p>
+</div></main>
+<script>
+const DATA = /*DATA*/null;
+// Strip accents so "quen mat khau" matches "Quên mật khẩu".
+const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const items = DATA.items.map((i) => ({ ...i, key: norm(i.t + ' ' + i.d + ' ' + i.p) }));
+const state = { chapter: '', open: new Set(), q: '' };
+
+function link(i) {
+  if (i.dir) return [DATA.repo.replace('/blob/', '/tree/') + i.p.replace(/\/$/, ''), i.p];
+  return [DATA.repo + i.p, i.p];
+}
+
+function render() {
+  const words = norm(state.q).split(/\s+/).filter(Boolean);
+  const hit = items.filter((i) => (!state.chapter || i.c === state.chapter) && words.every((w) => i.key.includes(w)));
+  const list = document.getElementById('list');
+  list.textContent = '';
+  const searching = words.length > 0;
+  for (const [name, sub] of DATA.chapters) {
+    const rows = hit.filter((i) => i.c === name);
+    if (!rows.length) continue;
+    const det = el('details', 'ch');
+    det.open = searching || !!state.chapter || name === 'Bắt đầu từ đây' || state.open.has(name);
+    det.addEventListener('toggle', () => { if (!searching) det.open ? state.open.add(name) : state.open.delete(name); });
+    const sum = el('summary', null, `${name} (${rows.length})`);
+    sum.appendChild(el('span', 'sub', sub));
+    det.appendChild(sum);
+    const ul = el('ul');
+    let lastG = null;
+    for (const i of rows) {
+      if (i.g && i.g !== lastG) { const g = el('li', 'grp', i.g); g.style.padding = '6px 14px'; ul.appendChild(g); lastG = i.g; }
+      const li = el('li');
+      const [href, path] = link(i);
+      const t = el('a', 't', i.t);
+      t.href = i.html ? '../' + i.p : href;
+      t.target = '_blank';
+      t.rel = 'noopener';
+      if (i.html) t.title = 'Mở bản trên máy';
+      li.appendChild(t);
+      if (i.d) li.appendChild(el('p', 'd', i.d));
+      const m = el('p', 'm');
+      m.append((i.date ? i.date + ' · ' : '') + path);
+      if (!i.html && !i.dir) { m.append(' · '); const a = el('a', null, 'file trên máy'); a.href = '../' + i.p; m.appendChild(a); }
+      li.appendChild(m);
+      ul.appendChild(li);
+    }
+    det.appendChild(ul);
+    list.appendChild(det);
+  }
+  document.getElementById('count').textContent = `${hit.length} / ${items.length} tài liệu`;
+  document.getElementById('empty').style.display = hit.length ? 'none' : 'block';
+}
+
+const chips = document.getElementById('chips');
+for (const name of ['', ...DATA.chapters.map((c) => c[0])]) {
+  const b = el('button', 'chip', name || 'Tất cả');
+  b.type = 'button';
+  b.setAttribute('aria-pressed', String(name === state.chapter));
+  b.addEventListener('click', () => {
+    state.chapter = name;
+    chips.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  });
+  chips.appendChild(b);
+}
+document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
