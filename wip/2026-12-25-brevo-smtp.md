@@ -56,9 +56,58 @@ Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư
 ## Mục: Rà bảo mật
 Vai: security
 Phụ thuộc cứng: Nối Brevo
-- [ ] Khoá không có trong git, wip, log worker, ảnh, /tmp; `brevo.env` quyền 600; bản chép profile đã xoá
-- [ ] Soát thiết kế "mã 1 lần": độ dài mã, hạn 10 phút, giới hạn số lần nhập/gửi, câu báo không để lộ email có tài khoản, đổi mật khẩu xong đăng xuất phiên cũ; ghi yêu cầu cho plan code
+- [x] Khoá không có trong git, wip, log worker, ảnh, /tmp; `brevo.env` quyền 600; bản chép profile đã xoá
+- [x] Soát thiết kế "mã 1 lần": độ dài mã, hạn 10 phút, giới hạn số lần nhập/gửi, câu báo không để lộ email có tài khoản, đổi mật khẩu xong đăng xuất phiên cũ; ghi yêu cầu cho plan code
 
-### Kết quả
+### Kết quả (Rà bảo mật, 2026-12-25)
+Kết luận: khoá SMTP không lộ. Không có lỗi Nghiêm trọng/Cao bậc ≥ 3. Có 4 việc cần sửa ở plan code (bảng dưới).
+
+**1. Khoá (bậc 4, đã chạy)**
+- Tìm đúng chuỗi khoá (đọc từ `brevo.env`, không in) bằng `grep -rF`: 0 kết quả trong cây repo + lịch sử git (`git log --all -S`) + thư mục repo chính + `/tmp` + `AI_coordinator` + `~/.claude-*`. Không có ảnh liên quan Brevo trong git.
+- `brevo.env`: quyền 600. Bản chép profile (`state/pw/profile-*`) và `/tmp/ep-brevo-*`, `/tmp/ep-smtp-old.json`: không còn.
+- Chuỗi login SMTP (không phải khoá) có trong 1 file `ai_logs/raw/...jsonl`: file này bị `.gitignore` (dòng 8), không vào git. Chấp nhận.
+- Ngoài phạm vi, nên sửa: 3 file khác trong cùng thư mục ENV (`client_secret*`, `mobile.env.*`, `web.env.loc*`) quyền 664 (đọc được bởi nhóm). Đề xuất `chmod 600`; chưa làm vì ngoài plan.
+
+**2. Cấu hình "mã 1 lần" trên PROD (đọc Management API, bậc 4)**
+| Mục | Thực tế PROD | Yêu cầu | Mức |
+| --- | --- | --- | --- |
+| Độ dài mã | `mailer_otp_length=8` | giữ 8 (1e8 khả năng) | OK |
+| Hạn mã | `mailer_otp_exp=3600` (1 giờ) | đổi thành 600 (10 phút) | Trung bình |
+| Số lần nhập sai | `rate_limit_verify=30` / 5 phút / IP | giữ 30; không đủ để dò 1e8 mã từ 1 IP | OK |
+| Số thư gửi | `rate_limit_email_sent=2` / giờ cho CẢ project | nâng lên 20–30/giờ, nếu không chỉ 2 người/giờ nhận được mã, và 1 kẻ gọi `/forgot` 2 lần là khoá cả app 1 giờ | Trung bình (chặn dịch vụ) |
+| Gửi lại 1 email | `smtp_max_frequency=60` giây | giữ 60 | OK |
+| Mật khẩu tối thiểu | server `password_min_length=6`; code `auth-actions.ts:71` đòi 8 | đặt server = 8 (ai gọi API thẳng vẫn qua được 6) | Thấp |
+| Xác minh email | `mailer_autoconfirm=True` | đăng ký không cần xác minh email → ai cũng đăng ký bằng email người khác trước (pre-hijack). Hỏi owner nếu muốn bật | Thấp–Trung bình |
+| Captcha | tắt | bật nếu thấy bị spam `/forgot` | Thấp |
+
+**3. Mã code (bậc 3, đường code)**
+- Câu báo không lộ email có tài khoản: ĐẠT. `requestPasswordReset` (`apps/web/src/features/auth/api/auth-actions.ts:60-67`) bỏ qua lỗi và luôn trả `infoResetSent`; Supabase cũng không báo lỗi khi email không tồn tại. Giữ nguyên khi đổi sang nhập mã.
+- Đổi mật khẩu xong đăng xuất phiên cũ: CHƯA. `changePassword` (`auth-actions.ts:68-76`) chỉ gọi `updateUser({password})`. `sessions_single_per_user=False`, `security_update_password_require_reauthentication=False` → phiên cũ (kẻ lấy được token) vẫn sống. Cần `signOut({ scope: "others" })` ngay sau `updateUser` thành công.
+- `config.toml` (local dev) lệch PROD: `otp_length=6`, `otp_expiry=3600`, `email_sent=2`. Sửa cho khớp để test local đúng.
+
+**Yêu cầu cho plan code (mã 1 lần)**
+- [ ] PROD: `mailer_otp_exp=600`, `rate_limit_email_sent` 20–30, `password_min_length=8` (chỉ các trường này, qua Management API, ghi cấu hình cũ trước khi đổi).
+- [ ] Sau `updateUser` thành công: `auth.signOut({ scope: "others" })`.
+- [ ] Giữ câu báo chung `infoResetSent` cho mọi email; không in email/mã vào log; mã sai/hết hạn: một câu chung, không nói "email không tồn tại".
+- [ ] Gửi lại mã: nút khoá 60 giây phía giao diện (khớp `smtp_max_frequency`).
+- [ ] Hạn mức Brevo Free ~300 thư/ngày dùng chung 2 dự án: theo dõi; sát hạn mức thì bật captcha.
+- [ ] Người gửi gmail.com dễ vào Spam/bị DMARC chặn → cần tên miền riêng có SPF/DKIM trước khi mở cho nhiều người dùng.
+
+**Phạm vi chưa rà**: toàn bộ API khác (IDOR, phân quyền từng endpoint); mẫu thư (chờ mockup); hộp thư thật (chưa biết thư có vào Spam).
+**Tự phản biện**: kết luận "không có Cao" dựa trên cấu hình PROD đọc trực tiếp (bậc 4) và đường code (bậc 3); chưa tấn công thật vì PROD bị cấm. Phương án: (A) hạn mã 600 giây, tốn ít, chọn; (B) bật captcha ngay, tốn thêm chỉnh giao diện (owner-only), để sau. Chọn A.
+**Quyết định tự chọn**: mức "Trung bình" cho `rate_limit_email_sent=2` và hạn 1 giờ; không chặn merge. Đã dọn: xoá `/tmp/.sec-pat*`. Kinh nghiệm: không có gì mới.
 
 ### MR
+Title: docs(wip): security review of Brevo SMTP and one-time code design
+
+## Summary
+- Checked that the Brevo SMTP key is not in git history, the repo, `/tmp`, the coordinator folders or Claude logs; `brevo.env` is mode 600.
+- Read the live Supabase PROD auth config and reviewed the password-reset code path. Wrote findings and requirements for the code plan in `wip/2026-12-25-brevo-smtp.md`.
+
+## Impact
+- Docs only. No code, no config, no PROD change.
+- Findings to fix in the code plan: `mailer_otp_exp` 3600 → 600, `rate_limit_email_sent` 2/hour is too low, `password_min_length` 6 → 8, and `changePassword` must sign out other sessions.
+
+## Note
+- Tested by running `grep -rF` with the real key against the places above (0 hits) and a read-only GET of the PROD auth config. No attack was run on PROD.
+- Not reviewed: other API endpoints, email templates, real inbox delivery.
