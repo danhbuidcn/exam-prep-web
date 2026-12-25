@@ -16,8 +16,26 @@ Lịch: designer
 
 ## Mục: Mẫu lượt 2
 Vai: designer
-- [ ] Sửa trang, chụp lại 3 ảnh, xem ảnh; ghi nguyên văn chữ còn lại trong Kết quả
+- [x] Sửa trang, chụp lại 3 ảnh, xem ảnh; ghi nguyên văn chữ còn lại trong Kết quả
 
 ### Kết quả
+- Sửa `docs/reviews/2026-12-25-download-page/index.html`: xoá câu "Bản web đã tạm dừng…" và khung "Cài đặt trong 3 bước"; nút đổi thành `Cập nhật app`; tab `Exam Prep – Cập nhật app`. Xoá CSS `.note`, `.steps`, `--card`, `--border`; `h1` cách nút 24px (gọn lại).
+- Chữ còn lại, nguyên văn: `Exam Prep` · `Cập nhật app` · `Phiên bản mới nhất: <tag>` (ẩn khi API lỗi) · tab `Exam Prep – Cập nhật app` · alt logo `Logo Exam Prep`.
+- Chụp lại `desktop-light.png` (1280x800), `phone-light.png`, `phone-dark.png` (390x800) bằng Chrome headless; giả API trả `v1.2.0` trên bản copy tạm, file trang không bị sửa. Đã xem ảnh: có dòng phiên bản.
+- Quyết định tự chọn: chế độ tối chụp bằng cách ép media query trên bản copy tạm. Link nút, màu, cỡ giữ nguyên.
+- Kinh nghiệm: không có gì mới. Đã dọn: thư mục tạm đã xoá, không còn tiến trình của mình.
+- Không push (theo luật nhánh: runner làm).
 
 ### MR
+Title: docs(review): simplify download page mockup to a single update button
+
+## Summary
+- Remove the "web paused" sentence and the "3 steps" box from the mockup `docs/reviews/2026-12-25-download-page/index.html`, as marked by the owner.
+- Button text is now `Cập nhật app`; tab title `Exam Prep – Cập nhật app`. Unused CSS removed.
+- Retake `desktop-light.png`, `phone-light.png`, `phone-dark.png`; the version line shows `Phiên bản mới nhất: v1.2.0` (API mocked while shooting).
+
+## Impact
+Review page only. No app code, no publish, no Pages.
+
+## Note
+Checked by viewing the 3 screenshots. Link of the button is unchanged (`releases/latest/download/exam-prep.apk`).
