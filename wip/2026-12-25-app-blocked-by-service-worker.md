@@ -57,9 +57,15 @@ Phụ thuộc cứng: Sửa
 Vai: devops
 Phụ thuộc cứng: Rà bảo mật
 Deploy: có — owner (2026-12-25) báo lỗi chặn app và muốn bấm là tải bản mới nhất: deploy web PROD.
-- [ ] Gộp vào `main`, deploy web, `APP_ONLY=1` giữ; kiểm nhanh kịch bản 3 lần mở; ghi link deploy + lệnh lùi
+- [x] Gộp vào `main`, deploy web, `APP_ONLY=1` giữ; kiểm nhanh kịch bản 3 lần mở; ghi link deploy + lệnh lùi
 
 ### Kết quả
+- Gộp nhánh vào `main` (fast-forward) → push `2b047a91`. Deploy từ worktree sạch bằng `apps/web/scripts/deploy.sh`; `APP_ONLY=1` không đổi.
+- Deploy mới: `exam-prep-c5e7yn4id-exam-prep11.vercel.app` → https://exam-prep-one-phi.vercel.app
+- Lùi nếu hỏng: Instant Rollback về `dpl_ArRYj5MTtHwZ9xUAvkL21UeoJMaU` (`exam-prep-1gx20sp3u-exam-prep11.vercel.app`), rồi gỡ `APP_ONLY`.
+- Kiểm thật trên PROD (Chromium, UA chỉ đặt cho trang): 3 lần mở `/` → 200 `/login?next=%2F` cả 3 lần; trình duyệt thường `/login` → 403.
+- Chưa kiểm: WebView thật; `fromServiceWorker` đều false trong lần chạy này (SW chưa chiếm trang), QA kiểm kỹ hơn.
+- Đã dọn: xoá worktree deploy, /tmp/ep-pw.
 
 ## Mục: Kiểm PROD
 Vai: qa
