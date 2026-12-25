@@ -32,14 +32,14 @@ Vai: tech-lead
 ### MR
 Title: Merge release v1.0.0 branch into main (resolve PR 33 conflicts)
 
-## Summary
+#### Summary
 - Merge `wip/release-v1.0.0` (tag `v1.0.0`) into `main` so the tag joins main's history.
 - `apps/web/src/_app/shell/top-bar.tsx`: keep it deleted, as on `main`.
 - `wip/index.md`: keep all `main` rows; release v1.0.0 and mobile-code-final set to done.
 
-## Impact
+#### Impact
 - No code change besides the file `main` already removed. No deploy.
 
-## Note
+#### Note
 - Tested: tsc, `vitest` (233 passed), prettier, eslint, steiger pass; no import of `top-bar` left.
 - `npm run check` fails at `code-checks comments` for `stats-range-select.tsx`; the file is identical on `main`, so it is not from this merge.
