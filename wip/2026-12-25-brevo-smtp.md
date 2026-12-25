@@ -7,7 +7,12 @@ Owner (2026-12-25): "lấy account danhpoutch@gmail.com đã đănh nhập bravo
 
 ## Context
 - "bravo" = Brevo (https://app.brevo.com). Owner cho phép dùng bản chép profile Chrome "Văn Thượng" = `Profile 6`, cách C trong `/home/thuongbv/Documents/AI_coordinator/playbook/tools.md` dòng 37–44 (đọc trước; bắt buộc bỏ 2 cờ, KHÔNG mở `~/.config/google-chrome`). Chạy ẩn.
-- **Cập nhật 10:26:** owner đã tự đăng nhập Brevo trong Chrome "Văn Thượng" → chép lại profile là có phiên, KHÔNG cần bấm Google nữa. `bin/pw-profile-copy` treo khi Chrome đang mở → dùng `rsync` (bỏ cache, Extensions; quyền 700) như lần 1. Không vào được → dùng phiên dự phòng `/home/thuongbv/Documents/AI_coordinator/state/pw/brevo.json` (`storageState`). Cả hai không được → dừng, báo, không thử đăng nhập Google. Đúng tài khoản `danhpoutch@gmail.com` mới làm tiếp. Không đóng/đụng Chrome owner đang mở. Token Supabase: `ENV/Exam Prep Web/web/.env.local`.
+- **Cập nhật mới nhất (owner, 2026-12-25), thắng mọi dòng cũ về tài khoản:** "đăng nhập bằng thuongbui99nd@gmail.com. nhưng mail gửi thư thì lấy danhpoutch@gmail.com".
+  - Tài khoản Brevo = `thuongbui99nd@gmail.com`, owner vừa đăng nhập trong Chrome "Văn Thượng", đang ở `app.brevo.com/onboarding/goal` (tài khoản mới). Chép lại profile bằng `rsync`; vào được trang đó = có phiên.
+  - Màn khởi tạo: mục tiêu chọn "Send emails from my app or website"; nền tảng cũ chọn mục "không có"; gói chọn Free. Hỏi số điện thoại, địa chỉ, thẻ, đồng ý điều khoản mới → KHÔNG điền, dừng, ghi `Cần PO:` đúng từng ô đang hỏi.
+  - Người gửi = `danhpoutch@gmail.com`, tên "Exam Prep". Brevo gửi mã xác minh tới hộp thư đó: KHÔNG mở Gmail. Ghi dòng `CHỜ MÃ NGƯỜI GỬI` vào `/tmp/ep-brevo-need-code`, rồi chờ tối đa 20 phút file `/tmp/ep-brevo-sender-code` (coordinator ghi mã owner đưa); đọc xong xoá cả 2 file. Hết giờ → dừng, ghi `Cần PO:`.
+  - Thư thử gửi tới `danhpoutch@gmail.com`. Ghi rõ người nhận thấy địa chỉ gửi nào (Brevo hay đổi địa chỉ gmail.com thành tên miền của họ).
+- **Cập nhật 10:26 (cũ):** owner đã tự đăng nhập Brevo trong Chrome "Văn Thượng" → chép lại profile là có phiên, KHÔNG cần bấm Google nữa. `bin/pw-profile-copy` treo khi Chrome đang mở → dùng `rsync` (bỏ cache, Extensions; quyền 700) như lần 1. Không vào được → dùng phiên dự phòng `/home/thuongbv/Documents/AI_coordinator/state/pw/brevo.json` (`storageState`). Cả hai không được → dừng, báo, không thử đăng nhập Google. Không đóng/đụng Chrome owner đang mở. Token Supabase: `ENV/Exam Prep Web/web/.env.local`.
 - (Lần 1) Profile chưa có phiên Brevo nhưng có tài khoản Google `danhpoutch@gmail.com` (profile có 3 tài khoản: chọn ĐÚNG cái này) → "Sign in with Google" ở Brevo.
 - Chỉ vào `app.brevo.com` / `login.brevo.com` và màn chọn tài khoản Google. Không mở Gmail hay trang khác, không xem danh bạ/chiến dịch.
 - Dừng và ghi `Cần PO:` nếu: Google đòi mật khẩu/xác minh 2 bước; Brevo báo chưa có tài khoản (KHÔNG tự đăng ký); captcha; đòi trả tiền/số điện thoại; Brevo chưa cho gửi thư. Đường thay thế: owner chạy `bin/pw-login brevo https://app.brevo.com`.
@@ -33,12 +38,6 @@ Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư
 - "Se connecter avec Google" → chọn đúng `danhpoutch@gmail.com` → Google đòi xác minh điện thoại → dừng.
 - Kinh nghiệm: `pw-profile-copy` có thể treo vì `sqlite3.backup` khi Chrome mở; dùng `rsync` thay thế.
 - Đã dọn: xoá `state/pw/profile-van-thuong`, `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình trình duyệt.
-
-### Handoff
-Lần chạy lại (2026-12-25): chép lại Profile 6 bằng `rsync` (xong, 243 MB) và mở Brevo ẩn → vẫn về `login.brevo.com` (chưa có phiên). Thử tiếp `state/pw/brevo.json` → cũng về trang đăng nhập (phiên hết hạn). Theo plan: dừng, không đăng nhập Google. Chưa làm bước 1–4; chưa đụng Supabase.
-- Cần owner: chạy `bin/pw-login brevo https://app.brevo.com`, đăng nhập `danhpoutch@gmail.com`, đóng cửa sổ (ghi đè `state/pw/brevo.json`). Nếu đã đăng nhập trong Chrome "Văn Thượng" nhưng vẫn không thấy phiên: có thể cookie Brevo chưa ghi xuống đĩa — đóng hẳn tab Brevo rồi chạy lại.
-- Bước tiếp: chạy lại worker này; bước 1 làm từ `brevo.json` mới.
-- Đã dọn: xoá bản chép profile và `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình.
 
 ## Mục: Rà bảo mật
 Vai: security
