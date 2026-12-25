@@ -34,6 +34,12 @@ Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư
 - Kinh nghiệm: `pw-profile-copy` có thể treo vì `sqlite3.backup` khi Chrome mở; dùng `rsync` thay thế.
 - Đã dọn: xoá `state/pw/profile-van-thuong`, `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình trình duyệt.
 
+### Handoff
+Lần chạy lại (2026-12-25): chép lại Profile 6 bằng `rsync` (xong, 243 MB) và mở Brevo ẩn → vẫn về `login.brevo.com` (chưa có phiên). Thử tiếp `state/pw/brevo.json` → cũng về trang đăng nhập (phiên hết hạn). Theo plan: dừng, không đăng nhập Google. Chưa làm bước 1–4; chưa đụng Supabase.
+- Cần owner: chạy `bin/pw-login brevo https://app.brevo.com`, đăng nhập `danhpoutch@gmail.com`, đóng cửa sổ (ghi đè `state/pw/brevo.json`). Nếu đã đăng nhập trong Chrome "Văn Thượng" nhưng vẫn không thấy phiên: có thể cookie Brevo chưa ghi xuống đĩa — đóng hẳn tab Brevo rồi chạy lại.
+- Bước tiếp: chạy lại worker này; bước 1 làm từ `brevo.json` mới.
+- Đã dọn: xoá bản chép profile và `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình.
+
 ## Mục: Rà bảo mật
 Vai: security
 Phụ thuộc cứng: Nối Brevo
