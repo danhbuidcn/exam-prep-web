@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-25 | Gia sư AI — pop up ghi âm khi bấm nút mic | 🔄 đang làm | [2026-12-25-tutor-voice-popup.md](2026-12-25-tutor-voice-popup.md) |
+| 2026-12-25 | Gia sư AI — pop up ghi âm khi bấm nút mic | ✅ xong | [2026-12-25-tutor-voice-popup.md](2026-12-25-tutor-voice-popup.md) |
 | 2026-12-24 | Code app theo mockup — review + kiểm cuối | ⏸ owner dừng: review đạt (nhánh `wip/mobile-code-a`, chưa gộp); QA so mockup chưa chạy | [mobile-code-final](2026-12-24-mobile-code-final.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm A — khung chung, Hôm nay, Gia sư AI | ✅ xong | [mobile-code-a](2026-12-24-mobile-code-a.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm B — Lộ trình, Hằng ngày | ✅ xong | [mobile-code-b](2026-12-24-mobile-code-b.md) |
