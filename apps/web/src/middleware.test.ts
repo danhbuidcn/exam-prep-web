@@ -64,6 +64,32 @@ describe("middleware with APP_ONLY=1", () => {
       for (const path of ["/login", "/terms-x", "/terms/x"]) expect((await call(path, { "user-agent": BROWSER })).status).toBe(403);
       expect((await call("/login", { "user-agent": `${BROWSER} ExamPrepApp` })).status).toBe(200);
     }));
+  it("sets an app cookie on an app request, also on a redirect", () =>
+    withEnv("1", async () => {
+      const res = await call("/settings", { "user-agent": `${BROWSER} ExamPrepApp` });
+      expect(res.status).toBe(307);
+      const cookie = res.headers.get("set-cookie") ?? "";
+      expect(cookie).toMatch(/app_ok=1/);
+      expect(cookie).toMatch(/HttpOnly/i);
+      expect(cookie).toMatch(/Secure/i);
+      expect(cookie).toMatch(/SameSite=lax/i);
+    }));
+  it("lets a request with the app cookie through even without the UA token (service worker fetch)", () =>
+    withEnv("1", async () => {
+      const res = await call("/settings", { "user-agent": BROWSER, cookie: "app_ok=1" });
+      expect(res.status).toBe(307);
+    }));
+  it("still blocks a browser with a wrong cookie value", () =>
+    withEnv("1", async () => {
+      expect((await call("/settings", { "user-agent": BROWSER, cookie: "app_ok=0" })).status).toBe(403);
+    }));
+  it("blocked page has a self-heal script for the app and a direct APK link lookup", () =>
+    withEnv("1", async () => {
+      const html = await (await call("/", { "user-agent": BROWSER })).text();
+      expect(html).toContain("serviceWorker");
+      expect(html).toContain("ExamPrepApp");
+      expect(html).toContain("/api/v1/app-version");
+    }));
   it("does nothing when APP_ONLY is off", () =>
     withEnv(undefined, async () => {
       expect((await call("/settings", { "user-agent": BROWSER })).status).not.toBe(403);
