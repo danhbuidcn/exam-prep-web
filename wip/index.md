@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-25 | Đăng nhập Google trong app: chỉ dùng bảng chọn tài khoản, bỏ đường mở web | 🔄 đang làm | [2026-12-25-google-login-native-only.md](2026-12-25-google-login-native-only.md) |
 | 2026-12-24 | Release v1.0.1 (giao diện điện thoại mới) | ✅ xong | [2026-12-24-release-v1.0.1.md](2026-12-24-release-v1.0.1.md) |
 | 2026-12-24 | Gỡ xung đột PR 33 (nhánh release v1.0.0) | ✅ xong | [2026-12-24-fix-conflict-pr33.md](2026-12-24-fix-conflict-pr33.md) |
 | 2026-12-24 | Code app theo mockup — review + kiểm cuối | ✅ xong | [mobile-code-final](2026-12-24-mobile-code-final.md) |
