@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-25 | Bấm tải trong app là tải thẳng APK mới nhất, không qua trang GitHub | ✅ xong | [2026-12-25-direct-apk-download.md](2026-12-25-direct-apk-download.md) |
 | 2026-12-25 | GẤP: app thật bị trang "Chỉ dùng trong app" chặn từ lần mở thứ 2 | ✅ xong | [2026-12-25-app-blocked-by-service-worker.md](2026-12-25-app-blocked-by-service-worker.md) |
 | 2026-12-25 | Gửi thư mã thẳng từ Gmail thay Brevo | ✅ xong | [2026-12-25-gmail-smtp.md](2026-12-25-gmail-smtp.md) |
 | 2026-12-25 | Release v1.0.3 | ✅ xong | [2026-12-25-release-v1.0.3.md](2026-12-25-release-v1.0.3.md) |

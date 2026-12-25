@@ -41,8 +41,8 @@ fi
 
 echo "4/4 publish version (apps below this build must update)"
 : "${PROD_SUPABASE_URL:?}" "${PROD_SUPABASE_SERVICE_ROLE_KEY:?}"
-REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
-URL="https://github.com/${REPO}/releases/download/${TAG}/$(basename "$APK")"
+# Fixed path on our own server: it 302s to the APK of this version (see docs/release.md).
+URL="${APP_BASE_URL:-https://exam-prep-one-phi.vercel.app}/api/v1/app-download"
 BODY="{\"latest_version\":\"${VERSION}\",\"min_version_code\":${CODE},\"update_url\":\"${URL}\",\"updated_at\":\"$(date -u +%FT%TZ)\"}"
 if [ "$DRY" = "--dry-run" ]; then
   echo "[dry-run] PATCH ${PROD_SUPABASE_URL}/rest/v1/app_config?id=eq.true  ${BODY}"

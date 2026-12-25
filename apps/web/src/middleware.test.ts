@@ -41,7 +41,7 @@ describe("middleware with APP_ONLY=1", () => {
     withEnv("1", async () => {
       const res = await call("/ielts/plan/today", { "user-agent": BROWSER });
       expect(res.status).toBe(403);
-      expect(await res.text()).toContain("releases/latest");
+      expect(await res.text()).toContain("/api/v1/app-download");
     }));
   it("lets the app through (UA token), also on a deep page", () =>
     withEnv("1", async () => {
@@ -83,12 +83,13 @@ describe("middleware with APP_ONLY=1", () => {
     withEnv("1", async () => {
       expect((await call("/settings", { "user-agent": BROWSER, cookie: "app_ok=0" })).status).toBe(403);
     }));
-  it("blocked page has a self-heal script for the app and a direct APK link lookup", () =>
+  it("blocked page has a self-heal script for the app and a button to the direct download path", () =>
     withEnv("1", async () => {
       const html = await (await call("/", { "user-agent": BROWSER })).text();
       expect(html).toContain("serviceWorker");
       expect(html).toContain("ExamPrepApp");
-      expect(html).toContain("/api/v1/app-version");
+      expect(html).toContain('href="/api/v1/app-download"');
+      expect(html).not.toContain("github.com");
     }));
   it("does nothing when APP_ONLY is off", () =>
     withEnv(undefined, async () => {
