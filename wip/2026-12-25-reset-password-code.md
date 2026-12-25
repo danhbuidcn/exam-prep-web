@@ -42,10 +42,30 @@ Vai: dev
 ## Mục: Rà bảo mật
 Vai: security
 Phụ thuộc cứng: Làm
-- [ ] Rà diff theo mục Bảo mật; thử phá: dò email, đoán mã, gửi dồn, dùng lại mã; lỗi nặng → sửa kèm test
-- [ ] Đối chiếu yêu cầu trong Kết quả "Rà bảo mật" của `wip/2026-12-25-brevo-smtp.md` nếu đã có
+- [x] Rà diff theo mục Bảo mật; thử phá: dò email, đoán mã, gửi dồn, dùng lại mã; lỗi nặng → sửa kèm test
+- [x] Đối chiếu yêu cầu trong Kết quả "Rà bảo mật" của `wip/2026-12-25-brevo-smtp.md` nếu đã có
 
 ### Kết quả
+Đã rà (đọc code, bậc 3): `reset-actions.ts`, migration `20261225100001_reset_password_code.sql`, test, `config.toml`. Không chạy tấn công thật (không có PROD, không gọi Supabase cloud). Không sửa code. Không còn lỗi Nghiêm trọng/Cao bậc ≥ 3.
+
+| Thử phá | Kết quả |
+| --- | --- |
+| Dò email có tài khoản | Đạt. Gửi mã: cùng trả lời `ok`, chờ đủ 1,5 giây (`reset-actions.ts:11,29`). Nhập mã: email lạ và email thật cùng đi qua `reset_request` (tạo dòng cho mọi email) nên cùng ra "Mã chưa đúng" / hết hạn. |
+| Đoán mã | Đạt ở đường app: đếm trước khi kiểm mã, khoá sau 5 lần, 5 lần gửi/giờ/email → ≤ 25 lần đoán/giờ/email (trên 1.000.000 mã). |
+| Gửi dồn | Đạt: 60 giây/email, 5/giờ/email, 20/giờ/IP; đếm ở DB, khoá hàng `for update`. |
+| Dùng lại mã | Đạt: `reset_done` xoá dòng, Supabase huỷ mã sau lần dùng, gửi lại làm mã cũ hỏng. |
+| Lộ dữ liệu | Đạt: khoá là SHA-256, RLS bật, `revoke` với anon/authenticated, hàm chỉ cho `service_role`, không có `console`/log trong 2 file. |
+
+Phát hiện:
+- **Trung bình (bậc 3)**: ai cũng gọi thẳng `/auth/v1/verify` của Supabase bằng khoá anon công khai, bỏ qua bộ đếm của app. Khi đó chỉ còn giới hạn IP của Supabase và hạn mã 3600 giây (không phải 10 phút). Đoán trúng 1 mã cần ~2.800 IP trong 1 giờ cho xác suất 100%; mỗi IP chỉ ~0,04%/giờ. Không sửa được ở app. Cách giảm: đặt `otp_expiry` ngắn hơn (đụng thư xác nhận đăng ký → cần owner), hoặc bật CAPTCHA Supabase. Ghi để owner biết, không chặn merge.
+- **Thấp**: người lạ gõ sai 5 lần với email của nạn nhân → khoá mã của họ tới khi họ bấm gửi lại (đã chốt trong Context, chấp nhận). Bảng `reset_codes` không bị dọn: mỗi email lạ để lại 1 dòng (~100 byte); chặn bởi giới hạn IP 20/giờ nhưng `x-forwarded-for` chỉ tin được trên Vercel. Có thể thêm dọn dòng cũ sau này.
+- **Thấp**: bước nhập mã không chờ đủ thời gian cố định; chênh lệch thời gian giữa email thật và lạ (cùng đường `verifyOtp`) chưa đo, nhiều khả năng nhỏ.
+- Đối chiếu `wip/2026-12-25-brevo-smtp.md`: file chưa có trong repo → chưa đối chiếu được.
+- Chưa rà: giới hạn IP thật của Supabase cloud với IP chung Vercel; cấu hình PROD.
+
+Tự phản biện: kết luận không có lỗi chặn merge; giả định `x-forwarded-for` do Vercel đặt (bậc 2); đã thử phá 5 hướng ở bảng trên; phương án sửa A) đổi `otp_expiry` (được: hạn thật 10 phút; mất: hỏng hạn thư đăng ký), B) CAPTCHA (được: chặn bot; mất: đụng giao diện) → chọn không sửa, báo owner.
+Kinh nghiệm: kiểm bộ đếm ở app luôn phải hỏi "gọi thẳng API của nhà cung cấp có qua bộ đếm không".
+Đã dọn: không chạy gì nền.
 
 ## Mục: Kiểm local
 Vai: qa
