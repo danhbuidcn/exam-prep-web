@@ -58,9 +58,18 @@ Phụ thuộc cứng: Làm
 Vai: devops
 Phụ thuộc cứng: Rà bảo mật
 Deploy: có — owner (2026-12-25): "click download ở app thì cho download latest version luôn": deploy web PROD + đổi updateUrl trong `app_config`.
-- [ ] Deploy web từ worktree sạch; kiểm đường tải ra APK 1.0.3 SHA-256 `7ff0c3fe…81e0` TRƯỚC, rồi mới đổi updateUrl (giữ 1.0.3 / 17); ghi lệnh lùi cả hai
+- [x] Deploy web từ worktree sạch; kiểm đường tải ra APK 1.0.3 SHA-256 `7ff0c3fe…81e0` TRƯỚC, rồi mới đổi updateUrl (giữ 1.0.3 / 17); ghi lệnh lùi cả hai
 
 ### Kết quả
+- Đã làm: deploy web PROD (`apps/web/scripts/deploy.sh`, từ worktree sạch ở commit nhánh; `db push --dry-run` báo up to date) → https://exam-prep-one-phi.vercel.app. Kiểm TRƯỚC khi đổi updateUrl: `/api/v1/app-download` trả 302 (`no-store`) tới link công khai (chưa có token); tải về 87 479 925 byte, SHA-256 `7ff0c3fe…81e0` khớp APK 1.0.3.
+- Rồi đổi `app_config` (1.0.3 / 17 giữ nguyên): `update_url` = `https://exam-prep-one-phi.vercel.app/api/v1/app-download`. `/api/v1/app-version` trả link mới; tải qua link đó, SHA-256 vẫn khớp.
+- Lệnh lùi:
+  - `app_config` (PATCH `$PROD_URL/rest/v1/app_config?id=eq.true` với service-role key, body `{"update_url":"https://github.com/danhbuidcn/exam-prep-web/releases/download/v1.0.3/exam-prep-1.0.3-17.apk"}`). Khoá lấy bằng `GET /v1/projects/lhgpruivqpxfnmqixtoc/api-keys?reveal=true`.
+  - Web: Vercel → Deployments → Instant Rollback về bản trước.
+- Chưa có token (`github-release.env` còn trống): nhánh có token chưa kiểm trên PROD.
+- Quyết định tự chọn: lấy `.env.local` từ thư mục chính chép vào worktree để chạy `deploy.sh` (file bị git bỏ qua, đã xoá sau); không push (worktree ở nhánh, theo quy tắc runner).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: xoá `apps/web/.env.local` tạm và thư mục /tmp; không tiến trình nào còn chạy.
 
 ## Mục: Kiểm PROD
 Vai: qa
