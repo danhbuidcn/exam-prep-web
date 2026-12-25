@@ -4,14 +4,14 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-25 | Gia sư AI — pop up ghi âm khi bấm nút mic | ✅ xong | [2026-12-25-tutor-voice-popup.md](2026-12-25-tutor-voice-popup.md) |
-| 2026-12-24 | Code app theo mockup — review + kiểm cuối | ⏸ owner dừng: review đạt (nhánh `wip/mobile-code-a`, chưa gộp); QA so mockup chưa chạy | [mobile-code-final](2026-12-24-mobile-code-final.md) |
+| 2026-12-24 | Gỡ xung đột PR 33 (nhánh release v1.0.0) | ✅ xong | [2026-12-24-fix-conflict-pr33.md](2026-12-24-fix-conflict-pr33.md) |
+| 2026-12-24 | Code app theo mockup — review + kiểm cuối | ✅ xong | [mobile-code-final](2026-12-24-mobile-code-final.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm A — khung chung, Hôm nay, Gia sư AI | ✅ xong | [mobile-code-a](2026-12-24-mobile-code-a.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm B — Lộ trình, Hằng ngày | ✅ xong | [mobile-code-b](2026-12-24-mobile-code-b.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm C — Tôi, Thống kê, Thông báo, Tài khoản, Cài đặt | ✅ xong | [mobile-code-c](2026-12-24-mobile-code-c.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm D — Luyện tập: Từ vựng, Ngữ pháp, Chính tả, Phát âm, Shadowing, Công cụ | ✅ xong | [mobile-code-d](2026-12-24-mobile-code-d.md) |
 | 2026-12-24 | Code app theo mockup — Nhóm E — Đề thi, Thi thử, Bài học dạng đề, Viết/Nói | ✅ xong | [mobile-code-e](2026-12-24-mobile-code-e.md) |
-| 2026-12-24 | Release v1.0.0 (APK cài đè được) | ⏸ owner dừng: web PROD đã deploy (bước 2/4); chưa build APK, GitHub Release, app_config — Handoff ở nhánh `wip/release-v1.0.0` | [release-v1.0.0](2026-12-24-release-v1.0.0.md) |
+| 2026-12-24 | Release v1.0.0 (APK cài đè được) | ✅ xong | [release-v1.0.0](2026-12-24-release-v1.0.0.md) |
 | 2026-12-24 | Mockup nhóm D lượt 2: Từ vựng, Ngữ pháp, ghi âm, làm bài tới cuối | ✅ xong | [mockup-d2-practice](2026-12-24-mockup-d2-practice.md) |
 | 2026-12-24 | Chặn trình duyệt: web PROD chỉ mở trong app | 🔄 worker | [app-only-block-browser](2026-12-24-app-only-block-browser.md) |
 | 2026-12-24 | Mockup điện thoại — kiểm cuối 5 nhóm | ⏳ chờ nhóm D lượt 2 | [mockup-mobile-qa](2026-12-24-mockup-mobile-qa.md) |
