@@ -24,11 +24,20 @@ Lịch: dev → security → devops → qa
 
 ## Mục: Sửa
 Vai: dev
-- [ ] Test đỏ trước: middleware (cookie, 307 có cookie, trình duyệt thường vẫn 403), trang chặn có script tự gỡ
-- [ ] Sửa theo Context; `npm test`, tsc, lint xanh
-- [ ] Bản production chạy local với `APP_ONLY=1`: kịch bản 3 lần mở đều vào được; kịch bản "máy đang kẹt" (SW cũ, không cookie) tự hết; ghi Kết quả
+- [x] Test đỏ trước: middleware (cookie, 307 có cookie, trình duyệt thường vẫn 403), trang chặn có script tự gỡ
+- [x] Sửa theo Context; `npm test`, tsc, lint xanh
+- [x] Bản production chạy local với `APP_ONLY=1`: kịch bản 3 lần mở đều vào được; kịch bản "máy đang kẹt" (SW cũ, không cookie) tự hết; ghi Kết quả
 
 ### Kết quả
+- Sửa [apps/web/middleware.ts](../apps/web/middleware.ts): yêu cầu có `ExamPrepApp` → đặt cookie `app_ok=1` (httpOnly, Secure, SameSite=Lax, 1 năm) trên mọi response kể cả 307. Cookie `app_ok=1` cũng được qua APP_ONLY. Trình duyệt thường, không cookie hoặc cookie khác `1` → vẫn 403.
+- Trang 403: thêm script (không đổi chữ/màu/bố cục). Trong app: gỡ service worker + xoá cache + tải lại, tối đa 1 lần (`sessionStorage`). Mọi nơi: nút lấy `updateUrl` từ `/api/v1/app-version` (chỉ nhận link `https://github.com/`); lỗi → giữ `releases/latest`.
+- Test: thêm 4 ca vào [middleware.test.ts](../apps/web/src/middleware.test.ts); `npm test` 254 xanh, tsc, eslint sạch.
+- Chạy thật (build production, `APP_ONLY=1`, Chromium + CDP đặt UA chỉ cho trang): 3 lần mở `/` → lần 2, 3 qua SW trả 302 → `/login` 200 (trước sửa: 403). "Máy kẹt" (SW cũ, xoá cookie): SW trả 403 → script tự gỡ → tải lại → 307 → `/login` 200. Trình duyệt thường `/login` → 403.
+- Quyết định tự chọn: cookie đơn giản `app_ok=1` (không ký), vì chỉ mở trang vỏ, dữ liệu vẫn cần đăng nhập; nút APK lấy link bằng script phía trình duyệt (không tốn fetch ở middleware).
+- Chưa kiểm: WebView thật trên điện thoại; máy ảo không mở. Giới hạn: máy kẹt cần mở app 1 lần sau khi deploy mới tự hết.
+- Không push/merge theo luật "runner làm"; commit trên nhánh `wip/app-blocked-by-service-worker`.
+- Kinh nghiệm: UA đặt cho WebView không áp cho fetch của service worker; kiểm chặn theo UA phải mở app ≥ 2 lần.
+- Đã dọn: tắt next start, xoá /tmp/ep-pw; `node_modules` trong worktree là ignored.
 
 ## Mục: Rà bảo mật
 Vai: security
