@@ -37,9 +37,30 @@ Deploy: có — owner (2026-12-25): "làm luôn đi": migration của plan, web 
 ## Mục: Kiểm PROD
 Vai: qa
 Phụ thuộc cứng: Đưa lên
-- [ ] Bấm "Gửi mã" với email không có tài khoản và (nếu có) `danhpoutch@gmail.com`: câu báo giống nhau; Brevo ghi đã giao thư, thư chỉ có mã, không link
-- [ ] Mã sai → "Mã chưa đúng."; phần chỉ owner thử được → ghi "chưa kiểm" + các bước. Kết luận
+- [x] Bấm "Gửi mã" với email không có tài khoản và (nếu có) `danhpoutch@gmail.com`: câu báo giống nhau; Brevo ghi đã giao thư, thư chỉ có mã, không link
+- [x] Mã sai → "Mã chưa đúng."; phần chỉ owner thử được → ghi "chưa kiểm" + các bước. Kết luận
 
 ### Kết quả
+- Kiểm trên PROD (https://exam-prep-one-phi.vercel.app, trình duyệt headless có dấu app, 2026-12-25), đi đúng màn `/forgot`:
+  - Email không có tài khoản (`qa-nobody-7431@example.com`) → bấm "Gửi mã" → sang màn "Nhập mã", câu báo: "Nếu email này có tài khoản, chúng tôi đã gửi mã 6 số tới … Mã dùng được trong 10 phút." Mất 1,9 giây (cố định ~1,5 giây cho mọi email, nên không lộ email có tài khoản hay không). ĐẠT.
+  - Mã sai `123456` + mật khẩu mới hợp lệ → "Mã chưa đúng." (một dòng, theo yêu cầu rút gọn). ĐẠT.
+  - Mẫu thư trong repo (`supabase/templates/recovery.html`): có `{{ .Token }}`, không có `ConfirmationURL` hay `href` → thư chỉ có mã, không link. Mẫu trên Supabase PROD khớp file (mục Đưa lên đã đọc lại).
+- Chưa kiểm (cần owner), vì `danhpoutch@gmail.com` chưa có tài khoản trên PROD (đếm bằng truy vấn chỉ đọc: 4 tài khoản, 0 khớp) và plan cấm tạo tài khoản; tôi cũng không đăng nhập được Brevo:
+  1. Thư thật tới hộp thư: câu báo giống nhau cho email có tài khoản, thư chỉ có mã 6 số, không link, người gửi đúng.
+  2. Brevo ghi "đã giao" (Brevo › Transactional › Logs).
+  3. Mã đúng → đổi mật khẩu → đăng nhập bằng mật khẩu mới; phiên cũ trên máy khác bị thoát.
+  Bước thử: trong app đăng ký 1 tài khoản bằng email của owner → Đăng nhập → Quên mật khẩu → nhập email đó → "Gửi mã" → đọc mã trong thư → nhập mã + mật khẩu mới → đăng nhập lại. Ngoài ra: nhập sai mã 5 lần → báo khoá; bấm "Gửi lại mã" sau 60 giây.
+- Kết luận: phần web/API trên PROD ĐẠT; đường thư thật CHƯA KIỂM, chưa được coi là đạt. Không có lỗi để báo DEV.
+- Khách (customer-feedback): dòng khớp `exam-prep-web`/QA là yêu cầu "đường chính chưa chạy thật = KHÔNG ĐẠT": đáp ứng bằng cách ghi rõ đường thư thật chưa chạy, không báo đạt toàn bộ.
+- Quyết định tự chọn: dùng trình duyệt headless + `playwright-core` cài tạm (không dùng MCP vì không kết nối); không gọi trực tiếp Supabase `/recover` (sẽ bỏ qua giới hạn của app).
+- Kinh nghiệm: gọi server action bằng curl khó (mã hoá body của React); dùng trình duyệt headless thật nhanh hơn.
+- Đã dọn: xoá `/tmp/qa-pw`, các file tạm trong `/tmp`; không còn tiến trình trình duyệt.
 
 ### MR
+Title: docs(wip): record PROD check of reset password code
+Summary
+- Records the QA result on PROD for the "forgot password by 6-digit code" flow: unknown email gets the neutral message ("Nếu email này có tài khoản…") after ~1.9 s; wrong code shows "Mã chưa đúng."; the mail template has only `{{ .Token }}`, no link.
+Impact
+- Docs only (`wip/` plan and index row). No code, migration or PROD setting changed.
+Note
+- Tested with a headless browser against the PROD web. Real mail delivery, Brevo log and the successful reset were not tested: the only allowed test address has no account and creating accounts is out of scope. Hand-test steps are in the plan.
