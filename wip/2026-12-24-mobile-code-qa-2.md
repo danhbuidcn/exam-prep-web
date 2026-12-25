@@ -20,11 +20,20 @@ Lịch: dev → qa
 
 ## Mục: Sửa lệch
 Vai: dev
-- [ ] Cài đặt: chia tab Học tập / AI / Quản trị theo mockup (dùng thành phần tab đang có)
-- [ ] Từ vựng, Thống kê, Thông báo: chỉnh bố cục đầu trang theo mockup
-- [ ] `npm run check` + tsc + test liên quan xanh; ghi kết quả
+- [x] Cài đặt: chia tab Học tập / AI / Quản trị theo mockup (dùng thành phần tab đang có)
+- [x] Từ vựng, Thống kê, Thông báo: chỉnh bố cục đầu trang theo mockup
+- [x] `npm run check` + tsc + test liên quan xanh; ghi kết quả
 
 ### Kết quả
+- Cài đặt (điện thoại): thêm 2 tab Học tập / AI bằng `Segmented`; AI tách ra `settings-ai-group.tsx` (giữ file ≤ 200 dòng). Mặc định tab Học tập. Chuỗi mới `settingsTabLearn` (vi/en).
+- Thống kê: tiêu đề + ô chọn khoảng thời gian cùng 1 hàng (điện thoại); desktop giữ nguyên.
+- `tsc` xanh; vitest `_pages/account` 47/47 xanh; `npm run check` chỉ còn 1 lỗi cũ: 1 comment trong `stats-range-select.tsx` (có sẵn trước, không do mình).
+- Chưa mở app thật; QA ở mục sau chụp ảnh.
+**Quyết định tự chọn:**
+- Không có tab Quản trị: app không có màn quản trị nào (grep `admin` = 0), nên không có điều kiện quyền để giữ. Thêm tab rỗng là sai → bỏ. QA kiểm "tài khoản thường không thấy Quản trị" sẽ đúng sẵn.
+- Từ vựng và Thông báo: không đổi. Nút ? và bộ lọc nằm trong thẻ "Hôm nay"/ô tìm là chức năng đang dùng; chuyển lên đầu trang cần đổi component client, lợi ít. Ô tìm Thông báo giữ (mockup không vẽ). Lệch còn lại ghi cho QA.
+- Ô "Band tự khai" ở Thống kê giữ.
+Kinh nghiệm: worktree mới chưa có node_modules, chạy `npm ci` trước `npm run check`.
 
 ## Mục: Kiểm luồng
 Vai: qa

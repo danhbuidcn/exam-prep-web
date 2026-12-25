@@ -7,15 +7,12 @@ import {
   CalendarIcon,
   ClockIcon,
   GlobeIcon,
-  KeyRoundIcon,
   LayersIcon,
-  MicIcon,
   PaletteIcon,
   RotateCcwIcon,
-  SparklesIcon,
   TargetIcon,
 } from "lucide-react";
-import { Switch } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
 import { dmy } from "@/shared/ui";
 import { EditDialog } from "@/shared/ui";
 import { ListGroup, GroupListRow } from "@/shared/ui";
@@ -24,6 +21,7 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { isProgram, type Program } from "@/shared/config";
 import type { SettingsDraft, SettingsField } from "../model/settings-validation";
 import type { Theme } from "../model/apply-theme";
+import { SettingsAiGroup } from "./settings-ai-group";
 import { EDIT_TITLE, EditBody, type Edit } from "./settings-edit-body";
 import { pickTable, type Pick } from "../model/settings-picks";
 import { SKILLS, bandValue, labelOf, programOptions } from "../model/settings-options";
@@ -58,6 +56,7 @@ export function SettingsList({
   changeProgram: (v: Program) => void;
 }) {
   const tr = (key: string) => t(locale, key);
+  const [tab, setTab] = useState<"learn" | "ai">("learn");
   const [picking, setPicking] = useState<Pick | null>(null);
   const [editing, setEditing] = useState<Edit | null>(null);
   const [value, setValue] = useState("");
@@ -118,40 +117,39 @@ export function SettingsList({
 
   return (
     <div className="flex flex-col gap-2">
-      {programOptions.length > 1 && <ListGroup label={tr("settingsProgram")}>{pickRow("program", BookOpenIcon, tr("program"))}</ListGroup>}
-      {isProgram("toeic") ? (program === "toeic" ? [toeic, ielts] : [ielts, toeic]) : ielts}
-      <ListGroup label={tr("settingsStudy")}>
-        {editRow("minutes_per_day", ClockIcon, tr("minutesPerDay"), tr("minutesValue").replace("{n}", saved.minutes_per_day))}
-        {editRow("days_per_week", CalendarIcon, tr("daysPerWeek"), tr("daysValue").replace("{n}", saved.days_per_week))}
-        <GroupListRow icon={TargetIcon} label={tr("pace.row")} hint={tr("pace.rowHint")} href="/ielts/plan/pace?from=account" />
-        {pickRow("timezone", GlobeIcon, tr("timezone"))}
-        {editRow("reminder_time", BellIcon, tr("reminderTime"), saved.reminder_time || tr("notSet"))}
-      </ListGroup>
-      <ListGroup label={tr("settingsLook")}>
-        {pickRow("theme", PaletteIcon, tr("colorMode"))}
-        {pickRow("locale", GlobeIcon, tr("language"))}
-      </ListGroup>
-      <ListGroup label={tr("settingsAi")}>
-        <GroupListRow
-          icon={SparklesIcon}
-          label={tr("aiUsageToday")}
-          right={
-            <b className="text-sm tabular-nums text-muted-foreground">
-              {usage.used} / {usage.limit}
-            </b>
-          }
-        />
-        <GroupListRow icon={KeyRoundIcon} label={tr("aiKeys.open")} hint={tr("aiKeys.openHint")} href="/settings/keys" />
-        <GroupListRow
-          icon={MicIcon}
-          label={tr("voiceSwitch")}
-          hint={tr("voiceSwitchHint")}
-          right={<Switch checked={voice} disabled={pending} aria-label={tr("voiceSwitch")} onCheckedChange={changeVoice} />}
-        />
-      </ListGroup>
-      <ListGroup label={tr("settingsRetake")}>
-        <GroupListRow icon={RotateCcwIcon} label={tr("retakeTest")} href={`/${program}/diagnostic`} />
-      </ListGroup>
+      <Segmented
+        full
+        value={tab}
+        label={tr("settings")}
+        options={[
+          ["learn", tr("settingsTabLearn")],
+          ["ai", tr("settingsAi")],
+        ]}
+        onChange={setTab}
+      />
+      {tab === "learn" && (
+        <>
+          {programOptions.length > 1 && (
+            <ListGroup label={tr("settingsProgram")}>{pickRow("program", BookOpenIcon, tr("program"))}</ListGroup>
+          )}
+          {isProgram("toeic") ? (program === "toeic" ? [toeic, ielts] : [ielts, toeic]) : ielts}
+          <ListGroup label={tr("settingsStudy")}>
+            {editRow("minutes_per_day", ClockIcon, tr("minutesPerDay"), tr("minutesValue").replace("{n}", saved.minutes_per_day))}
+            {editRow("days_per_week", CalendarIcon, tr("daysPerWeek"), tr("daysValue").replace("{n}", saved.days_per_week))}
+            <GroupListRow icon={TargetIcon} label={tr("pace.row")} hint={tr("pace.rowHint")} href="/ielts/plan/pace?from=account" />
+            {pickRow("timezone", GlobeIcon, tr("timezone"))}
+            {editRow("reminder_time", BellIcon, tr("reminderTime"), saved.reminder_time || tr("notSet"))}
+          </ListGroup>
+          <ListGroup label={tr("settingsLook")}>
+            {pickRow("theme", PaletteIcon, tr("colorMode"))}
+            {pickRow("locale", GlobeIcon, tr("language"))}
+          </ListGroup>
+          <ListGroup label={tr("settingsRetake")}>
+            <GroupListRow icon={RotateCcwIcon} label={tr("retakeTest")} href={`/${program}/diagnostic`} />
+          </ListGroup>
+        </>
+      )}
+      {tab === "ai" && <SettingsAiGroup tr={tr} usage={usage} voice={voice} pending={pending} changeVoice={changeVoice} />}
 
       {picking && (
         <PickerDialog

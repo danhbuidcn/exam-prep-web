@@ -14,6 +14,7 @@ export const settingsEn = {
   settingsToeic: "TOEIC goal",
   settingsStudy: "Study & reminders",
   settingsLook: "Appearance",
+  settingsTabLearn: "Study",
   settingsAi: "AI",
   settingsRetake: "Retake the placement test",
   settingsProgram: "Study program",

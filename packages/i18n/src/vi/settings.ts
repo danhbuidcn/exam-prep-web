@@ -11,6 +11,7 @@ export const settingsVi = {
   settingsToeic: "Mục tiêu TOEIC",
   settingsStudy: "Học tập & nhắc nhở",
   settingsLook: "Giao diện",
+  settingsTabLearn: "Học tập",
   settingsAi: "AI",
   settingsRetake: "Làm lại kiểm tra đầu vào",
   settingsProgram: "Chương trình học",
