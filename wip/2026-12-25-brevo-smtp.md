@@ -7,6 +7,8 @@ Owner (2026-12-25): "lấy account danhpoutch@gmail.com đã đănh nhập bravo
 
 ## Context
 - "bravo" = Brevo (https://app.brevo.com). Owner cho phép dùng bản chép profile Chrome "Văn Thượng" = `Profile 6`, cách C trong `/home/thuongbv/Documents/AI_coordinator/playbook/tools.md` dòng 37–44 (đọc trước; bắt buộc bỏ 2 cờ, KHÔNG mở `~/.config/google-chrome`). Chạy ẩn.
+- **CÁCH LÀM MỚI (2026-12-25 11h), thắng mọi dòng dưới về trình duyệt:** Google từ chối trình duyệt điều khiển tự động → KHÔNG mở trình duyệt, KHÔNG chép profile. Owner tự tạo khoá SMTP và tự xác minh người gửi, dán vào `/home/thuongbv/Documents/Projects/laboratory/ENV/Exam Prep Web/brevo.env` (`BREVO_SMTP_HOST/PORT/LOGIN/KEY`, `BREVO_SENDER`). Đọc file bằng script, không in giá trị khoá.
+  - Thư thử lỗi "sender not valid"/"account not activated" → dừng, ghi `Cần PO:` đúng câu lỗi (đã che khoá). Trạng thái giao: dựa vào trả lời SMTP; không vào hộp thư.
 - **Cập nhật mới nhất (owner, 2026-12-25), thắng mọi dòng cũ về tài khoản:** "đăng nhập bằng thuongbui99nd@gmail.com. nhưng mail gửi thư thì lấy danhpoutch@gmail.com".
   - Tài khoản Brevo = `thuongbui99nd@gmail.com`, owner vừa đăng nhập trong Chrome "Văn Thượng", đang ở `app.brevo.com/onboarding/goal` (tài khoản mới). Chép lại profile bằng `rsync`; vào được trang đó = có phiên.
   - Màn khởi tạo: mục tiêu chọn "Send emails from my app or website"; nền tảng cũ chọn mục "không có"; gói chọn Free. Hỏi số điện thoại, địa chỉ, thẻ, đồng ý điều khoản mới → KHÔNG điền, dừng, ghi `Cần PO:` đúng từng ô đang hỏi.
@@ -28,10 +30,10 @@ Lịch: devops → security
 ## Mục: Nối Brevo
 Vai: devops
 Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư: chỉ các trường SMTP của Supabase PROD.
-- [ ] Chép profile, đăng nhập Brevo, tạo khoá SMTP, lưu vào `brevo.env` (600)
-- [ ] Gửi 1 thư thử thẳng qua SMTP tới `danhpoutch@gmail.com`; Brevo ghi trạng thái đã giao
+- [ ] Đọc `brevo.env`: đủ 5 giá trị, quyền 600, đăng nhập SMTP được
+- [ ] Gửi 1 thư thử thẳng qua SMTP tới `danhpoutch@gmail.com`; máy chủ Brevo nhận thư (250)
 - [ ] Ghi cấu hình cũ, đặt SMTP cho Supabase PROD, đọc lại để kiểm (che khoá); hỏng → trả cấu hình cũ
-- [ ] Đóng trình duyệt; xoá bản chép profile mình vừa tạo; ghi Kết quả
+- [ ] Kiểm không còn bản chép profile, file tạm; ghi Kết quả
 
 ### Kết quả
 - Chép profile "Văn Thượng" (Profile 6) bằng `bin/pw-profile-copy` bị treo ở file SQLite `Account Web Data` khi Chrome đang chạy. Tôi chép bằng `rsync` (bỏ cache, Extensions) vào `state/pw/profile-van-thuong`. Cookie hợp lệ, nhưng Brevo chưa có phiên → hiện trang đăng nhập.
@@ -39,9 +41,6 @@ Deploy: có — owner (2026-12-25) cho dùng tài khoản Brevo để gửi thư
 - Kinh nghiệm: `pw-profile-copy` có thể treo vì `sqlite3.backup` khi Chrome mở; dùng `rsync` thay thế.
 - Đã dọn: xoá `state/pw/profile-van-thuong`, `/tmp/ep-brevo-smtp-noi-brevo`; không còn tiến trình trình duyệt.
 - Lần 3 (2026-12-25): chép lại Profile 6 bằng `rsync`, mở `app.brevo.com` ẩn → vẫn về `login.brevo.com` (form email/mật khẩu). Chrome đang mở của owner chưa ghi phiên Brevo xuống đĩa, hoặc phiên chưa lưu. Không có `state/pw/brevo.json`. Không thử đăng nhập Google/mật khẩu (theo plan). Đã dọn bản chép và file tạm.
-
-### Handoff
-Cần PO: chạy `bin/pw-login brevo https://app.brevo.com`, đăng nhập `thuongbui99nd@gmail.com`, đóng cửa sổ (tạo `state/pw/brevo.json`). Xong → chạy lại worker. Bước tiếp: 4 mục của Nối Brevo còn nguyên (chưa tick). Khi vào được: onboarding (Send emails from my app, gói Free, không điền SĐT/thẻ), tạo khoá SMTP `exam-prep-supabase`, người gửi `danhpoutch@gmail.com` "Exam Prep" (mã xác minh qua `/tmp/ep-brevo-need-code` → `/tmp/ep-brevo-sender-code`).
 
 ## Mục: Rà bảo mật
 Vai: security
