@@ -22,9 +22,18 @@ Vai: dev
 - [ ] 2. Hằng ngày: thay 3 hàng chip bằng 3 ô chọn nhỏ trên 1 hàng (Trạng thái · Nhóm · Cấp), mỗi ô mở danh sách gọn ngay dưới ô (không popup lớn che màn hình), mặc định "Tất cả". Tìm xem trang khác có ô chọn dùng chung chưa; có thì dùng lại, và sửa luôn popup quá lớn của ô chọn đó. Test.
 - [ ] 3. `npm test` xanh; chụp 390 px sáng/tối trước/sau → `wip/assets/2026-12-27/`. Commit. `### Kết quả sửa`.
 
+## Mục: Hộp ghi âm đẹp như mẫu
+Vai: dev
+Owner duyệt: 2026-12-27 13:5x "Về chức năng giọng nói hiển thị cho đẹp hơn. Vd màn 2"
+- Hiện tại: `wip/assets/2026-12-27/owner-ghi-am-hien-tai.jpg` (Gia sư AI: tiêu đề "Ghi âm" lệch trái, mic đỏ nhỏ, nút Gửi/Huỷ xếp dọc, ô chữ to).
+- Mẫu: `wip/assets/2026-12-27/owner-ghi-am-mau.jpg` (mic xanh to ở giữa có vòng sáng, "Đang nghe…" đậm ở giữa, sóng âm to ở giữa, 1 dòng gợi ý nhỏ, Huỷ | Xong cạnh nhau trên 1 hàng).
+- [ ] 1. Làm lại hộp ghi âm dùng chung (mọi chỗ có mic: Gia sư AI, Nói, Phát âm…) theo bố cục mẫu; giữ chữ nhận được hiện dưới sóng âm khi đã có; giữ đồng hồ thời gian nhỏ. Chỉ đổi giao diện, không đổi cách ghi âm/gửi. Test xanh; chụp 390 px trước/sau. Commit. `### Kết quả ghi âm`.
+
 ## Mục: Kiểm
 Vai: qa
 Phụ thuộc cứng: Sửa giao diện
+Phụ thuộc cứng: Hộp ghi âm đẹp như mẫu
+- [ ] Bấm thử hộp ghi âm (mở, nói, Huỷ, Xong) ở 390 px sáng/tối.
 - [ ] Bấm thử trên web cục bộ ở 390 px: mục "Thêm" mở được; bước 3 khoá khi bước 2 chưa xong, mở khi xong; 3 ô lọc lọc đúng, danh sách không tràn màn hình. Sai → ghi lỗi, trả dev. `### Kết quả kiểm`.
 
 ## Mục: Phát hành
