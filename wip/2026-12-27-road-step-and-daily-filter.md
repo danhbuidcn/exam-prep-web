@@ -62,6 +62,8 @@ Cần PO: chưa bấm thử thật ở 390 px (luật khoá bước, 3 ô lọc,
 - Đã dọn: không có tiến trình nền, không có file tạm.
 
 ## Mục: Phát hành
+
+> Owner (2026-12-27): "1B" = phát hành ngay, bỏ bấm thử (mục Kiểm chưa đạt), owner tự thử trên điện thoại. Chạy `npm test` xanh trước khi deploy; ghi rõ cách lùi.
 Vai: devops
 Phụ thuộc cứng: Kiểm
 Deploy: có — owner (2026-12-27): "xong thì tự build và release" · "Ok cho tự deploy và release".
