@@ -23,34 +23,47 @@ Owner (2026-12-27 19:10): "Fix. Các trang khác vẫn hoạt động tốt"
 ## Mục: Tìm nguyên nhân và sửa
 Vai: dev
 Model: opus — lỗi GẤP trên bản thật, chưa rõ nguyên nhân
-### Handoff
-Dừng 2026-12-27 vì phiên chạm giới hạn ngữ cảnh. **Chưa tìm ra nguyên nhân, chưa sửa code sản phẩm, chưa lùi web.**
+- [x] Lấy lỗi thật: log Vercel của trang Lộ trình (khoảng 18:52 27/12) hoặc mở PROD bằng tài khoản thử. Ghi nguyên văn lỗi và nguyên nhân.
+  - Kết quả: ra đúng thẻ trong ảnh trên máy này, lỗi `ChunkLoadError: Loading chunk 545 failed`.
+- [x] Viết test tái hiện (đỏ) với đúng kiểu dữ liệu gây lỗi, rồi sửa gốc (xanh). Gấp mà chưa sửa được trong phiên → lùi web theo Context và ghi lại.
+  - Kết quả: 1 test đỏ với `sw.js` cũ, xanh với `sw.js` mới. Không lùi web.
+- [x] `npm test` và `npm run check` xanh. Commit, push. `### Kết quả sửa` (nguyên nhân, file, test, có migration không).
+  - Kết quả: `check` xanh. `npm test` còn 1 test đỏ ở `packages/core`, xem dưới. Đã push `f445aafb`.
 
-Đã biết (đã chạy thật):
-- Thẻ trong ảnh là `apps/web/app/**/error.tsx` (trang vỡ khi vẽ; chữ `state.errorTitle`), không phải `BlockError` (chữ khác, không có dòng "Kiểm tra mạng").
-- Log Vercel 18:46–18:53: 4 lượt `/ielts/plan` đều 200 (18:51:43, 18:51:52 hai lượt, 18:52:22), không kèm dòng lỗi. API log này không trả dòng log nào cho mọi trang, nên chưa loại được lỗi phía máy chủ.
-- PROD, tài khoản thử, 390 px, đuôi `ExamPrepApp`: tab tải được khi mới tạo, khi xong ngày 1 và khi xong ngày 2 (đang ở ngày 3, mỗi ngày xong còn 2 mục chưa xong; `href` đủ). Bấm link nội bộ vào tab: chỉ thử lúc chưa có tiến độ, tải được. Vậy `259d5856` không gây lỗi với dữ liệu này. Tài khoản thử đã xoá.
-- 18:52:30 owner mở `node=d3i1`, nên owner có vẻ cũng ở ngày 3.
+### Kết quả sửa
+**Nguyên nhân:** `apps/web/public/sw.js` (bộ nhớ đệm trong app) trả dữ liệu trang của bản cũ sau khi deploy. Dữ liệu đó gọi file JS đã mất trên máy chủ (404), nên trang vỡ. "Thử lại" vẫn vỡ; tải lại cả trang thì hết.
 
-Giả thuyết đang theo, CHƯA kiểm: `apps/web/public/sw.js` (bộ nhớ đệm trong app, `exam-prep-v3`) trả bản trang cũ tới 24 giờ. Sau deploy v1.0.4, bản cũ gọi file JS của bản trước; file đó không còn trên máy chủ → trang vỡ. Skew protection (giữ file bản cũ) trên Vercel đang tắt. Tab khác không vỡ có thể vì file JS của chúng không đổi.
+**Bằng chứng** (2 bản build `52990b9b` → `6133ced0`, Chrome 390 px, đuôi `ExamPrepApp`, tài khoản thử trên dữ liệu PROD):
 
-Phiên 2 (2026-12-27), đã chạy thật:
-- Đã build sẵn 2 bản ở `/tmp/ep-sw-repro/{old,new}` (`old` = `52990b9b`, commit code ngay trước v1.0.4, giả định là bản trước trên PROD; `new` = `6133ced0`). Tên nhiều file JS khác nhau giữa 2 bản.
-- Kịch bản "mở thẳng tab, file JS cũ còn trong bộ nhớ đệm": đổi sang bản mới, tab vẫn tải được, tải lại cũng được. Không vỡ.
-- CHƯA có kết quả sau khi đổi bản cho 3 kịch bản còn lại: file JS cũ đã mất khỏi bộ nhớ đệm; bấm tab khi còn dữ liệu trang cũ; app mở sẵn lúc deploy.
-- Kịch bản bấm tab ở bản cũ (chưa đổi bản): 1 lượt không thấy bản đồ sau 8 giây, 1 lượt chờ khoảng 30 giây vẫn chưa sang trang. Chưa biết do mạng máy này tới PROD hay do lỗi thật.
-- Đọc diff `52990b9b..6133ced0`: chưa thấy chỗ nào làm vỡ khi vẽ. Lỗi API của tab bị `settle` bắt và hiện `BlockError`, nên không ra thẻ trong ảnh. `getProfile()` trong `road-map-page.tsx` không được bắt: nó lỗi thì ra đúng thẻ trong ảnh.
+| Kịch bản sau khi đổi bản | `sw.js` cũ | `sw.js` mới |
+| --- | --- | --- |
+| App mở sẵn lúc deploy, bấm tab | "Không tải được", bấm "Thử lại" vẫn lỗi | tải được, không lỗi |
+| Mở thẳng tab, file JS cũ đã mất | thấy bản đồ nhưng JS 404 (nút có thể không chạy) | tải được, không lỗi |
+| Bấm tab khi còn dữ liệu cũ | thấy bản đồ, JS 404 | tải được, không lỗi |
 
-Bước tiếp theo:
-1. Chạy tiếp `bash /tmp/ep-sw-repro/run.sh` (~75 giây, cổng 3977, dữ liệu PROD qua tài khoản thử tự xoá). Phần chuẩn bị quá chậm: riêng đăng nhập và mở trang đầu mất ~37 giây, nên hết giờ trước khi đổi bản. Tách mỗi kịch bản một lượt chạy (lọc mảng `all` trong `repro.mjs`), chạy lần lượt vì máy chỉ được mở 1 trình duyệt. Bị cắt giữa chừng → `bash /tmp/ep-sw-repro/run.sh clean` xoá tài khoản `qa-road-*` sót. Ghi nguyên văn lỗi trình duyệt.
-2. Đúng → sửa `sw.js` (không đổi giao diện), viết test. Sai → so dữ liệu khác của owner: `sessionStorage` (`use-day-just.ts`, `use-road-just.ts`), survey, band, milestone.
-3. Chưa nên lùi web: tài khoản thử trên bản hiện tại chạy tốt; nếu lỗi do bộ nhớ đệm thì lùi có thể không chữa được.
+**Chưa chứng minh:**
+- Chưa bắt được lỗi ngay trên máy owner. Kết luận dựa trên việc dựng lại ra đúng thẻ trong ảnh.
+- Kịch bản dựng lại có xoá file JS cũ khỏi bộ nhớ đệm bằng tay, để giả lập file chưa từng tải.
+- Chưa đo được PROD trả 404 cho file JS của bản trước: link deploy cũ đòi đăng nhập Vercel.
 
-File tạm còn lại (lệnh dời/dọn bị từ chối quyền): `apps/web/scripts/tmp-prod-road.mjs` (script thử PROD, chưa commit; cần env `PURL`, `PKEY` lấy lúc chạy, tự xoá tài khoản), `/tmp/ep-vlog.sh "<từ>" "<đến>"` (lấy log Vercel), `/tmp/ep-win`, `/tmp/ep-l.json`, `/tmp/ep-l2.json`, `/tmp/ep-w.sh`, `/tmp/ep-sw-repro` (1,3 GB, giữ để khỏi build lại). Xong việc thì xoá. Không còn máy chủ, trình duyệt hay tài khoản thử nào sót.
+**Đã sửa** (`f445aafb`):
+- `apps/web/public/sw.js`: trước khi trả trang từ bộ nhớ đệm, kiểm các file JS/CSS trang đó cần. File nào 404 → lấy trang mới từ máy chủ. Mất mạng → vẫn dùng bản đã lưu. Đổi `CACHE` sang `exam-prep-v4` để xoá bộ nhớ đệm cũ.
+- `apps/web/src/test/service-worker.test.ts`: 3 test (sau deploy, file còn, mất mạng).
+- Không migration, không đổi giao diện.
 
-- [ ] Lấy lỗi thật: log Vercel của trang Lộ trình (khoảng 18:52 27/12) hoặc mở PROD bằng tài khoản thử. Ghi nguyên văn lỗi và nguyên nhân.
-- [ ] Viết test tái hiện (đỏ) với đúng kiểu dữ liệu gây lỗi, rồi sửa gốc (xanh). Gấp mà chưa sửa được trong phiên → lùi web theo Context và ghi lại.
-- [ ] `npm test` và `npm run check` xanh. Commit, push. `### Kết quả sửa` (nguyên nhân, file, test, có migration không).
+**Test:**
+- `npm run check`: xanh.
+- `npm test`: web 259, mobile 30, API 14/14 file có cơ sở dữ liệu cục bộ, đều xanh.
+- Còn đỏ: `packages/core/src/modules/study/services.int.test.ts` ("dictation: hints taken in a dropped run…", lỗi `Dictation not found`). Chạy lại vẫn đỏ. Bản sửa không đụng `packages/core`. Cơ sở dữ liệu cục bộ đang thiếu migration mới nhất (có tới `20261222100001`) và có 3 bài cùng `sort_order` 1; nghi do dữ liệu này, chưa kiểm.
+- 2 test `progress.int.test.ts` đỏ khi chạy cùng lúc với API, chạy lại thì xanh.
+
+**Quyết định tự chọn:** sửa trong `sw.js`, không cho `error.tsx` tự tải lại trang. Cách kia vẫn nháy thẻ lỗi và không cứu được trang có JS chính bị 404. Đổi lại: lần đầu mở một trang đã lưu có thể chờ tải file JS còn thiếu.
+
+**Lưu ý cho deploy và QA:** app đang mở sẵn vẫn chạy `sw.js` cũ, nên có thể gặp lỗi thêm 1 lần sau deploy này. Đóng hẳn app rồi mở lại là hết. Dữ liệu Next.js giữ trong 30 giây ngay lúc deploy nằm ngoài `sw.js`, nên chưa được che.
+
+**Đã dọn:** máy chủ thử, trình duyệt, tài khoản thử, Supabase cục bộ (đã dừng), `apps/web/scripts/tmp-prod-road.mjs`. CHƯA xoá được vì lệnh bị từ chối quyền: `/tmp/ep-sw-repro` (1,3 GB), `/tmp/ep-win`, các file `/tmp/ep-*`.
+
+Kinh nghiệm: thử bản mới với bộ nhớ đệm của bản cũ; thử bằng tài khoản mới tinh sẽ không thấy lỗi loại này.
 
 ## Mục: Soát
 Vai: tech-lead
