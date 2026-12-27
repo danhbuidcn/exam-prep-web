@@ -48,7 +48,16 @@ Phụ thuộc cứng: Deploy và release
 ## Mục: Quét bản đồ code
 Vai: dev
 Cỡ: S (≤ 40 lượt)
-- [ ] Chỉ quét `apps/web/src`, `apps/api/src`, `packages/core/src`: ghi bản đồ vào `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/codemap/` (`README.md` có `## Bảng gốc`, thư mục chưa quét ghi `(chưa quét)`), mỗi bản đồ ≤ 120 dòng, mở file khi tên chưa đủ rõ (≤ 40 dòng đầu). Không sửa file trong repo.
-- [ ] `/home/thuongbv/Documents/AI_coordinator/bin/codemap-check exam-prep-web` exit 0. `### Kết quả bản đồ`.
+- [x] Chỉ quét `apps/web/src`, `apps/api/src`, `packages/core/src`: ghi bản đồ vào `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/codemap/` (`README.md` có `## Bảng gốc`, thư mục chưa quét ghi `(chưa quét)`), mỗi bản đồ ≤ 120 dòng, mở file khi tên chưa đủ rõ (≤ 40 dòng đầu). Không sửa file trong repo.
+- [x] `/home/thuongbv/Documents/AI_coordinator/bin/codemap-check exam-prep-web` exit 0. `### Kết quả bản đồ`.
+
+### Kết quả
+#### Kết quả bản đồ
+- `codemap-check exam-prep-web`: `codemap ok: 1004 files`, exit 0.
+- `README.md` + 10 bản đồ; cả 11 file 378 dòng, mỗi file ≤ 84 dòng. Quét ở `a940e1ce`. Khoảng 15 lượt.
+- Còn `(chưa quét)`: `apps/mobile`, `apps/web/app`, `apps/web/scripts`, `apps/web/public`, `packages/shared`, `packages/i18n`, `content`, `supabase`, `scripts`, `tools`, `docs`, `wip`, `docker`, `playbook`.
+- Quyết định tự chọn: mỗi dòng bản đồ là 1 thư mục (liệt kê tên file), không phải 1 file. Cách này giữ bản đồ ngắn; đổi lại mô tả từng file ít hơn. Mô tả dựa trên tên file và tên hàm xuất, chưa đọc hết code.
+- Đã dọn: CHƯA xoá được thư mục `/tmp/cm.9cBYDD` và file `/tmp/cm_desc.py` (lệnh xoá bị từ chối quyền).
+- Kinh nghiệm: không có gì mới.
 
 ## Kết quả
