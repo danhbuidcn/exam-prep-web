@@ -36,6 +36,8 @@ Vai: qa
 Phụ thuộc cứng: Sửa giao diện
 - [ ] Bấm thử trên web cục bộ ở 390 px: mục "Thêm" mở được; bước 3 khoá khi bước 2 chưa xong, mở khi xong; 3 ô lọc lọc đúng, danh sách không tràn màn hình. Sai → ghi lỗi, trả dev. `### Kết quả kiểm`.
 
+Cần PO: chưa bấm thử thật ở 390 px (luật khoá bước, 3 ô lọc, ảnh chụp) vì không có Supabase cục bộ và máy thiếu RAM.
+
 ### Kết quả kiểm
 - KHÔNG ĐẠT đường chính: chưa bấm thử thật ở 390 px. Thiếu điều kiện: web cần Supabase cục bộ (`127.0.0.1:54421`, theo `apps/web/scripts/e2e-kit.mjs`), nhưng máy không chạy nó, không có ảnh Docker Supabase (cần tải nhiều GB) và RAM trống ~2 GB trên máy dùng chung. Không dựng (luật giữ máy nhẹ); không dùng PROD vì cần mật khẩu.
 - Đã chạy thật: `vitest run src/_pages/road/map src/_pages/topics src/shared/ui` → 10 file, 38 test xanh (mục "Thêm" của ngày done có nút "Bắt đầu"; 3 ô `Picker compact` lọc). `tsc --noEmit` web sạch. Cây git sạch, đã xoá `.env.local` tạm chép vào worktree.
