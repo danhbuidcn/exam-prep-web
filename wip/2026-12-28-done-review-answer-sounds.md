@@ -80,7 +80,16 @@ Vai: dev
 Phụ thuộc: Mở lại kết quả
 
 ### Handoff
-2026-12-28: bước 1 xong. Chưa sửa mã. Làm tiếp bước 2, không khảo sát lại.
+2026-12-29 00:10: bước 1 xong; bước 2 mới xong hàm âm. Làm tiếp bước 2 từ việc gắn hàm, không khảo sát lại.
+
+**Đã có:** `shared/lib/answer-sound.ts` (`playAnswerSound`, export ở `@/shared/lib`) + `answer-sound.test.ts` (xanh). Chưa gắn vào màn nào. Test màn: mock `playAnswerSound`, đếm số lần gọi.
+
+**Khảo sát thêm (đã đọc):**
+- `say()` + `SayButton` đặt ở `shared/ui` (cạnh `storedRate` trong `take-audio.tsx`). Kiểu nút: theo `_pages/vocabulary/irregular-verbs/ui/verb-quiz.tsx:108-116` (nút tròn `Volume2`); `aria-label` dùng key có sẵn `irregularVerbs.listen`.
+- Câu đọc: ngữ pháp `recognition` → đáp án là chữ của `options` theo `answers` (A–D), đa số đề có `___`. `fill` → đề `___ (verb)`: thay cả phần ngoặc bằng `answers[0]`. `correct` → `answers[0]` (`alreadyCorrect` → đọc đề). `transform` → `answers[0]` (đề có "(→ tiếng Việt)", không đọc đề).
+- Bài học: kiểu ở `packages/i18n/src/lesson-types.ts` (`choice`: `prompt`, `options[answer]`; `short`: `accepted[0]`; `open`: không có đáp án). `prompt` có thể là tiếng Việt → không đọc chữ Việt. `exercise-block.tsx` có hàm `speak` riêng cho `dictation` → cho dùng `say()` để APK nghe được.
+- Phát âm: loại thiếu nút loa: `count`, `group`, `silent`, `sort` (các loại khác đã có). `count/group/silent` đọc `item.word`; `sort` đọc `item.words`.
+- Ôn từ: `IntroExercise`/`FlipExercise` đã có `ListenButtons`; `ChoiceExercise` và gõ chữ chưa có. Đọc `w.exampleEn` hoặc `w.text` ở `review-feedback.tsx` khi `ok && !later` và `step.exercise !== "flip"`.
 
 **Bước 1 – kết luận:** WebView Android không có `speechSynthesis` → `say()` câm trong APK, phải làm bước 4. Nguồn: MDN browser-compat-data 8.1.14, `api.SpeechSynthesis` `webview_android: false` (crbug.com/40417848), https://unpkg.com/@mdn/browser-compat-data/data.json, đọc 2026-12-28. Web Audio (`AudioContext`) chạy được (WebView ≥ 37). Máy thật `cmsotot8jnt8w4i7` đang cắm (`adb`), chưa thử trên máy.
 
