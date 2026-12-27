@@ -111,7 +111,30 @@ Phụ thuộc: Mở lại kết quả
 ## Mục: Rà code
 Vai: tech-lead
 Phụ thuộc cứng: Âm đúng sai và nút loa
-- [ ] 1. Rà diff 2 mục trên: không mất hay ghi đè tiến độ đã lưu, không đổi giao diện ngoài 3 điểm, không phá APK bản cũ (app 1.0.4 mở web mới vẫn chạy). Sửa lỗi nhỏ tại chỗ. `### Kết quả`.
+### Handoff
+2026-12-28: **chưa được chạy QA và phát hành.** Mục "Mở lại kết quả" mới xong bước 1, bước 2–4 chưa làm, chưa có dòng code nào → AC1, AC2, AC3 chưa đạt. Việc tiếp: worker `dev` làm nốt bước 2–4 của mục đó (hướng làm đã ghi trong Handoff của mục), rồi `tech-lead` làm bước 2 dưới đây. Không cần owner quyết.
+
+- [x] 1. Rà diff 2 mục trên: không mất hay ghi đè tiến độ đã lưu, không đổi giao diện ngoài 3 điểm, không phá APK bản cũ (app 1.0.4 mở web mới vẫn chạy). Sửa lỗi nhỏ tại chỗ. `### Kết quả`. → chỉ rà được mục "Âm đúng sai và nút loa" (`c63ed1a7..35d1df86`): không thấy lỗi phải sửa. Mục "Mở lại kết quả" không có diff để rà.
+- [ ] 2. Sau khi mục "Mở lại kết quả" xong bước 2–4: rà diff của mục đó theo 3 tiêu chí ở bước 1 (riêng "Làm lại" không được gọi `DELETE /ielts/grammar/progress`).
+
+### Kết quả
+| Tiêu chí | Kết luận | Bằng chứng |
+| --- | --- | --- |
+| Tiến độ đã lưu | Không đổi | Diff không sửa API, repo hay migration; các màn chỉ thêm lệnh phát âm và nút loa |
+| Giao diện | Chỉ thêm nút loa | `shared/ui/say.tsx`; vài màn bọc thêm `div`/`float-right` để đặt nút |
+| App 1.0.4 mở web mới | Không lỗi | `appSay` chỉ gửi khi app khai `tts: true` (`shared/lib/sound/app-speech.ts`); app cũ không khai → rơi về `speechSynthesis` → không có thì bỏ qua. Bài nghe chép vẫn báo lỗi âm thanh như trước |
+| App mới, đọc giọng | Đủ cấu hình | `expo-speech` 57.0.3 tự khai `TTS_SERVICE` trong manifest; `say` chỉ nhận từ đúng host của app |
+| Kiểm tự động | Xanh | `npm run check` xong không lỗi; web 263/263, mobile 31/31. Không chạy lại api, core (diff chỉ sửa 1 test core) |
+
+Lưu ý cho QA và devops (không chặn):
+- App 1.0.4 vẫn hiện nút loa nhưng bấm không ra tiếng, cho tới khi cài APK mới → ghi vào ghi chú phát hành.
+- Web trên iPhone (Safari): tiếng đúng/sai ở màn chấm qua máy chủ (ngữ pháp, viết câu) có thể câm vì phát sau khi chờ. App Android không thuộc trường hợp này theo đọc mã; chưa thử máy thật.
+- Câu có 2 chỗ trống trở lên: `spokenSentence` điền cùng một đáp án vào mọi chỗ. Không thấy câu như vậy trong `content/` và `supabase/`; chưa kiểm dữ liệu PROD.
+
+Quyết định tự chọn: không tự viết AC1–AC3 (việc của `dev`, không phải lỗi nhỏ); thêm bước 2 để Kiểm thử và Phát hành còn bị chặn. Phương án khác: tick cả mục → phát hành thiếu 3 AC.
+Góp ý khách: rà theo dòng "đổi giao diện ngoài duyệt" — diff chỉ thêm nút loa đã duyệt (2026-12-27 23:59).
+Đã dọn: không tạo file tạm, không bật tiến trình nền.
+Kinh nghiệm: phụ thuộc "mềm" cho mục sau chạy khi mục trước mới dừng ở Handoff; người rà phải đối chiếu checklist mục trước, không chỉ đọc diff.
 
 ## Mục: Kiểm thử
 Vai: qa
