@@ -23,6 +23,24 @@ Owner (2026-12-27 19:10): "Fix. Các trang khác vẫn hoạt động tốt"
 ## Mục: Tìm nguyên nhân và sửa
 Vai: dev
 Model: opus — lỗi GẤP trên bản thật, chưa rõ nguyên nhân
+### Handoff
+Dừng 2026-12-27 vì phiên chạm giới hạn ngữ cảnh. **Chưa tìm ra nguyên nhân, chưa sửa code sản phẩm, chưa lùi web.**
+
+Đã biết (đã chạy thật):
+- Thẻ trong ảnh là `apps/web/app/**/error.tsx` (trang vỡ khi vẽ; chữ `state.errorTitle`), không phải `BlockError` (chữ khác, không có dòng "Kiểm tra mạng").
+- Log Vercel 18:46–18:53: 4 lượt `/ielts/plan` đều 200 (18:51:43, 18:51:52 hai lượt, 18:52:22), không kèm dòng lỗi. API log này không trả dòng log nào cho mọi trang, nên chưa loại được lỗi phía máy chủ.
+- PROD, tài khoản thử, 390 px, đuôi `ExamPrepApp`: tab tải được khi mới tạo, khi xong ngày 1 và khi xong ngày 2 (đang ở ngày 3, mỗi ngày xong còn 2 mục chưa xong; `href` đủ). Bấm link nội bộ vào tab: chỉ thử lúc chưa có tiến độ, tải được. Vậy `259d5856` không gây lỗi với dữ liệu này. Tài khoản thử đã xoá.
+- 18:52:30 owner mở `node=d3i1`, nên owner có vẻ cũng ở ngày 3.
+
+Giả thuyết đang theo, CHƯA kiểm: `apps/web/public/sw.js` (bộ nhớ đệm trong app, `exam-prep-v3`) trả bản trang cũ tới 24 giờ. Sau deploy v1.0.4, bản cũ gọi file JS của bản trước; file đó không còn trên máy chủ → trang vỡ. Skew protection (giữ file bản cũ) trên Vercel đang tắt. Tab khác không vỡ có thể vì file JS của chúng không đổi.
+
+Bước tiếp theo:
+1. Tái hiện cục bộ: build 2 bản (`5J6m5…` là bản trước; bản mới `6133ced0`) với `NEXT_DIST_DIR` khác nhau, mở tab bằng bản cũ cho `sw.js` lưu, đổi sang bản mới cùng cổng, mở lại tab. Ghi nguyên văn lỗi trình duyệt.
+2. Đúng → sửa `sw.js` (không đổi giao diện), viết test. Sai → so dữ liệu khác của owner: `sessionStorage` (`use-day-just.ts`, `use-road-just.ts`), survey, band, milestone.
+3. Chưa nên lùi web: tài khoản thử trên bản hiện tại chạy tốt; nếu lỗi do bộ nhớ đệm thì lùi có thể không chữa được.
+
+File tạm còn lại (lệnh dời/dọn bị từ chối quyền): `apps/web/scripts/tmp-prod-road.mjs` (script thử PROD, chưa commit; cần env `PURL`, `PKEY` lấy lúc chạy, tự xoá tài khoản), `/tmp/ep-vlog.sh "<từ>" "<đến>"` (lấy log Vercel), `/tmp/ep-win`, `/tmp/ep-l.json`, `/tmp/ep-l2.json`, `/tmp/ep-w.sh`. Xong việc thì xoá.
+
 - [ ] Lấy lỗi thật: log Vercel của trang Lộ trình (khoảng 18:52 27/12) hoặc mở PROD bằng tài khoản thử. Ghi nguyên văn lỗi và nguyên nhân.
 - [ ] Viết test tái hiện (đỏ) với đúng kiểu dữ liệu gây lỗi, rồi sửa gốc (xanh). Gấp mà chưa sửa được trong phiên → lùi web theo Context và ghi lại.
 - [ ] `npm test` và `npm run check` xanh. Commit, push. `### Kết quả sửa` (nguyên nhân, file, test, có migration không).
