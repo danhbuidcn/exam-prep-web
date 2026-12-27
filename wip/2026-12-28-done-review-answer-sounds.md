@@ -80,43 +80,24 @@ Vai: dev
 Phụ thuộc: Mở lại kết quả
 
 ### Handoff
-2026-12-29 00:10: bước 1 xong; bước 2 mới xong hàm âm. Làm tiếp bước 2 từ việc gắn hàm, không khảo sát lại.
+2026-12-29 00:15: bước 2, 3 làm gần xong (đã commit `feat(web): play answer tones and add speaker button…`, `tsc` + 262 test web xanh). Làm tiếp phần "Còn lại", không khảo sát lại.
 
-**Đã có:** `shared/lib/answer-sound.ts` (`playAnswerSound`, export ở `@/shared/lib`) + `answer-sound.test.ts` (xanh). Chưa gắn vào màn nào. Test màn: mock `playAnswerSound`, đếm số lần gọi.
+**Đã có (dưới `apps/web/src/`):**
+- `shared/ui/say.tsx`: `say()` (trả `boolean`, gọi vỏ app qua `appSay` khi `__EXAM_APP__.tts`) + `SayButton({text, locale, className})`. Đã xoá `features/vocabulary/model/say-word.ts`.
+- `shared/lib/spoken-sentence.ts` (+ test): `spokenSentence(prompt, answer)` → câu tiếng Anh đã điền, hoặc `null` (không đọc tiếng Việt).
+- Đủ âm + loa: ngữ pháp (bài + sổ lỗi), trắc nghiệm từ nhóm, ôn từ (trừ thẻ lật), chủ đề. Nghe chép từ nhóm: đã có âm, đã có trình phát nên không thêm loa.
+- Bài học: đã có âm (choice, short, dictation, open), `say()` cho dictation.
 
-**Khảo sát thêm (đã đọc):**
-- `say()` + `SayButton` đặt ở `shared/ui` (cạnh `storedRate` trong `take-audio.tsx`). Kiểu nút: theo `_pages/vocabulary/irregular-verbs/ui/verb-quiz.tsx:108-116` (nút tròn `Volume2`); `aria-label` dùng key có sẵn `irregularVerbs.listen`.
-- Câu đọc: ngữ pháp `recognition` → đáp án là chữ của `options` theo `answers` (A–D), đa số đề có `___`. `fill` → đề `___ (verb)`: thay cả phần ngoặc bằng `answers[0]`. `correct` → `answers[0]` (`alreadyCorrect` → đọc đề). `transform` → `answers[0]` (đề có "(→ tiếng Việt)", không đọc đề).
-- Bài học: kiểu ở `packages/i18n/src/lesson-types.ts` (`choice`: `prompt`, `options[answer]`; `short`: `accepted[0]`; `open`: không có đáp án). `prompt` có thể là tiếng Việt → không đọc chữ Việt. `exercise-block.tsx` có hàm `speak` riêng cho `dictation` → cho dùng `say()` để APK nghe được.
-- Phát âm: loại thiếu nút loa: `count`, `group`, `silent`, `sort` (các loại khác đã có). `count/group/silent` đọc `item.word`; `sort` đọc `item.words`.
-- Ôn từ: `IntroExercise`/`FlipExercise` đã có `ListenButtons`; `ChoiceExercise` và gõ chữ chưa có. Đọc `w.exampleEn` hoặc `w.text` ở `review-feedback.tsx` khi `ok && !later` và `step.exercise !== "flip"`.
+**Còn lại:**
+1. Bài học: thêm loa ở `_pages/study/lesson/ui/exercise-block.tsx` khi `state === "ok"` cho `choice` (`spokenSentence(ex.prompt, ex.options[ex.answer])`) và `short` (`ex.accepted[0]`). Cần truyền `locale` từ `lesson-screen.tsx:79`.
+2. Phát âm: âm ở `_pages/pronunciation/step/model/use-pron-lesson.ts` `settle` (`outcome.counted && !outcome.skipped`). Loa ở `ui/exercise-foot.tsx` khi đúng và `item.type` là `count|group|silent` (đọc `plainWord(item.word)`) hoặc `sort` (`item.words`). Loại khác đã có nút loa. Xem `git log` trước: worker "Mở lại kết quả" có sửa `use-pron-lesson.ts`.
+3. Xem `_pages/vocabulary/group-session/ui/{match-step,write-step}.tsx` và `_pages/grammar/overview/ui/lesson-card*.tsx` có chấm ngay không; có thì gắn âm.
+4. Test: màn ngữ pháp hoặc `mcq-step.test.tsx` mock `playAnswerSound` đếm 1 lần đúng loại; loa chỉ hiện khi đúng.
+5. Bước 4 (bắt buộc, WebView không có `speechSynthesis`): `apps/mobile/src/features/web/speech-bridge.ts`: `appFlagScript` thêm `tts:true`; `parseSpeechCommand` nhận `{v:1,type:"say",text,lang,rate}` (không có `id`, xét trước dòng kiểm `id`; giữ kiểm host). `useDeviceSpeech.ts`: gọi `Speech.stop()` rồi `Speech.speak(text,{language:lang,rate})`. Cài `npx expo install expo-speech`. Test `apps/mobile/src/__tests__/speech-bridge.test.ts`.
+6. Bước 5: `npm test`, `npm run check`, commit, push, `### Kết quả`.
 
-**Bước 1 – kết luận:** WebView Android không có `speechSynthesis` → `say()` câm trong APK, phải làm bước 4. Nguồn: MDN browser-compat-data 8.1.14, `api.SpeechSynthesis` `webview_android: false` (crbug.com/40417848), https://unpkg.com/@mdn/browser-compat-data/data.json, đọc 2026-12-28. Web Audio (`AudioContext`) chạy được (WebView ≥ 37). Máy thật `cmsotot8jnt8w4i7` đang cắm (`adb`), chưa thử trên máy.
+**Bước 1 – kết luận:** WebView Android không có `speechSynthesis` → `say()` câm trong APK, phải làm bước 4. Nguồn: MDN browser-compat-data 8.1.14, `api.SpeechSynthesis` `webview_android: false` (crbug.com/40417848), https://unpkg.com/@mdn/browser-compat-data/data.json, đọc 2026-12-28. Máy thật `cmsotot8jnt8w4i7` đang cắm (`adb`), chưa thử.
 
-**Thiết kế đã chốt:**
-- `shared/lib/answer-sound.ts`: `playAnswerSound(ok)`, 1 `AudioContext` dùng chung, `resume()`, bọc `try`. Gọi trong hàm chấm (không gọi lúc render, nên xem lại câu cũ không phát). Lần trả lời lại (retry) cũng phát.
-- Chuyển `say()` từ `features/vocabulary/model/say-word.ts` xuống `shared/` (nó dùng `storedRate` của `shared/ui`), export lại ở `features/vocabulary`. Thêm `SayButton` kiểu nút `Volume2` đang có.
-- Bước 4: `say()` gửi `{v:1,type:"say",text,lang,rate}` qua `window.ReactNativeWebView` khi `__EXAM_APP__.tts`; app cũ 1.0.4 không có cờ → như cũ. Sửa `apps/mobile/src/features/web/{speech-bridge,useDeviceSpeech}.ts` (`appFlagScript`, `parseSpeechCommand`, test `src/__tests__/speech-bridge.test.ts`), thêm `expo-speech` bằng `npx expo install expo-speech`. Mẫu cầu phía web: `apps/web/src/shared/lib/app-speech.ts`.
-- Câu để đọc: đề có chỗ trống `___` thì điền đáp án; không thì đọc đáp án tiếng Anh. Không đọc chữ tiếng Việt (kiểm dữ liệu từng loại trước).
-
-**Màn cần gắn** (dưới `apps/web/src/`):
-| Màn | Chỗ gắn âm | Nút loa |
-| --- | --- | --- |
-| Ngữ pháp (bài + sổ lỗi) | `features/grammar/model/use-practice-run.ts`: `submit` (trừ `typo`), `checkAgain` | thêm ở `ui/practice-question.tsx` (`result && retry.open && ok`) |
-| Từ: trắc nghiệm nhóm | `_pages/vocabulary/group-session/ui/mcq-step.tsx` `pick` | thêm |
-| Từ: nghe chép | `.../listen-step.tsx` `finish` | đã có `AudioBar`, không thêm |
-| Từ: ghép cặp | `.../match-step.tsx` `pickDefinition` | không (không có câu để đọc) |
-| Từ: viết câu (AI chấm) | `.../write-step.tsx` `check`, `status === "done"` theo `grammarOk` | thêm khi đúng |
-| Ôn từ | `_pages/vocabulary/review/model/use-review-session.ts` `answer` (`opts.correct`; không phát khi `later`, không phát cho thẻ lật tự chấm nếu không có đúng/sai) | `ui/review-feedback.tsx`; kiểm `review-exercises.tsx` đã có loa chưa |
-| Động từ bất quy tắc | `irregular-verbs/ui/verb-quiz.tsx` `check` | đã có, không thêm |
-| Bài học | `_pages/study/lesson/ui/exercise-block.tsx` mọi `onResolve` sau chấm (không phát khi `skip`) | thêm; loại `dictation` đã có |
-| Phát âm | `_pages/pronunciation/step/model/use-pron-lesson.ts` `settle` (`counted && !skipped`) | thêm ở `ui/exercise-foot.tsx` chỉ khi `pronunciation-items.tsx` chưa hiện `PlayButton`/`pn-plays` cho loại đó; xem cả `letter-stages.tsx`, `sort-stage.tsx` |
-| Chép chính tả | `_pages/pronunciation/dictation-lesson/model/use-dictation-run.ts` `check` (`marks.every`) | đã có trình phát câu, không thêm |
-| Chủ đề | `_pages/topics/ui/topic-quiz.tsx` `onClick` chọn đáp án | thêm |
-
-Không gắn (chấm cuối bài / đề thi): `grammar/check` (chuyển câu ngay, không báo đúng sai), `road/stage-exam`, thi thử. Chưa xem: `_pages/grammar/overview/ui/lesson-card*.tsx` (có so `.answer`), `mock-test/error-log`.
-
-Lưu ý: worker mục "Mở lại kết quả" sửa `features/grammar/ui/practice-runner.tsx`, `practice-summary.tsx`: xem `git log` trước khi sửa vùng ngữ pháp.
 - [x] 1. Kiểm `speechSynthesis` trong WebView APK (tài liệu chính thức; máy thật nếu đang cắm, không mở máy ảo). Ghi kết luận và nguồn. → không có; xem `### Handoff`.
 - [ ] 2. AC4: một hàm âm đúng/sai dùng chung, gắn vào mọi màn chấm ngay; test hàm được gọi đúng 1 lần, đúng loại.
 - [ ] 3. AC5: nút loa sau câu đúng, đọc câu đã điền đủ; màn nào đã có nút loa thì không thêm nút thứ hai. Test.
