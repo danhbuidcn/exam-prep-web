@@ -7,7 +7,7 @@ import { useSavedState } from "@/shared/ui";
 import { Button } from "@/shared/ui";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/shared/lib";
+import { cn, playAnswerSound } from "@/shared/lib";
 import type { GroupDetail, GroupSentenceResult } from "@/features/vocabulary";
 
 export function WriteStep({ id, group, locale, onNext }: { id: string; group: GroupDetail; locale: Locale; onNext: () => void }) {
@@ -19,11 +19,11 @@ export function WriteStep({ id, group, locale, onNext }: { id: string; group: Gr
     if (pending || !sentence.trim()) return;
     setPending(true);
     try {
-      setResult(
-        await learningApiAction<GroupSentenceResult>("POST", `/ielts/vocab/groups/${group.slug}/sentence`, {
-          sentence: sentence.trim().slice(0, 300),
-        }),
-      );
+      const graded = await learningApiAction<GroupSentenceResult>("POST", `/ielts/vocab/groups/${group.slug}/sentence`, {
+        sentence: sentence.trim().slice(0, 300),
+      });
+      if (graded.status === "done") playAnswerSound(graded.grammarOk);
+      setResult(graded);
     } catch {
       setResult({ status: "error", used: [] });
     } finally {

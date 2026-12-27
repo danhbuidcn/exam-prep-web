@@ -110,7 +110,15 @@ export function McqStep({
         ))}
       </div>
       {rs === "wrong" && <RetryBox locale={locale} onAgain={() => setRs("again")} onShow={() => setRs("shown")} />}
-      {open && <Feedback ok={picked === mcq.answer || rs === "late"} why={mcq.whyVi} answer={mcq.options[mcq.answer]} spoken={spokenSentence(mcq.q, mcq.options[mcq.answer])} locale={locale} />}
+      {open && (
+        <Feedback
+          ok={picked === mcq.answer || rs === "late"}
+          why={mcq.whyVi}
+          answer={mcq.options[mcq.answer]}
+          spoken={spokenSentence(mcq.q, mcq.options[mcq.answer])}
+          locale={locale}
+        />
+      )}
       {rs === "late" && <p className="text-sm text-muted-foreground">{t(locale, "retry.late")}</p>}
       <NextRow label={t(locale, "wordGroups.s.next")} onNext={onNext} disabled={!open} />
     </section>

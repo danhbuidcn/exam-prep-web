@@ -1,6 +1,5 @@
 let ctx: AudioContext | null = null;
 
-/** Two short generated tones: rising for a right answer, low and falling for a wrong one. */
 export function playAnswerSound(ok: boolean) {
   try {
     ctx ??= new AudioContext();

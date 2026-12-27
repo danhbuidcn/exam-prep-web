@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSavedState } from "@/shared/ui";
 import { Button } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/shared/lib";
+import { cn, playAnswerSound } from "@/shared/lib";
 import type { GroupDetail } from "@/features/vocabulary";
 
 export function MatchStep({
@@ -41,6 +41,7 @@ export function MatchStep({
 
   const pickDefinition = (d: number) => {
     if (selected === null || usedDefs.has(d)) return;
+    playAnswerSound(match[selected] === d);
     if (match[selected] === d) {
       setMatched([...matched, selected]);
       setSelected(null);

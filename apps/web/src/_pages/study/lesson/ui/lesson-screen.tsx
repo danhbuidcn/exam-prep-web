@@ -82,6 +82,7 @@ export function LessonScreen({
               answer={p.answers[index]}
               active={isCur}
               tr={tr}
+              locale={locale}
               onResolve={(a) => resolve(index, a)}
             />
           )}

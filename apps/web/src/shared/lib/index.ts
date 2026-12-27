@@ -1,10 +1,10 @@
-export { playAnswerSound } from "./answer-sound";
+export { playAnswerSound } from "./sound/answer-sound";
 export { cn } from "./class-names";
 export { MAX_ENTRIES, clearContentCache, readCache, writeCache } from "./content-cache";
 export { clock, fill } from "./format";
 export { LEVELS, frameStateOf, levelOptions, listApiPath, type SearchParams } from "./list-query";
 export { parseInline, parseMarkdown, type Block, type Inline } from "./markdown";
-export { appSay, appSpeechAvailable, listen as listenApp } from "./app-speech";
-export { spokenSentence } from "./spoken-sentence";
+export { appSay, appSpeechAvailable, listen as listenApp } from "./sound/app-speech";
+export { spokenSentence } from "./sound/spoken-sentence";
 export { safeNext } from "./safe-next";
 export { levelBars, useRecorder, type MicState, type Recording } from "./use-recorder";

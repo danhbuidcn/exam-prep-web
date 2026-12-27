@@ -2,7 +2,9 @@
 
 import { Check, Loader2, Mic, SkipForward, X } from "lucide-react";
 import type { PronLearnerItem } from "@exam-prep/core";
+import { plainWord } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
 import { cn, fill } from "@/shared/lib";
+import { SayButton } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 import { answerText, isReady, type Draft } from "../model/item-draft";
 import type { PronLessonRun } from "../model/use-pron-lesson";
@@ -100,6 +102,8 @@ export function ExerciseFoot({
         : checked.correct
           ? null
           : tr("pronunciation.answer", { a: answerText(locale, full, draft) });
+    const hasPlayer = item.type !== "count" && item.type !== "sort" && Boolean(checked.audioUrl ?? item.audioUrl);
+    const spoken = checked.correct && !hasPlayer ? (item.words?.join(", ") ?? full.say ?? plainWord(full.word ?? "")) : null;
     return (
       <div className={cn("pn-foot", checked.correct ? "ok" : "bad")} data-testid="pn-feedback" data-correct={checked.correct}>
         <div className="pn-foot-in row">
@@ -123,6 +127,7 @@ export function ExerciseFoot({
               )}
             </div>
           </div>
+          {spoken && <SayButton text={spoken} locale={locale} />}
           {goButton}
         </div>
       </div>

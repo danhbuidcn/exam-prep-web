@@ -83,7 +83,9 @@ export function TopicLesson({
             </Button>
           </section>
         )}
-        {tab === "quiz" && <Quiz questions={lesson.questions} answers={answers} onAnswer={answer} onDone={() => go("result")} tr={tr} locale={locale} />}
+        {tab === "quiz" && (
+          <Quiz questions={lesson.questions} answers={answers} onAnswer={answer} onDone={() => go("result")} tr={tr} locale={locale} />
+        )}
         {tab === "result" && (
           <Result lesson={lesson} answers={answers} tr={tr} vi={vi}>
             <div className="flex flex-wrap gap-2">

@@ -1,3 +1,4 @@
+import * as Speech from "expo-speech";
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from "expo-speech-recognition";
 import { useCallback, useMemo, useRef, type ComponentRef, type RefObject } from "react";
 import type { WebView, WebViewMessageEvent } from "react-native-webview";
@@ -14,7 +15,7 @@ function available() {
   }
 }
 
-/** Device speech recognition for the web page (shadowing). Mic is asked only on `start`. */
+/** Device speech for the web page: recognition (shadowing) and reading aloud. Mic is asked only on `start`. */
 export function useDeviceSpeech(webView: RefObject<ComponentRef<typeof WebView> | null>) {
   const session = useRef<number | null>(null);
   const lastText = useRef("");
@@ -52,6 +53,11 @@ export function useDeviceSpeech(webView: RefObject<ComponentRef<typeof WebView> 
     async (event: WebViewMessageEvent) => {
       const cmd = parseSpeechCommand(event.nativeEvent.data, event.nativeEvent.url, config.apiUrl);
       if (!cmd) return;
+      if (cmd.type === "say") {
+        await Speech.stop();
+        Speech.speak(cmd.text, { language: cmd.lang, rate: cmd.rate });
+        return;
+      }
       if (cmd.type === "stop") {
         if (wanted.current === cmd.id) wanted.current = null;
         if (session.current === cmd.id) ExpoSpeechRecognitionModule.stop();

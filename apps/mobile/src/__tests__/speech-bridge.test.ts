@@ -6,6 +6,13 @@ const APP = "https://exam.example.com";
 const msg = (m: object) => JSON.stringify(m);
 
 describe("parseSpeechCommand", () => {
+  it("passes a read-aloud command from the app host only", () => {
+    const say = { v: 1, type: "say", text: "My job isn't boring.", lang: "en-GB", rate: 0.9 };
+    expect(parseSpeechCommand(msg(say), APP, APP)).toEqual({ type: "say", text: say.text, lang: "en-GB", rate: 0.9 });
+    expect(parseSpeechCommand(msg(say), "https://evil.test/", APP)).toBeNull();
+    expect(parseSpeechCommand(msg({ ...say, lang: "fr-FR" }), APP, APP)).toBeNull();
+  });
+
   it("accepts start and stop from the app host", () => {
     expect(parseSpeechCommand(msg({ v: 1, type: "start", id: 3, lang: "en-US" }), `${APP}/ielts`, APP)).toEqual({
       type: "start",
@@ -33,6 +40,6 @@ describe("helpers", () => {
   });
   it("builds scripts", () => {
     expect(speechEventScript({ id: 2, type: "final", text: "hi" })).toContain('"examapp:speech"');
-    expect(appFlagScript(true, "0.7.1", 11)).toBe('window.__EXAM_APP__={"speech":true,"version":"0.7.1","build":11};true;');
+    expect(appFlagScript(true, "0.7.1", 11)).toBe('window.__EXAM_APP__={"speech":true,"tts":true,"version":"0.7.1","build":11};true;');
   });
 });

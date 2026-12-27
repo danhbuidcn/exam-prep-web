@@ -6,7 +6,7 @@ import type { PronAnswer, PronKey, PronLearnerItem, PronResult, PronStepView } f
 import { gradeItem } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
 import { ROAD_HREF } from "@/entities/learning-road";
 import { useAudioRate, useEnterKey } from "@/shared/ui";
-import { fill, useRecorder } from "@/shared/lib";
+import { fill, playAnswerSound, useRecorder } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { PRON_HREF, stepFull } from "@/features/pronunciation";
 import { finishPronAction, sayPronAction, startPronAction } from "../api/pronunciation-step-actions";
@@ -68,6 +68,7 @@ export function usePronLesson(step: PronStepView, locale: Locale, roadNode: stri
 
   const settle = (outcome: Checked) => {
     setChecked(outcome);
+    if (outcome.counted && !outcome.skipped) playAnswerSound(outcome.correct);
     if (!run || redo || !outcome.counted) return;
     setRun({ ...run, first: { ...run.first, [index]: outcome.correct }, queue: outcome.correct ? run.queue : [...run.queue, index] });
   };

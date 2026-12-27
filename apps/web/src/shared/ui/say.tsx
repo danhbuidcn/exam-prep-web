@@ -5,7 +5,6 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { appSay, cn } from "@/shared/lib";
 import { storedRate } from "./take-audio";
 
-/** Read a text aloud with the app shell's voice, else the browser's. False when neither exists. */
 export function say(text: string, lang: "en-GB" | "en-US", rate = storedRate()): boolean {
   try {
     if (appSay(text, lang, rate)) return true;

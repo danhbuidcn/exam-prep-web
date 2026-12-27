@@ -49,7 +49,6 @@ export function listen({ lang = "en-US", seconds, onPartial }: { lang?: string; 
   };
 }
 
-/** Ask the app shell to read a text aloud (the Android WebView has no speechSynthesis). False outside an app that can. */
 export function appSay(text: string, lang: string, rate: number): boolean {
   if (typeof window === "undefined" || (window as unknown as { __EXAM_APP__?: { tts?: boolean } }).__EXAM_APP__?.tts !== true) return false;
   const app = shell();

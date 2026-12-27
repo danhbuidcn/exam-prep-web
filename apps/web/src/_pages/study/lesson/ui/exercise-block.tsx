@@ -5,8 +5,9 @@ import { Sparkles, Volume2 } from "lucide-react";
 import type { LessonExercise } from "@exam-prep/core/src/modules/lesson/domain/types";
 import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/modules/lesson/domain/grade";
 import { checkLessonAnswerAction } from "@/shared/api";
-import { say, useCtrlReplay } from "@/shared/ui";
-import { cn, playAnswerSound } from "@/shared/lib";
+import { say, SayButton, useCtrlReplay } from "@/shared/ui";
+import { cn, playAnswerSound, spokenSentence } from "@/shared/lib";
+import type { Locale } from "@exam-prep/i18n";
 import type { StepAnswer } from "@/features/lesson-progress";
 import { ExerciseNotes, btnOutline, type AiStatus, type Tr } from "./exercise-notes";
 
@@ -20,6 +21,7 @@ export function ExerciseBlock({
   answer,
   active,
   tr,
+  locale,
   onResolve,
 }: {
   code: string;
@@ -27,6 +29,7 @@ export function ExerciseBlock({
   answer: StepAnswer | undefined;
   active: boolean;
   tr: Tr;
+  locale: Locale;
   onResolve: (a: StepAnswer) => void;
 }) {
   const [text, setText] = useState("");
@@ -44,6 +47,14 @@ export function ExerciseBlock({
   useCtrlReplay(() => play(lastRate.current), ex.kind === "dictation" && !locked);
   const tries = answer?.tries ?? 0;
   const shown = done ? String(answer?.value ?? "") : text;
+  const right =
+    state !== "ok"
+      ? null
+      : ex.kind === "choice"
+        ? spokenSentence(ex.prompt, ex.options[ex.answer])
+        : ex.kind === "short"
+          ? spokenSentence(ex.prompt, ex.accepted[0])
+          : null;
 
   const grade = (ok: boolean, value: string | number) => {
     playAnswerSound(ok);
@@ -178,6 +189,8 @@ export function ExerciseBlock({
           )}
         </div>
       )}
+
+      {right && <SayButton text={right} locale={locale} />}
 
       <ExerciseNotes ex={ex} answer={answer} state={state} tries={tries} ai={ai} empty={empty} tr={tr} onSkip={skip} onRetry={submitOpen} />
     </div>

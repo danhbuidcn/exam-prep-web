@@ -120,7 +120,6 @@ export function usePracticeRun({
     setValue("");
     setError(false);
   }
-
   useEffect(() => {
     if (e && e.type !== "recognition") inputRef.current?.focus();
   }, [e]);

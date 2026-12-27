@@ -2,6 +2,9 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { McqStep } from "./mcq-step";
 
+const playAnswerSound = vi.hoisted(() => vi.fn());
+vi.mock("@/shared/lib", async (load) => ({ ...(await load<object>()), playAnswerSound }));
+
 const mcq = { q: "They got ___ last June.", options: ["married", "marry", "marriage"], answer: 0, whyVi: "get married = cưới." };
 
 describe("McqStep retry", () => {
@@ -18,6 +21,15 @@ describe("McqStep retry", () => {
     expect(screen.getByText(/Đúng ở lần làm lại/)).toBeTruthy();
     expect(onResult).toHaveBeenCalledOnce();
     expect(screen.getByRole("button", { name: /Tiếp/ })).not.toBeDisabled();
+  });
+
+  it("plays one tone per pick and offers the speaker only after a right answer", () => {
+    playAnswerSound.mockClear();
+    render(<McqStep id="s3" title="Điền từ" mcq={mcq} locale="vi" onResult={() => {}} onNext={() => {}} />);
+    expect(screen.queryByRole("button", { name: /Nghe/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /married/ }));
+    expect(playAnswerSound.mock.calls).toEqual([[true]]);
+    expect(screen.getByRole("button", { name: /Nghe/ })).toBeTruthy();
   });
 
   it("See the answer reveals it at once", () => {
