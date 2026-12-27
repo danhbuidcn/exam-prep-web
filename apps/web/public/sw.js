@@ -1,4 +1,4 @@
-const CACHE = "exam-prep-v3";
+const CACHE = "exam-prep-v4";
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const STAMP = "x-cached-at";
 const SKIP = [/^\/api\/auth/, /^\/auth\//, /^\/login/, /^\/signup/, /^\/forgot/, /^\/api\/ai\//, /^\/api\/v1\/app-version/];
@@ -39,6 +39,20 @@ async function staticFirst(request) {
   return response;
 }
 
+// A page cached before a deploy names JS/CSS files the server no longer has: opening it breaks the page.
+async function filesAlive(page) {
+  const files = new Set((await page.clone().text()).match(/static\/(?:chunks|css)\/[^"'\\?\s<>]+\.(?:js|css)/g));
+  const alive = await Promise.all(
+    [...files].map((file) =>
+      staticFirst(new Request(`${self.location.origin}/_next/${file}`)).then(
+        (response) => response.status !== 404,
+        () => true, // offline: keep serving the cached page
+      ),
+    ),
+  );
+  return alive.every(Boolean);
+}
+
 async function staleWhileRevalidate(event) {
   const { request } = event;
   const cache = await caches.open(CACHE);
@@ -48,7 +62,7 @@ async function staleWhileRevalidate(event) {
     if (cacheable(response)) await store(cache, key, response.clone());
     return asNavigationResult(response);
   });
-  if (hit && fresh(hit)) {
+  if (hit && fresh(hit) && (await filesAlive(hit))) {
     event.waitUntil(refresh.catch(() => undefined));
     return hit;
   }
