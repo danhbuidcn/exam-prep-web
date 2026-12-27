@@ -79,26 +79,34 @@ Trang Hôm nay đã có nút "Làm lại" cho mục xong (`entities/learning-roa
 Vai: dev
 Phụ thuộc: Mở lại kết quả
 
-### Handoff
-2026-12-29: bước 2, 3, 4 xong, đã commit và push (`dd01dbaf`). Chỉ còn bước 5. Không khảo sát lại, không sửa code.
-
-**Đo sau `dd01dbaf`:** `npm run check` xanh; test web 263/263, mobile 31/31. `npm test` ĐỎ ở `apps/api`: 14 file `*.int.test.ts` lỗi (diff của mục này không chạm `apps/api`; nghi do chưa bật DB cục bộ, chưa xác nhận).
-
-**Bước tiếp:** bật DB (`docker compose up -d`), chạy `npm test -w apps/api`, tắt docker; tick 5; viết `### Kết quả` từ các gạch đầu dòng dưới; chạy `AI_coordinator/bin/codemap-check exam-prep-web`.
-
-**Cho `### Kết quả` (màn đã gắn):**
-- Âm + loa: ngữ pháp (bài + sổ lỗi), bài học (choice, short; dictation/open chỉ có âm), phát âm (loa chỉ ở câu chưa có trình phát), trắc nghiệm từ nhóm, ôn từ (trừ thẻ lật), chủ đề.
-- Chỉ âm: nghe chép từ nhóm (đã có trình phát), ghép từ và viết câu từ nhóm (không có "câu đã điền" để đọc).
-- Đọc trong APK: cầu `say` + `expo-speech` (`apps/mobile`). Cần APK mới. Chưa kiểm trên máy thật (`cmsotot8jnt8w4i7`); thử tay: trả lời đúng → bấm loa → nghe câu.
-- Thêm ngoài plan: gom `answer-sound`, `app-speech`, `spoken-sentence` vào `shared/lib/sound/` (lint kiến trúc giới hạn 15 mục).
-
 **Bước 1 – kết luận:** WebView Android không có `speechSynthesis` → `say()` câm trong APK, phải làm bước 4. Nguồn: MDN browser-compat-data 8.1.14, `api.SpeechSynthesis` `webview_android: false` (crbug.com/40417848), https://unpkg.com/@mdn/browser-compat-data/data.json, đọc 2026-12-28. Máy thật `cmsotot8jnt8w4i7` đang cắm (`adb`), chưa thử.
 
-- [x] 1. Kiểm `speechSynthesis` trong WebView APK (tài liệu chính thức; máy thật nếu đang cắm, không mở máy ảo). Ghi kết luận và nguồn. → không có; xem `### Handoff`.
+- [x] 1. Kiểm `speechSynthesis` trong WebView APK (tài liệu chính thức; máy thật nếu đang cắm, không mở máy ảo). Ghi kết luận và nguồn. → không có; xem "Bước 1 – kết luận" ở trên.
 - [x] 2. AC4: một hàm âm đúng/sai dùng chung, gắn vào mọi màn chấm ngay; test hàm được gọi đúng 1 lần, đúng loại. → xong (`dd01dbaf`).
 - [x] 3. AC5: nút loa sau câu đúng, đọc câu đã điền đủ; màn nào đã có nút loa thì không thêm nút thứ hai. Test. → xong (`dd01dbaf`).
 - [x] 4. Nếu WebView không đọc được: thêm cầu đọc ở `apps/mobile` (xem Context), có test. → xong: cầu `say` + `expo-speech`, test mobile 31/31.
-- [ ] 5. `npm test` + `npm run check` xanh; commit, push. `### Kết quả` (liệt kê màn đã gắn).
+- [x] 5. `npm test` + `npm run check` xanh; commit, push. `### Kết quả` (liệt kê màn đã gắn). → xanh (DB cục bộ bật): web 263, api 102, shared 55, i18n 4, core 579 (1 skip), mobile 6 bộ; `codemap ok`.
+
+### Kết quả
+| Màn | Âm đúng/sai | Nút loa sau câu đúng |
+| --- | --- | --- |
+| Ngữ pháp (bài + sổ lỗi), chủ đề, trắc nghiệm từ nhóm | có | có |
+| Bài học: choice, short | có | có |
+| Bài học: dictation, open | có | không |
+| Phát âm | có | chỉ ở câu chưa có trình phát |
+| Ôn từ (trừ thẻ lật) | có | có |
+| Nghe chép từ nhóm | có | không (đã có trình phát) |
+| Ghép từ, viết câu từ nhóm | có | không (không có câu đã điền để đọc) |
+
+- Commit: `63cebb5a`, `387845bb`, `dd01dbaf`, `0201332d`.
+- Đọc trong APK: cầu `say` + `expo-speech` (`apps/mobile`). Cần APK mới.
+- **Chưa kiểm:** chưa mở trình duyệt để thử AC4/AC5 (mới có test tự động; bước của QA). Chưa thử trên máy thật `cmsotot8jnt8w4i7`. Thử tay: trả lời đúng → nghe tiếng đúng → bấm loa → nghe cả câu; trả lời sai → nghe tiếng sai, không có loa.
+- Quyết định tự chọn:
+  - Gom `answer-sound`, `app-speech`, `spoken-sentence` vào `shared/lib/sound/` (lint kiến trúc giới hạn 15 mục).
+  - `0201332d`: sửa test "hints taken in a dropped run" (core). Test lấy trúng bài `daily-topic` mà app không phục vụ → "Dictation not found". Thêm đúng bộ lọc của app. Phương án khác: reset DB cục bộ (mất dữ liệu, mà test vẫn lệ thuộc seed).
+- Góp ý khách: không có hộp thoại mới; giao diện chỉ thêm nút loa đã được duyệt (2026-12-27 23:59).
+- Đã dọn: Supabase cục bộ đã tắt (0 container chạy), xoá log tạm trong `/tmp`. Bản đồ mã: thêm dòng `lib/sound`.
+- Kinh nghiệm: test tích hợp chọn bản ghi theo thứ tự phải dùng cùng bộ lọc với app, nếu không dữ liệu seed mới làm test đỏ.
 
 ## Mục: Rà code
 Vai: tech-lead
