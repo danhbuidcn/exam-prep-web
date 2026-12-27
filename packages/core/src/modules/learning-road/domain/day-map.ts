@@ -16,7 +16,7 @@ import type { PaceStatus, RoadPace } from "./pace";
 import { EXAM_MINUTES, EXAM_QUESTIONS } from "./unit-exam";
 import { streakOf } from "./progress";
 
-export type MapItem = { key: string; kind: DayItemKind; title: string; minutes: number; required: boolean; done: boolean };
+export type MapItem = { key: string; kind: DayItemKind; title: string; minutes: number; required: boolean; done: boolean; href?: string | null };
 export type MapDayKind = "normal" | "review" | "check" | "milestone";
 export type MapDay = {
   day: number;

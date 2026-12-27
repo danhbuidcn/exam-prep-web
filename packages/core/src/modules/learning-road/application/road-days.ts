@@ -18,7 +18,7 @@ import {
   type TodayTasks,
 } from "../domain/days/index";
 import { DEFAULT_PACE, ROAD_PACES, isRoadPace, paceRate, type PaceStatus, type RoadPace } from "../domain/pace";
-import { withHrefs } from "./road-links";
+import { withHrefs, withMapHrefs } from "./road-links";
 import { upcomingAfter, type UpcomingStep } from "../domain/upcoming";
 
 export type DayState = {
@@ -100,7 +100,8 @@ export async function readRoadDays(ports: RoadPorts): Promise<RoadDays> {
 
 export async function readRoadMap(ports: RoadPorts, unit: number | null): Promise<RoadMapData> {
   const state = await loadDays(ports);
-  return roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace, mastered: state.mastered, unit });
+  const map = roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace, mastered: state.mastered, unit });
+  return withMapHrefs(ports, map, state);
 }
 
 export type PaceChoice = { pace: RoadPace; finishOn: string; hours: number; status: PaceStatus };

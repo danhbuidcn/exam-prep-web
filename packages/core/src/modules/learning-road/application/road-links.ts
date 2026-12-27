@@ -1,6 +1,7 @@
 import type { PlanKind } from "../../study";
 import { MAIN_QUESTION_TYPES } from "../domain/curriculum/index";
-import type { TodayPlan } from "../domain/days/index";
+import { dayOf, type TodayPlan } from "../domain/days/index";
+import type { RoadMapData } from "../domain/day-map";
 import type { RoadPorts } from "./road-ports";
 import type { DayState } from "./road-days";
 import { resolveRoadTargets, withRoad, type TargetRequest } from "./road-targets";
@@ -68,4 +69,16 @@ export async function withHrefs(ports: RoadPorts, plan: TodayPlan, state: DaySta
       return { ...item, href: withRoad(href, item.key) };
     }),
   };
+}
+
+/** Fills `href` on every item of the opened days, so extra items open in done days too. */
+export async function withMapHrefs(ports: RoadPorts, map: RoadMapData, state: DayState): Promise<RoadMapData> {
+  const open = map.days.filter((d) => d.state === "current" || d.state === "done");
+  const items = open.flatMap((d) =>
+    dayOf(d.day)!.items.map((item, i) => ({ key: d.items[i].key, kind: item.kind, ref: item.ref, minutes: item.minutes })),
+  );
+  if (!items.length) return map;
+  const plan = { finished: false, unit: map.unit, items } as unknown as TodayPlan;
+  const hrefs = new Map((await withHrefs(ports, plan, state)).items.map((i) => [i.key, i.href]));
+  return { ...map, days: map.days.map((d) => ({ ...d, items: d.items.map((i) => ({ ...i, href: hrefs.get(i.key) ?? null })) })) };
 }

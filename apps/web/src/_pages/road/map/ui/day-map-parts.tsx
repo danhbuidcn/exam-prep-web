@@ -48,14 +48,14 @@ function ItemRow({
           {fill(t(locale, "map.minutes"), { n: item.minutes })} · {t(locale, item.required ? "map.required" : "map.extra")}
         </small>
       </span>
-      {state === "current" &&
+      {(state === "current" || state === "done") &&
         (done ? (
           <span className="rwi-lk">
             <Check className="size-3.5" aria-hidden />
             {t(locale, "map.itemDone")}
           </span>
-        ) : href ? (
-          <Link href={href} prefetch={false} className={cn("btn sm", suggested ? "pri" : "out")}>
+        ) : (item.href ?? href) ? (
+          <Link href={(item.href ?? href)!} prefetch={false} className={cn("btn sm", suggested ? "pri" : "out")}>
             {t(locale, "map.start")}
           </Link>
         ) : null)}
