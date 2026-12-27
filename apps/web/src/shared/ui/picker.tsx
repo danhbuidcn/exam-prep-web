@@ -15,6 +15,7 @@ export function OptionList({
   label,
   onEscape,
   className,
+  compact,
 }: {
   id?: string;
   options: Option[];
@@ -23,6 +24,7 @@ export function OptionList({
   label: string;
   onEscape?: () => void;
   className?: string;
+  compact?: boolean;
 }) {
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -54,7 +56,8 @@ export function OptionList({
             aria-selected={on}
             onClick={() => onPick(v)}
             className={cn(
-              "flex min-h-11 w-full items-center justify-between gap-3 rounded-[10px] px-3.5 py-2 text-left text-[15px] outline-none hover:bg-muted focus-visible:bg-muted max-md:min-h-[52px]",
+              "flex w-full items-center justify-between gap-3 rounded-[10px] text-left outline-none hover:bg-muted focus-visible:bg-muted",
+              compact ? "min-h-10 px-3 py-1.5 text-sm" : "min-h-11 px-3.5 py-2 text-[15px] max-md:min-h-[52px]",
               on && "bg-primary/10 font-semibold text-primary-text hover:bg-primary/10",
             )}
           >
@@ -74,6 +77,7 @@ export function Picker({
   label,
   className,
   align = "right",
+  compact,
 }: {
   value: string;
   options: Option[];
@@ -81,6 +85,7 @@ export function Picker({
   label: string;
   className?: string;
   align?: "left" | "right";
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLSpanElement>(null);
@@ -125,7 +130,8 @@ export function Picker({
           }
         }}
         className={cn(
-          "group inline-flex h-12 w-full min-w-0 items-center justify-between gap-2.5 rounded-lg border border-input bg-card pl-3 pr-2.5 text-left transition-[border-color,box-shadow]",
+          "group inline-flex w-full min-w-0 items-center justify-between gap-2.5 rounded-lg border border-input bg-card text-left transition-[border-color,box-shadow]",
+          compact ? "h-10 pl-2.5 pr-2 text-sm" : "h-12 pl-3 pr-2.5",
           "hover:border-primary/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           "aria-expanded:border-primary aria-expanded:ring-[3px] aria-expanded:ring-primary/20",
         )}
@@ -143,12 +149,14 @@ export function Picker({
           options={options}
           value={value}
           onEscape={close}
+          compact={compact}
           onPick={(v) => {
             onChange(v);
             close();
           }}
           className={cn(
-            "absolute top-[calc(100%+8px)] z-30 max-h-[340px] w-max min-w-full max-w-[340px] overflow-auto rounded-2xl border bg-card p-1.5",
+            "absolute z-30 w-max min-w-full overflow-auto border bg-card",
+            compact ? "top-[calc(100%+4px)] max-h-60 max-w-[220px] rounded-xl p-1" : "top-[calc(100%+8px)] max-h-[340px] max-w-[340px] rounded-2xl p-1.5",
             "shadow-[0_16px_40px_rgba(47,45,51,.16),0_2px_6px_rgba(47,45,51,.06)]",
             align === "right" ? "right-0" : "left-0",
           )}

@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn, fill } from "@/shared/lib";
+import { Picker } from "@/shared/ui";
 import type { LessonStatus, TopicList as Data, TopicSummary } from "../model/types";
 
 const GROUPS = ["greetings", "health", "shopping", "travel", "food", "work", "home", "social", "fun"];
@@ -22,34 +23,23 @@ export const topicStatus = (topic: TopicSummary): LessonStatus => {
   return all.every((s) => s === "new") ? "new" : "doing";
 };
 
-function Chips({
+function Filter({
   label,
   value,
   options,
   onChange,
+  align,
 }: {
   label: string;
   value: string;
   options: [string, string][];
   onChange: (v: string) => void;
+  align: "left" | "right";
 }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-xs font-medium text-muted-foreground">{label}</span>
-      {options.map(([v, text]) => (
-        <button
-          key={v}
-          type="button"
-          aria-pressed={value === v}
-          onClick={() => onChange(v)}
-          className={cn(
-            "min-h-8 rounded-full border px-3 text-sm max-md:min-h-11",
-            value === v ? "border-primary bg-primary/10 font-medium text-primary-text" : "text-muted-foreground hover:bg-muted",
-          )}
-        >
-          {text}
-        </button>
-      ))}
+    <div className="min-w-0">
+      <span className="mb-1 block text-xs font-medium text-muted-foreground">{label}</span>
+      <Picker compact label={label} value={value} options={options} onChange={onChange} align={align} className="flex" />
     </div>
   );
 }
@@ -103,24 +93,27 @@ export function TopicList({ data, locale }: { data: Data; locale: Locale }) {
         aria-label={tr("topics.search")}
         className="h-10 w-full rounded-lg border bg-card px-3 text-sm"
       />
-      <div className="space-y-2">
-        <Chips
+      <div className="grid grid-cols-3 gap-2">
+        <Filter
           label={tr("topics.fStatus")}
           value={status}
           onChange={filter(setStatus)}
           options={[all, ...STATUSES.map((s): [string, string] => [s, tr(`topics.status.${s}`)])]}
+          align="left"
         />
-        <Chips
+        <Filter
           label={tr("topics.fGroup")}
           value={group}
           onChange={filter(setGroup)}
           options={[all, ...GROUPS.map((g): [string, string] => [g, tr(`topics.group.${g}`)])]}
+          align="left"
         />
-        <Chips
+        <Filter
           label={tr("topics.fLevel")}
           value={level}
           onChange={filter(setLevel)}
           options={[all, ...LEVELS.map((l): [string, string] => [l, l])]}
+          align="right"
         />
       </div>
       {shown.length === 0 ? (

@@ -37,8 +37,20 @@ describe("TopicList paging", () => {
     window.history.replaceState(null, "", "/ielts/topics?page=3");
     render(<TopicList data={data} locale="vi" />);
     expect(screen.getByText("Trang 3/3")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "A1" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cấp" }));
+    fireEvent.click(screen.getByRole("option", { name: "A1" }));
     expect(screen.getByText("Trang 1/3")).toBeTruthy();
     expect(window.location.search).toBe("");
+  });
+
+  it("filters with compact dropdowns that open under the field", () => {
+    window.history.replaceState(null, "", "/ielts/topics");
+    render(<TopicList data={data} locale="vi" />);
+    expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Nhóm" }));
+    expect(screen.getAllByRole("option")).toHaveLength(10);
+    fireEvent.click(screen.getByRole("option", { name: "Đi lại" }));
+    expect(screen.getByText("Chưa có chủ đề nào khớp")).toBeTruthy();
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
   });
 });
