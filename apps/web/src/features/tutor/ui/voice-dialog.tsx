@@ -75,10 +75,7 @@ export function VoiceDialog({
                 />
               ))}
             </div>
-            <p
-              className="max-h-32 overflow-y-auto break-words text-center text-base"
-              data-testid="voice-text"
-            >
+            <p className="max-h-32 overflow-y-auto break-words text-center text-base" data-testid="voice-text">
               {transcript || <span className="text-sm text-muted-foreground">{tr("tutor.voiceEmpty")}</span>}
             </p>
             <span className="text-center text-xs tabular-nums text-muted-foreground" data-testid="voice-clock">
