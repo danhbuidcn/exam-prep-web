@@ -69,3 +69,26 @@ Phụ thuộc cứng: Kiểm
 Deploy: có — owner (2026-12-27): "xong thì tự build và release" · "Ok cho tự deploy và release".
 - [x] Đưa commit lên `origin/main`; deploy web PROD theo `docs/release.md` (worktree sạch); kiểm 2 màn trên PROD. → Web đã lên PROD ở commit `6133ced0`. 2 màn cần đăng nhập nên chưa kiểm bằng mắt (owner 1B tự thử).
 - [ ] Build + release APK theo `docs/release.md` (số phiên bản kế tiếp, khoá ký khớp, GitHub Release, link tải 200 rồi mới ghi `app_config`). Cập nhật `wip/index.md`. `### Kết quả phát hành` (bản web, tag, link, cách lùi).
+
+### Handoff
+
+Cần owner/PO: đưa file khoá ký cũ (`debug.keystore`, SHA-1 `19:2E:7A:…:86:6F`) của máy đã build v1.0.3, chép vào `~/.android/debug.keystore` máy này (giữ file đang có dưới tên khác).
+
+- Đang ở: web đã lên PROD; APK 1.0.4 (build 18) CHƯA phát hành. Không tag, không GitHub Release, `app_config` vẫn 1.0.3 / 17.
+- Lý do dừng: APK build ra ký khoá `85:A4:80:37:…`, khác khoá đã phát hành. Đã tìm file khoá trong `/home`, `/media`, `/mnt`, `/tmp`: không thấy.
+- Không gấp: từ v1.0.3 vỏ app (`apps/mobile`) chỉ đổi số phiên bản; app đang cài nhận giao diện mới qua web.
+- Bước tiếp (khi có khoá): `npm ci` → chép 2 file env → lệnh nền `JAVA_HOME=~/.local/opt/jdk-21.0.11+10 npm run release -w apps/mobile -- 1.0.4 18` (~17 phút) → kiểm SHA-1 → tag `v1.0.4` → GitHub Release ở `danhbuidcn/exam-prep-download` (file `exam-prep.apk`) → link tải 200 + SHA-256 khớp → ghi `app_config`. Không chạy `scripts/release.sh` (sẽ deploy web lại).
+
+### Kết quả phát hành
+
+- Web PROD: `https://exam-prep-one-phi.vercel.app`, commit `6133ced0` (`chore(release): v1.0.4`, đã ở `origin/main`), deployment `dpl_J6oW7MPgWnuYddFjaRdn78BKisRc`.
+- Lùi web: Vercel → Deployments → Instant Rollback về `dpl_5J6m5UeEoWkAZCH4sNzyg8qaFSj8`, hoặc `npx vercel rollback exam-prep-g1wfemajy-exam-prep11.vercel.app --token $VERCEL_TOKEN`. Chưa thử lùi trên PROD. Không có migration.
+- `npm test` xanh (exit 0). Lần đầu đỏ vì prettier ở `voice-dialog.tsx`; đã format lại, không đổi giao diện.
+- Kiểm sau deploy (User-Agent của app): `/login`, `/forgot`, `/terms` 200; `/road`, `/topics` chưa đăng nhập → 307 về `/login`; trình duyệt thường bị 403 ở `/login` như thiết kế; `/api/v1/app-version` 200 (1.0.3 / 17); `/api/v1/app-download` 302 tới link APK.
+- Chưa kiểm: Lộ trình, Hằng ngày, hộp ghi âm sau đăng nhập. Owner thử trên điện thoại (đóng app, mở lại): (1) Lộ trình mở mục "Thêm" của ngày đã xong; (2) Hằng ngày: 3 ô lọc mở danh sách gọn; (3) Gia sư AI: bấm mic.
+- Tag / link APK mới: không có (xem Handoff).
+- Quyết định tự chọn: dừng phát hành APK vì sai khoá (không cài đè được, đăng nhập Google hỏng, app cũ bị ép cập nhật); giữ 1.0.4 / 18 trong `app.config.ts` cho lần build sau; deploy từ worktree này (sạch, đúng commit đã push); thêm cảnh báo khoá ký vào `docs/release.md`; không sửa `wip/index.md` (việc của coordinator).
+- Lời khách trong sổ: script đã kiểm mã client Google trong APK; APK sai khoá đã xoá, không tới tay khách.
+- Đề xuất: (A) `release.sh` tự dừng khi SHA-1 khác — chặn được lỗi, phải sửa script; (B) chỉ cảnh báo trong tài liệu — không sửa mã, vẫn dễ quên. Nên chọn A.
+- Kinh nghiệm: kiểm khoá ký của máy trước khi build, không đợi build xong.
+- Đã dọn: 2 file env chép tạm, `node_modules`, `apps/mobile/android`, APK sai khoá, log `/tmp`; không còn tiến trình của mình.
