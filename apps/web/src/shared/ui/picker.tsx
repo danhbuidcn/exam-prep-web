@@ -101,7 +101,6 @@ export function Picker({
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
-
   const close = () => {
     setOpen(false);
     button.current?.focus();
@@ -156,7 +155,9 @@ export function Picker({
           }}
           className={cn(
             "absolute z-30 w-max min-w-full overflow-auto border bg-card",
-            compact ? "top-[calc(100%+4px)] max-h-60 max-w-[220px] rounded-xl p-1" : "top-[calc(100%+8px)] max-h-[340px] max-w-[340px] rounded-2xl p-1.5",
+            compact
+              ? "top-[calc(100%+4px)] max-h-60 max-w-[220px] rounded-xl p-1"
+              : "top-[calc(100%+8px)] max-h-[340px] max-w-[340px] rounded-2xl p-1.5",
             "shadow-[0_16px_40px_rgba(47,45,51,.16),0_2px_6px_rgba(47,45,51,.06)]",
             align === "right" ? "right-0" : "left-0",
           )}

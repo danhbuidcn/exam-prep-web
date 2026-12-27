@@ -100,7 +100,14 @@ export async function readRoadDays(ports: RoadPorts): Promise<RoadDays> {
 
 export async function readRoadMap(ports: RoadPorts, unit: number | null): Promise<RoadMapData> {
   const state = await loadDays(ports);
-  const map = roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace, mastered: state.mastered, unit });
+  const map = roadMap({
+    startDay: state.startDay,
+    doneOn: state.doneOn,
+    today: state.today,
+    pace: state.pace,
+    mastered: state.mastered,
+    unit,
+  });
   return withMapHrefs(ports, map, state);
 }
 

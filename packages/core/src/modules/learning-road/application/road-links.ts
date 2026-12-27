@@ -71,7 +71,6 @@ export async function withHrefs(ports: RoadPorts, plan: TodayPlan, state: DaySta
   };
 }
 
-/** Fills `href` on every item of the opened days, so extra items open in done days too. */
 export async function withMapHrefs(ports: RoadPorts, map: RoadMapData, state: DayState): Promise<RoadMapData> {
   const open = map.days.filter((d) => d.state === "current" || d.state === "done");
   const items = open.flatMap((d) =>
