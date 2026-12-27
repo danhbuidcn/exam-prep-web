@@ -151,7 +151,14 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
   });
 
   it("dictation: hints taken in a dropped run still count when the lesson is restarted the same day", async () => {
-    const [row] = (await contentDb().from("dictation_items").select("id, sentences").order("sort_order").range(1, 1)).data!;
+    const [row] = (
+      await contentDb()
+        .from("dictation_items")
+        .select("id, sentences")
+        .or("source.is.null,source.neq.daily-topic")
+        .order("sort_order")
+        .range(1, 1)
+    ).data!;
     const words = dictationWords((row.sentences as { text: string }[])[0].text);
     const { id: first } = await startDictation(cb, row.id, "full");
     await dictationHint(cb, first, { index: 0, box: 0 });
