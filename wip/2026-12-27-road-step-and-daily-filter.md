@@ -38,6 +38,7 @@ Owner duyệt: 2026-12-27 13:5x "Về chức năng giọng nói hiển thị cho
 Vai: qa
 Phụ thuộc cứng: Sửa giao diện
 Phụ thuộc cứng: Hộp ghi âm đẹp như mẫu
+Owner 2026-12-27 16:5x chọn "1B": thử trên máy mình trước rồi mới phát hành. Trước khi bấm thử: đợi RAM trống ≥ 4 GB (`free -g`, đợi tối đa 45 phút, có test tải khác đang chạy), bật Supabase cục bộ (`npx supabase start`), web ở `localhost:3099`; ghi ảnh/log vào worktree, không vào /tmp. Xong thì tắt Supabase cục bộ.
 - [ ] Bấm thử hộp ghi âm (mở, nói, Huỷ, Xong) ở 390 px sáng/tối.
 - [ ] Bấm thử trên web cục bộ ở 390 px: mục "Thêm" mở được; bước 3 khoá khi bước 2 chưa xong, mở khi xong; 3 ô lọc lọc đúng, danh sách không tràn màn hình. Sai → ghi lỗi, trả dev. `### Kết quả kiểm`.
 
