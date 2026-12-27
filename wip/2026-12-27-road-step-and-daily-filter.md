@@ -1,0 +1,35 @@
+# Lộ trình bấm được mục chưa xong + lọc Hằng ngày gọn, rồi phát hành
+
+Nhánh: wip/road-step-and-daily-filter
+
+## Input
+Owner (2026-12-27 13:4x, kèm 2 ảnh điện thoại): "Ảnh 1 ko click được 2 option chưa hoàn thành, cho click đc. Xong 1 step mới cho đi step tiếp, ảnh 2 phần filter cho hiển thị select option cho gọn. Hiện tại các select option đang mở pop up quá lớn ui xấu. Sửa lại, xong thì tự build và release." · "Ok cho tự deploy và release".
+Owner duyệt giao diện: 2026-12-27 13:4x (câu trích trên).
+- Ảnh 1: `wip/assets/2026-12-27/owner-lo-trinh-buoc.jpg` — Lộ trình, thẻ "Bước 2 · Phát âm": mục "Ngữ pháp: Phủ định và câu hỏi" và "Từ mới: Từ nối câu…" (nhãn "Thêm") bấm không được.
+- Ảnh 2: `wip/assets/2026-12-27/owner-hang-ngay-loc.jpg` — Hằng ngày: 3 hàng chip lọc (Trạng thái, Nhóm 9 chip, Cấp) chiếm nửa màn hình.
+
+## Context
+- App điện thoại là vỏ WebView mở web (`docs/release.md:96`): sửa ở `apps/web`, deploy web là app có ngay.
+- Env đã có ở `apps/web/.env.local`, `apps/mobile/.env` (lấy từ Drive, gitignore). Không in khoá, không commit.
+- Lộ trình: `apps/web/src/components/road/`. Hằng ngày: grep `Trạng thái`/`daily` trong `apps/web/src`, chữ ở `apps/web/src/lib/i18n.ts`.
+- Theo `docs/release.md` và `wip/2026-12-25-release-v1.0.3.md` (khoá ký SHA-1 phải khớp; deploy từ worktree sạch; không mở máy ảo).
+
+Lịch: dev → qa → devops
+
+## Mục: Sửa giao diện
+Vai: dev
+- [ ] 1. Lộ trình: mục chưa xong trong bước hiện tại bấm được (mở bài như mục đã xong). Luật khoá: bước sau chỉ mở khi bước trước xong hết mục "Bắt buộc"; bước bị khoá hiện ổ khoá + nhắc ngắn "Xong bước trước để mở". Test component (bắt chước `road.test.tsx`).
+- [ ] 2. Hằng ngày: thay 3 hàng chip bằng 3 ô chọn nhỏ trên 1 hàng (Trạng thái · Nhóm · Cấp), mỗi ô mở danh sách gọn ngay dưới ô (không popup lớn che màn hình), mặc định "Tất cả". Tìm xem trang khác có ô chọn dùng chung chưa; có thì dùng lại, và sửa luôn popup quá lớn của ô chọn đó. Test.
+- [ ] 3. `npm test` xanh; chụp 390 px sáng/tối trước/sau → `wip/assets/2026-12-27/`. Commit. `### Kết quả sửa`.
+
+## Mục: Kiểm
+Vai: qa
+Phụ thuộc cứng: Sửa giao diện
+- [ ] Bấm thử trên web cục bộ ở 390 px: mục "Thêm" mở được; bước 3 khoá khi bước 2 chưa xong, mở khi xong; 3 ô lọc lọc đúng, danh sách không tràn màn hình. Sai → ghi lỗi, trả dev. `### Kết quả kiểm`.
+
+## Mục: Phát hành
+Vai: devops
+Phụ thuộc cứng: Kiểm
+Deploy: có — owner (2026-12-27): "xong thì tự build và release" · "Ok cho tự deploy và release".
+- [ ] Đưa commit lên `origin/main`; deploy web PROD theo `docs/release.md` (worktree sạch); kiểm 2 màn trên PROD.
+- [ ] Build + release APK theo `docs/release.md` (số phiên bản kế tiếp, khoá ký khớp, GitHub Release, link tải 200 rồi mới ghi `app_config`). Cập nhật `wip/index.md`. `### Kết quả phát hành` (bản web, tag, link, cách lùi).
