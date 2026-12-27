@@ -40,7 +40,7 @@ Phụ thuộc cứng: Sửa giao diện
 - KHÔNG ĐẠT đường chính: chưa bấm thử thật ở 390 px. Thiếu điều kiện: web cần Supabase cục bộ (`127.0.0.1:54421`, theo `apps/web/scripts/e2e-kit.mjs`), nhưng máy không chạy nó, không có ảnh Docker Supabase (cần tải nhiều GB) và RAM trống ~2 GB trên máy dùng chung. Không dựng (luật giữ máy nhẹ); không dùng PROD vì cần mật khẩu.
 - Đã chạy thật: `vitest run src/_pages/road/map src/_pages/topics src/shared/ui` → 10 file, 38 test xanh (mục "Thêm" của ngày done có nút "Bắt đầu"; 3 ô `Picker compact` lọc). `tsc --noEmit` web sạch. Cây git sạch, đã xoá `.env.local` tạm chép vào worktree.
 - Chưa kiểm (ô trên giữ `- [ ]`, không tick): luật khoá bước 3 khi bước 2 chưa xong và mở khi xong; chiều cao danh sách 240 px không tràn ở 390 px sáng/tối; ảnh chụp trước/sau.
-- Cần PO: chạy `supabase start` + seed trên máy có RAM, rồi `VW=390 node apps/web/scripts/e2e-plan.mjs --shots wip/assets/2026-12-27`; hoặc cho tài khoản thử trên PROD (đặt `E2E_EMAIL`/`E2E_PASSWORD`). Tay cho owner: Lộ trình → mở mục "Thêm" của ngày đã xong; bước sau còn khoá; Hằng ngày → 3 ô mở danh sách gọn dưới ô.
+- Cần PO: chưa bấm thử thật ở 390 px (luật khoá bước, ô lọc, ảnh chụp) vì không có Supabase cục bộ và máy thiếu RAM; xem cách chạy lại ngay dưới. Chạy `supabase start` + seed trên máy có RAM, rồi `VW=390 node apps/web/scripts/e2e-plan.mjs --shots wip/assets/2026-12-27`; hoặc cho tài khoản thử trên PROD (đặt `E2E_EMAIL`/`E2E_PASSWORD`). Tay cho owner: Lộ trình → mở mục "Thêm" của ngày đã xong; bước sau còn khoá; Hằng ngày → 3 ô mở danh sách gọn dưới ô.
 - Kinh nghiệm: plan kiểm giao diện cần ghi sẵn nguồn dữ liệu (Supabase cục bộ hay tài khoản thử); thiếu thì QA dừng ở test đơn vị.
 - Đã dọn: không có tiến trình nền, không có file tạm.
 
