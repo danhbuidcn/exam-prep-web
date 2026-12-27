@@ -34,12 +34,19 @@ Dừng 2026-12-27 vì phiên chạm giới hạn ngữ cảnh. **Chưa tìm ra n
 
 Giả thuyết đang theo, CHƯA kiểm: `apps/web/public/sw.js` (bộ nhớ đệm trong app, `exam-prep-v3`) trả bản trang cũ tới 24 giờ. Sau deploy v1.0.4, bản cũ gọi file JS của bản trước; file đó không còn trên máy chủ → trang vỡ. Skew protection (giữ file bản cũ) trên Vercel đang tắt. Tab khác không vỡ có thể vì file JS của chúng không đổi.
 
+Phiên 2 (2026-12-27), đã chạy thật:
+- Đã build sẵn 2 bản ở `/tmp/ep-sw-repro/{old,new}` (`old` = `52990b9b`, commit code ngay trước v1.0.4, giả định là bản trước trên PROD; `new` = `6133ced0`). Tên nhiều file JS khác nhau giữa 2 bản.
+- Kịch bản "mở thẳng tab, file JS cũ còn trong bộ nhớ đệm": đổi sang bản mới, tab vẫn tải được, tải lại cũng được. Không vỡ.
+- CHƯA có kết quả sau khi đổi bản cho 3 kịch bản còn lại: file JS cũ đã mất khỏi bộ nhớ đệm; bấm tab khi còn dữ liệu trang cũ; app mở sẵn lúc deploy.
+- Kịch bản bấm tab ở bản cũ (chưa đổi bản): 1 lượt không thấy bản đồ sau 8 giây, 1 lượt chờ khoảng 30 giây vẫn chưa sang trang. Chưa biết do mạng máy này tới PROD hay do lỗi thật.
+- Đọc diff `52990b9b..6133ced0`: chưa thấy chỗ nào làm vỡ khi vẽ. Lỗi API của tab bị `settle` bắt và hiện `BlockError`, nên không ra thẻ trong ảnh. `getProfile()` trong `road-map-page.tsx` không được bắt: nó lỗi thì ra đúng thẻ trong ảnh.
+
 Bước tiếp theo:
-1. Tái hiện cục bộ: build 2 bản (`5J6m5…` là bản trước; bản mới `6133ced0`) với `NEXT_DIST_DIR` khác nhau, mở tab bằng bản cũ cho `sw.js` lưu, đổi sang bản mới cùng cổng, mở lại tab. Ghi nguyên văn lỗi trình duyệt.
+1. Chạy tiếp `bash /tmp/ep-sw-repro/run.sh` (~75 giây, cổng 3977, dữ liệu PROD qua tài khoản thử tự xoá). Phần chuẩn bị quá chậm: riêng đăng nhập và mở trang đầu mất ~37 giây, nên hết giờ trước khi đổi bản. Tách mỗi kịch bản một lượt chạy (lọc mảng `all` trong `repro.mjs`), chạy lần lượt vì máy chỉ được mở 1 trình duyệt. Bị cắt giữa chừng → `bash /tmp/ep-sw-repro/run.sh clean` xoá tài khoản `qa-road-*` sót. Ghi nguyên văn lỗi trình duyệt.
 2. Đúng → sửa `sw.js` (không đổi giao diện), viết test. Sai → so dữ liệu khác của owner: `sessionStorage` (`use-day-just.ts`, `use-road-just.ts`), survey, band, milestone.
 3. Chưa nên lùi web: tài khoản thử trên bản hiện tại chạy tốt; nếu lỗi do bộ nhớ đệm thì lùi có thể không chữa được.
 
-File tạm còn lại (lệnh dời/dọn bị từ chối quyền): `apps/web/scripts/tmp-prod-road.mjs` (script thử PROD, chưa commit; cần env `PURL`, `PKEY` lấy lúc chạy, tự xoá tài khoản), `/tmp/ep-vlog.sh "<từ>" "<đến>"` (lấy log Vercel), `/tmp/ep-win`, `/tmp/ep-l.json`, `/tmp/ep-l2.json`, `/tmp/ep-w.sh`. Xong việc thì xoá.
+File tạm còn lại (lệnh dời/dọn bị từ chối quyền): `apps/web/scripts/tmp-prod-road.mjs` (script thử PROD, chưa commit; cần env `PURL`, `PKEY` lấy lúc chạy, tự xoá tài khoản), `/tmp/ep-vlog.sh "<từ>" "<đến>"` (lấy log Vercel), `/tmp/ep-win`, `/tmp/ep-l.json`, `/tmp/ep-l2.json`, `/tmp/ep-w.sh`, `/tmp/ep-sw-repro` (1,3 GB, giữ để khỏi build lại). Xong việc thì xoá. Không còn máy chủ, trình duyệt hay tài khoản thử nào sót.
 
 - [ ] Lấy lỗi thật: log Vercel của trang Lộ trình (khoảng 18:52 27/12) hoặc mở PROD bằng tài khoản thử. Ghi nguyên văn lỗi và nguyên nhân.
 - [ ] Viết test tái hiện (đỏ) với đúng kiểu dữ liệu gây lỗi, rồi sửa gốc (xanh). Gấp mà chưa sửa được trong phiên → lùi web theo Context và ghi lại.
