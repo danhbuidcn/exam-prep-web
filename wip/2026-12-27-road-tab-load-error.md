@@ -68,7 +68,29 @@ Kinh nghiệm: thử bản mới với bộ nhớ đệm của bản cũ; thử 
 ## Mục: Soát
 Vai: tech-lead
 Phụ thuộc cứng: Tìm nguyên nhân và sửa
-- [ ] Soát diff bản sửa: đúng gốc lỗi, không đổi quyền/dữ liệu ngoài ý, không đổi giao diện. Sai → sửa nhỏ nhất, chạy lại test, push. `### Kết quả soát`.
+- [x] Soát diff bản sửa: đúng gốc lỗi, không đổi quyền/dữ liệu ngoài ý, không đổi giao diện. Sai → sửa nhỏ nhất, chạy lại test, push. `### Kết quả soát`.
+  - Kết quả: ĐẠT, không sửa code.
+
+### Kết quả soát
+**Đạt, cho deploy** (`f445aafb`, chỉ đổi `apps/web/public/sw.js` và 1 file test).
+
+- Gốc lỗi: `sw.js` trả trang đã lưu mà không kiểm file JS/CSS của nó. Bản sửa chặn đúng chỗ đó.
+- Quyền/dữ liệu: không đổi. Chỉ tải thêm file tĩnh cùng tên miền; danh sách đường dẫn không lưu (`SKIP`) giữ nguyên; không migration.
+- Giao diện: không đổi.
+- Nghi phạm `259d5856`: đọc diff, `d.items[i]` khớp 1–1 với `spec.items` trong `day-map.ts`, không thấy chỗ gây lỗi máy chủ với dữ liệu thật.
+- Chạy lại: `npm run check` qua tới bước cuối (`No problems found`); `service-worker.test.ts` 3/3 xanh. Không chạy lại `npm test`.
+
+**Tự phản biện:**
+- Giả định "lỗi của owner là do bộ nhớ đệm cũ" mới dựng lại được trên máy này (bậc 4), chưa bắt trên máy owner. QA trên tài khoản mới không chứng minh được điều này.
+- Phương án khác: trang lỗi tự tải lại (vẫn nháy thẻ lỗi); tắt lưu trang (đơn giản hơn nhưng mở tab chậm, mất xem khi mất mạng). Giữ bản sửa hiện tại.
+- Rủi ro nhỏ còn lại: mạng chập chờn thì lần mở đầu có thể chờ file JS còn thiếu (không có giới hạn thời gian chờ).
+
+**Lưu ý cho devops/QA:** app đang mở có thể lỗi thêm 1 lần sau deploy; đóng hẳn rồi mở lại. Nếu owner vẫn gặp lỗi sau đó → mở lại việc, lấy log Vercel ngay (log giữ ngắn).
+
+**Quyết định tự chọn:** cho qua, không thêm giới hạn thời gian chờ.
+
+Đã dọn: không mở máy chủ, trình duyệt hay thư mục tạm.
+Kinh nghiệm: không có gì mới.
 
 ## Mục: Deploy và release
 Vai: devops
