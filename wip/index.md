@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-28 | Mục đã xong mở lại kết quả + âm đúng/sai + nút loa, rồi phát hành 1.0.5 | ⬜ chờ làm | [2026-12-28-done-review-answer-sounds.md](2026-12-28-done-review-answer-sounds.md) |
 | 2026-12-27 | GẤP: tab Lộ trình trên bản thật báo "Không tải được" | ⬜ chờ làm | [2026-12-27-road-tab-load-error.md](2026-12-27-road-tab-load-error.md) |
 | 2026-12-27 | Đưa khoá ký APK vào thư mục repo | ⬜ chờ làm | [2026-12-27-signing-key-into-repo.md](2026-12-27-signing-key-into-repo.md) |
 | 2026-12-27 | Phát hành APK 1.0.4 bằng khoá ký cũ | ✅ xong | [2026-12-27-apk-release-v1.0.4.md](2026-12-27-apk-release-v1.0.4.md) |
