@@ -31,9 +31,24 @@ Vai: dev
 - Chưa kiểm: ảnh chụp 390 px sáng/tối trước/sau (không dựng web cục bộ để tiết kiệm máy; mục Kiểm sẽ bấm thử bằng Playwright). Danh sách tay cho owner: Lộ trình mở mục "Thêm" của ngày đã xong; 3 ô lọc Hằng ngày mở danh sách gọn dưới ô.
 - Đã dọn: không có tiến trình nền. Chưa push (runner/devops làm).
 
+## Mục: Hộp ghi âm đẹp như mẫu
+Vai: dev
+Owner duyệt: 2026-12-27 13:5x "Về chức năng giọng nói hiển thị cho đẹp hơn. Vd màn 2"
+- Hiện tại: `wip/assets/2026-12-27/owner-ghi-am-hien-tai.jpg` (Gia sư AI: tiêu đề "Ghi âm" lệch trái, mic đỏ nhỏ, nút Gửi/Huỷ xếp dọc, ô chữ to).
+- Mẫu: `wip/assets/2026-12-27/owner-ghi-am-mau.jpg` (mic xanh to ở giữa có vòng sáng, "Đang nghe…" đậm ở giữa, sóng âm to ở giữa, 1 dòng gợi ý nhỏ, Huỷ | Xong cạnh nhau trên 1 hàng).
+- [x] 1. Làm lại hộp ghi âm dùng chung (mọi chỗ có mic: Gia sư AI, Nói, Phát âm…) theo bố cục mẫu; giữ chữ nhận được hiện dưới sóng âm khi đã có; giữ đồng hồ thời gian nhỏ. Chỉ đổi giao diện, không đổi cách ghi âm/gửi. Test xanh; chụp 390 px trước/sau. Commit. `### Kết quả ghi âm`.
+
+### Kết quả ghi âm
+- Sửa [voice-dialog.tsx](../apps/web/src/features/tutor/ui/voice-dialog.tsx) (hộp dùng chung duy nhất, chỉ Gia sư AI đang gọi nó): mic to có vòng sáng ở giữa, dòng "Đang nghe…" đậm ở giữa, sóng âm to hơn ở giữa, chữ nhận được dưới sóng (căn giữa), đồng hồ nhỏ cuối, nút Huỷ | Gửi cạnh nhau 1 hàng. Tiêu đề "Ghi âm" chuyển thành chữ ẩn (đọc màn hình). Không đổi cách ghi/gửi, không đổi chuỗi i18n.
+- Quyết định tự chọn: giữ nhãn nút "Gửi" (test và chuỗi i18n dùng sẵn; mẫu ghi "Xong").
+- Test: `vitest run src/features/tutor` 9/9 xanh. Chưa chụp 390 px trước/sau (không mở trình duyệt/máy ảo): chưa kiểm bằng mắt. Owner thử tay: mở Gia sư AI → bấm mic → xem bố cục, Huỷ, Gửi.
+
 ## Mục: Kiểm
 Vai: qa
 Phụ thuộc cứng: Sửa giao diện
+Phụ thuộc cứng: Hộp ghi âm đẹp như mẫu
+Owner 2026-12-27 16:5x chọn "1B": thử trên máy mình trước rồi mới phát hành. Trước khi bấm thử: đợi RAM trống ≥ 4 GB (`free -g`, đợi tối đa 45 phút, có test tải khác đang chạy), bật Supabase cục bộ (`npx supabase start`), web ở `localhost:3099`; ghi ảnh/log vào worktree, không vào /tmp. Xong thì tắt Supabase cục bộ.
+- [ ] Bấm thử hộp ghi âm (mở, nói, Huỷ, Xong) ở 390 px sáng/tối.
 - [ ] Bấm thử trên web cục bộ ở 390 px: mục "Thêm" mở được; bước 3 khoá khi bước 2 chưa xong, mở khi xong; 3 ô lọc lọc đúng, danh sách không tràn màn hình. Sai → ghi lỗi, trả dev. `### Kết quả kiểm`.
 
 Cần PO: chưa bấm thử thật ở 390 px (luật khoá bước, 3 ô lọc, ảnh chụp) vì không có Supabase cục bộ và máy thiếu RAM.

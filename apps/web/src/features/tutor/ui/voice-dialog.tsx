@@ -40,44 +40,53 @@ export function VoiceDialog({
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onCancel()}>
       <DialogContent showCloseButton={false} data-testid="voice-dialog">
-        <DialogHeader>
-          <DialogTitle>{tr("tutor.voiceTitle")}</DialogTitle>
-          <DialogDescription>{tr(listening ? "tutor.voiceListening" : "tutor.voiceIdle")}</DialogDescription>
+        <DialogHeader className="items-center text-center">
+          <span className="grid size-[72px] place-items-center rounded-full bg-primary/15" aria-hidden>
+            <span
+              className={cn(
+                "grid size-14 place-items-center rounded-full bg-primary text-primary-foreground",
+                listening && "animate-pulse motion-reduce:animate-none",
+              )}
+            >
+              <Mic className="size-7" />
+            </span>
+          </span>
+          <DialogTitle className="sr-only">{tr("tutor.voiceTitle")}</DialogTitle>
+          <DialogDescription className="text-base font-semibold text-foreground">
+            {tr(listening ? "tutor.voiceListening" : "tutor.voiceIdle")}
+          </DialogDescription>
         </DialogHeader>
         {error ? (
-          <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+          <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2.5 text-center text-sm text-destructive">
             {tr(error === "denied" ? "tutor.voiceDenied" : "tutor.voiceFailed")}
           </p>
         ) : (
           <>
-            <div className="flex items-center justify-center gap-3">
-              <Mic className={cn("size-5", listening ? "text-destructive" : "text-muted-foreground")} aria-hidden />
-              <div className="flex h-10 items-center gap-1" aria-hidden>
-                {BARS.map((scale, i) => (
-                  <span
-                    key={i}
-                    data-testid="voice-bar"
-                    className={cn(
-                      "w-1 origin-center rounded-full bg-primary",
-                      listening ? "h-full animate-pulse motion-reduce:animate-none" : "h-1/4",
-                    )}
-                    style={listening ? { transform: `scaleY(${scale})`, animationDelay: `${i * 90}ms` } : undefined}
-                  />
-                ))}
-              </div>
-              <span className="w-10 text-sm tabular-nums text-muted-foreground" data-testid="voice-clock">
-                {clock(seconds)}
-              </span>
+            <div className="flex h-12 items-center justify-center gap-1.5" aria-hidden>
+              {BARS.map((scale, i) => (
+                <span
+                  key={i}
+                  data-testid="voice-bar"
+                  className={cn(
+                    "w-1.5 origin-center rounded-full bg-primary",
+                    listening ? "h-full animate-pulse motion-reduce:animate-none" : "h-1/4",
+                  )}
+                  style={listening ? { transform: `scaleY(${scale})`, animationDelay: `${i * 90}ms` } : undefined}
+                />
+              ))}
             </div>
             <p
-              className="max-h-40 min-h-12 overflow-y-auto break-words rounded-xl bg-muted/50 px-3 py-2.5 text-base"
+              className="max-h-32 overflow-y-auto break-words text-center text-base"
               data-testid="voice-text"
             >
-              {transcript || <span className="text-muted-foreground">{tr("tutor.voiceEmpty")}</span>}
+              {transcript || <span className="text-sm text-muted-foreground">{tr("tutor.voiceEmpty")}</span>}
             </p>
+            <span className="text-center text-xs tabular-nums text-muted-foreground" data-testid="voice-clock">
+              {clock(seconds)}
+            </span>
           </>
         )}
-        <DialogFooter>
+        <DialogFooter className="grid grid-cols-2 gap-3 border-0 bg-transparent p-0 m-0 sm:flex-none">
           <Button variant="outline" className="h-11" onClick={onCancel}>
             {tr("tutor.voiceCancel")}
           </Button>
