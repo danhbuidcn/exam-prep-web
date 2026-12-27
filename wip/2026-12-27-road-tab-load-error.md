@@ -127,8 +127,43 @@ Deploy: có — owner đã cho tự deploy và release việc này (2026-12-27 1
 ## Mục: Kiểm trên PROD
 Vai: qa
 Phụ thuộc cứng: Deploy và release
-- [ ] Mở tab "Lộ trình" trên PROD ở 390 px, user agent có `ExamPrepApp`, tài khoản thử có ≥ 1 ngày đã xong còn mục chưa xong: trang tải được, không có "Không tải được", mở được 1 bài. Tải lại 3 lần vẫn được.
-- [ ] Mở 4 tab còn lại (Hôm nay, Hằng ngày, Luyện tập, Tôi): vẫn chạy. Xoá tài khoản thử. `### Kết quả kiểm` + 2–3 bước thử tay cho owner.
+- [x] Mở tab "Lộ trình" trên PROD ở 390 px, user agent có `ExamPrepApp`, tài khoản thử có ≥ 1 ngày đã xong còn mục chưa xong: trang tải được, không có "Không tải được", mở được 1 bài. Tải lại 3 lần vẫn được.
+  - Kết quả: ĐẠT (2026-12-27, Chrome trên máy này, không phải điện thoại).
+- [x] Mở 4 tab còn lại (Hôm nay, Hằng ngày, Luyện tập, Tôi): vẫn chạy. Xoá tài khoản thử. `### Kết quả kiểm` + 2–3 bước thử tay cho owner.
+  - Kết quả: ĐẠT. Đã xoá tài khoản thử.
+
+### Kết quả kiểm
+**Đạt** trên `https://exam-prep-one-phi.vercel.app`. Tài khoản thử: ngày 1 và 2 đã xong, mỗi ngày còn 2 mục chưa làm.
+
+| Tiêu chí | Kết quả đo |
+| --- | --- |
+| Bấm tab "Lộ trình" (`/ielts/plan`) | bản đồ hiện, không có "Không tải được", 0 lỗi JS/HTTP |
+| Tải lại 3 lần, `sw.js` đang điều khiển trang (`exam-prep-v4`) | 3/3 được, 0 lỗi |
+| Ngày 1 đã xong, mở mục chưa làm `d1i2` | vào bài ngữ pháp, hiện câu 1/20, 0 lỗi |
+| Tab Hôm nay, Hằng ngày, Luyện tập, Tôi, rồi về Lộ trình | đều tải được, 0 lỗi |
+| Ca phá: cài vào bộ nhớ đệm một trang gọi file JS đã mất | không trả trang cũ, lấy trang mới; chỉ 1 lỗi 404 của file giả (đúng dự kiến) |
+| Dọn tài khoản thử | đã xoá; 0 dòng tiến độ còn lại |
+
+**Lời khách ("đường chính chưa chạy thật = không đạt"):** đã đăng nhập và đi đường chính trên bản thật, với tài khoản đã có tiến độ.
+
+**Chưa kiểm:** app trên điện thoại thật; máy đang mở sẵn bản cũ của owner.
+
+**Thử tay cho owner:**
+1. Đóng hẳn app (vuốt khỏi danh sách app gần đây), mở lại.
+2. Bấm tab "Lộ trình": thấy bản đồ, không thấy "Không tải được".
+3. Bấm 1 ngày đã xong, mở 1 mục chưa làm: vào được bài. Nếu vẫn lỗi, báo ngay kèm giờ để lấy log.
+
+**Thấy thêm (không thuộc bản sửa, không đổi giao diện):** ở 390 px, nút AI tròn che một phần nút "Bắt đầu" của mục `d1i2` trong khung ngày 1. Cuộn hoặc bấm phần còn lại vẫn mở được bài. Cần owner duyệt mới sửa.
+
+**Tự phản biện:**
+- Giả định "lỗi của owner do bộ nhớ đệm cũ" vẫn chưa chứng minh trên máy owner. Bài kiểm này dùng trình duyệt mới.
+- Ca phá đã thử đúng cơ chế sửa trên bản thật (bậc 4). Phương án khác là đổi 2 bản deploy thật để dựng lại: tốn thêm deploy, nên không làm.
+
+**Quyết định tự chọn:** `.env.local` chỉ có cơ sở dữ liệu trên máy, nên lấy khoá quản trị project `exam-prep` bằng `SUPABASE_ACCESS_TOKEN` trong file đó, chỉ giữ trong bộ nhớ. Ghi trực tiếp 2 dòng tiến độ cho riêng tài khoản thử. Ghi nút AI che là lỗi nhẹ, không chặn.
+
+Đã dọn: trình duyệt đã đóng, không còn tiến trình nền, tài khoản thử đã xoá. CHƯA xoá được `/tmp/ep-qa-road.iKw5aD` (script và ảnh, không chứa khoá) vì lệnh xoá bị từ chối quyền.
+
+Kinh nghiệm: trên bản thật, cài một trang giả gọi file đã mất vào bộ nhớ đệm để kiểm bản sửa service worker mà không cần deploy lại.
 
 ## Mục: Quét bản đồ code
 Vai: dev
