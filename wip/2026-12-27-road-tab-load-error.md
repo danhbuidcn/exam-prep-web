@@ -96,8 +96,33 @@ Kinh nghiệm: không có gì mới.
 Vai: devops
 Phụ thuộc cứng: Soát
 Deploy: có — owner đã cho tự deploy và release việc này (2026-12-27 19:10).
-- [ ] Deploy web PROD theo `docs/release.md` (migration trước nếu có). Ghi commit, deployment, cách lùi.
-- [ ] Release: chỉ build APK mới khi `apps/mobile` đổi; không đổi thì ghi "web đủ, app tự nhận" và không build. `### Kết quả deploy`.
+- [x] Deploy web PROD theo `docs/release.md` (migration trước nếu có). Ghi commit, deployment, cách lùi.
+  - Kết quả: 2026-12-27 20:02, commit `86da4632`, `dpl_698oNNiLifR8eyJSS9SEJynXaMS9` READY. Không có migration.
+- [x] Release: chỉ build APK mới khi `apps/mobile` đổi; không đổi thì ghi "web đủ, app tự nhận" và không build. `### Kết quả deploy`.
+  - Kết quả: web đủ, app tự nhận. Không build APK.
+
+### Kết quả deploy
+- **Bản lên:** `https://exam-prep-one-phi.vercel.app`, commit `86da4632`, `exam-prep-qi4wy0ejh-exam-prep11.vercel.app`.
+- **Migration:** không có. `deploy.sh` đã kiểm cơ sở dữ liệu PROD trước khi deploy.
+- **APK:** `apps/mobile` không đổi từ `6133ced0`. Phiên bản giữ 1.0.4 (build 18), không đổi `app_config`.
+- **Lùi:** `npx vercel rollback dpl_J6oW7MPgWnuYddFjaRdn78BKisRc --scope exam-prep11 --token $VERCEL_TOKEN` (bản v1.0.4, liền trước; gói Hobby chỉ lùi được 1 bản). Lùi thì lỗi cũ quay lại. Chưa thử lùi: không có môi trường staging. Nguồn: https://vercel.com/docs/cli/rollback (đọc 2026-12-27).
+
+| Kiểm sau deploy (user agent `ExamPrepApp`) | Kết quả |
+| --- | --- |
+| `/sw.js` | `exam-prep-v4`, giống hệt file trong repo |
+| `/login` | 200 |
+| `/`, `/road` khi chưa đăng nhập | 307 về `/login` |
+| 25 file JS/CSS của trang đăng nhập | đều 200 |
+| `/api/v1/app-version` | 200, `1.0.4`, build 18 |
+| `/api/v1/app-download` | 302 tới link APK |
+| Log lỗi Vercel của bản mới (ngay sau deploy) | 0 dòng |
+
+- **Chưa kiểm:** đăng nhập và mở tab "Lộ trình" (mục QA). Trang lỗi trên máy owner.
+- **Lưu ý:** app đang mở sẵn có thể lỗi thêm 1 lần. Đóng hẳn app rồi mở lại.
+- **Quyết định tự chọn:** deploy từ bản sao `git archive` của commit đã push, không dùng worktree (luật worker cấm worktree). Cùng mục đích: chỉ đóng gói code đã commit.
+- **Tự phản biện:** bản đã lên đúng (đã đo, bậc 4). Việc hết lỗi trên máy owner chưa chứng minh; chờ QA và owner thử.
+- Đã dọn: thư mục deploy tạm và file tạm của mục này trong `/tmp` đã xoá; không để tiến trình nền.
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm trên PROD
 Vai: qa
