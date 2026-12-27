@@ -80,28 +80,24 @@ Vai: dev
 Phụ thuộc: Mở lại kết quả
 
 ### Handoff
-2026-12-29 00:15: bước 2, 3 làm gần xong (đã commit `feat(web): play answer tones and add speaker button…`, `tsc` + 262 test web xanh). Làm tiếp phần "Còn lại", không khảo sát lại.
+2026-12-29: bước 2, 3, 4 xong, đã commit và push (`dd01dbaf`). Chỉ còn bước 5. Không khảo sát lại, không sửa code.
 
-**Đã có (dưới `apps/web/src/`):**
-- `shared/ui/say.tsx`: `say()` (trả `boolean`, gọi vỏ app qua `appSay` khi `__EXAM_APP__.tts`) + `SayButton({text, locale, className})`. Đã xoá `features/vocabulary/model/say-word.ts`.
-- `shared/lib/spoken-sentence.ts` (+ test): `spokenSentence(prompt, answer)` → câu tiếng Anh đã điền, hoặc `null` (không đọc tiếng Việt).
-- Đủ âm + loa: ngữ pháp (bài + sổ lỗi), trắc nghiệm từ nhóm, ôn từ (trừ thẻ lật), chủ đề. Nghe chép từ nhóm: đã có âm, đã có trình phát nên không thêm loa.
-- Bài học: đã có âm (choice, short, dictation, open), `say()` cho dictation.
+**Đo sau `dd01dbaf`:** `npm run check` xanh; test web 263/263, mobile 31/31. `npm test` ĐỎ ở `apps/api`: 14 file `*.int.test.ts` lỗi (diff của mục này không chạm `apps/api`; nghi do chưa bật DB cục bộ, chưa xác nhận).
 
-**Còn lại:**
-1. Bài học: thêm loa ở `_pages/study/lesson/ui/exercise-block.tsx` khi `state === "ok"` cho `choice` (`spokenSentence(ex.prompt, ex.options[ex.answer])`) và `short` (`ex.accepted[0]`). Cần truyền `locale` từ `lesson-screen.tsx:79`.
-2. Phát âm: âm ở `_pages/pronunciation/step/model/use-pron-lesson.ts` `settle` (`outcome.counted && !outcome.skipped`). Loa ở `ui/exercise-foot.tsx` khi đúng và `item.type` là `count|group|silent` (đọc `plainWord(item.word)`) hoặc `sort` (`item.words`). Loại khác đã có nút loa. Xem `git log` trước: worker "Mở lại kết quả" có sửa `use-pron-lesson.ts`.
-3. Xem `_pages/vocabulary/group-session/ui/{match-step,write-step}.tsx` và `_pages/grammar/overview/ui/lesson-card*.tsx` có chấm ngay không; có thì gắn âm.
-4. Test: màn ngữ pháp hoặc `mcq-step.test.tsx` mock `playAnswerSound` đếm 1 lần đúng loại; loa chỉ hiện khi đúng.
-5. Bước 4 (bắt buộc, WebView không có `speechSynthesis`): `apps/mobile/src/features/web/speech-bridge.ts`: `appFlagScript` thêm `tts:true`; `parseSpeechCommand` nhận `{v:1,type:"say",text,lang,rate}` (không có `id`, xét trước dòng kiểm `id`; giữ kiểm host). `useDeviceSpeech.ts`: gọi `Speech.stop()` rồi `Speech.speak(text,{language:lang,rate})`. Cài `npx expo install expo-speech`. Test `apps/mobile/src/__tests__/speech-bridge.test.ts`.
-6. Bước 5: `npm test`, `npm run check`, commit, push, `### Kết quả`.
+**Bước tiếp:** bật DB (`docker compose up -d`), chạy `npm test -w apps/api`, tắt docker; tick 5; viết `### Kết quả` từ các gạch đầu dòng dưới; chạy `AI_coordinator/bin/codemap-check exam-prep-web`.
+
+**Cho `### Kết quả` (màn đã gắn):**
+- Âm + loa: ngữ pháp (bài + sổ lỗi), bài học (choice, short; dictation/open chỉ có âm), phát âm (loa chỉ ở câu chưa có trình phát), trắc nghiệm từ nhóm, ôn từ (trừ thẻ lật), chủ đề.
+- Chỉ âm: nghe chép từ nhóm (đã có trình phát), ghép từ và viết câu từ nhóm (không có "câu đã điền" để đọc).
+- Đọc trong APK: cầu `say` + `expo-speech` (`apps/mobile`). Cần APK mới. Chưa kiểm trên máy thật (`cmsotot8jnt8w4i7`); thử tay: trả lời đúng → bấm loa → nghe câu.
+- Thêm ngoài plan: gom `answer-sound`, `app-speech`, `spoken-sentence` vào `shared/lib/sound/` (lint kiến trúc giới hạn 15 mục).
 
 **Bước 1 – kết luận:** WebView Android không có `speechSynthesis` → `say()` câm trong APK, phải làm bước 4. Nguồn: MDN browser-compat-data 8.1.14, `api.SpeechSynthesis` `webview_android: false` (crbug.com/40417848), https://unpkg.com/@mdn/browser-compat-data/data.json, đọc 2026-12-28. Máy thật `cmsotot8jnt8w4i7` đang cắm (`adb`), chưa thử.
 
 - [x] 1. Kiểm `speechSynthesis` trong WebView APK (tài liệu chính thức; máy thật nếu đang cắm, không mở máy ảo). Ghi kết luận và nguồn. → không có; xem `### Handoff`.
-- [ ] 2. AC4: một hàm âm đúng/sai dùng chung, gắn vào mọi màn chấm ngay; test hàm được gọi đúng 1 lần, đúng loại.
-- [ ] 3. AC5: nút loa sau câu đúng, đọc câu đã điền đủ; màn nào đã có nút loa thì không thêm nút thứ hai. Test.
-- [ ] 4. Nếu WebView không đọc được: thêm cầu đọc ở `apps/mobile` (xem Context), có test.
+- [x] 2. AC4: một hàm âm đúng/sai dùng chung, gắn vào mọi màn chấm ngay; test hàm được gọi đúng 1 lần, đúng loại. → xong (`dd01dbaf`).
+- [x] 3. AC5: nút loa sau câu đúng, đọc câu đã điền đủ; màn nào đã có nút loa thì không thêm nút thứ hai. Test. → xong (`dd01dbaf`).
+- [x] 4. Nếu WebView không đọc được: thêm cầu đọc ở `apps/mobile` (xem Context), có test. → xong: cầu `say` + `expo-speech`, test mobile 31/31.
 - [ ] 5. `npm test` + `npm run check` xanh; commit, push. `### Kết quả` (liệt kê màn đã gắn).
 
 ## Mục: Rà code
