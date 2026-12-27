@@ -47,6 +47,12 @@ Link tải không còn phụ thuộc kho code. Còn các thứ sau (kiểm lại
 - `userAgent` của WebView chỉ áp cho trang, không áp cho yêu cầu do service worker tự gửi. Chặn theo UA qua `curl` hay mở 1 lần đều không lộ lỗi.
 - Đổi chặn/UA/cookie ở middleware → kiểm trên PROD bằng trình duyệt có service worker: mở `/` ≥ 3 lần trong cùng 1 phiên (UA đặt bằng CDP `Emulation.setUserAgentOverride`, không đặt ở context), kèm ca "máy kẹt" (xoá cookie khi SW đã cài). Lần 2 trở đi phải vẫn 200.
 
+## Kiểm khoá ký TRƯỚC khi chạy `release.sh`
+
+- APK đã phát hành ký bằng khoá SHA-1 `19:2E:7A:…:86:6F`. Kiểm khoá của máy: `keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA1`.
+- Khác → KHÔNG chạy `release.sh`: script chỉ in SHA-1, không tự dừng. APK khác khoá không cài đè được, đăng nhập Google hỏng, và `min_version_code` mới sẽ chặn app đang cài.
+- Máy của owner ngày 2026-12-27 có khoá `85:A4:80:37:…` (không khớp). JDK 17 không có; JDK 21 ở `~/.local/opt/jdk-21.0.11+10` build được (~17 phút, 2 worker).
+
 ## Ghi chú v1.0.3 (2026-12-25, build 17)
 
 - Vỏ app không đổi so với v1.0.2. Phần mới là "quên mật khẩu bằng mã" ở web, đã lên PROD từ trước.

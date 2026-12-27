@@ -67,5 +67,5 @@ Cần PO: chưa bấm thử thật ở 390 px (luật khoá bước, 3 ô lọc,
 Vai: devops
 Phụ thuộc cứng: Kiểm
 Deploy: có — owner (2026-12-27): "xong thì tự build và release" · "Ok cho tự deploy và release".
-- [ ] Đưa commit lên `origin/main`; deploy web PROD theo `docs/release.md` (worktree sạch); kiểm 2 màn trên PROD.
+- [x] Đưa commit lên `origin/main`; deploy web PROD theo `docs/release.md` (worktree sạch); kiểm 2 màn trên PROD. → Web đã lên PROD ở commit `6133ced0`. 2 màn cần đăng nhập nên chưa kiểm bằng mắt (owner 1B tự thử).
 - [ ] Build + release APK theo `docs/release.md` (số phiên bản kế tiếp, khoá ký khớp, GitHub Release, link tải 200 rồi mới ghi `app_config`). Cập nhật `wip/index.md`. `### Kết quả phát hành` (bản web, tag, link, cách lùi).
