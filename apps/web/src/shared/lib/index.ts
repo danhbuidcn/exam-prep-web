@@ -1,3 +1,4 @@
+export { playAnswerSound } from "./answer-sound";
 export { cn } from "./class-names";
 export { MAX_ENTRIES, clearContentCache, readCache, writeCache } from "./content-cache";
 export { clock, fill } from "./format";
