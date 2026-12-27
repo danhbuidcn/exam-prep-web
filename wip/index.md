@@ -4,8 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-27 | Phát hành APK 1.0.4 bằng khoá ký cũ | ⬜ chờ worker | [2026-12-27-apk-release-v1.0.4.md](2026-12-27-apk-release-v1.0.4.md) |
-| 2026-12-27 | Lộ trình bấm được mục chưa xong + lọc Hằng ngày gọn, rồi phát hành | 🔄 worker | [2026-12-27-road-step-and-daily-filter.md](2026-12-27-road-step-and-daily-filter.md) |
+| 2026-12-27 | Phát hành APK 1.0.4 bằng khoá ký cũ | ✅ xong | [2026-12-27-apk-release-v1.0.4.md](2026-12-27-apk-release-v1.0.4.md) |
+| 2026-12-27 | Lộ trình bấm được mục chưa xong + lọc Hằng ngày gọn, rồi phát hành | ✅ xong | [2026-12-27-road-step-and-daily-filter.md](2026-12-27-road-step-and-daily-filter.md) |
 | 2026-12-25 | Bản mẫu trang tải app, lượt 2 | ✅ xong | [2026-12-25-download-page-mockup-v2.md](2026-12-25-download-page-mockup-v2.md) |
 | 2026-12-25 | Bản mẫu trang tải app trên github.io | ✅ xong | [2026-12-25-download-page-mockup.md](2026-12-25-download-page-mockup.md) |
 | 2026-12-25 | Bấm tải trong app là tải thẳng APK mới nhất, không qua trang GitHub | ✅ xong | [2026-12-25-direct-apk-download.md](2026-12-25-direct-apk-download.md) |

@@ -68,16 +68,7 @@ Vai: devops
 Phụ thuộc cứng: Kiểm
 Deploy: có — owner (2026-12-27): "xong thì tự build và release" · "Ok cho tự deploy và release".
 - [x] Đưa commit lên `origin/main`; deploy web PROD theo `docs/release.md` (worktree sạch); kiểm 2 màn trên PROD. → Web đã lên PROD ở commit `6133ced0`. 2 màn cần đăng nhập nên chưa kiểm bằng mắt (owner 1B tự thử).
-- [ ] Build + release APK theo `docs/release.md` (số phiên bản kế tiếp, khoá ký khớp, GitHub Release, link tải 200 rồi mới ghi `app_config`). Cập nhật `wip/index.md`. `### Kết quả phát hành` (bản web, tag, link, cách lùi).
-
-### Handoff
-
-Cần owner/PO: đưa file khoá ký cũ (`debug.keystore`, SHA-1 `19:2E:7A:…:86:6F`) của máy đã build v1.0.3, chép vào `~/.android/debug.keystore` máy này (giữ file đang có dưới tên khác).
-
-- Đang ở: web đã lên PROD; APK 1.0.4 (build 18) CHƯA phát hành. Không tag, không GitHub Release, `app_config` vẫn 1.0.3 / 17.
-- Lý do dừng: APK build ra ký khoá `85:A4:80:37:…`, khác khoá đã phát hành. Đã tìm file khoá trong `/home`, `/media`, `/mnt`, `/tmp`: không thấy.
-- Không gấp: từ v1.0.3 vỏ app (`apps/mobile`) chỉ đổi số phiên bản; app đang cài nhận giao diện mới qua web.
-- Bước tiếp (khi có khoá): `npm ci` → chép 2 file env → lệnh nền `JAVA_HOME=~/.local/opt/jdk-21.0.11+10 npm run release -w apps/mobile -- 1.0.4 18` (~17 phút) → kiểm SHA-1 → tag `v1.0.4` → GitHub Release ở `danhbuidcn/exam-prep-download` (file `exam-prep.apk`) → link tải 200 + SHA-256 khớp → ghi `app_config`. Không chạy `scripts/release.sh` (sẽ deploy web lại).
+- [x] Build + release APK theo `docs/release.md` (số phiên bản kế tiếp, khoá ký khớp, GitHub Release, link tải 200 rồi mới ghi `app_config`). Cập nhật `wip/index.md`. `### Kết quả phát hành` (bản web, tag, link, cách lùi). → Đã phát hành 1.0.4 (build 18) bằng khoá cũ, xem [2026-12-27-apk-release-v1.0.4.md](2026-12-27-apk-release-v1.0.4.md).
 
 ### Kết quả phát hành
 

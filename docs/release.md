@@ -52,6 +52,15 @@ Link tải không còn phụ thuộc kho code. Còn các thứ sau (kiểm lại
 - APK đã phát hành ký bằng khoá SHA-1 `19:2E:7A:…:86:6F`. Kiểm khoá của máy: `keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA1`.
 - Khác → KHÔNG chạy `release.sh`: script chỉ in SHA-1, không tự dừng. APK khác khoá không cài đè được, đăng nhập Google hỏng, và `min_version_code` mới sẽ chặn app đang cài.
 - Máy của owner ngày 2026-12-27 có khoá `85:A4:80:37:…` (không khớp). JDK 17 không có; JDK 21 ở `~/.local/opt/jdk-21.0.11+10` build được (~17 phút, 2 worker).
+- Khoá đúng để ở `~/keys/exam-prep/debug.keystore` (ngoài repo, không commit; bản gốc ở Google Drive của owner). Không ghi đè `~/.android/debug.keystore`; truyền khoá qua env, không in chuỗi base64:
+  ```bash
+  ANDROID_KEYSTORE_BASE64="$(base64 -w0 ~/keys/exam-prep/debug.keystore)" ANDROID_KEYSTORE_PASSWORD=android ANDROID_KEY_ALIAS=androiddebugkey scripts/release.sh <version> <versionCode>
+  ```
+
+## Ghi chú v1.0.4 (2026-12-27, build 18)
+
+- Vỏ app không đổi so với v1.0.3, chỉ đổi số phiên bản. Phần mới là giao diện web đã lên PROD (commit `6133ced0`).
+- APK ký khoá debug, SHA-1 `19:2E:7A:…:86:6F`. SHA-256 APK: `52ffa00e2b344a49155cc57f77ae78cbda97c91fae8a70cac7dc003feb3af0b8`.
 
 ## Ghi chú v1.0.3 (2026-12-25, build 17)
 
