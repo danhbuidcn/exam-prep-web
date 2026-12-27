@@ -47,6 +47,21 @@ File liên quan:
 
 ## Mục: Mở lại kết quả
 Vai: dev
+
+### Handoff
+2026-12-28: dừng vì hết ngân sách ngữ cảnh, khi đang làm bước 1. Chưa sửa code, chưa chạy test.
+
+Đã đọc mã (chưa tái hiện bằng chạy app):
+- Link mở bài: `directHref` trong `packages/core/src/modules/learning-road/application/road-links.ts`. Bước 1 = `pron:s0-1`, `grammar:a1a2/to-be#1`, `dictation:a1-01-at-the-market` (`content/road/curriculum.json`).
+- Ngữ pháp: đáp án đã lưu từng câu (`grammar_progress.answers`); `PracticeRunner` nhận đủ `prior` thì tự hiện kết quả + đáp án. Vậy "Câu 1/20" nghĩa là `prior` rỗng hoặc lệch.
+  - Nghi 1: bộ nhớ đệm trang của Next, `staleTimes.dynamic: 30` (`apps/web/next.config.ts:40`). `learningApiAction` gọi `/ielts/grammar/answers` không `revalidate`.
+  - Nghi 2: mục "Xong" mà không có đáp án (`loadDays` trong `road-days.ts`: đề mốc/thi đơn vị đạt, ngày bị bỏ qua trước `startDay`).
+  - Nghi 3: id câu hỏi đổi sau khi nạp lại nội dung (chưa kiểm).
+- `practice-summary.tsx` KHÔNG có nút "Làm lại" (chỉ "Xem lại", bài tiếp). Plan ghi là đang có: cần grep i18n xem nút/chữ "Làm lại" ở đâu. API xoá có sẵn (`apps/api/src/routes/grammar.routes.ts:45`), web chưa gọi. `reset` xoá cả `completed_at`; ô "Xong" của Lộ trình lưu riêng (`doneDayItems`).
+- Phát âm: `use-pron-lesson.ts` luôn tạo lượt mới (`startPronAction`). `pronunciation_progress` chỉ lưu `best_percent, last_percent, passed_at`; chưa kiểm bảng lượt làm có lưu đáp án không (`supabase/migrations/20261120100001_pronunciation.sql`). Màn kết quả: `ui/pron-result.tsx`.
+
+Bước tiếp: (1) lập bảng loại mục: grammar, pronunciation, dictation, vocab_new, còn lại (xem `PLAN_KIND`, `FIXED`); (2) tái hiện ngữ pháp bằng test hoặc app cục bộ để chốt nghi 1/2/3; rồi bước 2–4.
+
 - [ ] 1. Tìm nguyên nhân trên từng loại mục của Lộ trình (link mở bài, màn bài học, dữ liệu đã lưu). Ghi bảng loại · lưu gì · có màn kết quả không · nguyên nhân.
 - [ ] 2. Viết test đỏ cho AC1 và AC2 rồi sửa ít nhất cho qua. "Làm lại" không được làm mất trạng thái "Xong".
 - [ ] 3. Làm AC3 cho các loại còn lại theo giả định trên.
