@@ -35,3 +35,7 @@ apps/web/.wrangler/
 .superpowers/sdd/
 .superpowers/*.lock
 client_secret_*.json
+
+# Signing keys: local only, the repo is public
+*.keystore
+*.jks

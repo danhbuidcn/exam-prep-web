@@ -24,6 +24,7 @@ tar --exclude=.git --exclude=node_modules --exclude=.next --exclude='.env.local'
   --exclude=ai_logs --exclude=.superpowers --exclude=./docs --exclude=./wip --exclude=./playbook --exclude=supabase/.temp --exclude=supabase/.branches \
   --exclude=./content/seed --exclude=./content/vocab --exclude=./content/pronunciation --exclude=./content/scripts \
   --exclude=./apps/mobile/android --exclude=./apps/mobile/dist --exclude=./apps/mobile/.env \
+  --exclude='*.keystore' --exclude='*.jks' \
   -cf - . | tar -xf - -C "$SRC"
 cd "$SRC"
 npx -y vercel@latest deploy --prod --yes --token "$TOKEN" "$@"

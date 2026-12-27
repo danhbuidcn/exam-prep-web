@@ -49,12 +49,12 @@ Link tải không còn phụ thuộc kho code. Còn các thứ sau (kiểm lại
 
 ## Kiểm khoá ký TRƯỚC khi chạy `release.sh`
 
-- APK đã phát hành ký bằng khoá SHA-1 `19:2E:7A:…:86:6F`. Kiểm khoá của máy: `keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA1`.
+- APK đã phát hành ký bằng khoá SHA-1 `19:2E:7A:…:86:6F`. Kiểm khoá dùng để build (lệnh chạy từ gốc repo): `keytool -list -v -keystore apps/mobile/keys/debug.keystore -storepass android | grep SHA1`.
 - Khác → KHÔNG chạy `release.sh`: script chỉ in SHA-1, không tự dừng. APK khác khoá không cài đè được, đăng nhập Google hỏng, và `min_version_code` mới sẽ chặn app đang cài.
 - Máy của owner ngày 2026-12-27 có khoá `85:A4:80:37:…` (không khớp). JDK 17 không có; JDK 21 ở `~/.local/opt/jdk-21.0.11+10` build được (~17 phút, 2 worker).
-- Khoá đúng để ở `~/keys/exam-prep/debug.keystore` (ngoài repo, không commit; bản gốc ở Google Drive của owner). Không ghi đè `~/.android/debug.keystore`; truyền khoá qua env, không in chuỗi base64:
+- Khoá đúng để ở `apps/mobile/keys/debug.keystore` (git bỏ qua; repo public nên không bao giờ commit). Bản sao trên Google Drive của owner: `Exam Prep Web/mobile/keys/debug.keystore`. `git clean -x` xoá mất file này và worktree mới không có nó: chép lại từ Drive. Không ghi đè `~/.android/debug.keystore`; truyền khoá qua env, không in chuỗi base64:
   ```bash
-  ANDROID_KEYSTORE_BASE64="$(base64 -w0 ~/keys/exam-prep/debug.keystore)" ANDROID_KEYSTORE_PASSWORD=android ANDROID_KEY_ALIAS=androiddebugkey scripts/release.sh <version> <versionCode>
+  ANDROID_KEYSTORE_BASE64="$(base64 -w0 apps/mobile/keys/debug.keystore)" ANDROID_KEYSTORE_PASSWORD=android ANDROID_KEY_ALIAS=androiddebugkey scripts/release.sh <version> <versionCode>
   ```
 
 ## Ghi chú v1.0.4 (2026-12-27, build 18)

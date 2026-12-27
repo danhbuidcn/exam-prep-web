@@ -24,10 +24,23 @@ Owner (2026-12-27 18:54): khoá ở `~/keys/exam-prep` phải nằm trong thư m
 
 ## Plan
 
-- [ ] Chặn trước: thêm `*.keystore` và `*.jks` vào `.gitignore` gốc; thêm `--exclude='*.keystore' --exclude='*.jks'` vào lệnh `tar` trong `apps/web/scripts/deploy.sh`. Kiểm: `git check-ignore -v apps/mobile/keys/debug.keystore` ra đúng luật; chạy riêng lệnh `tar` sang thư mục tạm, không thấy file khoá (không chạy deploy thật).
-- [ ] Chép (`cp -p`) khoá vào `apps/mobile/keys/`, `chmod 600`. Kiểm: `sha256sum` hai bản trùng nhau; `keytool -list -v -keystore apps/mobile/keys/debug.keystore -storepass android | grep SHA1` ra `19:2E:7A:…:86:6F` (keytool: `~/.local/opt/jdk-21.0.11+10/bin/`); `git status` không hiện file khoá.
-- [ ] Sửa `docs/release.md` mục "Kiểm khoá ký TRƯỚC khi chạy `release.sh`": lệnh kiểm và lệnh build trỏ `apps/mobile/keys/debug.keystore`; ghi đường dẫn Drive và nhắc `git clean -x` xoá mất file. Đường dẫn trong lệnh là tính từ gốc repo.
-- [ ] Đặt bản sao trên Drive theo đường dẫn ở Context (`rclone copyto`, không xoá gì trên Drive). Kiểm: `rclone check` hoặc so md5 với bản trong repo.
-- [ ] Chỉ khi 2 bước kiểm SHA-256 và SHA-1 đạt: xoá `~/keys/exam-prep/debug.keystore` và thư mục `~/keys/exam-prep` nếu rỗng. Commit riêng file đã sửa, `git show --stat HEAD` không có file khoá, rồi push.
+- [x] Chặn trước: thêm `*.keystore` và `*.jks` vào `.gitignore` gốc; thêm `--exclude='*.keystore' --exclude='*.jks'` vào lệnh `tar` trong `apps/web/scripts/deploy.sh`. Kiểm: `git check-ignore -v apps/mobile/keys/debug.keystore` ra đúng luật; chạy riêng lệnh `tar` sang thư mục tạm, không thấy file khoá (không chạy deploy thật).
+  - Kết quả: `git check-ignore` ra `.gitignore:40:*.keystore`; chạy riêng lệnh `tar`: 0 file khoá trong gói.
+- [x] Chép (`cp -p`) khoá vào `apps/mobile/keys/`, `chmod 600`. Kiểm: `sha256sum` hai bản trùng nhau; `keytool -list -v -keystore apps/mobile/keys/debug.keystore -storepass android | grep SHA1` ra `19:2E:7A:…:86:6F` (keytool: `~/.local/opt/jdk-21.0.11+10/bin/`); `git status` không hiện file khoá.
+  - Kết quả: SHA-256 hai bản trùng (`541877a1…`), SHA-1 `19:2E:7A:…:86:6F`, quyền 600, `git status` không hiện khoá.
+- [x] Sửa `docs/release.md` mục "Kiểm khoá ký TRƯỚC khi chạy `release.sh`": lệnh kiểm và lệnh build trỏ `apps/mobile/keys/debug.keystore`; ghi đường dẫn Drive và nhắc `git clean -x` xoá mất file. Đường dẫn trong lệnh là tính từ gốc repo.
+  - Kết quả: đã sửa lệnh kiểm và lệnh build, ghi đường dẫn Drive và nhắc `git clean -x`.
+- [x] Đặt bản sao trên Drive theo đường dẫn ở Context (`rclone copyto`, không xoá gì trên Drive). Kiểm: `rclone check` hoặc so md5 với bản trong repo.
+  - Kết quả: md5 bản Drive mới, bản Drive cũ và bản trong repo trùng nhau; bản cũ giữ nguyên.
+- [x] Chỉ khi 2 bước kiểm SHA-256 và SHA-1 đạt: xoá `~/keys/exam-prep/debug.keystore` và thư mục `~/keys/exam-prep` nếu rỗng. Commit riêng file đã sửa, `git show --stat HEAD` không có file khoá, rồi push.
+  - Kết quả: đã xoá bản cũ và thư mục `~/keys/exam-prep`.
 
 ## Kết quả
+
+- Đã đổi: `.gitignore`, `apps/web/scripts/deploy.sh`, `docs/release.md`. Khoá chuyển vào `apps/mobile/keys/debug.keystore` (không commit).
+- Không chạy deploy, release hay build APK: chưa kiểm build thật bằng đường dẫn mới.
+- Lời khách: không có dòng nào riêng cho việc này.
+- Quyết định tự chọn: đường dẫn Drive theo giả định ở Context.
+- `rclone` báo mã client dùng chung sắp bị Google ngừng trong 2026: cần tạo client riêng, nếu không lệnh Drive sẽ hỏng.
+- Đã dọn: thư mục tạm của bước thử `tar`.
+- Kinh nghiệm: không có gì mới.
