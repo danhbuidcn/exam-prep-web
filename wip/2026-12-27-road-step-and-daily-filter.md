@@ -18,8 +18,14 @@ Lịch: dev → qa → devops
 
 ## Mục: Sửa giao diện
 Vai: dev
-- [ ] 1. Lộ trình: mục chưa xong trong bước hiện tại bấm được (mở bài như mục đã xong). Luật khoá: bước sau chỉ mở khi bước trước xong hết mục "Bắt buộc"; bước bị khoá hiện ổ khoá + nhắc ngắn "Xong bước trước để mở". Test component (bắt chước `road.test.tsx`).
-- [ ] 2. Hằng ngày: thay 3 hàng chip bằng 3 ô chọn nhỏ trên 1 hàng (Trạng thái · Nhóm · Cấp), mỗi ô mở danh sách gọn ngay dưới ô (không popup lớn che màn hình), mặc định "Tất cả". Tìm xem trang khác có ô chọn dùng chung chưa; có thì dùng lại, và sửa luôn popup quá lớn của ô chọn đó. Test.
+### Handoff
+Dừng vì phiên quá dài. Còn lại: bước 3 (chạy `npm test` đủ bộ, chụp 390 px sáng/tối trước/sau vào `wip/assets/2026-12-27/` — không mở máy ảo, dùng Playwright trên web cục bộ nếu cần, `### Kết quả sửa`, commit). `npm ci` đã chạy trong worktree.
+- Bước 1 xong (commit 259d5856): trang lộ trình đã có luật khoá bước (bước sau khoá tới khi bước trước xong mục "Bắt buộc"). Lỗi thật: ngày đã đạt (state `done`) không hiện nút cho mục "Thêm" chưa xong, và href chỉ có cho ngày hiện tại. Sửa: API `readRoadMap` thêm `href` cho mục của ngày current/done (`withMapHrefs` ở `packages/core/.../road-links.ts`); `day-map-parts.tsx` hiện nút "Bắt đầu" cho ngày done. Test thêm ở `day-map.test.tsx`.
+- Bước 2 xong (commit f35dde36): `topic-list.tsx` dùng 3 ô `Picker compact` trên 1 hàng; `shared/ui/picker.tsx` thêm prop `compact` (ô thấp 40px, danh sách ngay dưới ô, cao tối đa 240px). Test trong `topic-list.test.tsx` xanh.
+- Chưa kiểm: `tsc` toàn bộ, `npm test` toàn bộ, ảnh chụp.
+
+- [x] 1. Lộ trình: mục chưa xong trong bước hiện tại bấm được (mở bài như mục đã xong). Luật khoá: bước sau chỉ mở khi bước trước xong hết mục "Bắt buộc"; bước bị khoá hiện ổ khoá + nhắc ngắn "Xong bước trước để mở". Test component (bắt chước `road.test.tsx`).
+- [x] 2. Hằng ngày: thay 3 hàng chip bằng 3 ô chọn nhỏ trên 1 hàng (Trạng thái · Nhóm · Cấp), mỗi ô mở danh sách gọn ngay dưới ô (không popup lớn che màn hình), mặc định "Tất cả". Tìm xem trang khác có ô chọn dùng chung chưa; có thì dùng lại, và sửa luôn popup quá lớn của ô chọn đó. Test.
 - [ ] 3. `npm test` xanh; chụp 390 px sáng/tối trước/sau → `wip/assets/2026-12-27/`. Commit. `### Kết quả sửa`.
 
 ## Mục: Kiểm
