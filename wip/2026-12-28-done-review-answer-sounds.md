@@ -78,7 +78,37 @@ Trang Hôm nay đã có nút "Làm lại" cho mục xong (`entities/learning-roa
 ## Mục: Âm đúng sai và nút loa
 Vai: dev
 Phụ thuộc: Mở lại kết quả
-- [ ] 1. Kiểm `speechSynthesis` trong WebView APK (tài liệu chính thức; máy thật nếu đang cắm, không mở máy ảo). Ghi kết luận và nguồn.
+
+### Handoff
+2026-12-28: bước 1 xong. Chưa sửa mã. Làm tiếp bước 2, không khảo sát lại.
+
+**Bước 1 – kết luận:** WebView Android không có `speechSynthesis` → `say()` câm trong APK, phải làm bước 4. Nguồn: MDN browser-compat-data 8.1.14, `api.SpeechSynthesis` `webview_android: false` (crbug.com/40417848), https://unpkg.com/@mdn/browser-compat-data/data.json, đọc 2026-12-28. Web Audio (`AudioContext`) chạy được (WebView ≥ 37). Máy thật `cmsotot8jnt8w4i7` đang cắm (`adb`), chưa thử trên máy.
+
+**Thiết kế đã chốt:**
+- `shared/lib/answer-sound.ts`: `playAnswerSound(ok)`, 1 `AudioContext` dùng chung, `resume()`, bọc `try`. Gọi trong hàm chấm (không gọi lúc render, nên xem lại câu cũ không phát). Lần trả lời lại (retry) cũng phát.
+- Chuyển `say()` từ `features/vocabulary/model/say-word.ts` xuống `shared/` (nó dùng `storedRate` của `shared/ui`), export lại ở `features/vocabulary`. Thêm `SayButton` kiểu nút `Volume2` đang có.
+- Bước 4: `say()` gửi `{v:1,type:"say",text,lang,rate}` qua `window.ReactNativeWebView` khi `__EXAM_APP__.tts`; app cũ 1.0.4 không có cờ → như cũ. Sửa `apps/mobile/src/features/web/{speech-bridge,useDeviceSpeech}.ts` (`appFlagScript`, `parseSpeechCommand`, test `src/__tests__/speech-bridge.test.ts`), thêm `expo-speech` bằng `npx expo install expo-speech`. Mẫu cầu phía web: `apps/web/src/shared/lib/app-speech.ts`.
+- Câu để đọc: đề có chỗ trống `___` thì điền đáp án; không thì đọc đáp án tiếng Anh. Không đọc chữ tiếng Việt (kiểm dữ liệu từng loại trước).
+
+**Màn cần gắn** (dưới `apps/web/src/`):
+| Màn | Chỗ gắn âm | Nút loa |
+| --- | --- | --- |
+| Ngữ pháp (bài + sổ lỗi) | `features/grammar/model/use-practice-run.ts`: `submit` (trừ `typo`), `checkAgain` | thêm ở `ui/practice-question.tsx` (`result && retry.open && ok`) |
+| Từ: trắc nghiệm nhóm | `_pages/vocabulary/group-session/ui/mcq-step.tsx` `pick` | thêm |
+| Từ: nghe chép | `.../listen-step.tsx` `finish` | đã có `AudioBar`, không thêm |
+| Từ: ghép cặp | `.../match-step.tsx` `pickDefinition` | không (không có câu để đọc) |
+| Từ: viết câu (AI chấm) | `.../write-step.tsx` `check`, `status === "done"` theo `grammarOk` | thêm khi đúng |
+| Ôn từ | `_pages/vocabulary/review/model/use-review-session.ts` `answer` (`opts.correct`; không phát khi `later`, không phát cho thẻ lật tự chấm nếu không có đúng/sai) | `ui/review-feedback.tsx`; kiểm `review-exercises.tsx` đã có loa chưa |
+| Động từ bất quy tắc | `irregular-verbs/ui/verb-quiz.tsx` `check` | đã có, không thêm |
+| Bài học | `_pages/study/lesson/ui/exercise-block.tsx` mọi `onResolve` sau chấm (không phát khi `skip`) | thêm; loại `dictation` đã có |
+| Phát âm | `_pages/pronunciation/step/model/use-pron-lesson.ts` `settle` (`counted && !skipped`) | thêm ở `ui/exercise-foot.tsx` chỉ khi `pronunciation-items.tsx` chưa hiện `PlayButton`/`pn-plays` cho loại đó; xem cả `letter-stages.tsx`, `sort-stage.tsx` |
+| Chép chính tả | `_pages/pronunciation/dictation-lesson/model/use-dictation-run.ts` `check` (`marks.every`) | đã có trình phát câu, không thêm |
+| Chủ đề | `_pages/topics/ui/topic-quiz.tsx` `onClick` chọn đáp án | thêm |
+
+Không gắn (chấm cuối bài / đề thi): `grammar/check` (chuyển câu ngay, không báo đúng sai), `road/stage-exam`, thi thử. Chưa xem: `_pages/grammar/overview/ui/lesson-card*.tsx` (có so `.answer`), `mock-test/error-log`.
+
+Lưu ý: worker mục "Mở lại kết quả" sửa `features/grammar/ui/practice-runner.tsx`, `practice-summary.tsx`: xem `git log` trước khi sửa vùng ngữ pháp.
+- [x] 1. Kiểm `speechSynthesis` trong WebView APK (tài liệu chính thức; máy thật nếu đang cắm, không mở máy ảo). Ghi kết luận và nguồn. → không có; xem `### Handoff`.
 - [ ] 2. AC4: một hàm âm đúng/sai dùng chung, gắn vào mọi màn chấm ngay; test hàm được gọi đúng 1 lần, đúng loại.
 - [ ] 3. AC5: nút loa sau câu đúng, đọc câu đã điền đủ; màn nào đã có nút loa thì không thêm nút thứ hai. Test.
 - [ ] 4. Nếu WebView không đọc được: thêm cầu đọc ở `apps/mobile` (xem Context), có test.
