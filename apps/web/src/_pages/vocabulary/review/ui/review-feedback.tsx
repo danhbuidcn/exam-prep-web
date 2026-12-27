@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, KbdHint } from "@/shared/ui";
+import { Button, KbdHint, SayButton } from "@/shared/ui";
 import { cn, fill } from "@/shared/lib";
 import { t } from "@exam-prep/i18n";
 import type { ReviewFeedback as Feedback } from "../model/review-queue";
@@ -24,7 +24,10 @@ export function ReviewFeedback({ feedback, step, review, locale }: ExerciseProps
             : "border-destructive/40 bg-destructive/6",
       )}
     >
-      <b className={feedback.later ? "text-warning" : feedback.ok ? "text-success" : "text-destructive"}>{tr(feedbackTitle(feedback))}</b>
+      <div className="flex items-center justify-between gap-2">
+        <b className={feedback.later ? "text-warning" : feedback.ok ? "text-success" : "text-destructive"}>{tr(feedbackTitle(feedback))}</b>
+        {feedback.ok && !feedback.later && step.exercise !== "flip" && <SayButton text={w.exampleEn || w.text} locale={locale} />}
+      </div>
       {feedback.msg && <p className="text-sm">{feedback.msg}</p>}
       {!feedback.ok && (
         <p className="text-sm">

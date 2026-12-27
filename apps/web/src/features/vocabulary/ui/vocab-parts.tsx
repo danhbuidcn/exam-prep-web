@@ -5,7 +5,7 @@ import { Play } from "lucide-react";
 import { Button } from "@/shared/ui";
 import { fill, cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { say } from "../model/say-word";
+import { say } from "@/shared/ui";
 
 export function ListenButtons({ text, locale }: { text: string; locale: Locale }) {
   return (

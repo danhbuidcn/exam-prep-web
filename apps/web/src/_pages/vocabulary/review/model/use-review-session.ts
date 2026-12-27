@@ -1,5 +1,6 @@
 "use client";
 
+import { playAnswerSound } from "@/shared/lib";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { learningApiAction } from "@/shared/api";
@@ -50,6 +51,7 @@ export function useReviewSession(session: ReviewSessionData, locale: Locale) {
   const answer = useCallback(
     async (rating: Rating, opts: { correct: boolean; usedHint?: boolean; msg?: string }) => {
       if (!step || !step.direction || step.exercise === "intro") return;
+      if (step.exercise !== "flip") playAnswerSound(opts.correct);
       if (!firstTry.current.has(step.key)) firstTry.current.set(step.key, opts.correct);
       setAnswered((n) => n + 1);
       setPending(true);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { learningApiAction } from "@/shared/api";
+import { playAnswerSound } from "@/shared/lib";
 import { sameAnswer, useRetry, useStepNav } from "@/shared/ui";
 import type { AnswerResult } from "../ui/grammar-shared";
 import { LETTERS, type Done, type PracticeFeedback, type PracticeItem } from "./practice-types";
@@ -74,6 +75,7 @@ export function usePracticeRun({
         } else {
           setFeedback({ kind: "final", result });
           retry.first(result.verdict === "correct");
+          playAnswerSound(result.verdict === "correct");
           setResults((r) => ({
             ...r,
             [e.id]: {
@@ -99,7 +101,9 @@ export function usePracticeRun({
     (alreadyCorrect = false) => {
       const r = feedback?.kind === "final" ? feedback.result : null;
       if (!e || !r || (!alreadyCorrect && !value.trim())) return;
-      retry.second(alreadyCorrect ? r.alreadyCorrect : e.type === "recognition" ? value === r.answers[0] : sameAnswer(value, r.answers));
+      const right = alreadyCorrect ? r.alreadyCorrect : e.type === "recognition" ? value === r.answers[0] : sameAnswer(value, r.answers);
+      retry.second(right);
+      playAnswerSound(right);
     },
     [e, feedback, value, retry],
   );

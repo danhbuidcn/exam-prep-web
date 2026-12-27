@@ -56,6 +56,7 @@ export { StateCard, StateSkeleton, stateBtn } from "./state-card";
 export { Switch } from "./switch";
 export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants } from "./tabs";
 export { AUDIO_RATES, AudioBar, SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "./take-audio";
+export { SayButton, say } from "./say";
 export { TakeHeader } from "./take-header";
 export { RETRY_STATES, RetryBox, sameAnswer, useRetry, type RetryState } from "./take-retry";
 export { TakeSkeleton } from "./take-skeleton";

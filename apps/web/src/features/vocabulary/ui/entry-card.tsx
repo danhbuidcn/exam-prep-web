@@ -7,7 +7,7 @@ import { cn } from "@/shared/lib";
 import type { GroupWord } from "../model/group-types";
 import { ColoredWord, KeywordText, partsSpell } from "./mark";
 import { Chip } from "./vocab-parts";
-import { say } from "../model/say-word";
+import { say } from "@/shared/ui";
 
 import { EntryRelated, Section, label } from "./entry-related";
 

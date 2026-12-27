@@ -1,10 +1,10 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { RETRY_STATES, RetryBox, type RetryState } from "@/shared/ui";
+import { RETRY_STATES, RetryBox, SayButton, type RetryState } from "@/shared/ui";
 import { useSavedState } from "@/shared/ui";
 import { Button } from "@/shared/ui";
-import { fill } from "@/shared/lib";
+import { fill, playAnswerSound, spokenSentence } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 
@@ -18,7 +18,19 @@ export function NextRow({ label, onNext, disabled }: { label: string; onNext: ()
   );
 }
 
-export function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: string; answer?: string; locale: Locale }) {
+export function Feedback({
+  ok,
+  why,
+  answer,
+  spoken,
+  locale,
+}: {
+  ok: boolean;
+  why?: string;
+  answer?: string;
+  spoken?: string | null;
+  locale: Locale;
+}) {
   return (
     <div
       role="status"
@@ -30,6 +42,7 @@ export function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: strin
       <b className={cn("flex items-center gap-1.5", ok ? "text-success" : "text-destructive")}>
         {ok ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
         {t(locale, ok ? "wordGroups.s.correct" : "wordGroups.s.wrong")}
+        {ok && spoken && <SayButton text={spoken} locale={locale} className="ml-auto" />}
       </b>
       {!ok && answer && <p className="text-sm">{fill(t(locale, "wordGroups.s.answerIs"), { a: answer })}</p>}
       {why && <p className="text-sm">{why}</p>}
@@ -66,9 +79,11 @@ export function McqStep({
       setPicked(i);
       setRs(i === mcq.answer ? "none" : "wrong");
       onResult(i === mcq.answer);
+      playAnswerSound(i === mcq.answer);
     } else if (rs === "again" && i !== picked) {
       setSecond(i);
       setRs(i === mcq.answer ? "late" : "shown");
+      playAnswerSound(i === mcq.answer);
     }
   };
   const wrongPick = (i: number) => (i === picked || i === second) && i !== mcq.answer;
@@ -95,7 +110,7 @@ export function McqStep({
         ))}
       </div>
       {rs === "wrong" && <RetryBox locale={locale} onAgain={() => setRs("again")} onShow={() => setRs("shown")} />}
-      {open && <Feedback ok={picked === mcq.answer || rs === "late"} why={mcq.whyVi} answer={mcq.options[mcq.answer]} locale={locale} />}
+      {open && <Feedback ok={picked === mcq.answer || rs === "late"} why={mcq.whyVi} answer={mcq.options[mcq.answer]} spoken={spokenSentence(mcq.q, mcq.options[mcq.answer])} locale={locale} />}
       {rs === "late" && <p className="text-sm text-muted-foreground">{t(locale, "retry.late")}</p>}
       <NextRow label={t(locale, "wordGroups.s.next")} onNext={onNext} disabled={!open} />
     </section>

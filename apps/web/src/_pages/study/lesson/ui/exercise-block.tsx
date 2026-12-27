@@ -5,25 +5,14 @@ import { Sparkles, Volume2 } from "lucide-react";
 import type { LessonExercise } from "@exam-prep/core/src/modules/lesson/domain/types";
 import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/modules/lesson/domain/grade";
 import { checkLessonAnswerAction } from "@/shared/api";
-import { useCtrlReplay } from "@/shared/ui";
-import { cn } from "@/shared/lib";
+import { say, useCtrlReplay } from "@/shared/ui";
+import { cn, playAnswerSound } from "@/shared/lib";
 import type { StepAnswer } from "@/features/lesson-progress";
 import { ExerciseNotes, btnOutline, type AiStatus, type Tr } from "./exercise-notes";
 
 const btnPrimary =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-50";
 const input = "min-h-11 w-full min-w-0 rounded-xl border bg-background px-3 py-2 text-base disabled:opacity-70";
-
-function speak(text: string, rate: number): boolean {
-  const synth = typeof window === "undefined" ? undefined : window.speechSynthesis;
-  if (!synth) return false;
-  synth.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB";
-  u.rate = rate;
-  synth.speak(u);
-  return true;
-}
 
 export function ExerciseBlock({
   code,
@@ -50,18 +39,23 @@ export function ExerciseBlock({
   const lastRate = useRef(0.9);
   const play = (rate: number) => {
     lastRate.current = rate;
-    if (ex.kind === "dictation") setAudioError(!speak(ex.sentence, rate));
+    if (ex.kind === "dictation") setAudioError(!say(ex.sentence, "en-GB", rate));
   };
   useCtrlReplay(() => play(lastRate.current), ex.kind === "dictation" && !locked);
   const tries = answer?.tries ?? 0;
   const shown = done ? String(answer?.value ?? "") : text;
 
+  const grade = (ok: boolean, value: string | number) => {
+    playAnswerSound(ok);
+    onResolve({ ...attemptResult(tries, ok), value });
+  };
+
   const submitText = () => {
     const value = text.trim();
     if (!value) return setEmpty(true);
     setEmpty(false);
-    if (ex.kind === "short") onResolve({ ...attemptResult(tries, gradeShort(ex, value)), value });
-    else if (ex.kind === "dictation") onResolve({ ...attemptResult(tries, gradeLessonDictation(ex, value).ok), value });
+    if (ex.kind === "short") grade(gradeShort(ex, value), value);
+    else if (ex.kind === "dictation") grade(gradeLessonDictation(ex, value).ok, value);
   };
 
   const submitOpen = async () => {
@@ -74,6 +68,7 @@ export function ExerciseBlock({
       const res = await checkLessonAnswerAction(code, ex.id, value);
       if (res.status === "done") {
         setAi("idle");
+        playAnswerSound(res.result.ok);
         onResolve({ state: res.result.ok ? "ok" : "reveal", tries: 1, value, feedback: res.result });
       } else setAi(res.status === "unavailable" || res.status === "quota" ? res.status : "failed");
     } catch {
@@ -105,7 +100,7 @@ export function ExerciseBlock({
                 key={k}
                 type="button"
                 disabled={locked}
-                onClick={() => onResolve({ ...attemptResult(tries, gradeChoice(ex, k)), value: k })}
+                onClick={() => grade(gradeChoice(ex, k), k)}
                 aria-pressed={picked}
                 className={cn("min-h-11 rounded-xl border px-3 py-2 text-left text-sm disabled:opacity-100", tone)}
               >

@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import { AudioBar } from "@/shared/ui";
 import { useSavedState } from "@/shared/ui";
 import { Button } from "@/shared/ui";
-import { fill } from "@/shared/lib";
+import { fill, playAnswerSound } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import type { GroupDetail } from "@/features/vocabulary";
@@ -34,6 +34,7 @@ export function ListenStep({
   const [ok, setOk] = useSavedState<boolean | null>(`${id}:ok`, null, (saved): saved is boolean => typeof saved === "boolean");
   const finish = (right: boolean, firstTry: boolean) => {
     setOk(right);
+    playAnswerSound(right);
     onResult(right && firstTry);
   };
   const check = () => {

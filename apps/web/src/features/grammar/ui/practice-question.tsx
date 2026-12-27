@@ -1,7 +1,7 @@
 "use client";
 
-import { KbdHint, RetryBox, TAKE_COLUMN } from "@/shared/ui";
-import { cn, fill } from "@/shared/lib";
+import { KbdHint, RetryBox, SayButton, TAKE_COLUMN } from "@/shared/ui";
+import { cn, fill, spokenSentence } from "@/shared/lib";
 import type { Locale } from "@exam-prep/i18n";
 import { LETTERS, type PracticeRun } from "../model/use-practice-run";
 import { btnOutline, btnPrimary, card, type Exercise } from "./grammar-shared";
@@ -42,6 +42,9 @@ export function PracticeQuestion({
     result,
     ok,
   } = run;
+  const key = result?.answers[0] ?? "";
+  const rightAnswer = result?.alreadyCorrect ? e.prompt : e.type === "recognition" ? (e.options?.[LETTERS.indexOf(key)] ?? "") : key;
+  const spoken = ok ? spokenSentence(e.prompt, rightAnswer) : null;
   return (
     <div className={cn(card, TAKE_COLUMN, "flex h-fit flex-col gap-3.5 p-4 sm:p-6")}>
       <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr(`grammar.type.${e.type}`)}</span>
@@ -130,6 +133,7 @@ export function PracticeQuestion({
           )}
         >
           <p>
+            {spoken && <SayButton text={spoken} locale={locale} className="float-right" />}
             <b className={ok ? "text-success" : "text-destructive"}>{tr(ok ? "grammar.correct" : "grammar.wrong")}</b>
             {ok && result.xp > 0 && retry.state !== "late" && (
               <b className="ml-2 text-primary-text">{fill(tr("grammar.xp"), { n: result.xp })}</b>

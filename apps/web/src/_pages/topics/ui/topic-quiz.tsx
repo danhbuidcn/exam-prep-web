@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { cn, fill } from "@/shared/lib";
-import { Button } from "@/shared/ui";
+import { cn, fill, playAnswerSound, spokenSentence } from "@/shared/lib";
+import { Button, SayButton } from "@/shared/ui";
+import type { Locale } from "@exam-prep/i18n";
 import type { Lesson, Question } from "../model/types";
 
 type Answers = (number | null)[];
@@ -14,12 +15,14 @@ export function Quiz({
   onAnswer,
   onDone,
   tr,
+  locale,
 }: {
   questions: Question[];
   answers: Answers;
   onAnswer: (q: number, option: number) => void;
   onDone: () => void;
   tr: Tr;
+  locale: Locale;
 }) {
   const first = answers.findIndex((a) => a === null);
   const [at, setAt] = useState(first < 0 ? 0 : first);
@@ -28,6 +31,7 @@ export function Quiz({
   const picked = answers[at] ?? null;
   if (!q) return null;
   const last = at === questions.length - 1;
+  const spoken = spokenSentence(q.q, q.options[q.answer]);
 
   return (
     <div className="space-y-4">
@@ -59,7 +63,10 @@ export function Quiz({
               <button
                 type="button"
                 disabled={picked !== null}
-                onClick={() => onAnswer(at, i)}
+                onClick={() => {
+                  playAnswerSound(i === q.answer);
+                  onAnswer(at, i);
+                }}
                 className={cn(
                   "min-h-12 w-full rounded-xl border bg-card px-4 py-2 text-left",
                   right && "border-green-600 bg-green-50 text-green-900",
@@ -74,7 +81,10 @@ export function Quiz({
       </ul>
       {picked !== null && (
         <section className="space-y-2 rounded-xl border bg-card p-4 text-sm">
-          <p className="font-semibold">{tr(picked === q.answer ? "topics.right" : "topics.wrong")}</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-semibold">{tr(picked === q.answer ? "topics.right" : "topics.wrong")}</p>
+            {picked === q.answer && spoken && <SayButton text={spoken} locale={locale} />}
+          </div>
           <p>{q.explain_vi}</p>
           {showEvidence ? (
             <blockquote className="border-l-2 pl-3 text-muted-foreground">{q.evidence}</blockquote>
