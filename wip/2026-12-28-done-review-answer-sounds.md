@@ -49,20 +49,28 @@ File liên quan:
 Vai: dev
 
 ### Handoff
-2026-12-28: dừng vì hết ngân sách ngữ cảnh, khi đang làm bước 1. Chưa sửa code, chưa chạy test.
+2026-12-28: bước 1 xong. Chưa sửa code, chưa chạy test. Làm tiếp bước 2. Không điều tra lại.
 
-Đã đọc mã (chưa tái hiện bằng chạy app):
-- Link mở bài: `directHref` trong `packages/core/src/modules/learning-road/application/road-links.ts`. Bước 1 = `pron:s0-1`, `grammar:a1a2/to-be#1`, `dictation:a1-01-at-the-market` (`content/road/curriculum.json`).
-- Ngữ pháp: đáp án đã lưu từng câu (`grammar_progress.answers`); `PracticeRunner` nhận đủ `prior` thì tự hiện kết quả + đáp án. Vậy "Câu 1/20" nghĩa là `prior` rỗng hoặc lệch.
-  - Nghi 1: bộ nhớ đệm trang của Next, `staleTimes.dynamic: 30` (`apps/web/next.config.ts:40`). `learningApiAction` gọi `/ielts/grammar/answers` không `revalidate`.
-  - Nghi 2: mục "Xong" mà không có đáp án (`loadDays` trong `road-days.ts`: đề mốc/thi đơn vị đạt, ngày bị bỏ qua trước `startDay`).
-  - Nghi 3: id câu hỏi đổi sau khi nạp lại nội dung (chưa kiểm).
-- `practice-summary.tsx` KHÔNG có nút "Làm lại" (chỉ "Xem lại", bài tiếp). Plan ghi là đang có: cần grep i18n xem nút/chữ "Làm lại" ở đâu. API xoá có sẵn (`apps/api/src/routes/grammar.routes.ts:45`), web chưa gọi. `reset` xoá cả `completed_at`; ô "Xong" của Lộ trình lưu riêng (`doneDayItems`).
-- Phát âm: `use-pron-lesson.ts` luôn tạo lượt mới (`startPronAction`). `pronunciation_progress` chỉ lưu `best_percent, last_percent, passed_at`; chưa kiểm bảng lượt làm có lưu đáp án không (`supabase/migrations/20261120100001_pronunciation.sql`). Màn kết quả: `ui/pron-result.tsx`.
+**Nguyên nhân gốc (đọc mã + ảnh `intake-2`):** trên bản đồ Lộ trình, mục đã xong chỉ hiện chữ "✓ Xong", không có link: `apps/web/src/_pages/road/map/ui/day-map-parts.tsx`, hàm `ItemRow` (`span.rwi-lk`). `item.href` vẫn có cho mục đã xong (`withMapHrefs`). Ảnh `intake-1` ("My job ___ boring") là ví dụ của AC4/AC5, không chứng minh lỗi mất đáp án. Ba "nghi" của lượt trước bỏ.
 
-Bước tiếp: (1) lập bảng loại mục: grammar, pronunciation, dictation, vocab_new, còn lại (xem `PLAN_KIND`, `FIXED`); (2) tái hiện ngữ pháp bằng test hoặc app cục bộ để chốt nghi 1/2/3; rồi bước 2–4.
+**Bước 2 (ngữ pháp):**
+1. Test đỏ + sửa `ItemRow`: mục xong có `href` thì giữ đúng hình "✓ Xong" nhưng là `Link` (`prefetch={false}`), bấm được cả hàng (`after:absolute after:inset-0`, `li` thêm `relative`). Không đổi chữ, màu, vị trí.
+2. Mở lại: `PracticeRunner` nhận đủ `prior` thì đã tự hiện điểm + đáp án (`features/grammar/model/use-practice-run.ts`, `firstOpen < 0`). Chỉ cần test.
+3. "Làm lại": thêm nút `btnOutline` chữ `t(locale,"road.redo")` vào `features/grammar/ui/practice-summary.tsx` (chỉ `mode === "lesson"`). `practice-runner.tsx` tách phần thân, đổi `key` và truyền `prior={{}}` khi làm lại. **Không** gọi `DELETE /ielts/grammar/progress` (xoá mất `completed_at` và đáp án). Máy chủ không ghi đè bài đã hoàn thành (`progressAfterAnswer`), nên mở lại lần sau vẫn thấy điểm lần đầu. Ghi vào `### Kết quả` cho PM.
 
-- [ ] 1. Tìm nguyên nhân trên từng loại mục của Lộ trình (link mở bài, màn bài học, dữ liệu đã lưu). Ghi bảng loại · lưu gì · có màn kết quả không · nguyên nhân.
+**Bước 3 (AC3):** bảng dưới. Phát âm: thêm hàm lấy lượt đã xong gần nhất (repo `supabase` phát âm + `finishPronunciationAttempt` trả `PronResult`, gọi lại không ghi gì), API + `pronunciation-step-page.tsx` truyền vào `use-pron-lesson.ts` (phase `result`, không gọi `start()`); chỉ khi mở từ Lộ trình (`roadNode`) và bước đã đạt. Nút làm lại đã có (`pn-again`). Chép chính tả: `GET /ielts/dictation/attempts/:id/summary` có sẵn; cần trả thêm id lượt đã xong gần nhất trong `lesson` (`findOpen` chỉ lấy lượt dở), `use-dictation-run.ts` khởi tạo `summary`; nút `dictation.redo` đã có.
+
+| Loại mục | Lưu gì | Màn kết quả | Cách làm |
+| --- | --- | --- | --- |
+| Ngữ pháp | đáp án từng câu (`grammar_progress.answers`) | có (điểm + đáp án đã chọn) | bước 2 |
+| Phát âm | đáp án từng câu (`pronunciation_attempts.answers`) | có (điểm + câu sai; không hiện đáp án đã chọn) | bước 3 |
+| Chép chính tả | `dictation_attempts.results` | có (tỉ lệ đúng + từ sai) | bước 3 |
+| Từ mới | chỉ gửi số câu đúng lần đầu, không lưu đáp án (`done-step.tsx`) | chỉ ngay sau bài | bỏ, hỏi owner |
+| Đọc, nghe, nói, viết, ôn từ, shadowing, sổ lỗi, đề kiểm | chưa kiểm từng loại; link tính lại mỗi lần (`resolveRoadTargets`, `FIXED`), không trỏ về lượt đã làm | chưa kiểm | bỏ, hỏi owner; với các loại này link "✓ Xong" mở bài/trang luyện như trang Hôm nay |
+
+Trang Hôm nay đã có nút "Làm lại" cho mục xong (`entities/learning-road/ui/road-parts.tsx`), đi cùng link nên tự hưởng.
+
+- [x] 1. Tìm nguyên nhân trên từng loại mục của Lộ trình (link mở bài, màn bài học, dữ liệu đã lưu). Ghi bảng loại · lưu gì · có màn kết quả không · nguyên nhân. → xong: nguyên nhân và bảng ở `### Handoff` trên.
 - [ ] 2. Viết test đỏ cho AC1 và AC2 rồi sửa ít nhất cho qua. "Làm lại" không được làm mất trạng thái "Xong".
 - [ ] 3. Làm AC3 cho các loại còn lại theo giả định trên.
 - [ ] 4. `npm test` + `npm run check` xanh; commit, push. `### Kết quả`.
