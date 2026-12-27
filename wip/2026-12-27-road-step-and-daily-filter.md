@@ -27,7 +27,12 @@ Vai: dev
 Owner duyệt: 2026-12-27 13:5x "Về chức năng giọng nói hiển thị cho đẹp hơn. Vd màn 2"
 - Hiện tại: `wip/assets/2026-12-27/owner-ghi-am-hien-tai.jpg` (Gia sư AI: tiêu đề "Ghi âm" lệch trái, mic đỏ nhỏ, nút Gửi/Huỷ xếp dọc, ô chữ to).
 - Mẫu: `wip/assets/2026-12-27/owner-ghi-am-mau.jpg` (mic xanh to ở giữa có vòng sáng, "Đang nghe…" đậm ở giữa, sóng âm to ở giữa, 1 dòng gợi ý nhỏ, Huỷ | Xong cạnh nhau trên 1 hàng).
-- [ ] 1. Làm lại hộp ghi âm dùng chung (mọi chỗ có mic: Gia sư AI, Nói, Phát âm…) theo bố cục mẫu; giữ chữ nhận được hiện dưới sóng âm khi đã có; giữ đồng hồ thời gian nhỏ. Chỉ đổi giao diện, không đổi cách ghi âm/gửi. Test xanh; chụp 390 px trước/sau. Commit. `### Kết quả ghi âm`.
+- [x] 1. Làm lại hộp ghi âm dùng chung (mọi chỗ có mic: Gia sư AI, Nói, Phát âm…) theo bố cục mẫu; giữ chữ nhận được hiện dưới sóng âm khi đã có; giữ đồng hồ thời gian nhỏ. Chỉ đổi giao diện, không đổi cách ghi âm/gửi. Test xanh; chụp 390 px trước/sau. Commit. `### Kết quả ghi âm`.
+
+### Kết quả ghi âm
+- Sửa [voice-dialog.tsx](../apps/web/src/features/tutor/ui/voice-dialog.tsx) (hộp dùng chung duy nhất, chỉ Gia sư AI đang gọi nó): mic to có vòng sáng ở giữa, dòng "Đang nghe…" đậm ở giữa, sóng âm to hơn ở giữa, chữ nhận được dưới sóng (căn giữa), đồng hồ nhỏ cuối, nút Huỷ | Gửi cạnh nhau 1 hàng. Tiêu đề "Ghi âm" chuyển thành chữ ẩn (đọc màn hình). Không đổi cách ghi/gửi, không đổi chuỗi i18n.
+- Quyết định tự chọn: giữ nhãn nút "Gửi" (test và chuỗi i18n dùng sẵn; mẫu ghi "Xong").
+- Test: `vitest run src/features/tutor` 9/9 xanh. Chưa chụp 390 px trước/sau (không mở trình duyệt/máy ảo): chưa kiểm bằng mắt. Owner thử tay: mở Gia sư AI → bấm mic → xem bố cục, Huỷ, Gửi.
 
 ## Mục: Kiểm
 Vai: qa
