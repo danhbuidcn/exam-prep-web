@@ -68,7 +68,7 @@ export type { StatsRange, StatsView } from "./modules/study-plan";
 export { daysToExamOf, readDashboardHeader, readResume } from "./modules/study-plan";
 export type { DashboardHeader, ResumeCard } from "./modules/study-plan";
 export type { Milestone } from "./modules/study-plan";
-export { readRoad, readRoadUnit, markRoadItemDone, skipDiagnostic, startUnitFor } from "./modules/learning-road";
+export { readRoad, readRoadUnit, markRoadItemDone, isRoadItemDone, skipDiagnostic, startUnitFor } from "./modules/learning-road";
 export { startUnitFromSurvey } from "./modules/learning-road";
 export type { RoadDoneResult, RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit, RoadView, StepRef } from "./modules/learning-road";
 export { readRoadToday, readTodayTasks, readRoadDays, readRoadMap, markDayItemDone, readPaceChoices } from "./modules/learning-road";

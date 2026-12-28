@@ -60,6 +60,12 @@ export async function markRoadItemDone(ports: RoadPorts, key: string): Promise<R
   return finishRoadItem(ports, loaded, key);
 }
 
+export async function isUnitItemDone(ports: RoadPorts, key: string): Promise<boolean> {
+  const { options } = await loadRoad(ports);
+  const found = findStep(roadProgress(options), key);
+  return options.done.has(key) || Boolean(found && found.segment.segment.unit < options.startUnit);
+}
+
 export async function skipDiagnostic(ports: RoadPorts): Promise<void> {
   await ports.road.markDone(ports.userId, DIAGNOSTIC_KEY, "diagnostic");
 }

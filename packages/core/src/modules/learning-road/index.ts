@@ -10,6 +10,7 @@ import * as days from "./application/road-days";
 import * as milestones from "./application/road-milestone";
 import * as view from "./application/road-view";
 import * as unitExams from "./application/unit-exam";
+import { isDayItemKey } from "./domain/days";
 import { supabaseRoadRepository, supabaseRoadWords } from "./infrastructure/supabase-road-repository";
 
 export { MILESTONE_UNITS, STEPS_PER_UNIT, UNITS, UNIT_TOPICS, startUnitFromSurvey, tierOfUnit } from "./domain/curriculum";
@@ -66,6 +67,8 @@ function portsOf(ctx: UserContext): RoadPorts {
 export const readRoad = (ctx: UserContext) => view.readRoad(portsOf(ctx));
 export const readRoadUnit = (ctx: UserContext, key: string) => view.readRoadUnit(portsOf(ctx), key);
 export const markRoadItemDone = (ctx: UserContext, key: string) => done.markRoadItemDone(portsOf(ctx), key);
+export const isRoadItemDone = (ctx: UserContext, key: string) =>
+  isDayItemKey(key) ? days.isDayItemDone(portsOf(ctx), key) : done.isUnitItemDone(portsOf(ctx), key);
 export const skipDiagnostic = (ctx: UserContext) => done.skipDiagnostic(portsOf(ctx));
 export const readRoadToday = (ctx: UserContext) => days.readRoadToday(portsOf(ctx));
 export const readTodayTasks = (ctx: UserContext) => days.readTodayTasks(portsOf(ctx));

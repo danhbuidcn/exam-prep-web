@@ -41,6 +41,7 @@ export async function listDictationPage(ports: DictationPorts, raw: Record<strin
 export async function getDictation({ content, attempts }: DictationPorts, id: string, mode: DictationMode) {
   const item = await content.item(id);
   const open = await attempts.findOpen(id, mode);
+  const lastDone = (await attempts.listNewestFirst()).find((attempt) => attempt.item_ref === id && attempt.finished_at);
   const items = await content.items();
   const next = items[items.findIndex((candidate) => candidate.id === id) + 1];
   return {
@@ -59,6 +60,7 @@ export async function getDictation({ content, attempts }: DictationPorts, id: st
       };
     }),
     attempt: open ? { id: open.id, index: open.current_index, results: open.results } : null,
+    lastDoneId: lastDone?.id ?? null,
     nextId: next?.id ?? null,
   };
 }

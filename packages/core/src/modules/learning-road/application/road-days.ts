@@ -138,6 +138,10 @@ export type DayDoneResult = {
   current: number;
 };
 
+export async function isDayItemDone(ports: RoadPorts, key: string): Promise<boolean> {
+  return (await loadDays(ports)).doneOn.has(key);
+}
+
 export async function markDayItemDone(ports: RoadPorts, key: string): Promise<DayDoneResult> {
   const parsed = parseDayItemKey(key);
   const spec = parsed && curriculum.days[parsed.day - 1];

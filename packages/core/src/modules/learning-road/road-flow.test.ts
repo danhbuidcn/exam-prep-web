@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PlanProfile } from "../study-plan";
-import { markDayItemDone, readRoadToday } from "./application/road-days";
+import { isDayItemDone, markDayItemDone, readRoadToday } from "./application/road-days";
 import type { RoadPorts, RoadSources } from "./application/road-ports";
 import { finishUnitExam } from "./application/unit-exam";
 import { dayItemKey } from "./domain/days";
@@ -66,6 +66,13 @@ describe("learning road", () => {
     expect((await markDayItemDone(ports, dayItemKey(1, 0))).alreadyDone).toBe(true);
     expect(done).toHaveLength(1);
     await expect(markDayItemDone(ports, dayItemKey(30, 0))).rejects.toMatchObject({ code: "day_not_open" });
+  });
+
+  it("says whether a day item is done", async () => {
+    const { ports } = memoryPorts();
+    expect(await isDayItemDone(ports, dayItemKey(1, 0))).toBe(false);
+    await markDayItemDone(ports, dayItemKey(1, 0));
+    expect(await isDayItemDone(ports, dayItemKey(1, 0))).toBe(true);
   });
 
   it("shows today with links even when other modules are unavailable", async () => {

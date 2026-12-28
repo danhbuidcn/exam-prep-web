@@ -6,6 +6,7 @@ import {
   startDictation,
   type DictationPorts,
 } from "./application/practice-dictation";
+import { getDictation } from "./application/browse-dictation";
 import type { DictationAttempt, DictationItem } from "./domain/dictation";
 import type { DictationAttempts } from "./domain/dictation-repository";
 
@@ -82,6 +83,16 @@ describe("dictation practice", () => {
     const second = await checkDictationSentence(ports, id, { index: 1, answers: ["coffee"] });
     expect(second).toMatchObject({ correct: 0, done: true, accuracy: 50 });
     expect(await dictationSummary(ports, id)).toMatchObject({ accuracy: 50, xp: 10, wrongWords: ["tea"] });
+  });
+
+  it("names the newest finished attempt of a lesson so its result can be shown again", async () => {
+    const { ports } = memoryPorts();
+    expect((await getDictation(ports, "d1", "full")).lastDoneId).toBeNull();
+    const { id } = await startDictation(ports, "d1", "blanks");
+    await checkDictationSentence(ports, id, { index: 0, answers: ["wake"] });
+    await checkDictationSentence(ports, id, { index: 1, answers: ["coffee"] });
+    await startDictation(ports, "d1", "blanks");
+    expect((await getDictation(ports, "d1", "full")).lastDoneId).toBe(id);
   });
 
   it("takes 15% of the XP per hint and gives no XP for a sentence already done today in another attempt", async () => {

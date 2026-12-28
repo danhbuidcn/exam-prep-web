@@ -3,6 +3,7 @@ import type { Hono } from "hono";
 import {
   finishUnitExam,
   isDayItemKey,
+  isRoadItemDone,
   markDayItemDone,
   markRoadItemDone,
   readPaceChoices,
@@ -56,6 +57,8 @@ export function mountLearningRoad(app: Hono<Env>) {
     if (!UNIT_KEY.test(key)) throw new AppError("invalid_unit_key");
     return c.json(await readRoadUnit(c.get("user"), key));
   });
+
+  app.get("/ielts/road/items/:key/done", async (c) => c.json({ done: await isRoadItemDone(c.get("user"), c.req.param("key")) }));
 
   app.post("/ielts/road/items/:key/done", async (c) => {
     const key = c.req.param("key");
