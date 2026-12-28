@@ -8,6 +8,13 @@ import { toLocale } from "@exam-prep/i18n";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
 
+/** The last result of a passed step, only when a done road item is reopened: showing it marks the item done. */
+async function savedResult(code: string, roadNode: string | null): Promise<PronResult | null> {
+  if (!roadNode) return null;
+  const { done } = await callApi<{ done: boolean }>("GET", `/ielts/road/items/${roadNode}/done`);
+  return done ? callApi<PronResult | null>("GET", `/ielts/pronunciation/steps/${code}/result`) : null;
+}
+
 export async function PronunciationStepPage({
   params,
   searchParams,
@@ -27,7 +34,7 @@ export async function PronunciationStepPage({
       if (failureStatus(e) === 404) return null;
       throw e;
     }),
-    roadNode ? callApi<PronResult | null>("GET", `/ielts/pronunciation/steps/${code}/result`) : null,
+    savedResult(code, roadNode),
     getProfile(),
   ]);
   if (!step) notFound();
