@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-28 | Mục chính tả đã xong mở lại đúng bài (sau 1.0.5), rồi phát hành | ⬜ chờ làm | [2026-12-28-road-dictation-item-lesson.md](2026-12-28-road-dictation-item-lesson.md) |
 | 2026-12-28 | Mục đã xong bấm vào được (chia nhỏ phần còn lại), rà, kiểm thử, phát hành 1.0.5 | ⬜ chờ làm | [2026-12-28-reopen-done-items.md](2026-12-28-reopen-done-items.md) |
 | 2026-12-28 | Mục đã xong mở lại kết quả + âm đúng/sai + nút loa, rồi phát hành 1.0.5 | ⬜ chờ làm | [2026-12-28-done-review-answer-sounds.md](2026-12-28-done-review-answer-sounds.md) |
 | 2026-12-27 | GẤP: tab Lộ trình trên bản thật báo "Không tải được" | ⬜ chờ làm | [2026-12-27-road-tab-load-error.md](2026-12-27-road-tab-load-error.md) |
