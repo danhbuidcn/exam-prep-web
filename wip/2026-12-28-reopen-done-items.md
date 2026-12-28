@@ -146,6 +146,15 @@ Vai: qa
 Phụ thuộc cứng: Rà code
 
 ### Handoff
+**Phiên 5 (đọc đầu tiên; thay các phiên dưới):** kiểm xong hết, **chỉ còn viết `### Kết quả` và tick 3 ô** (không chạy lại).
+- AC1, AC2, AC3 phát âm, AC4, AC5: ĐẠT (bằng chứng ở phiên 4).
+- **AC3 chính tả ĐẠT một phần** (đúng Change Request): mở đúng bài đã làm → "Tổng kết", không tạo lượt mới; "Làm lại" → "Câu 1/8", mục vẫn xong; "Lưu từ sai" chạy được (ảnh 15, 18, 21). Bấm từ Lộ trình lại mở bài khác chưa làm (ảnh 17); plan sửa đã xếp hàng (`f1042f7e`).
+- **Lỗi nhẹ, chưa sửa** (sửa là đổi thứ người dùng thấy, chưa được duyệt; `Cần owner/PO:` có ẩn không, không chặn phát hành): mở lại mục đã xong rồi "Về Lộ trình" hiện lại thông báo "Xong: <mục> · Bước 1 · 3/3 mục" cả 3 loại (ảnh 19-back-*). Không ghi thêm dữ liệu.
+- Bàn phím: Enter trên "Làm lại" ngữ pháp → "Câu 1/20". Màn rộng 1830/2560: cân giữa (ảnh 20-*). Không có `DELETE` hay lỗi trang.
+- `npm test` lúc đầu **đỏ** ở `check` (chú thích thừa 7 file, `day-map.test.tsx` 203 dòng, do các mục dev; DEV chỉ chạy `tsc`/`eslint`). Đã sửa nhỏ, chạy lại `npm test` (gồm `npm run check`, chữ tạm) **exit 0**: 272 + 103 + 55 + 4 + 583 test đạt, 1 bỏ qua.
+- Ghi vào Kết quả: chưa kiểm tiếng trong APK và APK 1.0.4 mở web mới; thử tay: cài APK, câu đúng/sai có âm khác nhau, câu đúng có nút loa và đọc được, mở mục đã xong + "Làm lại". `next dev --turbopack` lỗi `apps/web/app/favicon.ico` (không phải RGBA).
+- Đã dọn: xoá container `ep-qa-web`, tắt Supabase cục bộ và docker, trình duyệt đã đóng, xoá `/tmp/ep-qa`.
+
 **Phiên 4 (đọc đầu tiên; thay các phiên dưới):** đã dừng web + Supabase. Ảnh ở `wip/assets/2026-12-28/`. Chưa chạy `npm test`/`check`.
 - **AC1 ĐẠT** (bấm từ Lộ trình, "16/20 đúng" + đáp án đã chọn; ảnh 07, 08). **AC2 ĐẠT** (→ "Câu 1/20", `grammar_progress` không đổi, mục vẫn xong; ảnh 10, 11).
 - **AC3 phát âm ĐẠT** (bấm từ Lộ trình → "88% · Đạt 7/8"; "Làm lại" → "Câu 1/8"; về Lộ trình vẫn "Xong"; ảnh 12–14).
