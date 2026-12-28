@@ -16,7 +16,6 @@ import { answerOf, blankDraft, isReady, type Checked, type Draft } from "./item-
 export type Run = { id: string; items: PronLearnerItem[]; keys: PronKey[]; queue: number[]; pos: number; first: Record<number, boolean> };
 export type Phase = "cards" | "ex" | "result";
 
-/** `prior` is the saved result of a passed step: it is shown as is, and no run starts until the learner redoes it. */
 export function usePronLesson(step: PronStepView, locale: Locale, roadNode: string | null, prior: PronResult | null) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const play = usePlayer();

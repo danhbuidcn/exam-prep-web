@@ -21,7 +21,6 @@ export function useDictationRun({
   attempt: { id: string; index: number } | null;
   mode: DictationMode;
   locale: Locale;
-  /** Saved result of `lesson.lastDoneId`: shown as is until the learner redoes the lesson. */
   prior: Summary | null;
 }) {
   const tr = (key: string) => t(locale, key);

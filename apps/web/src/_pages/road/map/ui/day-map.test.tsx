@@ -66,22 +66,16 @@ describe("DayMap", () => {
     expect(document.querySelector(".upop")).toBeNull();
   });
 
-  it("an unfinished extra item in a done day opens its lesson", () => {
+  it("a done day links both its done item and its unfinished extra item", () => {
     const d36 = dayOf(36);
+    d36.items[0] = { ...d36.items[0], href: "/ielts/grammar/x?from=road&node=d36i1" };
     d36.items[2] = { ...d36.items[2], done: false, href: "/ielts/grammar/x?from=road&node=d36i3" };
     render(<DayMap map={map({ days: [d36, dayOf(37)] })} today={today()} locale="vi" />);
     fireEvent.click(screen.getByTestId("day-36"));
-    const links = [...document.querySelectorAll(".upop a.btn")];
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/ielts/grammar/x?from=road&node=d36i3"]);
-  });
-
-  it("a done item with a lesson link stays marked done and opens that lesson", () => {
-    const d36 = dayOf(36);
-    d36.items[0] = { ...d36.items[0], href: "/ielts/grammar/x?from=road&node=d36i1" };
-    render(<DayMap map={map({ days: [d36, dayOf(37)] })} today={today()} locale="vi" />);
-    fireEvent.click(screen.getByTestId("day-36"));
-    const links = [...document.querySelectorAll(".upop a")];
-    expect(links.map((a) => [a.getAttribute("href"), a.textContent])).toEqual([["/ielts/grammar/x?from=road&node=d36i1", "Xong"]]);
+    const done = [...document.querySelectorAll(".upop a:not(.btn)")];
+    expect(done.map((a) => [a.getAttribute("href"), a.textContent])).toEqual([["/ielts/grammar/x?from=road&node=d36i1", "Xong"]]);
+    const extra = [...document.querySelectorAll(".upop a.btn")];
+    expect(extra.map((a) => a.getAttribute("href"))).toEqual(["/ielts/grammar/x?from=road&node=d36i3"]);
   });
 
   it("the current day's card starts the next item with the road link", () => {

@@ -15,7 +15,6 @@ import { usePracticeRun, type PracticeItem } from "../model/use-practice-run";
 
 export type { Done, PracticeItem } from "../model/use-practice-run";
 
-// A redo remounts the run with no saved answers; the progress on the server stays untouched.
 export function PracticeRunner(props: Omit<ComponentProps<typeof PracticeRun>, "onRedo">) {
   const [round, setRound] = useState(0);
   return <PracticeRun key={round} {...props} prior={round ? {} : props.prior} onRedo={() => setRound(round + 1)} />;

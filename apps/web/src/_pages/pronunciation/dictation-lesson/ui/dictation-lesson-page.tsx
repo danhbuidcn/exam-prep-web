@@ -5,7 +5,6 @@ import { toLocale } from "@exam-prep/i18n";
 import type { DictationLesson, Summary } from "../model/dictation-types";
 import { DictationRunner } from "./dictation-runner";
 
-/** The last result of this lesson, only when a done road item is reopened and no run is open. */
 async function savedSummary(lesson: DictationLesson, roadNode: string | null): Promise<Summary | null> {
   if (!roadNode || lesson.attempt || !lesson.lastDoneId) return null;
   const { done } = await callApi<{ done: boolean }>("GET", `/ielts/road/items/${roadNode}/done`);

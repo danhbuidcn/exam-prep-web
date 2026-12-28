@@ -8,7 +8,6 @@ import { toLocale } from "@exam-prep/i18n";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
 
-/** The last result of a passed step, only when a done road item is reopened: showing it marks the item done. */
 async function savedResult(code: string, roadNode: string | null): Promise<PronResult | null> {
   if (!roadNode) return null;
   const { done } = await callApi<{ done: boolean }>("GET", `/ielts/road/items/${roadNode}/done`);

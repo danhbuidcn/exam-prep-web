@@ -25,7 +25,6 @@ describe("passed pronunciation step reopened from the road", () => {
     expect((await open({ from: "road", node: "d1i1" })).prior).toEqual(saved);
   });
 
-  // A saved result would mark the road item done without any practice.
   it.each([
     ["the road item is not done", false, { from: "road", node: "d1i1" }],
     ["opened outside the road", true, {}],
