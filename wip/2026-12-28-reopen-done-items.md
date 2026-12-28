@@ -124,7 +124,25 @@ Ghi chú DEV (thiết kế): `getDictation` trả thêm `lastDoneId` (lượt xo
 ## Mục: Rà code
 Vai: tech-lead
 Phụ thuộc cứng: Kết quả chép chính tả
-- [ ] 1. Rà diff 4 mục trên: không mất hay ghi đè tiến độ đã lưu, không gọi `DELETE /ielts/grammar/progress`, không lộ lượt làm của người khác, giao diện đúng 3 điểm ở Ràng buộc, APK 1.0.4 mở web mới vẫn chạy. Sửa lỗi nhỏ, push. `### Kết quả`. (Phần âm/loa đã rà ở plan cũ, không rà lại.)
+- [ ] 1. Rà diff 4 mục trên: không mất hay ghi đè tiến độ đã lưu, không gọi `DELETE /ielts/grammar/progress`, không lộ lượt làm của người khác, giao diện đúng 3 điểm ở Ràng buộc, APK 1.0.4 mở web mới vẫn chạy. Sửa lỗi nhỏ, push. `### Kết quả`. (Phần âm/loa đã rà ở plan cũ, không rà lại.) → xong, sửa 1 lỗi phải sửa (`18176f2f`) và 1 lỗi định dạng (`22689e72`), đã push.
+
+### Handoff
+Bước 1 đã xong, mục này không còn việc. Dừng vì phiên chạm giới hạn độ dài. Mục tiếp theo: Kiểm thử.
+
+### Kết quả
+Kết luận: **đạt** sau khi sửa.
+- **Phải sửa, đã sửa** (`pronunciation-step-page.tsx`): bước phát âm đã đạt từ trước (làm ngoài Lộ trình), mở mục Lộ trình **chưa làm** thì hiện kết quả cũ và `RoadFinish` tự ghi "xong". Nay chỉ hiện kết quả khi mục đã xong, giống chép chính tả. Test mới đỏ (1/3) rồi xanh.
+- **Nên sửa, đã sửa** (`day-map-parts.tsx`): thiếu dấu cách trước `data-testid`.
+- Không mất/ghi đè tiến độ: mở lại mục đã xong thì máy chủ không ghi thêm (`finish-road-item.ts`, `road-days.ts`: `alreadyDone` bỏ qua `markDone`); "Làm lại" chính tả tạo lượt mới. Ngữ pháp: theo phép thử thật của DEV, dòng `grammar_progress` không đổi.
+- `DELETE /ielts/grammar/progress`: diff không gọi.
+- Lượt làm người khác: phát âm lọc `user_id` và có test người B nhận `null`; chép chính tả đọc bằng client của chính người dùng (RLS, đọc mã, không chạy test riêng).
+- Giao diện: diff chỉ có đúng 3 điểm (a), (b), (c); không thêm chữ hay hình khác.
+- APK 1.0.4: diff 4 mục không đổi `apps/mobile`, chỉ thêm API/trường dữ liệu; chưa chạy thử trên APK.
+- Test: `vitest run` pronunciation, road/map, grammar 36/36; `tsc`, `eslint` không lỗi; `prettier` chỉ cảnh báo 2 file `.css` ngoài diff; `codemap-check` đạt (1012 file). Chưa chạy cả bộ, chưa thử app thật.
+- Cho Kiểm thử: (1) phát âm: thử mục Lộ trình chưa làm mà bước đã đạt → phải vào bài; (2) mở lại mục xong rồi về Lộ trình, xem có hiện lại lời chúc "vừa xong" không (chỉ là hiển thị, không ghi dữ liệu; chưa kiểm); (3) ngữ pháp: bài đã trả lời hết mà mục Lộ trình chưa xong vẫn hiện kết quả và ghi "xong" (có từ trước diff này, không sửa).
+- Lời khách: không đổi gì người dùng thấy ngoài 3 điểm đã duyệt.
+- Đã dọn: không tạo file tạm, không bật tiến trình.
+- Kinh nghiệm: màn nào tự ghi "xong" khi hiện kết quả thì phải kiểm mục đã xong trước khi nạp kết quả cũ.
 
 ## Mục: Kiểm thử
 Vai: qa
