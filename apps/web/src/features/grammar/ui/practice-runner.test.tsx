@@ -73,3 +73,29 @@ describe("PracticeRunner retry", () => {
     expect(screen.getByText("goes")).toBeTruthy();
   });
 });
+
+describe("PracticeRunner reopening a finished lesson", () => {
+  beforeEach(() => learningApiAction.mockReset());
+
+  const reopen = () =>
+    render(
+      <PracticeRunner
+        locale="vi"
+        explainLang="vi"
+        mode="lesson"
+        title="Present Simple"
+        exitHref="/ielts/grammar"
+        items={[{ lessonId: "l1", exercise: { ...exercise, answers: ["goes"] } }]}
+        prior={{ e1: "-go" }}
+        nextHref={null}
+      />,
+    );
+
+  it("shows the saved score and the chosen answer instead of question 1", () => {
+    reopen();
+    expect(screen.getByText("0/1 đúng")).toBeTruthy();
+    expect(screen.getByText("go")).toBeTruthy();
+    expect(screen.getByText("goes")).toBeTruthy();
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+});
