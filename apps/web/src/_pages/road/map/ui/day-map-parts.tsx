@@ -42,7 +42,7 @@ function ItemRow({
     </>
   );
   return (
-    <li className={cn("rwi relative", suggested && "lit", done && "ok")}data-testid="map-item" data-item={item.key}>
+    <li className={cn("rwi relative", suggested && "lit", done && "ok")} data-testid="map-item" data-item={item.key}>
       <span className={cn("rsh-ic sm", `k-${skill}`, done && "on")}>
         {done ? <Check className="size-[18px]" aria-hidden /> : <Icon className="size-[18px]" aria-hidden />}
       </span>
