@@ -3,7 +3,7 @@
 import "./pron.css";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import type { PronStepView } from "@exam-prep/core";
+import type { PronResult, PronStepView } from "@exam-prep/core";
 import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
 import { cn, fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -15,10 +15,20 @@ import { ExercisePanel } from "./exercise-panel";
 import { ExerciseFoot } from "./exercise-foot";
 import { ResultView } from "./pron-result";
 
-export function PronLesson({ step, locale, roadNode }: { step: PronStepView; locale: Locale; roadNode: string | null }) {
+export function PronLesson({
+  step,
+  locale,
+  roadNode,
+  prior,
+}: {
+  step: PronStepView;
+  locale: Locale;
+  roadNode: string | null;
+  prior: PronResult | null;
+}) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const router = useRouter();
-  const lesson = usePronLesson(step, locale, roadNode);
+  const lesson = usePronLesson(step, locale, roadNode, prior);
   const { phase, setPhase, setCard, run, setRun, item, draft, failed, start, result, busy, play, title } = lesson;
 
   let body: React.ReactNode = null;

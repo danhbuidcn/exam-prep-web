@@ -16,21 +16,22 @@ import { answerOf, blankDraft, isReady, type Checked, type Draft } from "./item-
 export type Run = { id: string; items: PronLearnerItem[]; keys: PronKey[]; queue: number[]; pos: number; first: Record<number, boolean> };
 export type Phase = "cards" | "ex" | "result";
 
-export function usePronLesson(step: PronStepView, locale: Locale, roadNode: string | null) {
+/** `prior` is the saved result of a passed step: it is shown as is, and no run starts until the learner redoes it. */
+export function usePronLesson(step: PronStepView, locale: Locale, roadNode: string | null, prior: PronResult | null) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const play = usePlayer();
   const answers = useAnswerQueue();
   const [audioRate, setAudioRate] = useAudioRate();
   const recorder = useRecorder();
   const hasCards = step.cards.length > 0;
-  const [phase, setPhase] = useState<Phase>(hasCards ? "cards" : "ex");
+  const [phase, setPhase] = useState<Phase>(prior ? "result" : hasCards ? "cards" : "ex");
   const [card, setCard] = useState(0);
   const [run, setRun] = useState<Run | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [checked, setChecked] = useState<Checked | null>(null);
   const [busy, setBusy] = useState<"start" | "check" | "say" | "finish" | null>(null);
   const [failed, setFailed] = useState<"start" | "finish" | null>(null);
-  const [result, setResult] = useState<PronResult | null>(null);
+  const [result, setResult] = useState<PronResult | null>(prior);
 
   const title = tr("pronunciation.lessonTitle", { u: step.unitNo, step: stepFull(locale, step) });
   const exitHref = roadNode ? ROAD_HREF : PRON_HREF;
@@ -54,12 +55,12 @@ export function usePronLesson(step: PronStepView, locale: Locale, roadNode: stri
 
   const started = useRef(false);
   useEffect(() => {
-    if (started.current) return;
+    if (started.current || prior) return;
     started.current = true;
     if (!hasCards) return void start();
     preloadAudio(step.cards.flatMap((c) => c.examples.map((ex) => ex.audioUrl)));
     prefetched.current = startPronAction(step.code);
-  }, [hasCards, start, step]);
+  }, [hasCards, prior, start, step]);
 
   const index = run ? run.queue[run.pos] : -1;
   const item = run ? run.items[index] : null;

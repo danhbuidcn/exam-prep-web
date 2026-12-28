@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import type { PronStepView } from "@exam-prep/core";
+import type { PronResult, PronStepView } from "@exam-prep/core";
 import { PRON_HREF } from "@/features/pronunciation";
 import { PronLesson } from "./pronunciation-lesson";
 import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/entities/learning-road";
@@ -22,13 +22,14 @@ export async function PronunciationStepPage({
     redirect(next ? withRoadNode(`${PRON_HREF}/step/${next}`, roadNode) : roadNode ? ROAD_HREF : PRON_HREF);
   }
   if (!STEP.test(code)) notFound();
-  const [step, profile] = await Promise.all([
+  const [step, prior, profile] = await Promise.all([
     callApi<PronStepView>("GET", `/ielts/pronunciation/steps/${code}`).catch((e: unknown) => {
       if (failureStatus(e) === 404) return null;
       throw e;
     }),
+    roadNode ? callApi<PronResult | null>("GET", `/ielts/pronunciation/steps/${code}/result`) : null,
     getProfile(),
   ]);
   if (!step) notFound();
-  return <PronLesson key={code} step={step} locale={toLocale(profile.locale)} roadNode={roadNode} />;
+  return <PronLesson key={code} step={step} locale={toLocale(profile.locale)} roadNode={roadNode} prior={prior} />;
 }
