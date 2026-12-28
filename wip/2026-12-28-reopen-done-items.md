@@ -146,7 +146,15 @@ Vai: qa
 Phụ thuộc cứng: Rà code
 
 ### Handoff
-**Phiên 3 (đọc trước, thay mục "Nghi lỗi" bên dưới):** chưa AC nào chốt, chưa chạy `npm test`/`check`. Đã dừng web + Supabase.
+**Phiên 4 (đọc đầu tiên; thay các phiên dưới):** đã dừng web + Supabase. Ảnh ở `wip/assets/2026-12-28/`. Chưa chạy `npm test`/`check`.
+- **AC1 ĐẠT** (bấm từ Lộ trình, "16/20 đúng" + đáp án đã chọn; ảnh 07, 08). **AC2 ĐẠT** (→ "Câu 1/20", `grammar_progress` không đổi, mục vẫn xong; ảnh 10, 11).
+- **AC3 phát âm ĐẠT** (bấm từ Lộ trình → "88% · Đạt 7/8"; "Làm lại" → "Câu 1/8"; về Lộ trình vẫn "Xong"; ảnh 12–14).
+- **AC4 ĐẠT** (đúng 660/880, sai 220/165, mỗi câu 1 lần; "Câu trước" không phát). **AC5 ĐẠT** (sai không có loa, đúng có loa, bấm đọc "Many young people are interested in technology."; ảnh 05, 06).
+- **Còn: AC3 chính tả.** Người `/tmp/ep-qa/u.json` đã làm xong lượt `05c69e4d…` bài `93ccdb8b-c9c2-5a19-a07b-416309cf7e91` qua API (`check` với `answers: []`), nhưng mục `d1i3` chưa "xong". Gọi `POST /api/v1/ielts/road/items/d1i3/done` (xem body ở `apps/api/src/routes/learning-road.routes.ts:63`) rồi chạy lại `/tmp/ep-qa/s6.mjs` (bỏ vòng `check`). Ảnh 15–17 hiện là trạng thái chưa xong, chụp lại. Theo Change Request, link Lộ trình có thể mở bài khác.
+- Sau đó: ca (2) Rà code (lời chúc "vừa xong" khi về Lộ trình), bước 2 (`npm test`, `npm run check`, chữ tạm), tiếng trong APK ghi "chưa kiểm" + thử tay, viết `### Kết quả` (nêu lỗi favicon Turbopack).
+- Chạy lại: `docker compose run --rm supabase`, rồi lệnh `docker compose run -d --name ep-qa-web ...` ở "Nhật ký QA". Xong thì xoá `/tmp/ep-qa`.
+
+**Phiên 3:** chưa AC nào chốt, chưa chạy `npm test`/`check`. Đã dừng web + Supabase.
 - "Nghi lỗi" ca 1: **không phải lỗi**. Đạt bước phát âm thì máy chủ tự tính mục đó xong (`packages/core/src/modules/learning-road/application/road-days.ts:40-49`); ảnh `01-road-before.png` đã hiện "✓ Xong" trước khi bấm.
 - `/tmp/ep-qa/s2.mjs` làm trọn AC1, AC2, AC4, AC5 trên `d1i2` (người thử mới). Lần chạy đầu hỏng vì màn làm bài không có thẻ `<main>`: đổi `page.locator("main p")` → `page.getByText(x.prompt)`, `"main button:has(svg…)"` → `"button:has(svg[class*=volume])"`, và `text()` trong `lib.mjs` đọc `body`. Phần trước đó chạy được (`skip-diagnostic`, hàng `d1i2` "Bắt đầu" → vào "Câu 1/20").
 - Sau `s2`: AC3 phát âm (người `u.json`, bấm `d1i1`) và chính tả (`d1i3`; API `POST /ielts/dictation/:id/attempts {mode}`, `.../attempts/:id/reveal {index}`, `.../summary`); rồi bước 2.
