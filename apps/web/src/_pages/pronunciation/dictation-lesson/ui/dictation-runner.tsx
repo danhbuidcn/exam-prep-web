@@ -4,7 +4,7 @@ import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
 import { cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import type { DictationMode } from "@/features/dictation";
-import type { DictationLesson } from "../model/dictation-types";
+import type { DictationLesson, Summary } from "../model/dictation-types";
 import { useDictationRun } from "../model/use-dictation-run";
 import { useDictationHelp } from "../model/use-dictation-help";
 import { useDictationKeys } from "../model/use-dictation-keys";
@@ -14,23 +14,23 @@ import { PlayerBar } from "./player-bar";
 import { SentenceBoxes } from "./sentence-boxes";
 import { CheckPanel } from "./check-panel";
 
-export type { DictationLesson } from "../model/dictation-types";
-
 export function DictationRunner({
   lesson,
   attempt,
   mode,
   locale,
   roadNode = null,
+  prior = null,
 }: {
   lesson: DictationLesson;
   attempt: { id: string; index: number } | null;
   mode: DictationMode;
   locale: Locale;
   roadNode?: string | null;
+  prior?: Summary | null;
 }) {
   const tr = (key: string) => t(locale, key);
-  const d = useDictationRun({ lesson, attempt, mode, locale });
+  const d = useDictationRun({ lesson, attempt, mode, locale, prior });
   const { hint, reveal, saveWrong } = useDictationHelp(d, locale);
   useDictationKeys(d);
   const header = <DictationHeader d={d} lesson={lesson} mode={mode} roadNode={roadNode} locale={locale} />;

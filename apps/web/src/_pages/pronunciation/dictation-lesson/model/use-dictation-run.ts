@@ -15,22 +15,25 @@ export function useDictationRun({
   attempt,
   mode,
   locale,
+  prior,
 }: {
   lesson: DictationLesson;
   attempt: { id: string; index: number } | null;
   mode: DictationMode;
   locale: Locale;
+  /** Saved result of `lesson.lastDoneId`: shown as is until the learner redoes the lesson. */
+  prior: Summary | null;
 }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const title = lessonTitle(lesson, locale);
   const total = lesson.sentences.length;
-  const attemptId = useRef<string | null>(attempt?.id ?? null);
+  const attemptId = useRef<string | null>(prior ? lesson.lastDoneId : (attempt?.id ?? null));
   const [index, setIndex] = useState(Math.min(Math.max(0, attempt?.index ?? 0), total - 1));
   const snapshots = useRef<Record<number, { values: string[]; graded: CheckResult | null; revealed: string | null }>>({});
   const [values, setValues] = useState<string[]>([]);
   const [graded, setGraded] = useState<CheckResult | null>(null);
-  const [summary, setSummary] = useState<Summary | null>(null);
+  const [summary, setSummary] = useState<Summary | null>(prior);
   const [savedWrong, setSavedWrong] = useState(false);
   const [revealed, setRevealed] = useState<string | null>(null);
   const [rate, setRate] = useAudioRate();

@@ -9,6 +9,7 @@ export type DictationLesson = {
   }[];
   attempt: { id: string; index: number; results: unknown[] } | null;
   nextId: string | null;
+  lastDoneId: string | null;
 };
 export type CheckResult = {
   marks: boolean[];
