@@ -7,6 +7,7 @@ import { QuestionStrip } from "@/shared/ui";
 import { TakeHeader } from "@/shared/ui";
 import { TAKE_STAGE } from "@/shared/ui";
 import { ArrowLeft } from "lucide-react";
+import { useState, type ComponentProps } from "react";
 import { answerText, type Exercise, type Lang } from "./grammar-shared";
 import { PracticeQuestion } from "./practice-question";
 import { PracticeSummary } from "./practice-summary";
@@ -14,7 +15,13 @@ import { usePracticeRun, type PracticeItem } from "../model/use-practice-run";
 
 export type { Done, PracticeItem } from "../model/use-practice-run";
 
-export function PracticeRunner({
+// A redo remounts the run with no saved answers; the progress on the server stays untouched.
+export function PracticeRunner(props: Omit<ComponentProps<typeof PracticeRun>, "onRedo">) {
+  const [round, setRound] = useState(0);
+  return <PracticeRun key={round} {...props} prior={round ? {} : props.prior} onRedo={() => setRound(round + 1)} />;
+}
+
+function PracticeRun({
   locale,
   explainLang,
   mode,
@@ -24,6 +31,7 @@ export function PracticeRunner({
   prior,
   nextHref,
   roadNode = null,
+  onRedo,
 }: {
   locale: Locale;
   explainLang: Lang;
@@ -34,6 +42,7 @@ export function PracticeRunner({
   prior: Record<string, string>;
   nextHref: string | null;
   roadNode?: string | null;
+  onRedo: () => void;
 }) {
   const tr = (key: string) => t(locale, key);
   const run = usePracticeRun({ items, prior, mode });
@@ -87,6 +96,7 @@ export function PracticeRunner({
             roadNode={roadNode}
             review={review}
             setReview={setReview}
+            onRedo={onRedo}
             locale={locale}
             tr={tr}
             explanation={explanation}

@@ -98,4 +98,13 @@ describe("PracticeRunner reopening a finished lesson", () => {
     expect(screen.getByText("goes")).toBeTruthy();
     expect(screen.queryByRole("textbox")).toBeNull();
   });
+
+  it("starts again from question 1 on redo, without wiping the saved progress", () => {
+    reopen();
+    fireEvent.click(screen.getByRole("button", { name: "Làm lại" }));
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "");
+    expect(screen.getByText("She ___ to school.")).toBeTruthy();
+    expect(screen.queryByText("0/1 đúng")).toBeNull();
+    expect(learningApiAction).not.toHaveBeenCalled();
+  });
 });

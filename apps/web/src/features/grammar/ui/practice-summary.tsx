@@ -18,6 +18,7 @@ export function PracticeSummary({
   roadNode,
   review,
   setReview,
+  onRedo,
   locale,
   tr,
   explanation,
@@ -31,6 +32,7 @@ export function PracticeSummary({
   roadNode: string | null;
   review: boolean;
   setReview: (v: boolean) => void;
+  onRedo: () => void;
   locale: Locale;
   tr: (key: string) => string;
   explanation: (x: { explanationVi: string | null; explanationEn: string | null }) => string | null;
@@ -53,6 +55,11 @@ export function PracticeSummary({
         {N > 0 && (
           <button type="button" aria-expanded={review} onClick={() => setReview(!review)} className={btnOutline}>
             {tr("grammar.review")}
+          </button>
+        )}
+        {N > 0 && mode === "lesson" && (
+          <button type="button" onClick={onRedo} className={btnOutline}>
+            {tr("road.redo")}
           </button>
         )}
         {roadNode && mode === "lesson" ? null : mode === "mistakes" ? (
