@@ -1,0 +1,92 @@
+# Mục đã xong bấm vào được (xem kết quả, làm lại), rồi phát hành 1.0.5
+
+Owner duyệt: 2026-12-28 07:55 "Xong rồi mà click vào thì vẫn cho làm lại. Làm xong thì release luôn nhé."
+Owner duyệt: 2026-12-27 23:59 "Xong rồi mà click vào thì vẫn cho làm lại. Đúng thì có âm thanh đúng, sai cos aam thanh sai. Muốn hiển thị button âm thanh để nghe âm thanh khi câu đúng"
+Owner duyệt release: 2026-12-28 07:55 "Làm xong thì release luôn nhé"
+
+Chạy: tại chỗ
+Nhịp: lớn
+Lịch: dev → dev → dev → dev → tech-lead → qa → devops
+
+## Input
+Owner (2026-12-28 07:55): câu trích trên. Ghi chú điều phối: chia mục "Mở lại kết quả" (bị chặn sau 2 phiên chưa commit mã) thành phần nhỏ, rồi Rà code, Kiểm thử, Phát hành. Âm thanh và nút loa đã xong, không làm lại. Mỗi lúc 1 worker.
+
+## Context
+Plan này **thay phần còn lại** của [plan cũ](2026-12-28-done-review-answer-sounds.md). Không chạy lại plan cũ. Đọc `## Context` và `### Handoff` của mục "Mở lại kết quả" ở plan cũ (nguyên nhân gốc, bảng loại mục); không điều tra lại.
+
+Ai · để làm gì · thành công: người học trên app điện thoại · xem lại và làm lại bài đã xong · AC1–AC3 đạt trên bản phát hành.
+
+| Mã | Given / When / Then |
+| --- | --- |
+| AC1 | Given "Ngữ pháp: Am, is, are" đã Xong, đúng 16/20 · When bấm mục trên Lộ trình · Then hiện kết quả 16/20 và đáp án đã chọn, không phải "Câu 1/20" |
+| AC2 | Given đang xem kết quả đó · When bấm "Làm lại" · Then bài chạy từ câu 1; mục vẫn "Xong", tiến độ bước không giảm |
+| AC3 | Given mục Phát âm hoặc Chép chính tả đã Xong · When bấm · Then hiện kết quả đã lưu và nút làm lại. Loại không lưu đáp án · Then mở lại bài/trang luyện |
+| AC4, AC5 | Âm đúng/sai và nút loa: đã code (bảng AC ở plan cũ), chỉ còn kiểm và phát hành |
+
+Giả định (hoàn tác được, tầng 1–2):
+- Giữ cách đã chọn ở plan cũ: bấm mục xong → xem kết quả, có nút làm lại. Cách khác (bấm là làm lại ngay) ít code hơn nhưng người học không xem được bài đã làm.
+- Làm lại không ghi đè điểm lần đầu (máy chủ đang làm vậy).
+- Từ mới và các loại không lưu đáp án: chỉ cho mở lại bài, không thêm lưu đáp án (cần đổi dữ liệu). PM hỏi owner ở demo.
+
+Ràng buộc:
+- 1 worker mỗi lúc: các mục nối nhau bằng `Phụ thuộc cứng`.
+- Giao diện: chỉ (a) "✓ Xong" bấm được, hình không đổi; (b) nút "Làm lại" ở màn kết quả ngữ pháp, kiểu nút đang có; (c) hiện màn kết quả sẵn có của Phát âm và Chép chính tả. Không vẽ màn mới.
+- Mỗi mục dev: commit + push ngay sau mỗi ô, không dồn cuối phiên (2 phiên trước mất công vì vậy).
+- Mỗi mục dev: chỉ chạy test của phần mình sửa; cả bộ để mục Kiểm thử.
+- Bản đồ mã: `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/codemap/README.md`.
+
+| Yêu cầu | Tiêu chí | Mục | Kiểm |
+| --- | --- | --- | --- |
+| Bấm vào mục xong | AC1, AC3 | Link, Ngữ pháp, Phát âm, Chính tả | test + QA |
+| Vẫn cho làm lại | AC2, AC3 | Ngữ pháp, Phát âm, Chính tả | test + QA |
+| Release | AC1–AC5 trên bản mới | Phát hành | kiểm PROD |
+
+## Plan
+
+## Mục: Link mục đã xong
+Vai: dev
+- [ ] 1. Test đỏ: trên bản đồ Lộ trình, mục xong có `href` là link (`day-map.test.tsx`).
+- [ ] 2. Sửa `ItemRow` trong `apps/web/src/_pages/road/map/ui/day-map-parts.tsx`: giữ hình "✓ Xong", bọc `Link` `prefetch={false}`, bấm được cả hàng (`after:absolute after:inset-0`, `li` thêm `relative`). Test xanh, commit, push. `### Kết quả`.
+
+## Mục: Kết quả ngữ pháp
+Vai: dev
+Phụ thuộc cứng: Link mục đã xong
+- [ ] 1. Test AC1: `PracticeRunner` nhận đủ `prior` thì hiện điểm + đáp án (code đã tự làm, `model/use-practice-run.ts`; chỉ thêm test). Commit.
+- [ ] 2. Test đỏ AC2: bấm "Làm lại" chạy từ câu 1, không gọi `DELETE /ielts/grammar/progress`.
+- [ ] 3. Thêm nút `btnOutline` `t(locale,"road.redo")` vào `features/grammar/ui/practice-summary.tsx` (chỉ `mode === "lesson"`); `practice-runner.tsx` tách phần thân, đổi `key`, truyền `prior={{}}`. Test xanh, commit, push. `### Kết quả`.
+
+## Mục: Kết quả phát âm
+Vai: dev
+Phụ thuộc cứng: Kết quả ngữ pháp
+- [ ] 1. Core: hàm lấy lượt đã xong gần nhất, trả `PronResult`, gọi lại không ghi gì (repo supabase phát âm + `finish-pronunciation.ts`). Test, commit, push.
+- [ ] 2. API: trả dữ liệu đó cho trang bước phát âm. Test, commit, push.
+- [ ] 3. Web: `pronunciation-step-page.tsx` truyền vào `use-pron-lesson.ts` (phase `result`, không gọi `start()`), chỉ khi mở từ Lộ trình (`roadNode`) và bước đã đạt. Nút `pn-again` đã có. Test, commit, push. `### Kết quả`.
+
+## Mục: Kết quả chép chính tả
+Vai: dev
+Phụ thuộc cứng: Kết quả phát âm
+- [ ] 1. Core + API: `lesson` trả thêm id lượt đã xong gần nhất (`findOpen` chỉ lấy lượt dở). Test, commit, push.
+- [ ] 2. Web: `use-dictation-run.ts` khởi tạo `summary` từ `GET /ielts/dictation/attempts/:id/summary`; nút `dictation.redo` đã có. Cùng điều kiện mở từ Lộ trình như phát âm. Test, commit, push. `### Kết quả`.
+
+## Mục: Rà code
+Vai: tech-lead
+Phụ thuộc cứng: Kết quả chép chính tả
+- [ ] 1. Rà diff 4 mục trên: không mất hay ghi đè tiến độ đã lưu, không gọi `DELETE /ielts/grammar/progress`, không lộ lượt làm của người khác, giao diện đúng 3 điểm ở Ràng buộc, APK 1.0.4 mở web mới vẫn chạy. Sửa lỗi nhỏ, push. `### Kết quả`. (Phần âm/loa đã rà ở plan cũ, không rà lại.)
+
+## Mục: Kiểm thử
+Vai: qa
+Phụ thuộc cứng: Rà code
+- [ ] 1. Chạy web cục bộ (`docker compose up -d`), 1 trình duyệt 390×844: kiểm AC1–AC5, mỗi AC ghi ĐẠT/KHÔNG + ảnh trước/sau vào `wip/assets/2026-12-28/`. Tắt docker sau khi xong.
+- [ ] 2. Chạy cả bộ `npm test` + `npm run check`; rà chữ tạm. Tiếng trong APK chưa thử thì ghi "chưa kiểm" + danh sách thử tay cho owner.
+- [ ] 3. Lỗi thì sửa nhỏ và kiểm lại; chưa đạt thì viết `## Handoff`, không tick. `### Kết quả`.
+
+## Mục: Phát hành
+Vai: devops
+Phụ thuộc cứng: Kiểm thử
+Deploy: có
+- [ ] 1. Kiểm khoá ký (`docs/release.md` § "Kiểm khoá ký TRƯỚC khi chạy", SHA-1 `19:2E:…:86:6F`) và biến môi trường bản build (gồm mã client Google). Ghi đường lùi: commit web đang chạy, Vercel Instant Rollback, `app_config` 1.0.4 / 18, release cũ đặt lại Latest.
+- [ ] 2. Release theo `docs/release.md`: `scripts/release.sh 1.0.5 19` (dry-run trước). Bắt buộc build APK mới (`apps/mobile` đổi: cầu đọc `say`).
+- [ ] 3. Kiểm bản đã phát hành: web PROD (mở ≥ 3 lần cùng phiên), link tải trả 302, SHA-256 APK khớp, `app_config` = 1.0.5 / 19, AC1 + AC4 trên PROD bằng tài khoản thử. Không đạt thì lùi.
+- [ ] 4. Ghi chú phát hành vào `docs/release.md` (nút loa chỉ kêu sau khi cài APK mới), quyết định AC1/AC2 vào `docs/decisions.md`; commit, push. `### Kết quả` + danh sách thử trên điện thoại cho owner.
+
+## Kết quả
