@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finishPronunciationAttempt } from "./application/finish-pronunciation";
+import { finishPronunciationAttempt, readLastPronunciationResult } from "./application/finish-pronunciation";
 import { answerPronunciationItem, sayPronunciationItem, startPronunciationAttempt } from "./application/practice-pronunciation";
 import type { PronunciationPorts } from "./application/pronunciation-ports";
 import { readPronunciationPath } from "./application/read-pronunciation-path";
@@ -82,6 +82,7 @@ function memoryPorts(heard: string | null) {
         return { id: attempts.at(-1)!.id };
       },
       find: async (id) => attempts.find((attempt) => attempt.id === id) ?? null,
+      findLastFinished: async (_, code) => attempts.findLast((attempt) => attempt.step_code === code && attempt.finished_at) ?? null,
       saveAnswers: async (id, answers) => void (attempts.find((attempt) => attempt.id === id)!.answers = answers),
       finish: async (id, result, at) =>
         void Object.assign(
@@ -90,7 +91,7 @@ function memoryPorts(heard: string | null) {
         ),
     },
   };
-  return { ports, mistakes };
+  return { ports, mistakes, progress };
 }
 
 describe("pronunciation flow", () => {
@@ -128,5 +129,25 @@ describe("pronunciation flow", () => {
     expect([result.counted, result.percent, result.passed]).toEqual([1, 0, false]);
     expect(mistakes.map((mistake) => [mistake.item_ref, mistake.unit_no])).toEqual([["i1", 0]]);
     expect((await readPronunciationPath(ports)).mistakes.count).toBe(1);
+  });
+
+  it("reads back the last result of a passed step without writing anything", async () => {
+    const { ports, mistakes, progress } = memoryPorts(null);
+    expect(await readLastPronunciationResult(ports, "u0-2")).toBeNull();
+    const started = await startPronunciationAttempt(ports, "u0-2");
+    await answerPronunciationItem(ports, started.id, { index: 0, value: 3 });
+    const finished = await finishPronunciationAttempt(ports, started.id);
+    await startPronunciationAttempt(ports, "u0-2");
+    const before = structuredClone({ progress, mistakes });
+    const again = await readLastPronunciationResult(ports, "u0-2");
+    expect(again).toEqual({ ...finished, opened: null });
+    expect({ progress, mistakes }).toEqual(before);
+  });
+
+  it("gives no result for a step that was failed, so the step opens as usual", async () => {
+    const { ports } = memoryPorts(null);
+    const started = await startPronunciationAttempt(ports, "u0-2");
+    await finishPronunciationAttempt(ports, started.id);
+    expect(await readLastPronunciationResult(ports, "u0-2")).toBeNull();
   });
 });

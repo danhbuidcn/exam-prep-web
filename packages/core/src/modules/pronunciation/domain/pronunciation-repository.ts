@@ -24,6 +24,7 @@ export type PronunciationAttempts = {
   deleteOpen(userId: string, stepCode: string): Promise<void>;
   create(userId: string, step: Step, itemRefs: string[]): Promise<{ id: string }>;
   find(id: string): Promise<AttemptRow | null>;
+  findLastFinished(userId: string, stepCode: string): Promise<AttemptRow | null>;
   saveAnswers(id: string, answers: Record<string, StoredAnswer>): Promise<void>;
   finish(id: string, result: { percent: number; passed: boolean }, at: string): Promise<void>;
 };

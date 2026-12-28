@@ -105,6 +105,19 @@ export const supabasePronunciationAttempts = (client: DbClient): PronunciationAt
         .maybeSingle(),
     );
   },
+  async findLastFinished(userId, stepCode) {
+    return check<AttemptRow | null>(
+      await client
+        .from("pronunciation_attempts")
+        .select("id, step_ref, step_code, item_refs, answers, percent, passed, finished_at")
+        .eq("user_id", userId)
+        .eq("step_code", stepCode)
+        .not("finished_at", "is", null)
+        .order("finished_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+    );
+  },
   async saveAnswers(id, answers) {
     check(await client.from("pronunciation_attempts").update({ answers }).eq("id", id));
   },

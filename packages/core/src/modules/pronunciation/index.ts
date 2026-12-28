@@ -86,5 +86,6 @@ export const sayPronunciationItem = (
   attemptId: string,
   input: { index: number; audio: Uint8Array; mimeType: string; durationMs: number },
 ) => practice.sayPronunciationItem(portsOf(ctx), attemptId, input);
+export const readLastPronunciationResult = (ctx: UserContext, code: string) => finishing.readLastPronunciationResult(portsOf(ctx), code);
 export const finishPronunciationAttempt = (ctx: UserContext, attemptId: string) =>
   finishing.finishPronunciationAttempt(portsOf(ctx), attemptId);

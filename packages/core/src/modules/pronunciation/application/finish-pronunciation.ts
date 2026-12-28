@@ -46,3 +46,15 @@ export async function finishPronunciationAttempt(ports: PronunciationPorts, atte
     hasCards: step.kind === "learn" || step.kind === "review",
   };
 }
+
+/** Saved result of a passed step, for reopening it. Writes nothing: the attempt is already finished. */
+export async function readLastPronunciationResult(ports: PronunciationPorts, code: string): Promise<PronResult | null> {
+  const [row, progress, content] = await Promise.all([
+    ports.attempts.findLastFinished(ports.userId, code),
+    ports.progress.find(ports.userId, code),
+    ports.content.content(),
+  ]);
+  // Re-seeded content may have dropped items of an old attempt: nothing to show then.
+  if (!row || !progress?.passed_at || !row.item_refs.every((ref) => content.items.has(ref))) return null;
+  return finishPronunciationAttempt(ports, row.id);
+}
