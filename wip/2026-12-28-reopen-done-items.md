@@ -146,7 +146,13 @@ Vai: qa
 Phụ thuộc cứng: Rà code
 
 ### Handoff
-2026-12-28: **chưa AC nào được kiểm**, chưa chạy `npm test`/`check`, không sửa mã. Mới chuẩn bị môi trường.
+**Phiên 2 (đọc trước):** chưa AC nào chốt, chưa chạy `npm test`/`check`. Đã dừng web + Supabase.
+- Chạy lại: `docker compose run --rm supabase` rồi lệnh `docker compose run -d --name ep-qa-web ...` ở "Nhật ký QA" (không cần `npm run dev` trên máy).
+- `/tmp/ep-qa/lib.mjs` đã có `mkuser`, `client`, `passPron`, `doGrammar(u, 4)` (16/20, chưa chạy thử), `login` (ghi âm/giọng vào `window.__log`), `text`, `shots`. `u.json` = người thử đã đạt phát âm `s0-1` qua API (ngoài Lộ trình). `s1.mjs` mở `/ielts/plan` → bấm `day-1` → bấm `[data-item="d1i1"] a`.
+- **Nghi lỗi, phải kiểm đầu tiên (ca 1 của Rà code):** trước khi bấm, thẻ bản đồ ghi "0/3 mục", nhưng bấm `d1i1` lại hiện kết quả cũ "88% · Đạt" (mong đợi: vào "Câu 1/8"), sau đó `done` = true. Chưa kết luận: xem `wip/assets/2026-12-28/01-road-before.png` (hàng đã "✓ Xong" chưa), chạy lại với người mới và đọc `GET /ielts/road/items/d1i1/done` **trước** khi bấm. Có thể máy chủ tự ghi "xong" khi nộp bài phát âm, khi đó là đúng.
+- Ảnh: `01-road-before.png`, `02-pron-notdone-opens-lesson.png` (tên ảnh ghi theo mong đợi, nội dung là màn kết quả).
+
+2026-12-28 (phiên 1): **chưa AC nào được kiểm**, chưa chạy `npm test`/`check`, không sửa mã. Mới chuẩn bị môi trường.
 
 **Phát hiện (ghi vào Kết quả):** `docker compose up -d` chạy được nhưng web trả 500: `next dev --turbopack` lỗi `apps/web/app/favicon.ico` "PNG is not in RGBA format" (file từ `704e2914`, 2026-12-13, có trước việc này; là logo nên QA không sửa).
 
@@ -166,7 +172,7 @@ Phụ thuộc cứng: Rà code
 - [ ] 2. Chạy cả bộ `npm test` + `npm run check`; rà chữ tạm. Tiếng trong APK chưa thử thì ghi "chưa kiểm" + danh sách thử tay cho owner.
 - [ ] 3. Lỗi thì sửa nhỏ và kiểm lại; chưa đạt thì viết `## Handoff`, không tick. `### Kết quả`.
 
-Nhật ký QA: 2026-12-28 đã `docker compose up -d` (web cổng 3002, Supabase cục bộ); đang kiểm AC1–AC5.
+Nhật ký QA: 2026-12-28 đã `docker compose up -d` (web cổng 3002, Supabase cục bộ); đang kiểm AC1–AC5. Phiên 2: web chạy trong docker không turbopack (`docker compose run -d --name ep-qa-web web sh -c "npm run dev -w apps/web -- -H 127.0.0.1 -p 3002"`, đúng quyết định 2026-11-02), `/login` 200.
 
 ## Mục: Phát hành
 Vai: devops
