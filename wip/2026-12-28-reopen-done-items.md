@@ -82,20 +82,23 @@ Phụ thuộc cứng: Link mục đã xong
 Vai: dev
 Phụ thuộc cứng: Kết quả ngữ pháp
 
-### Handoff
-2026-12-28: code cả 3 bước đã commit + push (`acb36f78`, `04563328`, `8d66555c`). Chỉ còn **kiểm trên app thật** rồi tick bước 3 và viết `### Kết quả`. Không sửa, không điều tra lại.
-- Đã xanh: `vitest run src/_pages/pronunciation` 12/12 (test mới `ui/pronunciation-lesson.test.tsx`, đỏ trước khi sửa), `tsc`, `eslint`. `prettier` chỉ báo `pron.css` (file không sửa).
-- Kiểm thật: `npx supabase start`; lấy khoá bằng `eval "$(npx supabase status -o env)"`, export `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (không in ra); `next dev -p 3111` trong `apps/web` (không dùng Turbopack). Script Node tạm trong `/tmp`: tạo user thử, đăng nhập bằng `@supabase/ssr` lấy cookie, đạt bước `s0-1` qua `/api/v1` (đã chạy được: 88%, đạt), mở `/ielts/pronunciation/step/s0-1?from=road&node=d1i1` bằng `playwright-core`.
-- Trình duyệt: `firefox.launch({executablePath: ~/.cache/ms-playwright/firefox-1589/...})` lỗi ở `newContext` (lệch phiên bản) → dùng tool MCP playwright hoặc `webkit-2413`.
-- Cần thấy: hiện `pn-result`, số dòng `pronunciation_attempts` không đổi khi mở; bấm `pn-again` → "Câu 1/…", `pronunciation_progress` không giảm; mở không có `from=road` thì vào bài như cũ. Xong thì xoá user thử, tắt web và Supabase.
-- Bản đồ mã: thêm 1 file test, chạy `codemap-check exam-prep-web` (route mới `.../steps/:code/result` nếu bản đồ liệt kê API thì thêm).
-- Đã dọn: web và Supabase cục bộ đã tắt. Còn `/tmp/ep-pron` (script tạm, xoá được).
-
 - [x] 1. Core: hàm lấy lượt đã xong gần nhất, trả `PronResult`, gọi lại không ghi gì (repo supabase phát âm + `finish-pronunciation.ts`). Test, commit, push. → `readLastPronunciationResult`, trả `null` nếu bước chưa đạt; test đỏ rồi xanh 20/20, `tsc`, `eslint` không lỗi; truy vấn Supabase thật chưa chạy (kiểm ở bước 2).
 - [x] 2. API: trả dữ liệu đó cho trang bước phát âm. Test, commit, push. → `GET /ielts/pronunciation/steps/:code/result`; test Supabase thật 7/7 xanh (người B nhận `null`), `tsc`, `eslint` không lỗi.
-- [ ] 3. Web: `pronunciation-step-page.tsx` truyền vào `use-pron-lesson.ts` (phase `result`, không gọi `start()`), chỉ khi mở từ Lộ trình (`roadNode`) và bước đã đạt. Nút `pn-again` đã có. Test, commit, push. `### Kết quả`.
+- [x] 3. Web: `pronunciation-step-page.tsx` truyền vào `use-pron-lesson.ts` (phase `result`, không gọi `start()`), chỉ khi mở từ Lộ trình (`roadNode`) và bước đã đạt. Nút `pn-again` đã có. Test, commit, push. `### Kết quả`. → xong, `8d66555c` đã push; thử trên app thật đạt.
 
 Ghi chú DEV (thiết kế): core thêm `attempts.findLastFinished` + `readLastPronunciationResult` (trả `null` nếu bước chưa đạt, chưa có lượt, hoặc nội dung đã đổi id câu; dùng lại `finishPronunciationAttempt` vì lượt đã xong thì không ghi); API `GET /ielts/pronunciation/steps/:code/result`.
+
+### Kết quả
+- Bước phát âm đã đạt, mở từ Lộ trình, hiện kết quả đã lưu; nút "Làm lại" chạy lại từ câu 1. Mở ngoài Lộ trình thì vào bài như cũ.
+- Thử thật (`next dev`, Supabase cục bộ, Google Chrome 390×844, bước `s0-1`): hiện "88% · Đạt · 7/8 câu đúng" và câu sai; số lượt làm trước/sau khi mở 1/1 (mở không ghi lượt mới); "Làm lại" → "Câu 1/8", thành 2 lượt; `best_percent` 88, `passed_at` giữ nguyên. Mới thử bước làm lại đến câu 1, chưa làm hết lượt 2. Chưa bấm từ màn Lộ trình (mở thẳng đường dẫn có `from=road&node=d1i1`).
+- Test: `vitest run src/_pages/pronunciation` 12/12, `tsc`, `eslint` không lỗi (phiên trước, mã không đổi từ đó).
+- Bản đồ mã: thêm `pronunciation-lesson.test` vào `apps-web-src-pages-2.md`; `codemap-check` đạt (1010 file).
+- Lời khách: không thêm hay đổi hình; chỉ hiện màn kết quả sẵn có (điểm (c) đã duyệt, 2026-12-28 07:55).
+- Cho mục Rà code: mở lại kết quả từ Lộ trình vẫn gọi ghi "xong bước" (`RoadFinish`), màn hiện "Đang lưu tiến độ…" rồi "Đã đạt hôm nay · 1 ngày liên tiếp". Cần xem: xem lại bài cũ vào ngày khác có bị tính vào chuỗi ngày học không.
+- Quyết định tự chọn: kiểm bằng Google Chrome có sẵn trên máy (Firefox lệch phiên bản, WebKit thiếu thư viện; không cài thêm).
+- Còn lại: không.
+- Đã dọn: tắt web và Supabase cục bộ, script đã xoá user thử. Chưa xoá `/tmp/ep-pron` (lệnh có `rm -rf` bị từ chối).
+- Kinh nghiệm: `kill` nhóm tiến trình `next dev` theo pid lưu lại có thể trượt; kiểm cổng sau khi tắt.
 
 ## Mục: Kết quả chép chính tả
 Vai: dev
