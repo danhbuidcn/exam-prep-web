@@ -105,6 +105,12 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
     expect(view.mistakes).toEqual({ count: 1, labels: ["cat"] });
   });
 
+  it("reopening a passed step returns the saved result to its owner only", async () => {
+    const saved = await call("GET", "/ielts/pronunciation/steps/s0-1/result", tokenA);
+    expect(await json(saved)).toMatchObject({ code: "s0-1", percent: 88, passed: true, wrong: [{ index: 0, label: "cat" }] });
+    expect(await json(await call("GET", "/ielts/pronunciation/steps/s0-1/result", tokenB))).toBeNull();
+  });
+
   it("a failed run keeps the step current with its percent; a later right answer fixes the mistake", async () => {
     const run = await json(await call("POST", "/ielts/pronunciation/steps/s0-2/attempts", tokenA));
     const fail = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/finish`, tokenA));

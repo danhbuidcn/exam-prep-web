@@ -5,6 +5,7 @@ import {
   answerPronunciationItem,
   finishPronunciationAttempt,
   nextPronunciationStep,
+  readLastPronunciationResult,
   readPronunciationPath,
   readPronunciationStep,
   sayPronunciationItem,
@@ -30,6 +31,9 @@ export function mountPronunciation(app: Hono<Env>) {
   app.get("/ielts/pronunciation/next", async (c) => c.json(await nextPronunciationStep(c.get("user"))));
   app.get("/ielts/pronunciation/steps/:code", async (c) =>
     c.json(await readPronunciationStep(c.get("user"), code.parse(c.req.param("code")))),
+  );
+  app.get("/ielts/pronunciation/steps/:code/result", async (c) =>
+    c.json(await readLastPronunciationResult(c.get("user"), code.parse(c.req.param("code")))),
   );
   app.post("/ielts/pronunciation/steps/:code/attempts", async (c) =>
     c.json(await startPronunciationAttempt(c.get("user"), code.parse(c.req.param("code"))), 201),
