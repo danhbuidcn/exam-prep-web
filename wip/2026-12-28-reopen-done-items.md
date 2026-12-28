@@ -146,7 +146,12 @@ Vai: qa
 Phụ thuộc cứng: Rà code
 
 ### Handoff
-**Phiên 2 (đọc trước):** chưa AC nào chốt, chưa chạy `npm test`/`check`. Đã dừng web + Supabase.
+**Phiên 3 (đọc trước, thay mục "Nghi lỗi" bên dưới):** chưa AC nào chốt, chưa chạy `npm test`/`check`. Đã dừng web + Supabase.
+- "Nghi lỗi" ca 1: **không phải lỗi**. Đạt bước phát âm thì máy chủ tự tính mục đó xong (`packages/core/src/modules/learning-road/application/road-days.ts:40-49`); ảnh `01-road-before.png` đã hiện "✓ Xong" trước khi bấm.
+- `/tmp/ep-qa/s2.mjs` làm trọn AC1, AC2, AC4, AC5 trên `d1i2` (người thử mới). Lần chạy đầu hỏng vì màn làm bài không có thẻ `<main>`: đổi `page.locator("main p")` → `page.getByText(x.prompt)`, `"main button:has(svg…)"` → `"button:has(svg[class*=volume])"`, và `text()` trong `lib.mjs` đọc `body`. Phần trước đó chạy được (`skip-diagnostic`, hàng `d1i2` "Bắt đầu" → vào "Câu 1/20").
+- Sau `s2`: AC3 phát âm (người `u.json`, bấm `d1i1`) và chính tả (`d1i3`; API `POST /ielts/dictation/:id/attempts {mode}`, `.../attempts/:id/reveal {index}`, `.../summary`); rồi bước 2.
+
+**Phiên 2:** chưa AC nào chốt, chưa chạy `npm test`/`check`. Đã dừng web + Supabase.
 - Chạy lại: `docker compose run --rm supabase` rồi lệnh `docker compose run -d --name ep-qa-web ...` ở "Nhật ký QA" (không cần `npm run dev` trên máy).
 - `/tmp/ep-qa/lib.mjs` đã có `mkuser`, `client`, `passPron`, `doGrammar(u, 4)` (16/20, chưa chạy thử), `login` (ghi âm/giọng vào `window.__log`), `text`, `shots`. `u.json` = người thử đã đạt phát âm `s0-1` qua API (ngoài Lộ trình). `s1.mjs` mở `/ielts/plan` → bấm `day-1` → bấm `[data-item="d1i1"] a`.
 - **Nghi lỗi, phải kiểm đầu tiên (ca 1 của Rà code):** trước khi bấm, thẻ bản đồ ghi "0/3 mục", nhưng bấm `d1i1` lại hiện kết quả cũ "88% · Đạt" (mong đợi: vào "Câu 1/8"), sau đó `done` = true. Chưa kết luận: xem `wip/assets/2026-12-28/01-road-before.png` (hàng đã "✓ Xong" chưa), chạy lại với người mới và đọc `GET /ielts/road/items/d1i1/done` **trước** khi bấm. Có thể máy chủ tự ghi "xong" khi nộp bài phát âm, khi đó là đúng.
@@ -171,6 +176,8 @@ Phụ thuộc cứng: Rà code
 - [ ] 1. Chạy web cục bộ (`docker compose up -d`), 1 trình duyệt 390×844: kiểm AC1–AC5, mỗi AC ghi ĐẠT/KHÔNG + ảnh trước/sau vào `wip/assets/2026-12-28/`. Tắt docker sau khi xong.
 - [ ] 2. Chạy cả bộ `npm test` + `npm run check`; rà chữ tạm. Tiếng trong APK chưa thử thì ghi "chưa kiểm" + danh sách thử tay cho owner.
 - [ ] 3. Lỗi thì sửa nhỏ và kiểm lại; chưa đạt thì viết `## Handoff`, không tick. `### Kết quả`.
+
+Phiên 3: ảnh `01-road-before.png` đã hiện "✓ Xong" ở `d1i1` TRƯỚC khi bấm (1/3 mục) → đang xác minh máy chủ tự ghi xong khi đạt phát âm. Web docker chạy lại, `/login` 200.
 
 Nhật ký QA: 2026-12-28 đã `docker compose up -d` (web cổng 3002, Supabase cục bộ); đang kiểm AC1–AC5. Phiên 2: web chạy trong docker không turbopack (`docker compose run -d --name ep-qa-web web sh -c "npm run dev -w apps/web -- -H 127.0.0.1 -p 3002"`, đúng quyết định 2026-11-02), `/login` 200.
 
