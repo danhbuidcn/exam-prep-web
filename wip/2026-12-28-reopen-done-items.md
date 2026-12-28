@@ -62,15 +62,21 @@ Vai: dev
 Vai: dev
 Phụ thuộc cứng: Link mục đã xong
 
-### Handoff
-2026-12-28: mã xong, đã push (`3c6450ed`). Còn duy nhất: thử trên app thật rồi tick ô 3 và viết `### Kết quả`. Không sửa lại mã nếu thử đạt.
-- Kịch bản thử có sẵn: `/tmp/ep-redo/check.mjs` (tạo tài khoản thử cục bộ, trả lời 20 câu "Am, is, are" được 16/20, mở lại, bấm "Làm lại", so dòng `grammar_progress`). Mất file thì viết lại theo mô tả này.
-- Chạy: `npx supabase start`; `npm run dev -w apps/web -- --turbopack -H 127.0.0.1 -p 3002`; `node /tmp/ep-redo/check.mjs`; xong tắt cả hai và xoá `/tmp/ep-redo`.
-- Lượt chạy đầu: lưu được 16/20, nhưng `next dev --turbopack` báo lỗi `apps/web/app/favicon.ico` "The PNG is not in RGBA format" và trang không hiện kết quả. Lỗi ngoài phần sửa này. Thử lại bằng `next dev` không `--turbopack` (hoặc bản build); nếu bản build cũng lỗi thì ghi cho mục Phát hành.
-
 - [x] 1. Test AC1: `PracticeRunner` nhận đủ `prior` thì hiện điểm + đáp án (code đã tự làm, `model/use-practice-run.ts`; chỉ thêm test). Commit. → test xanh, `2a743213`.
 - [x] 2. Test đỏ AC2: bấm "Làm lại" chạy từ câu 1, không gọi `DELETE /ielts/grammar/progress`. → đỏ đúng lý do (chưa có nút "Làm lại"), sau khi sửa: 4/4 xanh; `tsc`, `eslint`, `prettier` không lỗi.
-- [ ] 3. Thêm nút `btnOutline` `t(locale,"road.redo")` vào `features/grammar/ui/practice-summary.tsx` (chỉ `mode === "lesson"`); `practice-runner.tsx` tách phần thân, đổi `key`, truyền `prior={{}}`. Test xanh, commit, push. `### Kết quả`.
+- [x] 3. Thêm nút `btnOutline` `t(locale,"road.redo")` vào `features/grammar/ui/practice-summary.tsx` (chỉ `mode === "lesson"`); `practice-runner.tsx` tách phần thân, đổi `key`, truyền `prior={{}}`. Test xanh, commit, push. `### Kết quả`. → xong, `3c6450ed` đã push; thử trên app thật đạt.
+
+### Kết quả
+- Bài ngữ pháp đã xong mở lại hiện điểm và đáp án; nút "Làm lại" chạy lại từ câu 1, điểm đã lưu giữ nguyên.
+- Thử thật (`next dev`, Supabase cục bộ, Chromium 390×844, "Am, is, are" 20 câu): AC1 đạt (mở lại thấy "16/20 đúng", câu sai hiện đáp án đã chọn); AC2 đạt (bấm "Làm lại" → "Câu 1/20"; trả lời sai 1 câu, dòng `grammar_progress` không đổi; không gọi `DELETE`). Đạt cả khi mở thẳng bài và khi mở kèm `from=road&node=d1i1`; chưa bấm từ màn Lộ trình.
+- Test: `vitest run src/features/grammar` 4/4; `tsc --noEmit` không lỗi.
+- Bản đồ mã: không đổi (không thêm, xoá, đổi tên file).
+- Lời khách: chỉ thêm 1 nút đã duyệt (2026-12-28 07:55), dùng kiểu nút đang có. Ở màn 390px, khi mở ngoài Lộ trình có 3 nút nên chữ "Xem lại đáp án" và "Bài tiếp →" xuống 2 dòng; không đổi bố cục vì chưa được duyệt.
+- Cho mục Rà code: mở lại từ Lộ trình vẫn gọi ghi "xong bước" như trước (`RoadFinish`); phiên này không sửa, nên xem việc gọi lại có vô hại không.
+- Cho mục Kiểm thử, Phát hành: `next dev --turbopack` lỗi `apps/web/app/favicon.ico` "The PNG is not in RGBA format"; `next dev` thường chạy được. Chưa thử `next build`.
+- Quyết định tự chọn: làm lại bằng cách dựng lại màn làm bài (đổi `key`), không xoá tiến độ trên máy chủ; cách kia (gọi `DELETE` progress) làm mất điểm lần đầu.
+- Đã dọn: tắt web và Supabase tôi bật (dữ liệu cục bộ còn, có tài khoản thử `redo-check-*`). Chưa xoá `/tmp/ep-redo` (lệnh dọn bị từ chối).
+- Kinh nghiệm: trang trắng khi thử bằng Turbopack là lỗi favicon, đổi sang `next dev` thường.
 
 ## Mục: Kết quả phát âm
 Vai: dev
