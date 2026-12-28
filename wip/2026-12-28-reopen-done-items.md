@@ -124,10 +124,7 @@ Ghi chú DEV (thiết kế): `getDictation` trả thêm `lastDoneId` (lượt xo
 ## Mục: Rà code
 Vai: tech-lead
 Phụ thuộc cứng: Kết quả chép chính tả
-- [ ] 1. Rà diff 4 mục trên: không mất hay ghi đè tiến độ đã lưu, không gọi `DELETE /ielts/grammar/progress`, không lộ lượt làm của người khác, giao diện đúng 3 điểm ở Ràng buộc, APK 1.0.4 mở web mới vẫn chạy. Sửa lỗi nhỏ, push. `### Kết quả`. (Phần âm/loa đã rà ở plan cũ, không rà lại.) → xong, sửa 1 lỗi phải sửa (`18176f2f`) và 1 lỗi định dạng (`22689e72`), đã push.
-
-### Handoff
-Bước 1 đã xong, mục này không còn việc. Dừng vì phiên chạm giới hạn độ dài. Mục tiếp theo: Kiểm thử.
+- [x] 1. Rà diff 4 mục trên: không mất hay ghi đè tiến độ đã lưu, không gọi `DELETE /ielts/grammar/progress`, không lộ lượt làm của người khác, giao diện đúng 3 điểm ở Ràng buộc, APK 1.0.4 mở web mới vẫn chạy. Sửa lỗi nhỏ, push. `### Kết quả`. (Phần âm/loa đã rà ở plan cũ, không rà lại.) → xong, sửa 1 lỗi phải sửa (`18176f2f`) và 1 lỗi định dạng (`22689e72`), đã push.
 
 ### Kết quả
 Kết luận: **đạt** sau khi sửa.
