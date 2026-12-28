@@ -103,8 +103,19 @@ Ghi chú DEV (thiết kế): core thêm `attempts.findLastFinished` + `readLastP
 ## Mục: Kết quả chép chính tả
 Vai: dev
 Phụ thuộc cứng: Kết quả phát âm
+
+### Handoff
+2026-12-28: mới đọc mã, chưa sửa mã, chưa chạy test (hết hạn mức ngữ cảnh). Làm tiếp ô 1, không đọc lại từ đầu.
+
+**Ô 1:** trong `packages/core/src/modules/dictation/application/browse-dictation.ts`, `getDictation` trả thêm `lastDoneId`: `(await attempts.listNewestFirst()).find(a => a.item_ref === id && a.finished_at)?.id ?? null`. Không lọc `mode`; không cần hàm repo mới; API tự trả theo. Test ở `modules/dictation/dictation.test.ts` (`memoryPorts()` có sẵn, `findOpen` giả trả `null`).
+
+**Ô 2** (trong `apps/web/src/_pages/pronunciation/dictation-lesson/`): thêm `lastDoneId` vào `DictationLesson` (`model/dictation-types.ts`). `ui/dictation-lesson-page.tsx`: khi `roadNodeOf(query)` có, `!lesson.attempt` và có `lastDoneId` → `callApi<Summary>("GET", "/ielts/dictation/attempts/<id>/summary")`, truyền `prior` qua `ui/dictation-runner.tsx` vào `model/use-dictation-run.ts`: `useState<Summary | null>(prior)`, `useRef(prior ? lastDoneId : attempt?.id ?? null)` (nút lưu từ sai dùng `attemptId`, xem `use-dictation-help.ts`). `redo` đã đặt lại đủ. Kiểm thêm: `use-dictation-keys.ts` và tự phát tiếng không chạy khi đang ở màn kết quả.
+
+**Phải kiểm trước ô 2 (có thể làm AC3 không đạt):** link Lộ trình của mục chép chính tả không trỏ cố định. `learning-road/application/road-targets.ts` dòng 82–84 chọn `bài đang dở → bài chưa làm → bài đầu tiên`, tính lại mỗi lần. Nên mục đã "✓ Xong" thường mở **bài khác, chưa làm** (không có kết quả để hiện). Ngược lại, khi mọi bài đã làm, mục **chưa xong** mở bài đầu tiên kèm kết quả cũ, và `RoadFinish` trong `ui/dictation-summary.tsx` tự ghi "xong". Vì vậy không chỉ dựa vào `roadNode`: cần biết mục đó đã xong (phát âm dùng "bước đã đạt"). Sửa cách chọn bài cho mục đã xong là quy tắc mới → nếu không có dữ liệu mục–lượt làm thì ghi Change Request cho PM, chỉ làm phần hiện kết quả khi mục đã xong và bài mở ra có lượt xong.
 - [ ] 1. Core + API: `lesson` trả thêm id lượt đã xong gần nhất (`findOpen` chỉ lấy lượt dở). Test, commit, push.
 - [ ] 2. Web: `use-dictation-run.ts` khởi tạo `summary` từ `GET /ielts/dictation/attempts/:id/summary`; nút `dictation.redo` đã có. Cùng điều kiện mở từ Lộ trình như phát âm. Test, commit, push. `### Kết quả`.
+
+Ghi chú DEV (thiết kế): `getDictation` trả thêm `lastDoneId` (lượt xong gần nhất của bài, mọi chế độ vì link Lộ trình không kèm `mode`; dùng `listNewestFirst` có sẵn). Trang chỉ lấy summary khi mở từ Lộ trình và không có lượt dở.
 
 ## Mục: Rà code
 Vai: tech-lead
