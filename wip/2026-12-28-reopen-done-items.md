@@ -61,8 +61,15 @@ Vai: dev
 ## Mục: Kết quả ngữ pháp
 Vai: dev
 Phụ thuộc cứng: Link mục đã xong
-- [ ] 1. Test AC1: `PracticeRunner` nhận đủ `prior` thì hiện điểm + đáp án (code đã tự làm, `model/use-practice-run.ts`; chỉ thêm test). Commit.
-- [ ] 2. Test đỏ AC2: bấm "Làm lại" chạy từ câu 1, không gọi `DELETE /ielts/grammar/progress`.
+
+### Handoff
+2026-12-28: mã xong, đã push (`3c6450ed`). Còn duy nhất: thử trên app thật rồi tick ô 3 và viết `### Kết quả`. Không sửa lại mã nếu thử đạt.
+- Kịch bản thử có sẵn: `/tmp/ep-redo/check.mjs` (tạo tài khoản thử cục bộ, trả lời 20 câu "Am, is, are" được 16/20, mở lại, bấm "Làm lại", so dòng `grammar_progress`). Mất file thì viết lại theo mô tả này.
+- Chạy: `npx supabase start`; `npm run dev -w apps/web -- --turbopack -H 127.0.0.1 -p 3002`; `node /tmp/ep-redo/check.mjs`; xong tắt cả hai và xoá `/tmp/ep-redo`.
+- Lượt chạy đầu: lưu được 16/20, nhưng `next dev --turbopack` báo lỗi `apps/web/app/favicon.ico` "The PNG is not in RGBA format" và trang không hiện kết quả. Lỗi ngoài phần sửa này. Thử lại bằng `next dev` không `--turbopack` (hoặc bản build); nếu bản build cũng lỗi thì ghi cho mục Phát hành.
+
+- [x] 1. Test AC1: `PracticeRunner` nhận đủ `prior` thì hiện điểm + đáp án (code đã tự làm, `model/use-practice-run.ts`; chỉ thêm test). Commit. → test xanh, `2a743213`.
+- [x] 2. Test đỏ AC2: bấm "Làm lại" chạy từ câu 1, không gọi `DELETE /ielts/grammar/progress`. → đỏ đúng lý do (chưa có nút "Làm lại"), sau khi sửa: 4/4 xanh; `tsc`, `eslint`, `prettier` không lỗi.
 - [ ] 3. Thêm nút `btnOutline` `t(locale,"road.redo")` vào `features/grammar/ui/practice-summary.tsx` (chỉ `mode === "lesson"`); `practice-runner.tsx` tách phần thân, đổi `key`, truyền `prior={{}}`. Test xanh, commit, push. `### Kết quả`.
 
 ## Mục: Kết quả phát âm
