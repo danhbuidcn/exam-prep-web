@@ -81,9 +81,18 @@ Phụ thuộc cứng: Link mục đã xong
 ## Mục: Kết quả phát âm
 Vai: dev
 Phụ thuộc cứng: Kết quả ngữ pháp
-- [ ] 1. Core: hàm lấy lượt đã xong gần nhất, trả `PronResult`, gọi lại không ghi gì (repo supabase phát âm + `finish-pronunciation.ts`). Test, commit, push.
+
+### Handoff
+2026-12-28: bước 1 xong (`acb36f78`, đã push). Làm tiếp bước 2, rồi bước 3. Không điều tra lại.
+- Bước 2: `apps/api/src/routes/pronunciation.routes.ts` thêm `GET /ielts/pronunciation/steps/:code/result` gọi `readLastPronunciationResult(c.get("user"), code)` (đã export từ `@exam-prep/core`), trả `PronResult | null`. Test trong `apps/api/src/pronunciation.int.test.ts` (cần Supabase cục bộ; nhớ kiểm người B không thấy kết quả của A; tắt sau khi chạy).
+- Bước 3, trong `apps/web/src/_pages/pronunciation/step/`: `ui/pronunciation-step-page.tsx` chỉ khi có `roadNode` thì `callApi<PronResult | null>` rồi truyền `prior` qua `ui/pronunciation-lesson.tsx` (`PronLesson`) vào `model/use-pron-lesson.ts`: `phase` và `result` khởi tạo từ `prior`; trong effect khi có `prior` thì `return` trước cả `start()` lẫn `prefetched = startPronAction` (hàm này xoá lượt dở và tạo lượt mới). `pn-again` và `onCards` sẵn có. Không thêm, đổi giao diện.
+- Đã kiểm: Lộ trình mở đúng `/ielts/pronunciation/step/<code>` (`road-links.ts` `directHref`), không qua `step/next`.
+
+- [x] 1. Core: hàm lấy lượt đã xong gần nhất, trả `PronResult`, gọi lại không ghi gì (repo supabase phát âm + `finish-pronunciation.ts`). Test, commit, push. → `readLastPronunciationResult`, trả `null` nếu bước chưa đạt; test đỏ rồi xanh 20/20, `tsc`, `eslint` không lỗi; truy vấn Supabase thật chưa chạy (kiểm ở bước 2).
 - [ ] 2. API: trả dữ liệu đó cho trang bước phát âm. Test, commit, push.
 - [ ] 3. Web: `pronunciation-step-page.tsx` truyền vào `use-pron-lesson.ts` (phase `result`, không gọi `start()`), chỉ khi mở từ Lộ trình (`roadNode`) và bước đã đạt. Nút `pn-again` đã có. Test, commit, push. `### Kết quả`.
+
+Ghi chú DEV (thiết kế): core thêm `attempts.findLastFinished` + `readLastPronunciationResult` (trả `null` nếu bước chưa đạt, chưa có lượt, hoặc nội dung đã đổi id câu; dùng lại `finishPronunciationAttempt` vì lượt đã xong thì không ghi); API `GET /ielts/pronunciation/steps/:code/result`.
 
 ## Mục: Kết quả chép chính tả
 Vai: dev
