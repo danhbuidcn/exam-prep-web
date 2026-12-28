@@ -144,9 +144,29 @@ Kết luận: **đạt** sau khi sửa.
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc cứng: Rà code
+
+### Handoff
+2026-12-28: **chưa AC nào được kiểm**, chưa chạy `npm test`/`check`, không sửa mã. Mới chuẩn bị môi trường.
+
+**Phát hiện (ghi vào Kết quả):** `docker compose up -d` chạy được nhưng web trả 500: `next dev --turbopack` lỗi `apps/web/app/favicon.ico` "PNG is not in RGBA format" (file từ `704e2914`, 2026-12-13, có trước việc này; là logo nên QA không sửa).
+
+**Cách chạy (đã thử, `/login` trả 200):** `docker compose up -d` → `docker compose stop web` → ở gốc repo `setsid nohup npm run dev -w apps/web -- -H 127.0.0.1 -p 3002 > /tmp/ep-qa-web.log 2>&1 &`. Supabase cục bộ `127.0.0.1:54421`. Tắt: kill nhóm tiến trình giữ cổng 3002, `docker compose run --rm supabase npx supabase stop`, `docker compose down`.
+
+**Sẵn có:** `/tmp/ep-qa/lib.mjs` (`chromium`, `mkuser(tag)` → `{id,email,password,api}`, `rest`, `del`; chỉ chạy với Supabase cục bộ). Mất thì viết lại theo `tools/browser-e2e-kit.mjs` (Chrome: `chromium.launch({channel:"chrome"})`; đăng nhập `/login`, `#email`, `#password`).
+
+**Dữ liệu:** người mới → `POST /ielts/road/skip-diagnostic` → bản đồ `/ielts/plan` (`GET /ielts/road/map`), ngày 1: `d1i1` phát âm `s0-1`, `d1i2` ngữ pháp `to-be/1` ("Am, is, are", 20 câu), `d1i3` chính tả "Ở chợ". Trả lời ngữ pháp qua API: `POST /ielts/grammar/answers` `{lessonId, exerciseId, answer, alreadyCorrect?}`; đáp án đúng ở bảng `grammar_exercises` (`answers[0]`, `already_correct`, theo `sort_order`); danh sách câu: `GET /ielts/grammar/exercises/:lessonId`; `lessonId` = `id` của `GET /ielts/grammar/lessons/to-be/1`.
+
+**Làm tiếp:**
+1. Bấm **từ màn Lộ trình** (dev chưa bấm lần nào): AC1, AC2 (16/20), AC3 phát âm + chính tả. Chính tả theo Change Request: link có thể mở bài khác.
+2. AC4/AC5 (chưa ai mở trình duyệt thử): câu "isn't"; bắt âm bằng `addInitScript` giả `AudioContext` (đúng 660/880, sai 220/165, hàm ở `apps/web/src/shared/lib/sound/`) và bọc `speechSynthesis.speak`; xem lại câu cũ không phát.
+3. Ba ca từ Rà code (mục trên, dòng "Cho Kiểm thử").
+4. Ảnh vào `wip/assets/2026-12-28/`, rồi bước 2 (`npm test`, `npm run check`, chữ tạm). Tiếng trong APK: "chưa kiểm" + thử tay.
+
 - [ ] 1. Chạy web cục bộ (`docker compose up -d`), 1 trình duyệt 390×844: kiểm AC1–AC5, mỗi AC ghi ĐẠT/KHÔNG + ảnh trước/sau vào `wip/assets/2026-12-28/`. Tắt docker sau khi xong.
 - [ ] 2. Chạy cả bộ `npm test` + `npm run check`; rà chữ tạm. Tiếng trong APK chưa thử thì ghi "chưa kiểm" + danh sách thử tay cho owner.
 - [ ] 3. Lỗi thì sửa nhỏ và kiểm lại; chưa đạt thì viết `## Handoff`, không tick. `### Kết quả`.
+
+Nhật ký QA: 2026-12-28 đã `docker compose up -d` (web cổng 3002, Supabase cục bộ); đang kiểm AC1–AC5.
 
 ## Mục: Phát hành
 Vai: devops
