@@ -45,8 +45,18 @@ Ràng buộc:
 
 ## Mục: Link mục đã xong
 Vai: dev
-- [ ] 1. Test đỏ: trên bản đồ Lộ trình, mục xong có `href` là link (`day-map.test.tsx`).
-- [ ] 2. Sửa `ItemRow` trong `apps/web/src/_pages/road/map/ui/day-map-parts.tsx`: giữ hình "✓ Xong", bọc `Link` `prefetch={false}`, bấm được cả hàng (`after:absolute after:inset-0`, `li` thêm `relative`). Test xanh, commit, push. `### Kết quả`.
+- [x] 1. Test đỏ: trên bản đồ Lộ trình, mục xong có `href` là link (`day-map.test.tsx`). → đỏ đúng lý do: 0 link (1 failed, 10 passed).
+- [x] 2. Sửa `ItemRow` trong `apps/web/src/_pages/road/map/ui/day-map-parts.tsx`: giữ hình "✓ Xong", bọc `Link` `prefetch={false}`, bấm được cả hàng (`after:absolute after:inset-0`, `li` thêm `relative`). Test xanh, commit, push. `### Kết quả`. → xong, `9638e16e` đã push.
+
+### Kết quả
+- Mục xong có link giờ bấm được cả hàng, mở đúng bài; mục không có link vẫn là chữ "✓ Xong" như cũ.
+- Test: `vitest run src/_pages/road/map` 14/14; `tsc --noEmit` và `eslint` không lỗi.
+- Trình duyệt Chromium 390×844, hàng mẫu dựng từ CSS thật của app (không phải app đang chạy): ảnh hàng trước và sau giống hệt; bấm 4 điểm dọc hàng đều trúng link, bấm ngoài hàng thì không. Trên app thật: để mục Kiểm thử.
+- Bản đồ mã: không đổi (không thêm, xoá, đổi tên file).
+- Lời khách: diff chỉ đúng điểm (a) đã duyệt (2026-12-28 07:55), hình không đổi. Chưa đặt cạnh mockup vì không đổi hình.
+- Cho mục sau: bấm mục xong hiện mới mở bài; màn kết quả do các mục Ngữ pháp, Phát âm, Chính tả làm.
+- Đã dọn: thư mục tạm, trình duyệt; không bật tiến trình nền.
+- Kinh nghiệm: so ảnh hàng trước/sau bằng CSS đã biên dịch kiểm được "hình không đổi" mà không cần dựng docker.
 
 ## Mục: Kết quả ngữ pháp
 Vai: dev
