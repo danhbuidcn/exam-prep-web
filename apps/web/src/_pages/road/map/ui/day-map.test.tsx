@@ -75,6 +75,15 @@ describe("DayMap", () => {
     expect(links.map((a) => a.getAttribute("href"))).toEqual(["/ielts/grammar/x?from=road&node=d36i3"]);
   });
 
+  it("a done item with a lesson link stays marked done and opens that lesson", () => {
+    const d36 = dayOf(36);
+    d36.items[0] = { ...d36.items[0], href: "/ielts/grammar/x?from=road&node=d36i1" };
+    render(<DayMap map={map({ days: [d36, dayOf(37)] })} today={today()} locale="vi" />);
+    fireEvent.click(screen.getByTestId("day-36"));
+    const links = [...document.querySelectorAll(".upop a")];
+    expect(links.map((a) => [a.getAttribute("href"), a.textContent])).toEqual([["/ielts/grammar/x?from=road&node=d36i1", "Xong"]]);
+  });
+
   it("the current day's card starts the next item with the road link", () => {
     render(<DayMap map={map()} today={today()} locale="vi" />);
     fireEvent.click(screen.getByTestId("day-37"));

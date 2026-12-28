@@ -34,8 +34,15 @@ function ItemRow({
 }) {
   const [skill, Icon] = KIND[item.kind] ?? (["p", Star] as [Skill, LucideIcon]);
   const done = item.done;
+  const to = item.href ?? href;
+  const doneMark = (
+    <>
+      <Check className="size-3.5" aria-hidden />
+      {t(locale, "map.itemDone")}
+    </>
+  );
   return (
-    <li className={cn("rwi", suggested && "lit", done && "ok")} data-testid="map-item" data-item={item.key}>
+    <li className={cn("rwi relative", suggested && "lit", done && "ok")}data-testid="map-item" data-item={item.key}>
       <span className={cn("rsh-ic sm", `k-${skill}`, done && "on")}>
         {done ? <Check className="size-[18px]" aria-hidden /> : <Icon className="size-[18px]" aria-hidden />}
       </span>
@@ -50,12 +57,15 @@ function ItemRow({
       </span>
       {(state === "current" || state === "done") &&
         (done ? (
-          <span className="rwi-lk">
-            <Check className="size-3.5" aria-hidden />
-            {t(locale, "map.itemDone")}
-          </span>
-        ) : (item.href ?? href) ? (
-          <Link href={(item.href ?? href)!} prefetch={false} className={cn("btn sm", suggested ? "pri" : "out")}>
+          to ? (
+            <Link href={to} prefetch={false} className="rwi-lk after:absolute after:inset-0">
+              {doneMark}
+            </Link>
+          ) : (
+            <span className="rwi-lk">{doneMark}</span>
+          )
+        ) : to ? (
+          <Link href={to} prefetch={false} className={cn("btn sm", suggested ? "pri" : "out")}>
             {t(locale, "map.start")}
           </Link>
         ) : null)}
