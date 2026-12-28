@@ -104,21 +104,22 @@ Ghi chú DEV (thiết kế): core thêm `attempts.findLastFinished` + `readLastP
 Vai: dev
 Phụ thuộc cứng: Kết quả phát âm
 
-### Handoff
-2026-12-28: ô 1 xong, đã push. Làm tiếp ô 2, chưa sửa gì ở web. Không đọc lại core.
-
-**Ô 2** (trong `apps/web/src/_pages/pronunciation/dictation-lesson/`):
-- `model/dictation-types.ts`: thêm `lastDoneId: string | null` vào `DictationLesson`.
-- `ui/dictation-lesson-page.tsx`: khi `roadNodeOf(query)` có, `!lesson.attempt`, có `lastDoneId` **và** `callApi<{done: boolean}>("GET", "/ielts/road/items/<node>/done")` trả `done` → `callApi<Summary>("GET", "/ielts/dictation/attempts/<lastDoneId>/summary")`; truyền `prior` qua `ui/dictation-runner.tsx` vào `model/use-dictation-run.ts`: `useState<Summary | null>(prior)`, `useRef(prior ? lesson.lastDoneId : attempt?.id ?? null)` (nút lưu từ sai dùng `attemptId`). `redo` đã đặt lại đủ.
-- Đã kiểm: `use-dictation-keys.ts` tắt khi có `summary`; tự phát tiếng bỏ qua lần vẽ đầu (chưa xem `use-sentence-player.ts`).
-- Test mẫu cách làm: `pronunciation/step/ui/pronunciation-lesson.test.tsx`; commit mẫu `8d66555c`. Sau đó thử trên app thật (`next dev` + Supabase cục bộ, tắt sau khi xong).
-
-**Ghi vào `### Kết quả` (Change Request cho PM):** link Lộ trình của mục chép chính tả chọn `bài đang dở → chưa làm → đầu tiên`, tính lại mỗi lần (`road-targets.ts` dòng 82–84), và không lưu mục nào dùng bài nào. Nên mục đã "✓ Xong" thường mở bài khác chưa làm → chỉ "mở lại trang luyện", AC3 "hiện kết quả đã lưu" chỉ đạt khi bài mở ra có lượt đã xong. Muốn đạt đủ cần lưu lượt làm theo mục (quy tắc/dữ liệu mới).
-
 - [x] 1. Core + API: `lesson` trả thêm id lượt đã xong gần nhất (`findOpen` chỉ lấy lượt dở). Test, commit, push. → `lesson.lastDoneId`; thêm `GET /ielts/road/items/:key/done` → `{done}` (tránh mục chưa xong hiện kết quả cũ rồi tự ghi "xong"). Test đỏ rồi xanh 109/109, `tsc` core + api không lỗi. API mới chưa gọi thử thật (kiểm ở ô 2).
-- [ ] 2. Web: `use-dictation-run.ts` khởi tạo `summary` từ `GET /ielts/dictation/attempts/:id/summary`; nút `dictation.redo` đã có. Cùng điều kiện mở từ Lộ trình như phát âm. Test, commit, push. `### Kết quả`.
+- [x] 2. Web: `use-dictation-run.ts` khởi tạo `summary` từ `GET /ielts/dictation/attempts/:id/summary`; nút `dictation.redo` đã có. Cùng điều kiện mở từ Lộ trình như phát âm. Test, commit, push. `### Kết quả`. → xong, `4f45d517` đã push; thử trên app thật đạt.
 
-Ghi chú DEV (thiết kế): `getDictation` trả thêm `lastDoneId` (lượt xong gần nhất của bài, mọi chế độ vì link Lộ trình không kèm `mode`; dùng `listNewestFirst` có sẵn). Trang chỉ lấy summary khi mở từ Lộ trình và không có lượt dở.
+Ghi chú DEV (thiết kế): `getDictation` trả thêm `lastDoneId` (lượt xong gần nhất của bài, mọi chế độ vì link Lộ trình không kèm `mode`; dùng `listNewestFirst` có sẵn). Trang chỉ lấy summary khi mở từ Lộ trình, mục đã xong và không có lượt dở.
+
+### Kết quả
+- Mục đã xong mở từ Lộ trình vào đúng bài đã làm thì hiện tổng kết đã lưu; "Làm lại" chạy từ câu 1, lượt cũ giữ nguyên. Mục chưa xong hoặc mở ngoài Lộ trình vào bài như cũ.
+- **Change Request cho PM (AC3 chỉ đạt một phần):** link Lộ trình của mục chép chính tả chọn `bài đang dở → chưa làm → đầu tiên`, tính lại mỗi lần (`road-targets.ts` dòng 82–84), không lưu mục nào dùng bài nào. Nên mục "✓ Xong" thường mở bài khác chưa làm → chỉ "mở lại trang luyện"; kết quả đã lưu chỉ hiện khi bài mở ra có lượt đã xong. Muốn đạt đủ cần lưu lượt làm theo mục (quy tắc/dữ liệu mới).
+- Thử thật (`next dev`, Supabase cục bộ, Google Chrome 390×844, bài "Ở chợ" 8 câu, nút `d1i1`): mục chưa xong và mở ngoài Lộ trình → vào bài; mục xong → "Tổng kết", mở không tạo lượt mới (1 → 1); "Làm lại" → "Câu 1/8", trả lời câu 1 thành 2 lượt, lượt cũ vẫn xong. Chưa bấm từ màn Lộ trình; chưa bấm "Lưu từ sai" trên kết quả mở lại.
+- Test: `vitest run src/_pages/pronunciation` 15/15 (3 test mới, đỏ trước); `tsc --noEmit`, `eslint`, `prettier` không lỗi.
+- Bản đồ mã: thêm `dictation-lesson-page.test` vào `apps-web-src-pages-2.md`; `codemap-check` đạt (1011 file).
+- Lời khách: không thêm hay đổi hình; chỉ hiện màn tổng kết sẵn có (điểm (c) đã duyệt, 2026-12-28 07:55).
+- Cho mục Rà code: như phát âm, mở lại kết quả từ Lộ trình vẫn gọi ghi "xong bước" (`RoadFinish`), màn hiện "Đã đạt hôm nay".
+- Còn lại: không (trừ Change Request trên).
+- Đã dọn: tắt `next dev` và Supabase cục bộ, xoá user thử và `/tmp/ep-dict`.
+- Kinh nghiệm: tắt `next dev` phải kill đủ các tiến trình con rồi kiểm cổng.
 
 ## Mục: Rà code
 Vai: tech-lead
